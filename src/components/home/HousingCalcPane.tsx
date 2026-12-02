@@ -77,12 +77,18 @@ export default function HousingCalcPane() {
         <p className="text-[#62647b] leading-[1.6] text-[14px]">
           Enter your rent and home price — we&apos;ll do the math.
         </p>
-        <a
-          href="/rent-or-buy"
-          className="mt-4 inline-block text-[13px] font-[750] text-[#801C45] hover:text-[#631437] transition-colors"
-        >
-          Full calculator with more options ↗
-        </a>
+
+        <div className="mt-5 rounded-[12px] border border-[#E9DFE4] bg-white/70 p-4">
+          <a
+            href="/rent-or-buy"
+            className="text-[15px] font-[750] text-[#801C45] hover:text-[#631437] transition-colors"
+          >
+            Go deeper with our full calculator ↗
+          </a>
+          <p className="text-[12px] text-[#62647b] mt-1 leading-[1.5]">
+            Compare loan types (FHA, VA, ARM), factor in closing costs, HOA, PMI, tax benefits, and see a 30-year cost breakdown.
+          </p>
+        </div>
       </div>
 
       {/* Right: calculator */}
