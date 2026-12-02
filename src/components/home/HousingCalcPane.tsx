@@ -66,33 +66,32 @@ export default function HousingCalcPane() {
       {/* Left: intro */}
       <div className="houseintro">
         <div className="text-[11px] font-[800] uppercase tracking-[1.4px] text-[#801C45]">
-          🏠 HOUSING CALCULATOR
+          🏠 RENT vs BUY
         </div>
         <h2
-          className="text-[30px] font-[750] leading-[1.2] mt-3 mb-3"
+          className="text-[30px] font-[750] leading-[1.2] mt-3 mb-2"
           style={{ letterSpacing: "-0.04em" }}
         >
-          Should you rent or buy?
+          What&apos;s cheaper for you?
         </h2>
         <p className="text-[#62647b] leading-[1.6] text-[14px]">
-          Plug in your numbers on the right and see which option costs less each month.
-          We&apos;ll estimate mortgage, taxes, insurance and maintenance.
+          Enter your rent and home price — we&apos;ll do the math.
         </p>
-        <div className="mt-4 flex flex-col gap-2">
-          <span className="text-[12px] text-[#801C45] font-[650]">
-            ← Try changing the numbers to see your results
-          </span>
-          <a
-            href="/rent-or-buy"
-            className="inline-block text-[13px] font-[750] text-[#801C45] hover:text-[#631437] transition-colors"
-          >
-            More calculators &amp; guides ↗
-          </a>
-        </div>
+        <a
+          href="/rent-or-buy"
+          className="mt-4 inline-block text-[13px] font-[750] text-[#801C45] hover:text-[#631437] transition-colors"
+        >
+          Full calculator with more options ↗
+        </a>
       </div>
 
       {/* Right: calculator */}
       <div>
+        {/* Quick calc header */}
+        <div className="flex items-center justify-between mb-[10px]">
+          <span className="text-[12px] font-[700] text-[#801C45]">⚡ Quick calculation</span>
+          <span className="text-[10px] text-[#9B8B7A]">Results update instantly</span>
+        </div>
         {/* Input fields */}
         <div className="grid grid-cols-2 gap-[10px]">
           <label className="block text-[12px] text-[#62647b]">
