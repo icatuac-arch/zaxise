@@ -11,6 +11,7 @@ import {
   Eye,
   TrendingUp,
   ArrowDown,
+  DollarSign,
 } from "lucide-react";
 import {
   type TechDeal,
@@ -29,6 +30,7 @@ import {
 } from "@/lib/deals";
 import { proxyImg } from "@/lib/imgProxy";
 import DealCard from "./DealCard";
+import type { OvernightMove } from "./DealCard";
 
 interface DealsBoardProps {
   deals: TechDeal[];
@@ -39,6 +41,7 @@ interface DealsBoardProps {
 }
 
 type FilterMode = "all" | "historical-low" | "biggest-savings";
+type PriceBand = null | "under50" | "under100" | "under250" | "250plus";
 
 export default function DealsBoard({
   deals,
@@ -50,6 +53,7 @@ export default function DealsBoard({
   const [search, setSearch] = useState("");
   const [filterMode, setFilterMode] = useState<FilterMode>("all");
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const [activePriceBand, setActivePriceBand] = useState<PriceBand>(null);
   const [watchedDeals, setWatchedDealsState] = useState<WatchedDealsMap>({});
 
   // Load watched deals from localStorage on mount
@@ -195,6 +199,51 @@ export default function DealsBoard({
     }
   }
 
+  // "Moved Overnight" — compare current prices with previous feed prices
+  const previousDealMap = new Map<string, TechDeal>();
+  for (const d of previousDeals) {
+    previousDealMap.set(`${d.product_name}|||${d.retailer}`, d);
+  }
+
+  const overnightMoveMap = new Map<string, OvernightMove>();
+  interface MovedDeal {
+    deal: TechDeal;
+    move: OvernightMove;
+  }
+  const movedDeals: MovedDeal[] = [];
+
+  if (previousDeals.length > 0) {
+    for (const deal of deals) {
+      const key = `${deal.product_name}|||${deal.retailer}`;
+      const prev = previousDealMap.get(key);
+      if (!prev || prev.price_current === deal.price_current) continue;
+      const dollarChange = deal.price_current - prev.price_current;
+      const pctChange = prev.price_current > 0 ? (dollarChange / prev.price_current) * 100 : 0;
+      const move: OvernightMove = {
+        oldPrice: prev.price_current,
+        newPrice: deal.price_current,
+        dollarChange,
+        pctChange,
+        direction: dollarChange < 0 ? 'dropped' : 'rose',
+      };
+      overnightMoveMap.set(key, move);
+      movedDeals.push({ deal, move });
+    }
+  }
+
+  // Sort: drops first (biggest dollar drop first), then rises (biggest dollar rise first)
+  const droppedDeals = movedDeals.filter((m) => m.move.direction === 'dropped')
+    .sort((a, b) => a.move.dollarChange - b.move.dollarChange); // most negative first
+  const roseDeals = movedDeals.filter((m) => m.move.direction === 'rose')
+    .sort((a, b) => b.move.dollarChange - a.move.dollarChange); // biggest rise first
+  const sortedMovedDeals = [...droppedDeals, ...roseDeals];
+
+  // "Gifts Under $100" rail — non-carrier deals under $100, sorted by discount
+  const giftsUnder100 = deals
+    .filter((d) => d.price_current > 0 && d.price_current < 100 && !isCarrierDeal(d))
+    .sort((a, b) => b.discount_pct - a.discount_pct)
+    .slice(0, 15);
+
   // Apply filters
   let filtered = deals;
 
@@ -219,6 +268,16 @@ export default function DealsBoard({
     filtered = filtered.filter((d) => d.category === activeCategory);
   }
 
+  if (activePriceBand === "under50") {
+    filtered = filtered.filter((d) => d.price_current > 0 && d.price_current < 50);
+  } else if (activePriceBand === "under100") {
+    filtered = filtered.filter((d) => d.price_current > 0 && d.price_current < 100);
+  } else if (activePriceBand === "under250") {
+    filtered = filtered.filter((d) => d.price_current > 0 && d.price_current < 250);
+  } else if (activePriceBand === "250plus") {
+    filtered = filtered.filter((d) => d.price_current >= 250);
+  }
+
   const grouped = groupByCategory(filtered);
   const presentCategories = Array.from(grouped.keys());
 
@@ -233,6 +292,71 @@ export default function DealsBoard({
 
   return (
     <div>
+      {/* Moved Overnight rail */}
+      {sortedMovedDeals.length > 0 && previousFeedDate && (
+        <div className="mb-6 rounded-2xl border border-[#E9DFE4] bg-gradient-to-r from-[#F3E6ED] via-white to-[#F3E6ED] p-5">
+          <div className="flex items-center gap-2 mb-1">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#29232B] px-3 py-1 text-xs font-bold text-white">
+              <TrendingUp className="h-3 w-3" /> Moved Overnight
+            </span>
+            <span className="text-xs text-muted">
+              {sortedMovedDeals.length} price{sortedMovedDeals.length !== 1 ? "s" : ""} moved overnight: {droppedDeals.length} dropped, {roseDeals.length} rose
+            </span>
+          </div>
+          <div className="flex gap-3 overflow-x-auto pb-2 mt-3">
+            {sortedMovedDeals.map(({ deal, move }) => (
+              <a
+                key={deal.id}
+                href={deal.product_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`flex-shrink-0 w-[220px] rounded-xl border bg-white p-3 hover:shadow-md transition-all ${
+                  move.direction === 'dropped'
+                    ? 'border-emerald-200 hover:border-emerald-400'
+                    : 'border-red-200 hover:border-red-400'
+                }`}
+              >
+                {deal.image_url && (
+                  <div className="h-20 w-full rounded-lg bg-gray-50 flex items-center justify-center p-2 mb-2">
+                    <img
+                      src={deal.image_url.startsWith("https://muse.ai") ? `/api/img?url=${encodeURIComponent(deal.image_url)}` : deal.image_url}
+                      alt=""
+                      className="max-h-full max-w-full object-contain"
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+                <p className="text-xs font-semibold leading-snug line-clamp-2 text-gray-900">{deal.product_name}</p>
+                <div className="mt-1.5 flex items-baseline gap-1.5 text-xs">
+                  <span className="text-[#71646C] line-through">{formatPrice(move.oldPrice)}</span>
+                  <span className="font-extrabold text-sm">
+                    {move.direction === 'dropped' ? (
+                      <span className="text-emerald-600">{formatPrice(move.newPrice)}</span>
+                    ) : (
+                      <span className="text-red-600">{formatPrice(move.newPrice)}</span>
+                    )}
+                  </span>
+                </div>
+                <div className="mt-1.5 flex items-center gap-2">
+                  {move.direction === 'dropped' ? (
+                    <span className="inline-flex items-center gap-0.5 rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">
+                      ▼ {formatPrice(Math.abs(move.dollarChange))}
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-0.5 rounded bg-red-100 px-1.5 py-0.5 text-[10px] font-bold text-red-700">
+                      ▲ {formatPrice(Math.abs(move.dollarChange))}
+                    </span>
+                  )}
+                  <span className={`text-[10px] font-semibold ${move.direction === 'dropped' ? 'text-emerald-600' : 'text-red-600'}`}>
+                    {move.direction === 'dropped' ? '' : '+'}{Math.round(move.pctChange)}%
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Black Friday strip */}
       {bfMessage && (
         <div className="mb-6 rounded-2xl border border-[#801C45]/20 bg-gradient-to-r from-[#801C45]/5 via-[#F3E6ED]/60 to-[#801C45]/5 px-5 py-4">
@@ -584,6 +708,59 @@ export default function DealsBoard({
         </div>
       )}
 
+      {/* Gifts Under $100 rail */}
+      {giftsUnder100.length >= 2 && (
+        <div className="mb-6 rounded-2xl border border-pink-200 bg-gradient-to-r from-pink-50 via-white to-pink-50 p-5">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-pink-600 px-3 py-1 text-xs font-bold text-white">
+              🎁 Gifts Under $100 ({giftsUnder100.length})
+            </span>
+          </div>
+          <div className="flex gap-3 overflow-x-auto pb-2">
+            {giftsUnder100.map((deal) => (
+              <a
+                key={deal.id}
+                href={deal.product_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-shrink-0 w-[200px] rounded-xl border border-pink-100 bg-white p-3 hover:border-pink-300 hover:shadow-md transition-all relative"
+              >
+                {deal.price_current < 25 && (
+                  <span className="absolute -top-2 -right-2 z-10 rounded-full bg-pink-600 px-2 py-0.5 text-[9px] font-bold text-white shadow-md">
+                    Under $25
+                  </span>
+                )}
+                {deal.image_url && (
+                  <div className="h-20 w-full rounded-lg bg-gray-50 flex items-center justify-center p-2 mb-2">
+                    <img
+                      src={deal.image_url.startsWith("https://muse.ai") ? `/api/img?url=${encodeURIComponent(deal.image_url)}` : deal.image_url}
+                      alt=""
+                      className="max-h-full max-w-full object-contain"
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+                <p className="text-xs font-semibold leading-snug line-clamp-2 text-gray-900">{deal.product_name}</p>
+                <div className="mt-1 flex items-baseline gap-2">
+                  <span className="text-sm font-extrabold text-emerald-600">{formatPrice(deal.price_current)}</span>
+                  {deal.price_list > deal.price_current && (
+                    <span className="text-[10px] text-gray-400 line-through">{formatPrice(deal.price_list)}</span>
+                  )}
+                </div>
+                <div className="mt-1 flex items-center gap-1.5">
+                  {deal.is_historical_low && (
+                    <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[9px] font-bold text-emerald-700">LOW</span>
+                  )}
+                  {deal.discount_pct > 0 && (
+                    <span className="text-[10px] font-bold text-red-500">-{Math.round(deal.discount_pct)}%</span>
+                  )}
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Filter bar */}
       <div className="mb-6 space-y-3">
         {/* Mode filters */}
@@ -652,6 +829,31 @@ export default function DealsBoard({
             </button>
           ))}
         </div>
+
+        {/* Price band chips */}
+        <div className="flex flex-wrap gap-2">
+          <span className="flex items-center gap-1 text-xs font-medium text-muted mr-1">
+            <DollarSign className="h-3 w-3" /> Price:
+          </span>
+          {([
+            { key: "under50" as PriceBand, label: "Under $50" },
+            { key: "under100" as PriceBand, label: "Under $100" },
+            { key: "under250" as PriceBand, label: "Under $250" },
+            { key: "250plus" as PriceBand, label: "$250+" },
+          ]).map(({ key, label }) => (
+            <button
+              key={key}
+              onClick={() => setActivePriceBand(activePriceBand === key ? null : key)}
+              className={`rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
+                activePriceBand === key
+                  ? "bg-pink-600 text-white"
+                  : "bg-surface text-muted hover:text-foreground hover:bg-surface-hover"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Deals grid grouped by category */}
@@ -666,7 +868,7 @@ export default function DealsBoard({
         // Single category — flat grid
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((deal) => (
-            <DealCard key={deal.id} deal={deal} isNew={newDealIds.has(deal.id)} feedDate={feedDate} isWatched={!!watchedDeals[deal.product_name]} onWatch={handleWatch} />
+            <DealCard key={deal.id} deal={deal} isNew={newDealIds.has(deal.id)} feedDate={feedDate} isWatched={!!watchedDeals[deal.product_name]} onWatch={handleWatch} overnightMove={overnightMoveMap.get(`${deal.product_name}|||${deal.retailer}`) || null} />
           ))}
         </div>
       ) : (
@@ -685,7 +887,7 @@ export default function DealsBoard({
               </div>
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {catDeals.map((deal) => (
-                  <DealCard key={deal.id} deal={deal} isNew={newDealIds.has(deal.id)} feedDate={feedDate} isWatched={!!watchedDeals[deal.product_name]} onWatch={handleWatch} />
+                  <DealCard key={deal.id} deal={deal} isNew={newDealIds.has(deal.id)} feedDate={feedDate} isWatched={!!watchedDeals[deal.product_name]} onWatch={handleWatch} overnightMove={overnightMoveMap.get(`${deal.product_name}|||${deal.retailer}`) || null} />
                 ))}
               </div>
             </section>

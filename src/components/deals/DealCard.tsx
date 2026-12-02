@@ -27,12 +27,22 @@ import {
   markWatchHintShown,
 } from "@/lib/deals";
 
+/** Overnight price movement data passed from DealsBoard */
+export interface OvernightMove {
+  oldPrice: number;
+  newPrice: number;
+  dollarChange: number;   // positive = rose, negative = dropped
+  pctChange: number;      // same sign convention
+  direction: 'dropped' | 'rose';
+}
+
 interface DealCardProps {
   deal: TechDeal;
   isNew?: boolean;
   feedDate: string;
   isWatched?: boolean;
   onWatch?: (deal: TechDeal) => void;
+  overnightMove?: OvernightMove | null;
 }
 
 function getPriceVerdict(deal: TechDeal): { label: string; color: string } | null {
@@ -46,7 +56,7 @@ function getPriceVerdict(deal: TechDeal): { label: string; color: string } | nul
   return null;
 }
 
-export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch }: DealCardProps) {
+export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, overnightMove }: DealCardProps) {
   const [expanded, setExpanded] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const hintTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -93,6 +103,16 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch }: 
             <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/90 px-2.5 py-1 text-xs font-bold text-white shadow-lg">
               <AlertTriangle className="h-3 w-3" />
               Carrier Terms
+            </span>
+          )}
+          {overnightMove && overnightMove.direction === 'dropped' && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white shadow-lg">
+              ▼ {formatPrice(Math.abs(overnightMove.dollarChange))}
+            </span>
+          )}
+          {overnightMove && overnightMove.direction === 'rose' && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-red-600 px-2.5 py-1 text-xs font-bold text-white shadow-lg">
+              ▲ {formatPrice(Math.abs(overnightMove.dollarChange))}
             </span>
           )}
         </div>
