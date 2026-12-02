@@ -167,9 +167,17 @@ export default function HousingCalcPane() {
             {summary}
           </p>
         </div>
-        <small className="text-[10px] text-[#757589]">
-          Illustrative 30-year loan; property tax 1.2%, insurance 0.35% and maintenance 1% annually. Excludes HOA, PMI, closing costs and appreciation.
-        </small>
+        <div className="mt-2 flex items-center justify-between">
+          <small className="text-[10px] text-[#757589]">
+            30-year estimate. Excludes HOA, PMI and closing costs.
+          </small>
+          <a
+            href="/rent-or-buy"
+            className="text-[11px] font-[700] text-[#801C45] hover:text-[#631437] transition-colors whitespace-nowrap"
+          >
+            Detailed analysis →
+          </a>
+        </div>
       </div>
     </section>
   );
