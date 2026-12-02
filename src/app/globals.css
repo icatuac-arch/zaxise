@@ -77,6 +77,11 @@ html {
   50% { box-shadow: 0 0 0 8px rgba(24, 185, 154, 0); }
 }
 
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 /* Housing calc insight ticker */
 @keyframes ticker-scroll {
   0% { transform: translateY(0); }

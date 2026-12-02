@@ -39,21 +39,30 @@ function TickerCTA() {
   return (
     <a
       href="/rent-or-buy"
-      className="mt-5 block rounded-[12px] border border-[#E9DFE4] bg-white/70 p-4 hover:border-[#801C45]/40 transition-all group"
+      className="mt-5 block rounded-[14px] p-[3px] hover:scale-[1.01] transition-all group"
+      style={{
+        background: "linear-gradient(135deg, #801C45, #BA7396, #801C45)",
+      }}
     >
-      <div
-        className="mb-2 text-[11px] font-[600] text-[#801C45] transition-opacity duration-500"
-        key={idx}
-        style={{ minHeight: 20 }}
-      >
-        {TIPS[idx]}
+      <div className="rounded-[12px] bg-white p-4">
+        <div
+          key={idx}
+          className="mb-3 rounded-lg px-3 py-2 text-[13px] font-[700] text-[#801C45]"
+          style={{
+            background: "linear-gradient(90deg, #F3E6ED, #FDF0F5)",
+            borderLeft: "3px solid #801C45",
+            animation: "fadeIn 0.4s ease-in",
+          }}
+        >
+          {TIPS[idx]}
+        </div>
+        <span className="text-[16px] font-[800] text-[#801C45] group-hover:text-[#631437] transition-colors">
+          Go deeper with our full calculator →
+        </span>
+        <p className="text-[12px] text-[#62647b] mt-1 leading-[1.5]">
+          Loan types (FHA, VA, ARM) · closing costs · HOA · PMI · tax benefits · 30-year breakdown
+        </p>
       </div>
-      <span className="text-[15px] font-[750] text-[#801C45] group-hover:text-[#631437] transition-colors">
-        Go deeper with our full calculator ↗
-      </span>
-      <p className="text-[12px] text-[#62647b] mt-1 leading-[1.5]">
-        Compare loan types, factor in closing costs, HOA, PMI, tax benefits, and see a 30-year breakdown.
-      </p>
     </a>
   );
 }
