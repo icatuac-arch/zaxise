@@ -61,11 +61,11 @@ export default function ZaxiseHome() {
           <HousingCalcPane />
         </div>
 
-        {/* 3.5 Your Next Escape — travel feed (self-contained margins) */}
-        <TravelFeedWidget />
-
-        {/* 3.6 Internship opportunities */}
+        {/* 3.5 Internship opportunities */}
         <InternshipsWidget />
+
+        {/* 3.6 Your Next Escape — travel feed (self-contained margins) */}
+        <TravelFeedWidget />
 
         {/* 4. Explore ZAXISE ecosystem tiles */}
         <div className="mt-[34px] mb-[14px] flex items-end justify-between gap-3">
