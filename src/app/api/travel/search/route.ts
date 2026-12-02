@@ -28,17 +28,19 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ ok: false, error: error.message }, { status: 500 })
   }
 
+  const { resolveCountrySlug } = await import('@/lib/travel-slugs')
+
   // Build results with destination URLs
   const results = (data || []).map(entity => {
     let href = '/travel'
     if (entity.entity_type === 'country') {
-      href = `/travel/country/${entity.id.replace('country:', '')}`
+      href = `/travel/country/${resolveCountrySlug(entity.id.replace('country:', ''))}`
     } else if (entity.entity_type === 'city') {
       const parts = entity.id.replace('city:', '').split('/')
-      href = `/travel/country/${parts[0]}`
+      href = `/travel/country/${resolveCountrySlug(parts[0])}`
     } else if (entity.entity_type === 'attraction') {
       const parts = entity.id.replace('attraction:', '').split('/')
-      href = `/travel/country/${parts[0]}`
+      href = `/travel/country/${resolveCountrySlug(parts[0])}`
     }
 
     return {

@@ -27,10 +27,12 @@ export async function GET(request: NextRequest) {
     .limit(limit)
 
   // Build feed items from both countries and cities
+  const { resolveCountrySlug } = await import('@/lib/travel-slugs')
   const items: any[] = []
 
   for (const c of countries || []) {
-    const slug = c.id.replace('country:', '')
+    const rawSlug = c.id.replace('country:', '')
+    const slug = resolveCountrySlug(rawSlug)
     items.push({
       id: `travelcard:${slug}`,
       entity_id: c.id,
@@ -49,6 +51,7 @@ export async function GET(request: NextRequest) {
   for (const c of cities || []) {
     const citySlug = c.id.replace('city:', '')
     const [countryPart, cityPart] = citySlug.split('/')
+    const resolvedCountry = resolveCountrySlug(countryPart)
     items.push({
       id: `travelcard:${citySlug}`,
       entity_id: c.id,
@@ -56,7 +59,7 @@ export async function GET(request: NextRequest) {
       description: c.description || `Visit ${c.name}`,
       image_url: c.hero_image_url || c.card_image_url,
       image_alt: c.image_alt || c.name,
-      href: `/travel/country/${countryPart}`,
+      href: `/travel/country/${resolvedCountry}`,
       category: 'destination',
       tags: ['city'],
       is_sponsored: false,
