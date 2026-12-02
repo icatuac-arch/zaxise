@@ -65,7 +65,7 @@ export default function HousingCalcPane() {
     >
       {/* Left: intro */}
       <div className="houseintro">
-        <div className="text-[11px] font-[800] uppercase tracking-[1.4px] text-[#801C45]">
+        <div className="text-[16px] font-[800] uppercase tracking-[1.4px] text-[#801C45]">
           🏠 RENT vs BUY
         </div>
         <h2
