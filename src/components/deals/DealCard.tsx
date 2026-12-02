@@ -13,6 +13,7 @@ import {
   AlertTriangle,
   Eye,
   EyeOff,
+  ShieldAlert,
 } from "lucide-react";
 import {
   type TechDeal,
@@ -43,6 +44,7 @@ interface DealCardProps {
   isWatched?: boolean;
   onWatch?: (deal: TechDeal) => void;
   overnightMove?: OvernightMove | null;
+  isHold?: boolean;
 }
 
 function getPriceVerdict(deal: TechDeal): { label: string; color: string } | null {
@@ -56,7 +58,7 @@ function getPriceVerdict(deal: TechDeal): { label: string; color: string } | nul
   return null;
 }
 
-export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, overnightMove }: DealCardProps) {
+export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, overnightMove, isHold }: DealCardProps) {
   const [expanded, setExpanded] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const hintTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -113,6 +115,12 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, ov
           {overnightMove && overnightMove.direction === 'rose' && (
             <span className="inline-flex items-center gap-1 rounded-full bg-red-600 px-2.5 py-1 text-xs font-bold text-white shadow-lg">
               ▲ {formatPrice(Math.abs(overnightMove.dollarChange))}
+            </span>
+          )}
+          {isHold && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 px-2.5 py-1 text-xs font-bold text-white shadow-lg">
+              <ShieldAlert className="h-3 w-3" />
+              HOLD
             </span>
           )}
         </div>

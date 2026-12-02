@@ -12,6 +12,7 @@ import {
   TrendingUp,
   ArrowDown,
   DollarSign,
+  ShieldAlert,
 } from "lucide-react";
 import {
   type TechDeal,
@@ -24,6 +25,8 @@ import {
   getDealAgeDays,
   countVerdicts,
   isCarrierDeal,
+  isHoldDeal,
+  getHoldOverpay,
   getWatchedDeals,
   toggleWatchDeal,
   setWatchedDeals,
@@ -244,6 +247,12 @@ export default function DealsBoard({
     .sort((a, b) => b.discount_pct - a.discount_pct)
     .slice(0, 15);
 
+  // "Hold List" — deals priced >5% above their 90-day low (likely Black Friday price)
+  const holdListDeals = deals
+    .filter((d) => isHoldDeal(d))
+    .sort((a, b) => getHoldOverpay(b) - getHoldOverpay(a));
+  const holdDealIds = new Set(holdListDeals.map((d) => d.id));
+
   // Apply filters
   let filtered = deals;
 
@@ -353,6 +362,59 @@ export default function DealsBoard({
                 </div>
               </a>
             ))}
+          </div>
+        </div>
+      )}
+
+      {/* Hold List rail — deals priced above their recent low */}
+      {holdListDeals.length >= 2 && (
+        <div className="mb-6 rounded-2xl border border-amber-300 bg-gradient-to-r from-amber-50 via-amber-50/30 to-amber-50 p-5">
+          <div className="flex items-center gap-2 mb-1">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-600 px-3 py-1 text-xs font-bold text-white">
+              <ShieldAlert className="h-3 w-3" /> Hold List — raised after Black Friday ({holdListDeals.length})
+            </span>
+          </div>
+          <p className="mb-3 text-[11px] text-amber-800/70">
+            These deals cost more than their recent low. Consider waiting for Cyber Monday.
+          </p>
+          <div className="flex gap-3 overflow-x-auto pb-2">
+            {holdListDeals.map((deal) => {
+              const overpay = getHoldOverpay(deal);
+              return (
+                <a
+                  key={deal.id}
+                  href={deal.product_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-shrink-0 w-[220px] rounded-xl border border-amber-200 bg-white p-3 hover:border-amber-400 hover:shadow-md transition-all"
+                >
+                  {deal.image_url && (
+                    <div className="h-20 w-full rounded-lg bg-gray-50 flex items-center justify-center p-2 mb-2">
+                      <img
+                        src={deal.image_url.startsWith("https://muse.ai") ? `/api/img?url=${encodeURIComponent(deal.image_url)}` : deal.image_url}
+                        alt=""
+                        className="max-h-full max-w-full object-contain"
+                        loading="lazy"
+                      />
+                    </div>
+                  )}
+                  <p className="text-xs font-semibold leading-snug line-clamp-2 text-gray-900">{deal.product_name}</p>
+                  <div className="mt-1.5 flex items-baseline gap-1.5 text-xs">
+                    <span className="font-extrabold text-sm text-red-600">
+                      ▲ {formatPrice(deal.price_current)}
+                    </span>
+                  </div>
+                  <div className="mt-1 text-xs text-emerald-600 font-medium">
+                    Fair price: {formatPrice(deal.price_90d_low!)}
+                  </div>
+                  <div className="mt-1.5">
+                    <span className="inline-flex items-center gap-0.5 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">
+                      You&apos;d overpay: {formatPrice(overpay)}
+                    </span>
+                  </div>
+                </a>
+              );
+            })}
           </div>
         </div>
       )}
@@ -868,7 +930,7 @@ export default function DealsBoard({
         // Single category — flat grid
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((deal) => (
-            <DealCard key={deal.id} deal={deal} isNew={newDealIds.has(deal.id)} feedDate={feedDate} isWatched={!!watchedDeals[deal.product_name]} onWatch={handleWatch} overnightMove={overnightMoveMap.get(`${deal.product_name}|||${deal.retailer}`) || null} />
+            <DealCard key={deal.id} deal={deal} isNew={newDealIds.has(deal.id)} feedDate={feedDate} isWatched={!!watchedDeals[deal.product_name]} onWatch={handleWatch} overnightMove={overnightMoveMap.get(`${deal.product_name}|||${deal.retailer}`) || null} isHold={holdDealIds.has(deal.id)} />
           ))}
         </div>
       ) : (
@@ -887,7 +949,7 @@ export default function DealsBoard({
               </div>
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {catDeals.map((deal) => (
-                  <DealCard key={deal.id} deal={deal} isNew={newDealIds.has(deal.id)} feedDate={feedDate} isWatched={!!watchedDeals[deal.product_name]} onWatch={handleWatch} overnightMove={overnightMoveMap.get(`${deal.product_name}|||${deal.retailer}`) || null} />
+                  <DealCard key={deal.id} deal={deal} isNew={newDealIds.has(deal.id)} feedDate={feedDate} isWatched={!!watchedDeals[deal.product_name]} onWatch={handleWatch} overnightMove={overnightMoveMap.get(`${deal.product_name}|||${deal.retailer}`) || null} isHold={holdDealIds.has(deal.id)} />
                 ))}
               </div>
             </section>

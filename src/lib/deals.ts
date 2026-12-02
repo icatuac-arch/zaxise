@@ -286,6 +286,22 @@ export function markWatchHintShown(): void {
   localStorage.setItem(HINT_KEY, '1')
 }
 
+/** Check if a deal qualifies for the "Hold List" — price is >5% above the 90-day low */
+export function isHoldDeal(deal: TechDeal): boolean {
+  if (isCarrierDeal(deal)) return false
+  if (!deal.price_90d_low || deal.price_90d_low <= 0) return false
+  if (deal.price_current <= 0) return false
+  const overpay = deal.price_current - deal.price_90d_low
+  const pct = overpay / deal.price_90d_low
+  return pct > 0.05
+}
+
+/** Compute overpay amount for a hold-list deal */
+export function getHoldOverpay(deal: TechDeal): number {
+  if (!deal.price_90d_low || deal.price_90d_low <= 0) return 0
+  return deal.price_current - deal.price_90d_low
+}
+
 // Category icons (emoji for now, can swap to lucide later)
 export const CATEGORY_ICONS: Record<string, string> = {
   Phones: '📱',
