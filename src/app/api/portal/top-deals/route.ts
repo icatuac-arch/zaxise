@@ -28,7 +28,8 @@ export async function GET() {
     .from('tech_deals')
     .select('id, product_name, brand, retailer, category, product_url, image_url, price_current, price_list, discount_pct, is_historical_low, first_posted_at, last_verified_at, tier')
     .eq('feed_date', feedData.feed_date)
-    .order('tier', { ascending: true })
+    .gt('price_current', 0)
+    .order('first_posted_at', { ascending: false })
     .order('discount_pct', { ascending: false })
     .limit(6)
 
