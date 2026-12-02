@@ -107,8 +107,20 @@ function getWhyVisit(country: any) {
   return `Discover the beauty and culture of ${country.name}`;
 }
 
+// Alias map: Gundya's short codes → static slugs
+const SLUG_ALIASES: Record<string, string> = {
+  jp: 'japan', it: 'italy', fr: 'france', th: 'thailand', us: 'united-states',
+  in: 'india', sg: 'singapore', ae: 'united-arab-emirates', au: 'australia',
+  uk: 'united-kingdom', gb: 'united-kingdom', de: 'germany', es: 'spain',
+  kr: 'south-korea', my: 'malaysia', id: 'indonesia', vn: 'vietnam',
+  ch: 'switzerland', nz: 'new-zealand', ca: 'canada', mx: 'mexico',
+  br: 'brazil', za: 'south-africa', eg: 'egypt', tr: 'turkey',
+  gr: 'greece', pt: 'portugal', nl: 'netherlands', at: 'austria',
+}
+
 export default async function CountryPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+  const { slug: rawSlug } = await params;
+  const slug = SLUG_ALIASES[rawSlug] || rawSlug;
   const country = COUNTRIES.find((c) => c.slug === slug);
   if (!country) notFound();
 
