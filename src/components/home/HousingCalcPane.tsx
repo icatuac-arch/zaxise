@@ -66,25 +66,29 @@ export default function HousingCalcPane() {
       {/* Left: intro */}
       <div className="houseintro">
         <div className="text-[11px] font-[800] uppercase tracking-[1.4px] text-[#801C45]">
-          MAKE YOUR NEXT MOVE
+          🏠 HOUSING CALCULATOR
         </div>
         <h2
           className="text-[30px] font-[750] leading-[1.2] mt-3 mb-3"
           style={{ letterSpacing: "-0.04em" }}
         >
-          Rent or buy a home?
+          Should you rent or buy?
         </h2>
         <p className="text-[#62647b] leading-[1.6] text-[14px]">
-          Compare your monthly housing costs before making your next big decision.
+          Plug in your numbers on the right and see which option costs less each month.
+          We&apos;ll estimate mortgage, taxes, insurance and maintenance.
         </p>
-        <a
-          href="/rent-or-buy"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-4 inline-block text-[13px] font-[750] text-[#801C45] hover:text-[#631437] transition-colors"
-        >
-          Explore the full Rent or Buy section ↗
-        </a>
+        <div className="mt-4 flex flex-col gap-2">
+          <span className="text-[12px] text-[#801C45] font-[650]">
+            ← Try changing the numbers to see your results
+          </span>
+          <a
+            href="/rent-or-buy"
+            className="inline-block text-[13px] font-[750] text-[#801C45] hover:text-[#631437] transition-colors"
+          >
+            More calculators &amp; guides ↗
+          </a>
+        </div>
       </div>
 
       {/* Right: calculator */}
@@ -147,9 +151,23 @@ export default function HousingCalcPane() {
           </div>
         </div>
 
-        <p className="mt-[10px] mb-[10px] text-[13px] text-[#202235]" aria-live="polite">
-          {summary}
-        </p>
+        <div
+          className="mt-[14px] mb-[10px] rounded-[10px] px-3 py-2.5"
+          style={{
+            background: valid && diff >= 1
+              ? (buyingCost > rentNum ? "#FEF3F2" : "#F0FDF4")
+              : "#F5F3F0",
+            border: `1px solid ${valid && diff >= 1 ? (buyingCost > rentNum ? "#FECDD3" : "#BBF7D0") : "#E9DFE4"}`,
+          }}
+          aria-live="polite"
+        >
+          <p className="text-[14px] font-[650] text-[#202235]">
+            {valid && diff >= 1 ? (buyingCost > rentNum ? "🏷️ Renting wins" : "🏡 Buying wins") : ""}
+          </p>
+          <p className="text-[13px] text-[#202235]">
+            {summary}
+          </p>
+        </div>
         <small className="text-[10px] text-[#757589]">
           Illustrative 30-year loan; property tax 1.2%, insurance 0.35% and maintenance 1% annually. Excludes HOA, PMI, closing costs and appreciation.
         </small>
