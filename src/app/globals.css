@@ -77,6 +77,29 @@ html {
   50% { box-shadow: 0 0 0 8px rgba(24, 185, 154, 0); }
 }
 
+/* Housing calc insight ticker */
+@keyframes ticker-scroll {
+  0% { transform: translateY(0); }
+  14% { transform: translateY(0); }
+  16.66% { transform: translateY(-20px); }
+  30.66% { transform: translateY(-20px); }
+  33.33% { transform: translateY(-40px); }
+  47.33% { transform: translateY(-40px); }
+  50% { transform: translateY(-60px); }
+  64% { transform: translateY(-60px); }
+  66.66% { transform: translateY(-80px); }
+  80.66% { transform: translateY(-80px); }
+  83.33% { transform: translateY(-100px); }
+  97.33% { transform: translateY(-100px); }
+  100% { transform: translateY(0); }
+}
+.animate-ticker {
+  animation: ticker-scroll 18s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker { animation: none; }
+}
+
 .dot-pulse {
   width: 8px;
   height: 8px;

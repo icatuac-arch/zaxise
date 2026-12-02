@@ -78,17 +78,34 @@ export default function HousingCalcPane() {
           Enter your rent and home price — we&apos;ll do the math.
         </p>
 
-        <div className="mt-5 rounded-[12px] border border-[#E9DFE4] bg-white/70 p-4">
-          <a
-            href="/rent-or-buy"
-            className="text-[15px] font-[750] text-[#801C45] hover:text-[#631437] transition-colors"
-          >
+        {/* Animated insight ticker + CTA */}
+        <a
+          href="/rent-or-buy"
+          className="mt-5 block rounded-[12px] border border-[#E9DFE4] bg-white/70 p-4 hover:border-[#801C45]/40 transition-all group"
+        >
+          <div className="overflow-hidden h-[20px] mb-2">
+            <div className="animate-ticker">
+              {[
+                "💡 A 1% rate drop saves ~$150/mo on a $500K home",
+                "📊 PMI adds $100–$300/mo if down payment < 20%",
+                "🏦 FHA loans need only 3.5% down",
+                "📈 Closing costs average 2–5% of home price",
+                "⚖️ Tax deductions can save $200+/mo for buyers",
+                "🔑 VA loans: $0 down, no PMI for veterans",
+              ].map((tip, i) => (
+                <div key={i} className="h-[20px] flex items-center text-[11px] font-[600] text-[#801C45]">
+                  {tip}
+                </div>
+              ))}
+            </div>
+          </div>
+          <span className="text-[15px] font-[750] text-[#801C45] group-hover:text-[#631437] transition-colors">
             Go deeper with our full calculator ↗
-          </a>
+          </span>
           <p className="text-[12px] text-[#62647b] mt-1 leading-[1.5]">
-            Compare loan types (FHA, VA, ARM), factor in closing costs, HOA, PMI, tax benefits, and see a 30-year cost breakdown.
+            Compare loan types, factor in closing costs, HOA, PMI, tax benefits, and see a 30-year breakdown.
           </p>
-        </div>
+        </a>
       </div>
 
       {/* Right: calculator */}
