@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 
 function money(n: number): string {
   return n.toLocaleString("en-US", {
@@ -17,6 +17,45 @@ function calcBuying(price: number, downPct: number, ratePct: number): number {
   // Property tax 1.2%, insurance 0.35%, maintenance 1% annually → 2.55% / 12
   const overhead = price * 0.0255 / 12;
   return mortgage + overhead;
+}
+
+const TIPS = [
+  "💡 A 1% rate drop saves ~$150/mo on a $500K home",
+  "📊 PMI adds $100–$300/mo if down payment < 20%",
+  "🏦 FHA loans need only 3.5% down",
+  "📈 Closing costs average 2–5% of home price",
+  "⚖️ Tax deductions can save $200+/mo for buyers",
+  "🔑 VA loans: $0 down, no PMI for veterans",
+];
+
+function TickerCTA() {
+  const [idx, setIdx] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => setIdx(i => (i + 1) % TIPS.length), 3000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <a
+      href="/rent-or-buy"
+      className="mt-5 block rounded-[12px] border border-[#E9DFE4] bg-white/70 p-4 hover:border-[#801C45]/40 transition-all group"
+    >
+      <div
+        className="mb-2 text-[11px] font-[600] text-[#801C45] transition-opacity duration-500"
+        key={idx}
+        style={{ minHeight: 20 }}
+      >
+        {TIPS[idx]}
+      </div>
+      <span className="text-[15px] font-[750] text-[#801C45] group-hover:text-[#631437] transition-colors">
+        Go deeper with our full calculator ↗
+      </span>
+      <p className="text-[12px] text-[#62647b] mt-1 leading-[1.5]">
+        Compare loan types, factor in closing costs, HOA, PMI, tax benefits, and see a 30-year breakdown.
+      </p>
+    </a>
+  );
 }
 
 export default function HousingCalcPane() {
@@ -79,33 +118,7 @@ export default function HousingCalcPane() {
         </p>
 
         {/* Animated insight ticker + CTA */}
-        <a
-          href="/rent-or-buy"
-          className="mt-5 block rounded-[12px] border border-[#E9DFE4] bg-white/70 p-4 hover:border-[#801C45]/40 transition-all group"
-        >
-          <div className="overflow-hidden h-[20px] mb-2">
-            <div className="animate-ticker">
-              {[
-                "💡 A 1% rate drop saves ~$150/mo on a $500K home",
-                "📊 PMI adds $100–$300/mo if down payment < 20%",
-                "🏦 FHA loans need only 3.5% down",
-                "📈 Closing costs average 2–5% of home price",
-                "⚖️ Tax deductions can save $200+/mo for buyers",
-                "🔑 VA loans: $0 down, no PMI for veterans",
-              ].map((tip, i) => (
-                <div key={i} className="h-[20px] flex items-center text-[11px] font-[600] text-[#801C45]">
-                  {tip}
-                </div>
-              ))}
-            </div>
-          </div>
-          <span className="text-[15px] font-[750] text-[#801C45] group-hover:text-[#631437] transition-colors">
-            Go deeper with our full calculator ↗
-          </span>
-          <p className="text-[12px] text-[#62647b] mt-1 leading-[1.5]">
-            Compare loan types, factor in closing costs, HOA, PMI, tax benefits, and see a 30-year breakdown.
-          </p>
-        </a>
+        <TickerCTA />
       </div>
 
       {/* Right: calculator */}
