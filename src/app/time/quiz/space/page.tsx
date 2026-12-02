@@ -2103,7 +2103,7 @@ export default function SpaceQuizPage() {
             </ul>
           </div>
 
-          <Link href="/quiz" className="flex items-center justify-center gap-2 mt-6 text-muted hover:text-[#E2E8F0] transition-colors font-heading font-semibold">
+          <Link href="/time/quiz" className="flex items-center justify-center gap-2 mt-6 text-muted hover:text-[#E2E8F0] transition-colors font-heading font-semibold">
             <ArrowLeft className="w-4 h-4" />
             Back to Quizzes
           </Link>
@@ -2287,7 +2287,7 @@ export default function SpaceQuizPage() {
           </button>
         </div>
 
-        <Link href="/quiz" className="flex items-center justify-center gap-2 mt-4 text-muted hover:text-[#E2E8F0] transition-colors font-heading font-semibold py-3">
+        <Link href="/time/quiz" className="flex items-center justify-center gap-2 mt-4 text-muted hover:text-[#E2E8F0] transition-colors font-heading font-semibold py-3">
           <ArrowLeft className="w-4 h-4" />Back to Quizzes
         </Link>
       </div>

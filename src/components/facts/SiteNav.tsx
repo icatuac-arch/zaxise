@@ -40,7 +40,7 @@ const NAV_GROUPS: NavGroup[] = [
     label: "Play",
     icon: "▷",
     items: [
-      { label: "Quiz", href: "/quiz", icon: "?" },
+      { label: "Quiz", href: "/time/quiz", icon: "?" },
       { label: "Jeopardy", href: "/jeopardy", icon: "J" },
       { label: "Challenge", href: "/challenge", icon: "⏱" },
       { label: "Compare", href: "/compare", icon: "⇄" },

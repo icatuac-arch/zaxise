@@ -81,7 +81,7 @@ const GROUPS: { label: string; links: { href: string; label: string }[] }[] = [
   {
     label: "Fun & Quizzes",
     links: [
-      { href: "/quiz", label: "Quizzes" },
+      { href: "/time/quiz", label: "Quizzes" },
       { href: "/timezone-quiz", label: "TZ Quiz" },
       { href: "/planet-age", label: "Planet Age" },
       { href: "/speed-of-light", label: "Light Speed" },

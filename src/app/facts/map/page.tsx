@@ -834,7 +834,7 @@ export default function MapPage() {
             { href: "/explore", label: "◎ Explore" },
             { href: "/browse", label: "▤ Browse All" },
             { href: "/daily", label: "📰 Daily Digest" },
-            { href: "/quiz", label: "? Quiz" },
+            { href: "/time/quiz", label: "? Quiz" },
           ].map((link) => (
             <Link
               key={link.href}

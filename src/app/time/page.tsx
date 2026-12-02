@@ -1327,7 +1327,7 @@ function QuickChallenge() {
               {selected === question.a ? '✅ Correct!' : `❌ Answer: ${question.a}`}
             </p>
             <p className="text-[11px] text-muted mt-1">{question.fact}</p>
-            <Link href="/quiz" className="text-[10px] text-primary hover:underline mt-1 inline-block">Take a full quiz →</Link>
+            <Link href="/time/quiz" className="text-[10px] text-primary hover:underline mt-1 inline-block">Take a full quiz →</Link>
           </div>
         )}
       </div>
@@ -2565,27 +2565,27 @@ function DefaultHome() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 mt-5">
-              <Link href="/quiz/timezone" className="group rounded-xl bg-gradient-to-br from-primary/20 to-indigo-500/10 border border-primary/30 p-4 hover:border-primary/60 hover:from-primary/30 transition-all">
+              <Link href="/time/quiz/timezone" className="group rounded-xl bg-gradient-to-br from-primary/20 to-indigo-500/10 border border-primary/30 p-4 hover:border-primary/60 hover:from-primary/30 transition-all">
                 <Globe className="w-6 h-6 text-primary mb-2" />
                 <p className="font-semibold text-sm text-white group-hover:text-primary transition-colors">Timezone Challenge</p>
                 <p className="text-[11px] text-muted mt-1">Guess the time worldwide</p>
               </Link>
-              <Link href="/quiz/space" className="group rounded-xl bg-gradient-to-br from-orange-500/20 to-amber-500/10 border border-orange-500/30 p-4 hover:border-orange-500/60 hover:from-orange-500/30 transition-all">
+              <Link href="/time/quiz/space" className="group rounded-xl bg-gradient-to-br from-orange-500/20 to-amber-500/10 border border-orange-500/30 p-4 hover:border-orange-500/60 hover:from-orange-500/30 transition-all">
                 <Rocket className="w-6 h-6 text-orange-400 mb-2" />
                 <p className="font-semibold text-sm text-white group-hover:text-orange-400 transition-colors">Space Trivia</p>
                 <p className="text-[11px] text-muted mt-1">15 questions about space</p>
               </Link>
-              <Link href="/quiz/flags" className="group rounded-xl bg-gradient-to-br from-green-500/20 to-emerald-500/10 border border-green-500/30 p-4 hover:border-green-500/60 hover:from-green-500/30 transition-all">
+              <Link href="/time/quiz/flags" className="group rounded-xl bg-gradient-to-br from-green-500/20 to-emerald-500/10 border border-green-500/30 p-4 hover:border-green-500/60 hover:from-green-500/30 transition-all">
                 <Globe className="w-6 h-6 text-green-400 mb-2" />
                 <p className="font-semibold text-sm text-white group-hover:text-green-400 transition-colors">Flags & Countries</p>
                 <p className="text-[11px] text-muted mt-1">Match flags to nations</p>
               </Link>
-              <Link href="/quiz/moon" className="group rounded-xl bg-gradient-to-br from-yellow-500/20 to-amber-500/10 border border-yellow-500/30 p-4 hover:border-yellow-500/60 hover:from-yellow-500/30 transition-all">
+              <Link href="/time/quiz/moon" className="group rounded-xl bg-gradient-to-br from-yellow-500/20 to-amber-500/10 border border-yellow-500/30 p-4 hover:border-yellow-500/60 hover:from-yellow-500/30 transition-all">
                 <Moon className="w-6 h-6 text-yellow-400 mb-2" />
                 <p className="font-semibold text-sm text-white group-hover:text-yellow-400 transition-colors">Moon & Eclipse</p>
                 <p className="text-[11px] text-muted mt-1">Test your lunar knowledge</p>
               </Link>
-              <Link href="/quiz/astronomy" className="group rounded-xl bg-gradient-to-br from-cyan-500/20 to-teal-500/10 border border-cyan-500/30 p-4 hover:border-cyan-500/60 hover:from-cyan-500/30 transition-all">
+              <Link href="/time/quiz/astronomy" className="group rounded-xl bg-gradient-to-br from-cyan-500/20 to-teal-500/10 border border-cyan-500/30 p-4 hover:border-cyan-500/60 hover:from-cyan-500/30 transition-all">
                 <Telescope className="w-6 h-6 text-cyan-400 mb-2" />
                 <p className="font-semibold text-sm text-white group-hover:text-cyan-400 transition-colors">Astronomy</p>
                 <p className="text-[11px] text-muted mt-1">Stars & constellations</p>
