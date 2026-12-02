@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { href: "/calc", label: "Calculators" },
   { href: "/travel", label: "Travel" },
   { href: "/time", label: "Time & Space" },
+  { href: "/classifieds", label: "Classifieds" },
   { href: "/facts", label: "Did You Know" },
   { href: "/rent-or-buy", label: "Rent or Buy" },
   { href: "https://indianprograms.com", label: "Events ↗", external: true },

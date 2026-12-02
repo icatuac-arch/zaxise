@@ -34,6 +34,7 @@ async function InternshipsContent() {
     .select("*")
     .is("retired_at", null)
     .or(`application_deadline.is.null,application_deadline.gte.${today}`)
+    .order("application_deadline", { ascending: true, nullsFirst: false })
     .order("first_seen_at", { ascending: false });
 
   const postings = data || [];

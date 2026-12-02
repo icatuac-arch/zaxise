@@ -64,33 +64,75 @@ function daysUntil(d: string | null): number | null {
   return Math.ceil(diff);
 }
 
+function DeadlineBadge({ deadline }: { deadline: string | null }) {
+  const days = daysUntil(deadline);
+  if (days === null || days < 0) return null;
+
+  if (days === 0) {
+    return (
+      <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold text-white bg-red-600">
+        Closes today
+      </span>
+    );
+  }
+  if (days <= 7) {
+    return (
+      <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold text-white"
+        style={{ background: days <= 3 ? "#dc2626" : "#d97706" }}>
+        Closes in {days} day{days !== 1 ? "s" : ""}
+      </span>
+    );
+  }
+  if (days <= 30) {
+    return (
+      <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold bg-gray-100 text-gray-600">
+        Closes {formatDate(deadline)}
+      </span>
+    );
+  }
+  return null;
+}
+
 export default function InternshipsBoard({ postings, feedDate }: { postings: Posting[]; feedDate: string }) {
   const [search, setSearch] = useState("");
   const [vertical, setVertical] = useState("");
   const [workMode, setWorkMode] = useState("");
 
+  // Sort postings: nearest deadline first, nulls last, then newest first_seen_at
+  const sortedPostings = [...postings].sort((a, b) => {
+    const dA = a.application_deadline;
+    const dB = b.application_deadline;
+    if (dA && dB) {
+      const cmp = dA.localeCompare(dB);
+      if (cmp !== 0) return cmp;
+    } else if (dA && !dB) return -1;
+    else if (!dA && dB) return 1;
+    return b.first_seen_at.localeCompare(a.first_seen_at);
+  });
+
+  // Closing Soon — postings with deadline within 7 days
+  const closingSoon = sortedPostings.filter((p) => {
+    const days = daysUntil(p.application_deadline);
+    return days !== null && days >= 0 && days <= 7;
+  });
+
   // New Today strip
-  const newToday = postings
+  const newToday = sortedPostings
     .filter((p) => p.first_seen_at === feedDate)
-    .sort((a, b) => {
-      const da = daysUntil(a.application_deadline) ?? 999;
-      const db = daysUntil(b.application_deadline) ?? 999;
-      return da - db; // soonest deadline first
-    })
     .slice(0, 10);
 
   let stripPostings = newToday;
   let stripTitle = "New Today";
   if (newToday.length === 0) {
-    const dates = [...new Set(postings.map((p) => p.first_seen_at))].sort().reverse();
+    const dates = [...new Set(sortedPostings.map((p) => p.first_seen_at))].sort().reverse();
     if (dates[0]) {
-      stripPostings = postings.filter((p) => p.first_seen_at === dates[0]).slice(0, 10);
+      stripPostings = sortedPostings.filter((p) => p.first_seen_at === dates[0]).slice(0, 10);
       stripTitle = "Latest Additions";
     }
   }
 
   // Filter
-  let filtered = postings;
+  let filtered = sortedPostings;
   if (search.trim()) {
     const q = search.toLowerCase();
     filtered = filtered.filter((p) =>
@@ -142,6 +184,49 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                 </div>
               </a>
             ))}
+          </div>
+        </div>
+      )}
+
+      {/* Closing Soon section */}
+      {closingSoon.length > 0 && (
+        <div className="mb-6 rounded-2xl border-2 p-5" style={{ borderColor: "#d97706", background: "linear-gradient(135deg, #FFFBEB, #FFF, #FFFBEB)" }}>
+          <div className="flex items-center gap-2 mb-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-white" style={{ background: "#d97706" }}>
+              ⏰ Closing Soon ({closingSoon.length})
+            </span>
+          </div>
+          <div className="space-y-2">
+            {closingSoon.map((p) => {
+              const days = daysUntil(p.application_deadline);
+              return (
+                <a
+                  key={`closing-${p.id}`}
+                  href={p.apply_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between gap-3 rounded-xl border bg-white p-3 transition-all hover:shadow-md"
+                  style={{ borderColor: days !== null && days <= 3 ? "#fca5a5" : "#E9DFE4" }}
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="text-sm font-bold" style={{ color: "#801C45" }}>{p.company}</span>
+                      <DeadlineBadge deadline={p.application_deadline} />
+                    </div>
+                    <p className="text-sm font-semibold leading-snug mt-0.5" style={{ color: "#29232B" }}>{p.title}</p>
+                    <div className="flex items-center gap-3 mt-1 text-xs" style={{ color: "#71646C" }}>
+                      {p.location && <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{p.location}</span>}
+                      <span className="flex items-center gap-1">
+                        <Calendar className="h-3 w-3" />Apply by {formatDate(p.application_deadline)}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="shrink-0 flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold text-white" style={{ background: "#801C45" }}>
+                    Apply <ExternalLink className="h-3 w-3" />
+                  </div>
+                </a>
+              );
+            })}
           </div>
         </div>
       )}
@@ -199,6 +284,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                       {isNewToday && (
                         <span className="rounded-full px-2 py-0.5 text-[10px] font-bold text-white" style={{ background: "#801C45" }}>NEW</span>
                       )}
+                      <DeadlineBadge deadline={p.application_deadline} />
                     </div>
                     <h3 className="mt-1 text-base font-semibold" style={{ color: "#29232B" }}>{p.title}</h3>
                     {p.description && (
@@ -217,12 +303,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                       {p.application_deadline && (
                         <span className="flex items-center gap-1">
                           <Calendar className="h-3 w-3" />
-                          Due {formatDate(p.application_deadline)}
-                          {deadline !== null && deadline <= 7 && deadline >= 0 && (
-                            <span className="ml-1 rounded bg-red-50 px-1.5 py-0.5 text-[10px] font-bold text-red-600">
-                              {deadline === 0 ? "Today!" : `${deadline}d left`}
-                            </span>
-                          )}
+                          Apply by {formatDate(p.application_deadline)}
                         </span>
                       )}
                     </div>

@@ -104,6 +104,19 @@ const TILES = [
     svg: null,
     emoji: "✈",
   },
+  {
+    href: "/classifieds",
+    title: "Classifieds",
+    sub: "Indian businesses",
+    iconBg: "#fce7f3",
+    iconColor: "#9d174d",
+    svg: (
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" width={23} height={23}>
+        <rect width={16} height={18} x={4} y={3} rx={2} />
+        <path d="M8 7h8M8 11h8M8 15h4" />
+      </svg>
+    ),
+  },
 ];
 
 export default function EcosystemTiles({ searchQuery }: Props) {
