@@ -1,4 +1,5 @@
 // Indian Classifieds — metro areas and categories
+// Categories ordered by Bhaskar's directive: services-first, grocery last
 
 export interface Metro {
   slug: string
@@ -36,20 +37,69 @@ export const METROS: Metro[] = [
 export interface Category {
   slug: string
   name: string
-  icon: string // emoji
+  icon: string // lucide-react icon name
+  description: string
 }
 
+// Services-first order per Bhaskar's directive
 export const CATEGORIES: Category[] = [
-  { slug: 'food-grocery', name: 'Food & Grocery', icon: '🍛' },
-  { slug: 'shopping', name: 'Shopping', icon: '🛍️' },
-  { slug: 'beauty', name: 'Beauty', icon: '💇' },
-  { slug: 'events', name: 'Events', icon: '🎉' },
-  { slug: 'culture-faith', name: 'Culture & Faith', icon: '🛕' },
-  { slug: 'learning', name: 'Learning', icon: '📚' },
-  { slug: 'professional', name: 'Professional', icon: '💼' },
-  { slug: 'travel-money', name: 'Travel & Money', icon: '✈️' },
-  { slug: 'home-daily', name: 'Home & Daily', icon: '🏠' },
-  { slug: 'community', name: 'Community', icon: '🤝' },
+  { slug: 'professional', name: 'Professional', icon: 'Briefcase', description: 'Immigration attorneys, CPAs, realtors, insurance, doctors' },
+  { slug: 'events', name: 'Events', icon: 'PartyPopper', description: 'Planners, DJs, photo/video, decorators, priests, venues' },
+  { slug: 'culture-faith', name: 'Culture & Faith', icon: 'Landmark', description: 'Temples, gurudwaras, pandits, language schools' },
+  { slug: 'learning', name: 'Learning', icon: 'GraduationCap', description: 'Music, dance, tutors, coaching' },
+  { slug: 'travel-money', name: 'Travel & Money', icon: 'Plane', description: 'India travel agents, remittance, cargo' },
+  { slug: 'beauty', name: 'Beauty', icon: 'Sparkles', description: 'Salons, mehndi, bridal makeup' },
+  { slug: 'home-daily', name: 'Home & Daily', icon: 'Home', description: 'Movers, cooks, childcare' },
+  { slug: 'community', name: 'Community', icon: 'Users', description: 'Roommates, housing' },
+  { slug: 'shopping', name: 'Shopping', icon: 'ShoppingBag', description: 'Jewelry, saree, clothing' },
+  { slug: 'food-grocery', name: 'Food & Grocery', icon: 'UtensilsCrossed', description: 'Restaurants, groceries, catering' },
+]
+
+// "Hard to Find" niche services featured on the hub
+export interface HardToFindItem {
+  title: string
+  description: string
+  icon: string // lucide-react icon name
+  searchTerms: string[]
+}
+
+export const HARD_TO_FIND: HardToFindItem[] = [
+  {
+    title: 'Pandits & Astrologers',
+    description: 'For pujas, weddings, homas, and astrological consultations',
+    icon: 'Flame',
+    searchTerms: ['pandit', 'astrologer', 'puja', 'priest'],
+  },
+  {
+    title: 'Indian Document Notaries',
+    description: 'POA, OCI applications, attestation, and apostille services',
+    icon: 'Stamp',
+    searchTerms: ['notary', 'POA', 'attestation'],
+  },
+  {
+    title: 'Passport & OCI Photo Studios',
+    description: 'Indian passport, OCI, and visa-compliant photo services',
+    icon: 'Camera',
+    searchTerms: ['passport photo', 'OCI photo', 'visa photo'],
+  },
+  {
+    title: 'Indian Document Translation',
+    description: 'Hindi, Telugu, Tamil, Gujarati, and other Indian language translations',
+    icon: 'Languages',
+    searchTerms: ['translation', 'Hindi', 'Telugu'],
+  },
+  {
+    title: 'Immigration Attorneys',
+    description: 'H-1B, green card, OCI, and Indian immigration specialists',
+    icon: 'Scale',
+    searchTerms: ['immigration', 'attorney', 'H-1B', 'green card'],
+  },
+  {
+    title: 'Indian Cargo & Shipping',
+    description: 'Ship packages, household goods, and gifts to India',
+    icon: 'Package',
+    searchTerms: ['cargo', 'shipping', 'India'],
+  },
 ]
 
 export function getMetroBySlug(slug: string): Metro | undefined {

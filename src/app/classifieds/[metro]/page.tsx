@@ -4,6 +4,12 @@ import { connection } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
+import {
+  ChevronRight,
+  Search,
+  ShieldCheck,
+  MapPin,
+} from 'lucide-react'
 import { METROS, CATEGORIES, getMetroBySlug } from '@/data/classifieds'
 import ClassifiedsMetroBoard from '@/components/classifieds/ClassifiedsMetroBoard'
 
@@ -17,8 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!metro) return { title: 'Not Found' }
 
   return {
-    title: `Indian Businesses in ${metro.name} — Classifieds | Zaxise`,
-    description: `Find Indian restaurants, groceries, beauty salons, temples, and professionals in ${metro.name}. Browse verified listings.`,
+    title: `Indian Businesses in ${metro.name} — Verified Listings | Zaxise`,
+    description: `Find verified Indian professionals, event planners, temples, tutors, salons, and more in ${metro.name}. Every listing hand-verified by real people.`,
   }
 }
 
@@ -85,23 +91,30 @@ async function MetroContent({ metroSlug }: { metroSlug: string }) {
   const { listings, categoryCounts } = await getMetroListings(metroSlug)
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       {/* Breadcrumb */}
-      <nav className="mb-6 text-sm text-muted flex items-center gap-1.5">
-        <Link href="/classifieds" className="hover:text-[var(--accent)] transition-colors">
+      <nav className="mb-8 text-sm text-muted flex items-center gap-1.5">
+        <Link href="/classifieds" className="hover:text-[var(--accent)] transition-colors font-medium">
           Classifieds
         </Link>
-        <span>/</span>
-        <span className="text-navy font-medium">{metro.name}</span>
+        <ChevronRight className="w-3.5 h-3.5" />
+        <span className="text-navy font-semibold">{metro.name}</span>
       </nav>
 
+      {/* Hero */}
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-navy sm:text-4xl">
-          Indian Businesses in {metro.name}
-        </h1>
-        <p className="mt-2 text-muted">
+        <div className="flex items-center gap-2 mb-3">
+          <MapPin className="w-6 h-6 text-[var(--accent)]" />
+          <h1 className="text-3xl font-extrabold text-navy sm:text-4xl tracking-tight">
+            Indian Businesses in {metro.name}
+          </h1>
+        </div>
+        <p className="text-muted text-lg">
           {listings.length > 0
-            ? `${listings.length} listing${listings.length !== 1 ? 's' : ''} across ${Object.keys(categoryCounts).length} categories`
+            ? <>
+                <span className="font-semibold text-navy">{listings.length}</span> verified listing{listings.length !== 1 ? 's' : ''} across{' '}
+                <span className="font-semibold text-navy">{Object.keys(categoryCounts).length}</span> categories
+              </>
             : 'No listings yet — check back soon!'
           }
         </p>
@@ -113,20 +126,34 @@ async function MetroContent({ metroSlug }: { metroSlug: string }) {
           categoryCounts={categoryCounts}
           categories={CATEGORIES}
           metroSlug={metroSlug}
+          metroName={metro.name}
         />
       ) : (
-        <div className="rounded-2xl border border-line bg-white py-16 text-center">
-          <p className="text-4xl mb-4">📋</p>
-          <h2 className="text-xl font-bold text-navy">No Listings Yet</h2>
-          <p className="mt-2 text-muted">
-            Indian business listings in {metro.name} will appear here once published.
-          </p>
-          <Link
-            href="/classifieds"
-            className="mt-4 inline-block text-sm text-[var(--accent)] hover:underline"
-          >
-            Browse all metros
-          </Link>
+        <div>
+          {/* Trust strip even on empty */}
+          <div className="mb-8 flex items-center justify-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3">
+            <ShieldCheck className="w-5 h-5 text-emerald-600 flex-shrink-0" />
+            <p className="text-sm text-emerald-800 font-medium">
+              Every listing verified by a real person — no scraping, no paid placement
+            </p>
+          </div>
+
+          <div className="rounded-3xl border-2 border-dashed border-line bg-white py-20 text-center">
+            <div className="mx-auto w-20 h-20 rounded-full bg-gray-50 flex items-center justify-center mb-5">
+              <Search className="w-8 h-8 text-muted/30" />
+            </div>
+            <h2 className="text-xl font-bold text-navy">No Listings Yet</h2>
+            <p className="mt-2 text-muted max-w-md mx-auto">
+              Indian business listings in {metro.name} will appear here once published. We&apos;re working on it!
+            </p>
+            <Link
+              href="/classifieds"
+              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)] hover:underline"
+            >
+              Browse all metros
+              <ChevronRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
       )}
     </div>
