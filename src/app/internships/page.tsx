@@ -2,7 +2,10 @@ import { Suspense } from "react";
 import { Metadata } from "next";
 import { connection } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import Link from "next/link";
+import { Building2 } from "lucide-react";
 import InternshipsBoard from "@/components/internships/InternshipsBoard";
+import { companyToSlug } from "@/lib/internships";
 
 export const metadata: Metadata = {
   title: "Internships — Find Your Next Opportunity | Zaxise",
@@ -51,9 +54,43 @@ async function InternshipsContent() {
     );
   }
 
+  // Compute top companies by posting count
+  const companyCounts: Record<string, number> = {};
+  for (const p of postings) {
+    companyCounts[p.company] = (companyCounts[p.company] || 0) + 1;
+  }
+  const topCompanies = Object.entries(companyCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 10);
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
       <InternshipsBoard postings={postings} feedDate={today} />
+
+      {/* Top Companies */}
+      {topCompanies.length > 0 && (
+        <div className="mt-10 rounded-2xl border p-6" style={{ borderColor: "#E9DFE4", background: "linear-gradient(135deg, #FFF5F8, #fff, #F3E6ED)" }}>
+          <div className="flex items-center gap-2 mb-4">
+            <Building2 className="h-5 w-5" style={{ color: "#801C45" }} />
+            <h2 className="text-lg font-extrabold" style={{ color: "#29232B" }}>Top Companies</h2>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+            {topCompanies.map(([name, count]) => (
+              <Link
+                key={name}
+                href={`/internships/company/${companyToSlug(name)}`}
+                className="flex items-center justify-between gap-2 rounded-xl border bg-white px-4 py-3 transition-all hover:shadow-md hover:border-[#801C45]/30"
+                style={{ borderColor: "#E9DFE4" }}
+              >
+                <span className="text-sm font-semibold truncate" style={{ color: "#29232B" }}>{name}</span>
+                <span className="shrink-0 text-xs font-bold rounded-full px-2 py-0.5" style={{ background: "#F3E6ED", color: "#801C45" }}>
+                  {count}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

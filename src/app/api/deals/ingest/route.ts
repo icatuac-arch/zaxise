@@ -47,6 +47,9 @@ interface DealPayload {
   tier: number
   at_or_below_trigger: boolean
   source_page: string
+  delivery_cutoff_standard?: string | null
+  delivery_cutoff_expedited?: string | null
+  delivery_cutoff_note?: string | null
 }
 
 interface FeedPayload {
@@ -175,6 +178,9 @@ export async function PUT(request: NextRequest) {
     tier: deal.tier || 5,
     at_or_below_trigger: deal.at_or_below_trigger || false,
     source_page: deal.source_page || '',
+    delivery_cutoff_standard: deal.delivery_cutoff_standard ?? null,
+    delivery_cutoff_expedited: deal.delivery_cutoff_expedited ?? null,
+    delivery_cutoff_note: deal.delivery_cutoff_note ?? null,
   }))
 
   const { error: insertError } = await supabase

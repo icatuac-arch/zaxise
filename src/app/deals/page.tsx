@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { Suspense } from "react";
 import { createClient } from "@supabase/supabase-js";
 import DealsBoard from "@/components/deals/DealsBoard";
-import type { TechDeal } from "@/lib/deals";
+import { type TechDeal, normalizeAllCategories } from "@/lib/deals";
 
 export const metadata: Metadata = {
   title: "Tech Deals — Verified Daily Deals on Electronics | Zaxise",
@@ -52,7 +52,7 @@ async function getLatestDeals(): Promise<{
   if (previousFeedDate) {
     const { data: prevData } = await supabase
       .from("tech_deals")
-      .select("id,product_name,category,feed_date,brand,model,retailer,product_url,image_url,price_current,price_list,price_previous,discount_pct,price_90d_low,is_historical_low,shipping_cost,shipping_note,price_total,in_stock,stock_note,first_posted_at,last_verified_at,deal_note,tier,at_or_below_trigger,source_page")
+      .select("id,product_name,category,feed_date,brand,model,retailer,product_url,image_url,price_current,price_list,price_previous,discount_pct,price_90d_low,is_historical_low,shipping_cost,shipping_note,price_total,in_stock,stock_note,first_posted_at,last_verified_at,deal_note,tier,at_or_below_trigger,source_page,delivery_cutoff_standard,delivery_cutoff_expedited,delivery_cutoff_note")
       .eq("feed_date", previousFeedDate);
     if (prevData) {
       previousDeals = prevData as TechDeal[];
@@ -69,11 +69,15 @@ async function getLatestDeals(): Promise<{
     return deal.last_verified_at > latest ? deal.last_verified_at : latest;
   }, null);
 
+  // Normalize category strings before passing to the board
+  const normalizedDeals = normalizeAllCategories(deals as TechDeal[]);
+  const normalizedPrevious = normalizeAllCategories(previousDeals);
+
   return {
-    deals: deals as TechDeal[],
+    deals: normalizedDeals,
     feedDate,
     lastVerified,
-    previousDeals,
+    previousDeals: normalizedPrevious,
     previousFeedDate,
   };
 }

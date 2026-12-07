@@ -13,6 +13,7 @@ import {
   ArrowDown,
   DollarSign,
   ShieldAlert,
+  X,
 } from "lucide-react";
 import {
   type TechDeal,
@@ -23,6 +24,7 @@ import {
   formatVerifiedDate,
   formatPrice,
   getDealAgeDays,
+  getAgeLabel,
   countVerdicts,
   isCarrierDeal,
   isHoldDeal,
@@ -30,6 +32,9 @@ import {
   getWatchedDeals,
   toggleWatchDeal,
   setWatchedDeals,
+  canArriveByChristmas,
+  getChristmasDeliveryStatus,
+  getVerdict,
 } from "@/lib/deals";
 import { proxyImg } from "@/lib/imgProxy";
 import DealCard from "./DealCard";
@@ -43,7 +48,7 @@ interface DealsBoardProps {
   previousFeedDate: string | null;
 }
 
-type FilterMode = "all" | "historical-low" | "biggest-savings";
+type FilterMode = "all" | "historical-low" | "biggest-savings" | "christmas-delivery";
 type PriceBand = null | "under50" | "under100" | "under250" | "250plus";
 
 export default function DealsBoard({
@@ -58,6 +63,31 @@ export default function DealsBoard({
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [activePriceBand, setActivePriceBand] = useState<PriceBand>(null);
   const [watchedDeals, setWatchedDealsState] = useState<WatchedDealsMap>({});
+  const [compareIds, setCompareIds] = useState<Set<string>>(new Set());
+  const [showCompareModal, setShowCompareModal] = useState(false);
+
+  const handleCompareToggle = useCallback((deal: TechDeal) => {
+    setCompareIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(deal.id)) {
+        next.delete(deal.id);
+      } else if (next.size < 4) {
+        next.add(deal.id);
+      }
+      return next;
+    });
+  }, []);
+
+  const removeFromCompare = useCallback((dealId: string) => {
+    setCompareIds((prev) => {
+      const next = new Set(prev);
+      next.delete(dealId);
+      return next;
+    });
+  }, []);
+
+  const compareDeals = deals.filter((d) => compareIds.has(d.id));
+  const today = new Date().toISOString().slice(0, 10);
 
   // Load watched deals from localStorage on mount
   useEffect(() => {
@@ -247,6 +277,20 @@ export default function DealsBoard({
     .sort((a, b) => b.discount_pct - a.discount_pct)
     .slice(0, 15);
 
+  // "Arrives by Christmas" rail — deals with valid delivery cutoff >= today, sorted by soonest cutoff
+  const christmasDeals = deals
+    .filter((d) => canArriveByChristmas(d, today))
+    .sort((a, b) => {
+      // Sort by earliest cutoff date (standard first, then expedited)
+      const aCutoff = a.delivery_cutoff_standard && a.delivery_cutoff_standard >= today
+        ? a.delivery_cutoff_standard
+        : a.delivery_cutoff_expedited || '9999-12-31';
+      const bCutoff = b.delivery_cutoff_standard && b.delivery_cutoff_standard >= today
+        ? b.delivery_cutoff_standard
+        : b.delivery_cutoff_expedited || '9999-12-31';
+      return aCutoff.localeCompare(bCutoff);
+    });
+
   // "Hold List" — deals priced >5% above their 90-day low (likely Black Friday price)
   const holdListDeals = deals
     .filter((d) => isHoldDeal(d))
@@ -262,6 +306,7 @@ export default function DealsBoard({
       (d) =>
         d.product_name.toLowerCase().includes(q) ||
         d.brand.toLowerCase().includes(q) ||
+        (d.model && d.model.toLowerCase().includes(q)) ||
         d.retailer.toLowerCase().includes(q) ||
         d.category.toLowerCase().includes(q)
     );
@@ -271,6 +316,8 @@ export default function DealsBoard({
     filtered = filtered.filter((d) => d.is_historical_low);
   } else if (filterMode === "biggest-savings") {
     filtered = [...filtered].sort((a, b) => b.discount_pct - a.discount_pct);
+  } else if (filterMode === "christmas-delivery") {
+    filtered = filtered.filter((d) => canArriveByChristmas(d, today));
   }
 
   if (activeCategory) {
@@ -290,10 +337,12 @@ export default function DealsBoard({
   const grouped = groupByCategory(filtered);
   const presentCategories = Array.from(grouped.keys());
 
-  // All categories present in today's feed for the filter chips
-  const allCategories = Array.from(
-    new Set(deals.map((d) => d.category))
-  ).sort(
+  // All categories present in today's feed for the filter chips (uses normalized values)
+  const categoryCounts = new Map<string, number>();
+  for (const d of deals) {
+    categoryCounts.set(d.category, (categoryCounts.get(d.category) || 0) + 1);
+  }
+  const allCategories = Array.from(categoryCounts.keys()).sort(
     (a, b) =>
       (CATEGORY_ORDER.indexOf(a as any) ?? 99) -
       (CATEGORY_ORDER.indexOf(b as any) ?? 99)
@@ -483,15 +532,24 @@ export default function DealsBoard({
           </div>
 
           {/* Search */}
-          <div className="relative w-full sm:w-80">
+          <div className="relative w-full sm:w-96">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
             <input
               type="text"
-              placeholder="Search deals..."
+              placeholder={`Search ${deals.length} deals...`}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-xl border border-border bg-surface py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+              className="w-full rounded-xl border border-border bg-surface py-2.5 pl-10 pr-10 text-sm text-foreground placeholder:text-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
             />
+            {search && (
+              <button
+                onClick={() => setSearch("")}
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-muted hover:bg-surface-hover hover:text-foreground transition-colors"
+                aria-label="Clear search"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
           </div>
         </motion.div>
 
@@ -500,6 +558,13 @@ export default function DealsBoard({
           <p className="mt-3 text-xs text-muted">
             Prices verified {formatVerifiedDate(lastVerified)} — prices and
             stock can change; the retailer&apos;s page is final.
+          </p>
+        )}
+
+        {/* Search result count */}
+        {search.trim() && (
+          <p className="mt-3 text-sm font-medium text-[#801C45]">
+            {filtered.length} result{filtered.length !== 1 ? "s" : ""} for &lsquo;{search.trim()}&rsquo;
           </p>
         )}
       </div>
@@ -823,6 +888,66 @@ export default function DealsBoard({
         </div>
       )}
 
+      {/* Arrives by Christmas rail */}
+      {christmasDeals.length > 0 && (
+        <div className="mb-6 rounded-2xl border border-green-300 bg-gradient-to-r from-green-50 via-white to-red-50 p-5">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-green-700 px-3 py-1 text-xs font-bold text-white">
+              🎄 Arrives by Christmas ({christmasDeals.length})
+            </span>
+            <span className="text-xs text-muted">Sorted by order-by date (soonest first)</span>
+          </div>
+          <div className="flex gap-3 overflow-x-auto pb-2">
+            {christmasDeals.slice(0, 15).map((deal) => {
+              const xmasStatus = getChristmasDeliveryStatus(deal, today);
+              const cutoffDisplay = deal.delivery_cutoff_standard && deal.delivery_cutoff_standard >= today
+                ? new Date(deal.delivery_cutoff_standard + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+                : deal.delivery_cutoff_expedited
+                ? new Date(deal.delivery_cutoff_expedited + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' (express)'
+                : '';
+              return (
+                <a
+                  key={deal.id}
+                  href={deal.product_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-shrink-0 w-[220px] rounded-xl border border-green-200 bg-white p-3 hover:border-green-400 hover:shadow-md transition-all"
+                >
+                  {deal.image_url && (
+                    <div className="h-20 w-full rounded-lg bg-gray-50 flex items-center justify-center p-2 mb-2">
+                      <img
+                        src={deal.image_url.startsWith("https://muse.ai") ? `/api/img?url=${encodeURIComponent(deal.image_url)}` : deal.image_url}
+                        alt=""
+                        className="max-h-full max-w-full object-contain"
+                        loading="lazy"
+                      />
+                    </div>
+                  )}
+                  <p className="text-xs font-semibold leading-snug line-clamp-2 text-gray-900">{deal.product_name}</p>
+                  <div className="mt-1 flex items-baseline gap-2">
+                    <span className="text-sm font-extrabold text-emerald-600">{formatPrice(deal.price_current)}</span>
+                    {deal.price_list > deal.price_current && (
+                      <span className="text-[10px] text-gray-400 line-through">{formatPrice(deal.price_list)}</span>
+                    )}
+                  </div>
+                  <div className="mt-1.5">
+                    {xmasStatus && xmasStatus.type === 'last_day' ? (
+                      <span className="rounded bg-red-100 px-1.5 py-0.5 text-[9px] font-bold text-red-700">
+                        LAST DAY!
+                      </span>
+                    ) : (
+                      <span className="rounded bg-green-100 px-1.5 py-0.5 text-[9px] font-bold text-green-700">
+                        Order by {cutoffDisplay}
+                      </span>
+                    )}
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {/* Filter bar */}
       <div className="mb-6 space-y-3">
         {/* Mode filters */}
@@ -860,6 +985,18 @@ export default function DealsBoard({
             <Filter className="h-3.5 w-3.5" />
             Biggest Savings
           </button>
+          {christmasDeals.length > 0 && (
+            <button
+              onClick={() => setFilterMode("christmas-delivery")}
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all ${
+                filterMode === "christmas-delivery"
+                  ? "bg-green-700 text-white shadow-lg shadow-green-700/25"
+                  : "bg-surface text-muted hover:text-foreground hover:bg-surface-hover"
+              }`}
+            >
+              Arrives by Christmas 🎄
+            </button>
+          )}
         </div>
 
         {/* Category chips */}
@@ -887,7 +1024,7 @@ export default function DealsBoard({
               }`}
             >
               {CATEGORY_ICONS[cat] || "📦"} {cat} (
-              {deals.filter((d) => d.category === cat).length})
+              {categoryCounts.get(cat) || 0})
             </button>
           ))}
         </div>
@@ -930,7 +1067,7 @@ export default function DealsBoard({
         // Single category — flat grid
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((deal) => (
-            <DealCard key={deal.id} deal={deal} isNew={newDealIds.has(deal.id)} feedDate={feedDate} isWatched={!!watchedDeals[deal.product_name]} onWatch={handleWatch} overnightMove={overnightMoveMap.get(`${deal.product_name}|||${deal.retailer}`) || null} isHold={holdDealIds.has(deal.id)} />
+            <DealCard key={deal.id} deal={deal} isNew={newDealIds.has(deal.id)} feedDate={feedDate} isWatched={!!watchedDeals[deal.product_name]} onWatch={handleWatch} overnightMove={overnightMoveMap.get(`${deal.product_name}|||${deal.retailer}`) || null} isHold={holdDealIds.has(deal.id)} isComparing={compareIds.has(deal.id)} onCompareToggle={handleCompareToggle} compareCount={compareIds.size} />
           ))}
         </div>
       ) : (
@@ -949,11 +1086,193 @@ export default function DealsBoard({
               </div>
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {catDeals.map((deal) => (
-                  <DealCard key={deal.id} deal={deal} isNew={newDealIds.has(deal.id)} feedDate={feedDate} isWatched={!!watchedDeals[deal.product_name]} onWatch={handleWatch} overnightMove={overnightMoveMap.get(`${deal.product_name}|||${deal.retailer}`) || null} isHold={holdDealIds.has(deal.id)} />
+                  <DealCard key={deal.id} deal={deal} isNew={newDealIds.has(deal.id)} feedDate={feedDate} isWatched={!!watchedDeals[deal.product_name]} onWatch={handleWatch} overnightMove={overnightMoveMap.get(`${deal.product_name}|||${deal.retailer}`) || null} isHold={holdDealIds.has(deal.id)} isComparing={compareIds.has(deal.id)} onCompareToggle={handleCompareToggle} compareCount={compareIds.size} />
                 ))}
               </div>
             </section>
           ))}
+        </div>
+      )}
+
+      {/* Floating Compare Bar */}
+      {compareIds.size >= 2 && (
+        <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-[#E9DFE4] bg-white/95 backdrop-blur-md shadow-2xl shadow-black/20">
+          <div className="mx-auto max-w-7xl px-4 py-3 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <span className="text-sm font-bold text-[#29232B]">
+                Compare ({compareIds.size})
+              </span>
+              <div className="flex gap-2">
+                {compareDeals.map((deal) => (
+                  <div key={deal.id} className="flex items-center gap-1 rounded-full bg-[#F3E6ED] px-2.5 py-1 text-[11px] font-medium text-[#29232B]">
+                    <span className="max-w-[120px] truncate">{deal.product_name}</span>
+                    <button
+                      onClick={() => removeFromCompare(deal.id)}
+                      className="ml-0.5 text-[#801C45] hover:text-red-600"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setCompareIds(new Set())}
+                className="rounded-lg px-3 py-2 text-xs font-medium text-[#71646C] hover:text-[#29232B] transition-colors"
+              >
+                Clear
+              </button>
+              <button
+                onClick={() => setShowCompareModal(true)}
+                className="rounded-xl bg-gradient-to-r from-[#801C45] to-[#9E3D63] px-5 py-2 text-sm font-bold text-white shadow-lg shadow-[#801C45]/20 hover:brightness-110 transition-all"
+              >
+                Compare Side by Side
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Compare Modal */}
+      {showCompareModal && compareDeals.length >= 2 && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+          <div className="relative max-h-[90vh] w-full max-w-6xl overflow-auto rounded-2xl bg-white shadow-2xl">
+            {/* Modal header */}
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E9DFE4] bg-white px-6 py-4 rounded-t-2xl">
+              <h2 className="text-lg font-bold text-[#29232B]">
+                Compare Deals ({compareDeals.length})
+              </h2>
+              <button
+                onClick={() => setShowCompareModal(false)}
+                className="rounded-lg p-2 text-[#71646C] hover:bg-[#F3E6ED] hover:text-[#29232B] transition-colors"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            {/* Comparison table */}
+            <div className="p-6">
+              <div className={`grid gap-4 ${compareDeals.length === 2 ? 'grid-cols-2' : compareDeals.length === 3 ? 'grid-cols-3' : 'grid-cols-4'}`}>
+                {compareDeals.map((deal) => {
+                  const v = getVerdict(deal, feedDate);
+                  const age = getDealAgeDays(deal.first_posted_at, feedDate);
+                  const ageText = age === 0 ? 'NEW TODAY' : `Day ${age + 1}`;
+                  return (
+                    <div key={deal.id} className="rounded-xl border border-[#E9DFE4] p-4 relative">
+                      {/* Remove button */}
+                      <button
+                        onClick={() => removeFromCompare(deal.id)}
+                        className="absolute top-2 right-2 rounded-full p-1 text-[#71646C] hover:bg-red-50 hover:text-red-600 transition-colors"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+
+                      {/* Image */}
+                      {deal.image_url && (
+                        <div className="h-32 w-full rounded-lg bg-[#F3E6ED] flex items-center justify-center p-3 mb-3">
+                          <img
+                            src={proxyImg(deal.image_url)}
+                            alt={deal.product_name}
+                            className="max-h-full max-w-full object-contain"
+                          />
+                        </div>
+                      )}
+
+                      {/* Product name */}
+                      <h3 className="text-sm font-bold leading-snug mb-4 line-clamp-3 text-[#29232B]">
+                        {deal.product_name}
+                      </h3>
+
+                      {/* Comparison rows */}
+                      <div className="space-y-3">
+                        {/* Price */}
+                        <div className="rounded-lg bg-[#F3E6ED]/50 px-3 py-2">
+                          <p className="text-[10px] uppercase tracking-wider font-semibold text-[#71646C] mb-1">Current Price</p>
+                          <p className="text-xl font-extrabold text-emerald-600">{formatPrice(deal.price_current)}</p>
+                        </div>
+
+                        {/* List Price */}
+                        <div className="rounded-lg bg-[#F3E6ED]/50 px-3 py-2">
+                          <p className="text-[10px] uppercase tracking-wider font-semibold text-[#71646C] mb-1">List Price</p>
+                          <p className="text-sm font-semibold text-[#29232B]">{formatPrice(deal.price_list)}</p>
+                        </div>
+
+                        {/* Discount */}
+                        <div className="rounded-lg bg-[#F3E6ED]/50 px-3 py-2">
+                          <p className="text-[10px] uppercase tracking-wider font-semibold text-[#71646C] mb-1">Discount</p>
+                          <p className="text-sm font-bold text-red-600">
+                            {deal.discount_pct > 0 ? `-${Math.round(deal.discount_pct)}%` : 'None'}
+                          </p>
+                        </div>
+
+                        {/* Verdict */}
+                        <div className="rounded-lg bg-[#F3E6ED]/50 px-3 py-2">
+                          <p className="text-[10px] uppercase tracking-wider font-semibold text-[#71646C] mb-1">Price Verdict</p>
+                          {v ? (
+                            <p className={`text-xs font-semibold ${
+                              v.color === 'green' ? 'text-emerald-600' : v.color === 'amber' ? 'text-amber-600' : 'text-red-600'
+                            }`}>
+                              {v.icon} {v.type === 'new_low' ? 'BUY — New Low' : v.type === 'at_low' ? 'BUY — At Low' : v.type === 'wait' ? 'WAIT' : 'CAUTION — Rose'}
+                            </p>
+                          ) : (
+                            <p className="text-xs text-[#71646C]">No verdict</p>
+                          )}
+                        </div>
+
+                        {/* Retailer */}
+                        <div className="rounded-lg bg-[#F3E6ED]/50 px-3 py-2">
+                          <p className="text-[10px] uppercase tracking-wider font-semibold text-[#71646C] mb-1">Retailer</p>
+                          <p className="text-sm font-semibold text-[#29232B]">{deal.retailer}</p>
+                        </div>
+
+                        {/* Category */}
+                        <div className="rounded-lg bg-[#F3E6ED]/50 px-3 py-2">
+                          <p className="text-[10px] uppercase tracking-wider font-semibold text-[#71646C] mb-1">Category</p>
+                          <p className="text-sm text-[#29232B]">{CATEGORY_ICONS[deal.category] || '📦'} {deal.category}</p>
+                        </div>
+
+                        {/* Age */}
+                        <div className="rounded-lg bg-[#F3E6ED]/50 px-3 py-2">
+                          <p className="text-[10px] uppercase tracking-wider font-semibold text-[#71646C] mb-1">Age on Board</p>
+                          <p className="text-sm font-semibold text-[#29232B]">{ageText}</p>
+                        </div>
+
+                        {/* Historical Low */}
+                        <div className="rounded-lg bg-[#F3E6ED]/50 px-3 py-2">
+                          <p className="text-[10px] uppercase tracking-wider font-semibold text-[#71646C] mb-1">Historical Low</p>
+                          {deal.is_historical_low ? (
+                            <span className="inline-flex items-center rounded bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-700">
+                              Yes — lowest ever
+                            </span>
+                          ) : deal.price_90d_low && deal.price_90d_low > 0 ? (
+                            <p className="text-xs text-[#29232B]">
+                              90-day low: {formatPrice(deal.price_90d_low)}
+                              {deal.price_current <= deal.price_90d_low && (
+                                <span className="ml-1 text-emerald-600 font-semibold">At low!</span>
+                              )}
+                            </p>
+                          ) : (
+                            <p className="text-xs text-[#71646C]">No data</p>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Get Deal button */}
+                      <a
+                        href={deal.product_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#801C45] to-[#9E3D63] py-2.5 text-xs font-bold text-white shadow-md hover:brightness-110 transition-all"
+                      >
+                        Get Deal
+                      </a>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
         </div>
       )}
     </div>

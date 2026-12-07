@@ -26,6 +26,7 @@ import {
   getVerdict,
   isWatchHintShown,
   markWatchHintShown,
+  getChristmasDeliveryStatus,
 } from "@/lib/deals";
 
 /** Overnight price movement data passed from DealsBoard */
@@ -45,6 +46,9 @@ interface DealCardProps {
   onWatch?: (deal: TechDeal) => void;
   overnightMove?: OvernightMove | null;
   isHold?: boolean;
+  isComparing?: boolean;
+  onCompareToggle?: (deal: TechDeal) => void;
+  compareCount?: number;
 }
 
 function getPriceVerdict(deal: TechDeal): { label: string; color: string } | null {
@@ -58,7 +62,7 @@ function getPriceVerdict(deal: TechDeal): { label: string; color: string } | nul
   return null;
 }
 
-export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, overnightMove, isHold }: DealCardProps) {
+export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, overnightMove, isHold, isComparing, onCompareToggle, compareCount = 0 }: DealCardProps) {
   const [expanded, setExpanded] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const hintTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -71,6 +75,8 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, ov
   const isNewToday = ageDays === 0;
   const isLastChance = ageDays >= 14;
   const verifiedShort = formatVerifiedShort(deal.last_verified_at);
+  const today = new Date().toISOString().slice(0, 10);
+  const christmasDelivery = getChristmasDeliveryStatus(deal, today);
 
   return (
     <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#E9DFE4] bg-white transition-all hover:border-[#801C45]/40 hover:shadow-xl hover:shadow-[#801C45]/10">
@@ -267,6 +273,24 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, ov
           </div>
         )}
 
+        {/* Christmas delivery status */}
+        {christmasDelivery && (
+          <div
+            className={`mt-2 rounded-lg px-3 py-2 text-xs font-medium leading-snug ${
+              christmasDelivery.type === 'passed'
+                ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+            }`}
+          >
+            <span>{christmasDelivery.label}</span>
+            {christmasDelivery.expressLabel && (
+              <span className="block mt-0.5 text-[11px] text-emerald-600">
+                {christmasDelivery.expressLabel}
+              </span>
+            )}
+          </div>
+        )}
+
         {/* Carrier warning */}
         {carrier && (
           <p className="mt-2 rounded-lg bg-amber-500/10 px-3 py-2 text-xs font-medium text-amber-300">
@@ -381,6 +405,27 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, ov
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* Compare button */}
+        {onCompareToggle && (
+          <button
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              onCompareToggle(deal);
+            }}
+            disabled={!isComparing && compareCount >= 4}
+            className={`mt-3 flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition-all ${
+              isComparing
+                ? "bg-[#801C45] text-white"
+                : compareCount >= 4
+                ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                : "bg-[#801C45]/10 text-[#801C45] hover:bg-[#801C45]/20"
+            }`}
+          >
+            {isComparing ? "✓ In Comparison" : compareCount >= 4 ? "Max 4 selected" : "Compare"}
+          </button>
+        )}
 
         {/* Get Deal button — always direct retailer link (spec §5 rule 1) */}
         <a

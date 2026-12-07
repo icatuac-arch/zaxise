@@ -44,6 +44,9 @@ export interface TechDeal {
   tier: number
   at_or_below_trigger: boolean
   source_page: string
+  delivery_cutoff_standard: string | null
+  delivery_cutoff_expedited: string | null
+  delivery_cutoff_note: string | null
 }
 
 export function getCategoryOrder(category: string): number {
@@ -300,6 +303,199 @@ export function isHoldDeal(deal: TechDeal): boolean {
 export function getHoldOverpay(deal: TechDeal): number {
   if (!deal.price_90d_low || deal.price_90d_low <= 0) return 0
   return deal.price_current - deal.price_90d_low
+}
+
+// ── Christmas Delivery helpers ─────────────────────────────────────────
+
+export interface ChristmasDeliveryStatus {
+  type: 'order_by' | 'last_day' | 'passed'
+  standardDate: string | null
+  expeditedDate: string | null
+  label: string
+  expressLabel: string | null
+}
+
+/**
+ * Compute the Christmas delivery status for a deal.
+ * Returns null if the deal has no delivery cutoff dates.
+ */
+export function getChristmasDeliveryStatus(deal: TechDeal, today: string): ChristmasDeliveryStatus | null {
+  const std = deal.delivery_cutoff_standard
+  const exp = deal.delivery_cutoff_expedited
+  if (!std && !exp) return null
+
+  // Use the best available cutoff (expedited extends the window)
+  const bestCutoff = exp && exp >= today ? exp : std
+
+  // Check standard cutoff
+  if (std && std >= today) {
+    const isLastDay = std === today
+    const expressLabel = exp && exp >= today && exp !== std
+      ? (exp === today ? 'Express: last day to order!' : `Express: order by ${formatCutoffDate(exp)}`)
+      : null
+    return {
+      type: isLastDay ? 'last_day' : 'order_by',
+      standardDate: std,
+      expeditedDate: exp,
+      label: isLastDay
+        ? '🎄 Last day for Christmas delivery!'
+        : `🎄 Order by ${formatCutoffDate(std)} for Christmas delivery`,
+      expressLabel,
+    }
+  }
+
+  // Standard has passed, but expedited is still valid
+  if (exp && exp >= today) {
+    const isLastDay = exp === today
+    return {
+      type: isLastDay ? 'last_day' : 'order_by',
+      standardDate: std,
+      expeditedDate: exp,
+      label: isLastDay
+        ? '🎄 Last day for Christmas delivery (express)!'
+        : `🎄 Express: order by ${formatCutoffDate(exp)} for Christmas delivery`,
+      expressLabel: null,
+    }
+  }
+
+  // Both have passed
+  return {
+    type: 'passed',
+    standardDate: std,
+    expeditedDate: exp,
+    label: '⚠️ May not arrive by Christmas',
+    expressLabel: null,
+  }
+}
+
+/** Returns true if the deal can still arrive by Christmas */
+export function canArriveByChristmas(deal: TechDeal, today: string): boolean {
+  const std = deal.delivery_cutoff_standard
+  const exp = deal.delivery_cutoff_expedited
+  return (!!std && std >= today) || (!!exp && exp >= today)
+}
+
+function formatCutoffDate(dateStr: string): string {
+  const d = new Date(dateStr + 'T12:00:00')
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+}
+
+// ── Category normalization ──────────────────────────────────────────
+// Maps messy/inconsistent feed strings to canonical display names.
+
+const CATEGORY_NORM_MAP: Record<string, string> = {
+  'TV': 'TVs',
+  'Tv': 'TVs',
+  'tv': 'TVs',
+  'tvs': 'TVs',
+  'Television': 'TVs',
+  'Televisions': 'TVs',
+  'Monitor': 'Monitors',
+  'monitor': 'Monitors',
+  'monitors': 'Monitors',
+  'Gaming Laptop': 'Gaming',
+  'Gaming Laptops': 'Gaming',
+  'Gaming Console': 'Gaming',
+  'Gaming Consoles': 'Gaming',
+  'gaming': 'Gaming',
+  'Laptop': 'Laptops',
+  'laptop': 'Laptops',
+  'laptops': 'Laptops',
+  'Notebook': 'Laptops',
+  'Notebooks': 'Laptops',
+  'Smartwatch': 'Wearables',
+  'Smartwatches': 'Wearables',
+  'Smart Watch': 'Wearables',
+  'Smart Watches': 'Wearables',
+  'Wearable': 'Wearables',
+  'wearables': 'Wearables',
+  'Fitness Tracker': 'Wearables',
+  'Fitness Trackers': 'Wearables',
+  'Phone': 'Phones',
+  'Smartphone': 'Phones',
+  'Smartphones': 'Phones',
+  'Cell Phone': 'Phones',
+  'Cell Phones': 'Phones',
+  'phones': 'Phones',
+  'Headphone': 'Audio',
+  'Headphones': 'Audio',
+  'audio': 'Audio',
+  'Speaker': 'Audio',
+  'Speakers': 'Audio',
+  'Earbuds': 'Audio',
+  'Earphone': 'Audio',
+  'Earphones': 'Audio',
+  'Soundbar': 'Audio',
+  'Soundbars': 'Audio',
+  'Tablet': 'Tablets & E-readers',
+  'Tablets': 'Tablets & E-readers',
+  'E-reader': 'Tablets & E-readers',
+  'E-readers': 'Tablets & E-readers',
+  'tablets': 'Tablets & E-readers',
+  'Camera': 'Cameras & Drones',
+  'Cameras': 'Cameras & Drones',
+  'Drone': 'Cameras & Drones',
+  'Drones': 'Cameras & Drones',
+  'cameras': 'Cameras & Drones',
+  'SmartHome': 'Smart Home',
+  'smart home': 'Smart Home',
+  'Smart Speaker': 'Smart Home',
+  'Security Camera': 'Home Security',
+  'Security Cameras': 'Home Security',
+  'home security': 'Home Security',
+  'SSD': 'Storage',
+  'Hard Drive': 'Storage',
+  'Hard Drives': 'Storage',
+  'Flash Drive': 'Storage',
+  'storage': 'Storage',
+  'Memory Card': 'Storage',
+  'Charger': 'Power & Charging',
+  'Chargers': 'Power & Charging',
+  'Power Bank': 'Power & Charging',
+  'Power Banks': 'Power & Charging',
+  'power': 'Power & Charging',
+  'Accessory': 'Accessories',
+  'accessories': 'Accessories',
+  'Appliance': 'Home Appliances',
+  'Appliances': 'Home Appliances',
+  'home appliances': 'Home Appliances',
+}
+
+/**
+ * Normalizes a raw category string from the feed to a canonical display name.
+ * If the string already matches a canonical name (from CATEGORY_ORDER), it passes through.
+ * Otherwise, the map is checked; failing that, the raw value is returned as-is.
+ */
+export function normalizeCategory(raw: string): string {
+  if (!raw) return 'Other'
+  const trimmed = raw.trim()
+
+  // Already canonical?
+  if ((CATEGORY_ORDER as readonly string[]).includes(trimmed)) return trimmed
+
+  // Check the normalization map
+  const mapped = CATEGORY_NORM_MAP[trimmed]
+  if (mapped) return mapped
+
+  // Case-insensitive fallback against canonical names
+  const lower = trimmed.toLowerCase()
+  for (const canonical of CATEGORY_ORDER) {
+    if (canonical.toLowerCase() === lower) return canonical
+  }
+
+  // Return as-is (unknown category)
+  return trimmed
+}
+
+/**
+ * Apply normalizeCategory to every deal's category field (mutates in place for perf).
+ * Call once after loading deals from the feed.
+ */
+export function normalizeAllCategories(deals: TechDeal[]): TechDeal[] {
+  for (const deal of deals) {
+    deal.category = normalizeCategory(deal.category)
+  }
+  return deals
 }
 
 // Category icons (emoji for now, can swap to lucide later)
