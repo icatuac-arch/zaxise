@@ -2,8 +2,27 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import { Search, Briefcase, MapPin, Clock, ExternalLink, Calendar, DollarSign, X, Filter, Sparkles } from "lucide-react";
+import { Search, Briefcase, MapPin, Clock, ExternalLink, Calendar, DollarSign, X, Filter, Sparkles, ArrowUpDown } from "lucide-react";
 import { companyToSlug } from "@/lib/internships";
+
+type SortMode = "deadline" | "newest" | "highest_pay" | "lowest_pay";
+
+function parsePay(payString: string | null): { low: number; high: number } | null {
+  if (!payString || !payString.trim()) return null;
+  // Match dollar amounts like $34, $43.50, etc.
+  const matches = payString.match(/\$[\d,]+(?:\.\d+)?/g);
+  if (!matches || matches.length === 0) {
+    // Check for bare numbers
+    const nums = payString.match(/[\d,]+(?:\.\d+)?/g);
+    if (!nums || nums.length === 0) return null;
+    const parsed = nums.map((n) => parseFloat(n.replace(/,/g, ""))).filter((n) => !isNaN(n) && n > 0);
+    if (parsed.length === 0) return null;
+    return { low: Math.min(...parsed), high: Math.max(...parsed) };
+  }
+  const parsed = matches.map((m) => parseFloat(m.replace(/[$,]/g, ""))).filter((n) => !isNaN(n) && n > 0);
+  if (parsed.length === 0) return null;
+  return { low: Math.min(...parsed), high: Math.max(...parsed) };
+}
 
 interface Posting {
   id: string;
@@ -100,18 +119,41 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
   const [location, setLocation] = useState("");
   const [paidOnly, setPaidOnly] = useState(false);
   const [newThisWeekOnly, setNewThisWeekOnly] = useState(false);
+  const [sortMode, setSortMode] = useState<SortMode>("deadline");
 
-  // Sort postings: nearest deadline first, nulls last, then newest first_seen_at
+  // Sort postings based on selected sort mode
   const sortedPostings = useMemo(() => [...postings].sort((a, b) => {
-    const dA = a.application_deadline;
-    const dB = b.application_deadline;
-    if (dA && dB) {
-      const cmp = dA.localeCompare(dB);
-      if (cmp !== 0) return cmp;
-    } else if (dA && !dB) return -1;
-    else if (!dA && dB) return 1;
-    return b.first_seen_at.localeCompare(a.first_seen_at);
-  }), [postings]);
+    if (sortMode === "deadline") {
+      const dA = a.application_deadline;
+      const dB = b.application_deadline;
+      if (dA && dB) {
+        const cmp = dA.localeCompare(dB);
+        if (cmp !== 0) return cmp;
+      } else if (dA && !dB) return -1;
+      else if (!dA && dB) return 1;
+      return b.first_seen_at.localeCompare(a.first_seen_at);
+    }
+    if (sortMode === "newest") {
+      return b.first_seen_at.localeCompare(a.first_seen_at);
+    }
+    if (sortMode === "highest_pay") {
+      const pA = parsePay(a.pay);
+      const pB = parsePay(b.pay);
+      if (pA && pB) return pB.high - pA.high;
+      if (pA && !pB) return -1;
+      if (!pA && pB) return 1;
+      return b.first_seen_at.localeCompare(a.first_seen_at);
+    }
+    if (sortMode === "lowest_pay") {
+      const pA = parsePay(a.pay);
+      const pB = parsePay(b.pay);
+      if (pA && pB) return pA.low - pB.low;
+      if (pA && !pB) return -1;
+      if (!pA && pB) return 1;
+      return b.first_seen_at.localeCompare(a.first_seen_at);
+    }
+    return 0;
+  }), [postings, sortMode]);
 
   // Derive unique verticals from data with counts
   const verticalOptions = useMemo(() => {
@@ -217,6 +259,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
     setLocation("");
     setPaidOnly(false);
     setNewThisWeekOnly(false);
+    setSortMode("deadline");
   }
 
   return (
@@ -266,6 +309,15 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                     <span>· Due {formatDate(p.application_deadline)}</span>
                   )}
                 </div>
+                {p.pay && p.pay.trim() ? (
+                  <span className="inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 mt-1.5 text-[9px] font-bold" style={{ background: "#F0FDF4", color: "#16a34a", border: "1px solid #bbf7d0" }}>
+                    <DollarSign className="h-2 w-2" />{p.pay}
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center rounded-full px-1.5 py-0.5 mt-1.5 text-[9px] font-semibold" style={{ background: "#F3F4F6", color: "#9CA3AF" }}>
+                    Unpaid
+                  </span>
+                )}
               </a>
             ))}
           </div>
@@ -304,6 +356,15 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                       </Link>
                       <DeadlineBadge deadline={p.application_deadline} />
                       {isNewThisWeek(p.first_seen_at) && <NewBadge />}
+                      {p.pay && p.pay.trim() ? (
+                        <span className="inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: "#F0FDF4", color: "#16a34a", border: "1px solid #bbf7d0" }}>
+                          <DollarSign className="h-2.5 w-2.5" />{p.pay}
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ background: "#F3F4F6", color: "#9CA3AF" }}>
+                          Unpaid
+                        </span>
+                      )}
                     </div>
                     <p className="text-sm font-semibold leading-snug mt-0.5" style={{ color: "#29232B" }}>{p.title}</p>
                     <div className="flex items-center gap-3 mt-1 text-xs" style={{ color: "#71646C" }}>
@@ -519,19 +580,45 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
         </div>
       </div>
 
-      {/* Results summary */}
-      <div className="mb-4 flex items-center gap-2">
-        <p className="text-sm font-semibold" style={{ color: "#71646C" }}>
-          {activeFilterCount > 0
-            ? `Showing ${filtered.length} of ${postings.length} internships`
-            : `${postings.length} internships`
-          }
-        </p>
-        {newThisWeek.length > 0 && activeFilterCount === 0 && (
-          <span className="text-xs font-semibold px-2 py-0.5 rounded-full" style={{ background: "#F0FDF4", color: "#16a34a" }}>
-            {newThisWeek.length} new this week
-          </span>
-        )}
+      {/* Results summary + Sort controls */}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <p className="text-sm font-semibold" style={{ color: "#71646C" }}>
+            {activeFilterCount > 0
+              ? `Showing ${filtered.length} of ${postings.length} internships`
+              : `${postings.length} internships`
+            }
+          </p>
+          {newThisWeek.length > 0 && activeFilterCount === 0 && (
+            <span className="text-xs font-semibold px-2 py-0.5 rounded-full" style={{ background: "#F0FDF4", color: "#16a34a" }}>
+              {newThisWeek.length} new this week
+            </span>
+          )}
+        </div>
+        <div className="flex items-center gap-1.5">
+          <ArrowUpDown className="h-3.5 w-3.5" style={{ color: "#71646C" }} />
+          {(
+            [
+              { value: "deadline", label: "Deadline first" },
+              { value: "newest", label: "Newest first" },
+              { value: "highest_pay", label: "Highest pay" },
+              { value: "lowest_pay", label: "Lowest pay" },
+            ] as { value: SortMode; label: string }[]
+          ).map((opt) => (
+            <button
+              key={opt.value}
+              onClick={() => setSortMode(opt.value)}
+              className={`rounded-full px-2.5 py-1 text-[11px] font-semibold border transition-colors ${
+                sortMode === opt.value
+                  ? "text-white border-transparent"
+                  : "bg-white border-gray-200 hover:border-gray-300"
+              }`}
+              style={sortMode === opt.value ? { background: "#801C45", color: "#fff" } : { color: "#29232B" }}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Postings */}
@@ -575,6 +662,15 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                       <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${WORK_MODE_COLORS[p.work_mode] || "bg-gray-50 text-gray-600"}`}>
                         {WORK_MODES[p.work_mode] || p.work_mode}
                       </span>
+                      {p.pay && p.pay.trim() ? (
+                        <span className="inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: "#F0FDF4", color: "#16a34a", border: "1px solid #bbf7d0" }}>
+                          <DollarSign className="h-2.5 w-2.5" />{p.pay}
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ background: "#F3F4F6", color: "#9CA3AF" }}>
+                          Unpaid
+                        </span>
+                      )}
                       {isNew && <NewBadge />}
                       <DeadlineBadge deadline={p.application_deadline} />
                     </div>
@@ -588,9 +684,6 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                       )}
                       {p.term && (
                         <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{p.term}</span>
-                      )}
-                      {p.pay && (
-                        <span className="flex items-center gap-1"><DollarSign className="h-3 w-3" />{p.pay}</span>
                       )}
                       {p.application_deadline && (
                         <span className="flex items-center gap-1">
