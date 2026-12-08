@@ -80,7 +80,7 @@ function loadSavedClocks(): number[] {
     const saved = localStorage.getItem("zaxise_clocks");
     if (saved) {
       const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed) && parsed.length === 4) return parsed;
+      if (Array.isArray(parsed) && parsed.length === DEFAULT_SELECTIONS.length) return parsed;
     }
   } catch {}
   return DEFAULT_SELECTIONS;
@@ -167,35 +167,35 @@ export default function HeroSection() {
 
       {/* Live clocks */}
       <div
-        className="relative self-center rounded-[24px] border border-white/80 bg-white/[0.86] p-5"
+        className="relative self-center rounded-[20px] border border-white/80 bg-white/[0.86] p-4"
         style={{ boxShadow: "0 12px 36px #6A30400A" }}
       >
-        <div className="mb-4 flex items-center justify-between">
-          <b className="text-[15px]">Across two worlds</b>
-          <span className="flex items-center gap-2 text-[11px] font-[750] tracking-[0.5px] text-green">
+        <div className="mb-3 flex items-center justify-between">
+          <b className="text-[13px]">Across two worlds</b>
+          <span className="flex items-center gap-1.5 text-[10px] font-[750] tracking-[0.5px] text-green">
             <i className="dot-pulse" />
             LIVE TIME
           </span>
         </div>
-        <div className="grid grid-cols-3 gap-[10px]">
+        <div className="grid grid-cols-3 gap-[6px]">
           {(clocks || DEFAULT_SELECTIONS.map(() => ({ city: "---", time: "--:--:--", day: "---", zone: "" }))).map(
             (c, i) => (
               <div
                 key={i}
-                className="relative rounded-[15px] border border-[#E9DFE4] bg-white px-3 py-3.5 cursor-pointer hover:border-[#801C45]/30 transition-colors"
+                className="relative rounded-[10px] border border-[#E9DFE4] bg-white px-2 py-1.5 cursor-pointer hover:border-[#801C45]/30 transition-colors"
                 onClick={() => setEditing(editing === i ? null : i)}
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-[12px] font-[650] text-muted">{c.city}</span>
-                  {c.zone && <span className="text-[9px] font-[700] tracking-[0.5px] text-[#801C45] bg-[#F3E6ED] px-1.5 py-0.5 rounded">{c.zone}</span>}
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-[10px] font-[650] text-muted truncate">{c.city}</span>
+                  {c.zone && <span className="text-[8px] font-[700] tracking-[0.5px] text-[#801C45] bg-[#F3E6ED] px-1 py-0.5 rounded shrink-0">{c.zone}</span>}
                 </div>
                 <div
-                  className="text-[clamp(18px,2.15vw,27px)] font-[750] leading-tight tabular-nums text-[#29232B] whitespace-nowrap"
-                  style={{ letterSpacing: "-1px" }}
+                  className="text-[clamp(13px,1.5vw,17px)] font-[750] leading-tight tabular-nums text-[#29232B] whitespace-nowrap"
+                  style={{ letterSpacing: "-0.5px" }}
                 >
                   {c.time}
                 </div>
-                <div className="text-[11px] text-[#71646C]">{c.day}</div>
+                <div className="text-[9px] text-[#71646C]">{c.day}</div>
                 {/* City picker dropdown */}
                 {editing === i && (
                   <div
