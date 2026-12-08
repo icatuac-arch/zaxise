@@ -28,7 +28,7 @@ const ALL_ZONES: { label: string; tz: string }[] = [
   { label: "🇦🇺 Sydney", tz: "Australia/Sydney" },
 ];
 
-const DEFAULT_SELECTIONS = [0, 1, 2, 3]; // SF (PST), Mumbai (IST), NY (EST), Chicago (CST)
+const DEFAULT_SELECTIONS = [2, 3, 15, 0, 1, 16]; // NY (EST), Chicago (CST), Denver (MT), SF (PST), Mumbai (IST), Phoenix (AZ — no DST)
 
 function getGreeting(): string {
   const hour = new Date().getHours();
@@ -177,7 +177,7 @@ export default function HeroSection() {
             LIVE TIME
           </span>
         </div>
-        <div className="grid grid-cols-2 gap-[10px]">
+        <div className="grid grid-cols-3 gap-[10px]">
           {(clocks || DEFAULT_SELECTIONS.map(() => ({ city: "---", time: "--:--:--", day: "---", zone: "" }))).map(
             (c, i) => (
               <div
