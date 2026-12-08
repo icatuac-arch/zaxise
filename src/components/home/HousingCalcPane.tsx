@@ -136,7 +136,7 @@ export default function HousingCalcPane() {
         <div className="mb-[14px]">
           <div className="flex items-center gap-2 mb-[8px]">
             <span className="flex items-center justify-center w-[22px] h-[22px] rounded-full bg-[#801C45] text-white text-[11px] font-[800]">2</span>
-            <span className="text-[13px] font-[700] text-[#29232B]">Enter home details</span>
+            <span className="text-[13px] font-[700] text-[#29232B]">The home you&apos;re considering</span>
           </div>
           <div className="grid grid-cols-3 gap-[8px]">
             <label className="block text-[11px] text-[#62647b]">
