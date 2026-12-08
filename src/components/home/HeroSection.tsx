@@ -28,7 +28,7 @@ const ALL_ZONES: { label: string; tz: string }[] = [
   { label: "🇦🇺 Sydney", tz: "Australia/Sydney" },
 ];
 
-const DEFAULT_SELECTIONS = [0, 1, 2, 3]; // SF, Mumbai, NY, Chicago
+const DEFAULT_SELECTIONS = [0, 1, 2, 3]; // SF (PST), Mumbai (IST), NY (EST), Chicago (CST)
 
 function getGreeting(): string {
   const hour = new Date().getHours();
@@ -41,27 +41,36 @@ interface ClockData {
   city: string;
   time: string;
   day: string;
+  zone: string;
+}
+
+function getTimezoneAbbr(tz: string, date: Date): string {
+  try {
+    const parts = new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "short" }).formatToParts(date);
+    return parts.find(p => p.type === "timeZoneName")?.value || "";
+  } catch { return ""; }
 }
 
 function getClocks(indices: number[]): ClockData[] {
   const now = new Date();
   return indices.map((i) => {
-    const zone = ALL_ZONES[i] || ALL_ZONES[0];
+    const z = ALL_ZONES[i] || ALL_ZONES[0];
     return {
-      city: zone.label,
+      city: z.label,
       time: now.toLocaleTimeString("en-US", {
-        timeZone: zone.tz,
+        timeZone: z.tz,
         hour: "numeric",
         minute: "2-digit",
         second: "2-digit",
         hour12: true,
       }),
       day: now.toLocaleDateString("en-US", {
-        timeZone: zone.tz,
+        timeZone: z.tz,
         weekday: "short",
         month: "short",
         day: "numeric",
       }),
+      zone: getTimezoneAbbr(z.tz, now),
     };
   });
 }
@@ -176,7 +185,10 @@ export default function HeroSection() {
                 className="relative rounded-[15px] border border-[#E9DFE4] bg-white px-3 py-3.5 cursor-pointer hover:border-[#801C45]/30 transition-colors"
                 onClick={() => setEditing(editing === i ? null : i)}
               >
-                <div className="text-[12px] font-[650] text-muted">{c.city}</div>
+                <div className="flex items-center justify-between">
+                  <span className="text-[12px] font-[650] text-muted">{c.city}</span>
+                  {c.zone && <span className="text-[9px] font-[700] tracking-[0.5px] text-[#801C45] bg-[#F3E6ED] px-1.5 py-0.5 rounded">{c.zone}</span>}
+                </div>
                 <div
                   className="text-[clamp(18px,2.15vw,27px)] font-[750] leading-tight tabular-nums text-[#29232B] whitespace-nowrap"
                   style={{ letterSpacing: "-1px" }}
