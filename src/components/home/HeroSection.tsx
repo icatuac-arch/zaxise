@@ -178,7 +178,7 @@ export default function HeroSection() {
           </span>
         </div>
         <div className="grid grid-cols-2 gap-[10px]">
-          {(clocks || DEFAULT_SELECTIONS.map(() => ({ city: "---", time: "--:--:--", day: "---" }))).map(
+          {(clocks || DEFAULT_SELECTIONS.map(() => ({ city: "---", time: "--:--:--", day: "---", zone: "" }))).map(
             (c, i) => (
               <div
                 key={i}
