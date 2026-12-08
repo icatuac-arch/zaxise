@@ -243,7 +243,13 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
   if (search.trim()) {
     const q = search.toLowerCase();
     filtered = filtered.filter((p) =>
-      p.title.toLowerCase().includes(q) || p.company.toLowerCase().includes(q) || p.location.toLowerCase().includes(q)
+      p.title.toLowerCase().includes(q) ||
+      p.company.toLowerCase().includes(q) ||
+      p.vertical.toLowerCase().includes(q) ||
+      p.location.toLowerCase().includes(q) ||
+      p.description.toLowerCase().includes(q) ||
+      p.requirements.toLowerCase().includes(q) ||
+      (p.pay && p.pay.toLowerCase().includes(q))
     );
   }
   if (vertical) filtered = filtered.filter((p) => p.vertical === vertical);
@@ -262,6 +268,9 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
     setSortMode("deadline");
   }
 
+  // Keyword search result count for display
+  const isSearching = search.trim().length > 0;
+
   return (
     <div>
       {/* Header */}
@@ -273,6 +282,36 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
           <h1 className="text-3xl font-extrabold" style={{ color: "#29232B" }}>Internships</h1>
         </div>
         <p style={{ color: "#71646C" }}>{postings.length} verified positions · Updated daily</p>
+      </div>
+
+      {/* Keyword Search Box — prominent, above all sections */}
+      <div className="mb-6">
+        <div className="relative">
+          <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2" style={{ color: "#801C45" }} />
+          <input
+            type="text"
+            placeholder={`Search ${postings.length} internships...`}
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="w-full rounded-2xl border-2 py-3.5 pl-12 pr-12 text-base outline-none bg-white shadow-sm transition-all focus:shadow-md"
+            style={{ borderColor: search.trim() ? "#801C45" : "#E9DFE4" }}
+          />
+          {search && (
+            <button
+              onClick={() => setSearch("")}
+              className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full p-1 transition-colors hover:bg-gray-100"
+              style={{ color: "#71646C" }}
+              aria-label="Clear search"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          )}
+        </div>
+        {isSearching && (
+          <p className="mt-2 text-sm font-semibold" style={{ color: "#801C45" }}>
+            {filtered.length} result{filtered.length !== 1 ? "s" : ""} for &lsquo;{search.trim()}&rsquo;
+          </p>
+        )}
       </div>
 
       {/* New Today strip */}
@@ -450,19 +489,6 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
               </button>
             </>
           )}
-        </div>
-
-        {/* Search */}
-        <div className="relative mb-4">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" style={{ color: "#71646C" }} />
-          <input
-            type="text"
-            placeholder="Search by title, company, location..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full rounded-xl border py-2.5 pl-10 pr-4 text-sm outline-none bg-white"
-            style={{ borderColor: "#E9DFE4" }}
-          />
         </div>
 
         {/* Filter row 1: Vertical chips */}

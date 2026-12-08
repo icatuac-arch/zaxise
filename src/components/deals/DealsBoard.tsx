@@ -348,8 +348,131 @@ export default function DealsBoard({
       (CATEGORY_ORDER.indexOf(b as any) ?? 99)
   );
 
+  // ── Deal of the Day computation ───────────────────────────────────
+  const dealOfTheDay = (() => {
+    const candidates = deals.filter((d) => d.price_current > 0 && !isCarrierDeal(d));
+    if (candidates.length === 0) return null;
+
+    let bestDeal: TechDeal | null = null;
+    let bestScore = -1;
+    let bestDiscount = -1;
+
+    for (const d of candidates) {
+      let score = d.discount_pct * 2;
+      if (d.is_historical_low) score += 50;
+      if (d.first_posted_at === feedDate) score += 30;
+      if (d.price_90d_low && d.price_90d_low > 0 && d.price_current <= d.price_90d_low) score += 20;
+
+      if (score > bestScore || (score === bestScore && d.discount_pct > bestDiscount)) {
+        bestDeal = d;
+        bestScore = score;
+        bestDiscount = d.discount_pct;
+      }
+    }
+
+    if (!bestDeal || bestScore < 30) return null;
+    const verdict = getVerdict(bestDeal, feedDate);
+    return { deal: bestDeal, score: bestScore, verdict };
+  })();
+
   return (
     <div>
+      {/* Deal of the Day hero */}
+      {dealOfTheDay && (
+        <div
+          className="mb-8 rounded-2xl border-2 p-6 shadow-lg"
+          style={{
+            borderColor: "#801C45",
+            background: "linear-gradient(135deg, #FDF2F6, #FFFFFF, #FDF2F6)",
+            boxShadow: "0 8px 32px rgba(128, 28, 69, 0.12)",
+          }}
+        >
+          <div className="flex items-center gap-2 mb-4">
+            <span className="text-2xl">⭐</span>
+            <h2 className="text-xl font-extrabold" style={{ color: "#801C45" }}>Deal of the Day</h2>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-6">
+            {/* Product image */}
+            {dealOfTheDay.deal.image_url && (
+              <div className="flex-shrink-0 w-full sm:w-48 h-48 rounded-xl bg-white flex items-center justify-center p-4 border" style={{ borderColor: "#E9DFE4" }}>
+                <img
+                  src={proxyImg(dealOfTheDay.deal.image_url)}
+                  alt={dealOfTheDay.deal.product_name}
+                  className="max-h-full max-w-full object-contain"
+                />
+              </div>
+            )}
+
+            {/* Deal details */}
+            <div className="flex-1 min-w-0">
+              <div className="flex flex-wrap items-center gap-2 mb-2">
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: "#F3E6ED", color: "#801C45" }}>
+                  {dealOfTheDay.deal.retailer}
+                </span>
+                <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-gray-100 text-gray-600">
+                  {CATEGORY_ICONS[dealOfTheDay.deal.category] || "📦"} {dealOfTheDay.deal.category}
+                </span>
+              </div>
+
+              <h3 className="text-lg font-bold leading-snug mb-3" style={{ color: "#29232B" }}>
+                {dealOfTheDay.deal.product_name}
+              </h3>
+
+              {/* Pricing row */}
+              <div className="flex flex-wrap items-baseline gap-3 mb-3">
+                <span className="text-3xl font-extrabold" style={{ color: "#801C45" }}>
+                  {formatPrice(dealOfTheDay.deal.price_current)}
+                </span>
+                {dealOfTheDay.deal.price_list > dealOfTheDay.deal.price_current && (
+                  <span className="text-lg text-gray-400 line-through">
+                    {formatPrice(dealOfTheDay.deal.price_list)}
+                  </span>
+                )}
+                {dealOfTheDay.deal.discount_pct > 0 && (
+                  <span className="inline-flex items-center rounded-full px-3 py-1 text-sm font-bold text-white" style={{ background: "#dc2626" }}>
+                    -{Math.round(dealOfTheDay.deal.discount_pct)}%
+                  </span>
+                )}
+              </div>
+
+              {/* Verdict badge */}
+              {dealOfTheDay.verdict && (
+                <div className="mb-3">
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${
+                      dealOfTheDay.verdict.color === "green"
+                        ? "bg-emerald-100 text-emerald-700"
+                        : dealOfTheDay.verdict.color === "amber"
+                        ? "bg-amber-100 text-amber-700"
+                        : "bg-red-100 text-red-700"
+                    }`}
+                  >
+                    {dealOfTheDay.verdict.icon} {dealOfTheDay.verdict.type === "new_low" ? "New Historical Low" : dealOfTheDay.verdict.type === "at_low" ? "At Tracked Low" : dealOfTheDay.verdict.type === "wait" ? "Was Cheaper Before" : "Price Rose"}
+                  </span>
+                </div>
+              )}
+
+              <p className="text-xs mb-4" style={{ color: "#71646C" }}>
+                Selected for best value today
+              </p>
+
+              {/* CTA button */}
+              <a
+                href={dealOfTheDay.deal.product_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold text-white transition-all hover:brightness-110 shadow-md"
+                style={{ background: "linear-gradient(135deg, #801C45, #9E3D63)", boxShadow: "0 4px 16px rgba(128, 28, 69, 0.3)" }}
+              >
+                Get This Deal
+                <Zap className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Moved Overnight rail */}
       {sortedMovedDeals.length > 0 && previousFeedDate && (
         <div className="mb-6 rounded-2xl border border-[#E9DFE4] bg-gradient-to-r from-[#F3E6ED] via-white to-[#F3E6ED] p-5">
