@@ -26,9 +26,11 @@ const ALL_ZONES: { label: string; tz: string }[] = [
   { label: "🇸🇬 Singapore", tz: "Asia/Singapore" },
   { label: "🇯🇵 Tokyo", tz: "Asia/Tokyo" },
   { label: "🇦🇺 Sydney", tz: "Australia/Sydney" },
+  { label: "🇺🇸 Hawaii", tz: "Pacific/Honolulu" },
 ];
 
-const DEFAULT_SELECTIONS = [2, 3, 15, 0, 1, 16]; // NY (EST), Chicago (CST), Denver (MT), SF (PST), Mumbai (IST), Phoenix (AZ — no DST)
+// 3×3 grid: NY, Chicago, Denver | SF, Phoenix, Hawaii | Mumbai, London, Sydney
+const DEFAULT_SELECTIONS = [2, 3, 15, 0, 16, 23, 1, 18, 22];
 
 function getGreeting(): string {
   const hour = new Date().getHours();
