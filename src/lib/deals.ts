@@ -47,6 +47,109 @@ export interface TechDeal {
   delivery_cutoff_standard: string | null
   delivery_cutoff_expedited: string | null
   delivery_cutoff_note: string | null
+  // Day 25: Pickup
+  pickup_state: 'pickup_verified' | 'pickup_possible' | 'ship_only' | null
+  // Day 27: Price adjustment protection
+  price_adjustment_offered: boolean | null
+  adjustment_window_days: number | null
+  adjustment_claim_method: string | null
+  adjustment_exclusions: string | null
+  adjustment_policy_url: string | null
+}
+
+// Day 24: Gift bundle from feed
+export interface GiftBundle {
+  main_name: string
+  main_price: number
+  main_retailer: string
+  main_url: string
+  main_image_url: string
+  add_on_name: string
+  add_on_price: number
+  add_on_retailer: string
+  add_on_url: string
+  add_on_image_url: string
+  relation: string
+  label: string
+  combined_total: number
+  combined_list: number
+  combined_savings: number
+  combined_discount_pct: number
+}
+
+// Day 26: Gift list item (localStorage)
+export interface GiftListItem {
+  product_name: string
+  product_url: string
+  price_at_add: number
+  retailer: string
+  image_url: string
+  is_carrier: boolean
+  bought: boolean
+  added_at: string
+}
+
+export type GiftListMap = Record<string, GiftListItem>
+
+const GIFT_LIST_KEY = 'zx-gift-list'
+const GIFT_LIST_BUDGET_KEY = 'zx-gift-list-budget'
+
+export function getGiftList(): GiftListMap {
+  if (typeof window === 'undefined') return {}
+  try {
+    const raw = localStorage.getItem(GIFT_LIST_KEY)
+    return raw ? JSON.parse(raw) : {}
+  } catch { return {} }
+}
+
+export function setGiftList(map: GiftListMap): void {
+  localStorage.setItem(GIFT_LIST_KEY, JSON.stringify(map))
+}
+
+export function toggleGiftListItem(deal: TechDeal, currentMap: GiftListMap): GiftListMap {
+  const next = { ...currentMap }
+  const key = `${deal.product_name}|||${deal.retailer}`
+  if (next[key]) {
+    delete next[key]
+  } else {
+    next[key] = {
+      product_name: deal.product_name,
+      product_url: deal.product_url,
+      price_at_add: deal.price_current,
+      retailer: deal.retailer,
+      image_url: deal.image_url,
+      is_carrier: isCarrierDeal(deal),
+      bought: false,
+      added_at: new Date().toISOString().slice(0, 10),
+    }
+  }
+  setGiftList(next)
+  return next
+}
+
+export function toggleGiftBought(key: string, currentMap: GiftListMap): GiftListMap {
+  const next = { ...currentMap }
+  if (next[key]) {
+    next[key] = { ...next[key], bought: !next[key].bought }
+    setGiftList(next)
+  }
+  return next
+}
+
+export function getGiftBudget(): number | null {
+  if (typeof window === 'undefined') return null
+  const raw = localStorage.getItem(GIFT_LIST_BUDGET_KEY)
+  if (!raw) return null
+  const n = parseFloat(raw)
+  return isNaN(n) ? null : n
+}
+
+export function setGiftBudget(amount: number | null): void {
+  if (amount === null) {
+    localStorage.removeItem(GIFT_LIST_BUDGET_KEY)
+  } else {
+    localStorage.setItem(GIFT_LIST_BUDGET_KEY, String(amount))
+  }
 }
 
 export function getCategoryOrder(category: string): number {

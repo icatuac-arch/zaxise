@@ -2,8 +2,13 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import { Search, Briefcase, MapPin, Clock, ExternalLink, Calendar, DollarSign, X, Filter, Sparkles, ArrowUpDown } from "lucide-react";
+import { Search, Briefcase, MapPin, Clock, ExternalLink, Calendar, DollarSign, X, Filter, Sparkles, ArrowUpDown, GraduationCap, Wrench, Home, Timer } from "lucide-react";
 import { companyToSlug } from "@/lib/internships";
+import {
+  extractDuration, extractHousingRelocation, extractSkills, extractMajors,
+  canonicalizeLocation,
+  type DurationChip, type HousingChip, type SkillChip, type MajorsResult,
+} from "@/lib/internships-extractors";
 
 type SortMode = "deadline" | "newest" | "highest_pay" | "lowest_pay";
 
@@ -120,6 +125,70 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
   const [paidOnly, setPaidOnly] = useState(false);
   const [newThisWeekOnly, setNewThisWeekOnly] = useState(false);
   const [sortMode, setSortMode] = useState<SortMode>("deadline");
+  const [durationFilter, setDurationFilter] = useState("");
+  const [housingFilter, setHousingFilter] = useState(false);
+  const [selectedSkills, setSelectedSkills] = useState<string[]>([]);
+  const [selectedMajors, setSelectedMajors] = useState<string[]>([]);
+  const [chipTooltip, setChipTooltip] = useState<string | null>(null);
+
+  // ── Extraction caches (computed once per posting set) ──────────────
+  const extractionCache = useMemo(() => {
+    const cache = new Map<string, {
+      duration: DurationChip[];
+      housing: HousingChip[];
+      skills: SkillChip[];
+      majorsResult: MajorsResult;
+      canonicalLocation: ReturnType<typeof canonicalizeLocation>;
+    }>();
+    for (const p of postings) {
+      cache.set(p.id, {
+        duration: extractDuration(p.description, p.requirements),
+        housing: extractHousingRelocation(p.description, p.requirements),
+        skills: extractSkills(p.description, p.requirements),
+        majorsResult: extractMajors(p.description, p.requirements),
+        canonicalLocation: canonicalizeLocation(p.location),
+      });
+    }
+    return cache;
+  }, [postings]);
+
+  // ── Skill counts for filter display ──────────────────────────────
+  const skillCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const [, ext] of extractionCache) {
+      for (const s of ext.skills) {
+        counts[s.skill] = (counts[s.skill] || 0) + 1;
+      }
+    }
+    return Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  }, [extractionCache]);
+
+  // ── Major counts for filter display ──────────────────────────────
+  const majorCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    let allMajorsCount = 0;
+    for (const [, ext] of extractionCache) {
+      if (ext.majorsResult.allMajors) allMajorsCount++;
+      for (const m of ext.majorsResult.majors) {
+        counts[m.major] = (counts[m.major] || 0) + 1;
+      }
+    }
+    return { entries: Object.entries(counts).sort((a, b) => b[1] - a[1]), allMajorsCount };
+  }, [extractionCache]);
+
+  // ── Canonical location options ───────────────────────────────────
+  const canonicalLocationOptions = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const [, ext] of extractionCache) {
+      const cl = ext.canonicalLocation;
+      if (cl.canonical) {
+        counts[cl.canonical] = (counts[cl.canonical] || 0) + 1;
+      }
+    }
+    return Object.entries(counts)
+      .sort((a, b) => b[1] - a[1])
+      .map(([value, count]) => ({ value, count }));
+  }, [extractionCache]);
 
   // Sort postings based on selected sort mode
   const sortedPostings = useMemo(() => [...postings].sort((a, b) => {
@@ -175,17 +244,8 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
       .map(([value, count]) => ({ value, label: labels[value], count }));
   }, [postings]);
 
-  // Derive unique locations from data
-  const locationOptions = useMemo(() => {
-    const counts: Record<string, number> = {};
-    for (const p of postings) {
-      if (!p.location) continue;
-      counts[p.location] = (counts[p.location] || 0) + 1;
-    }
-    return Object.entries(counts)
-      .sort((a, b) => b[1] - a[1])
-      .map(([value, count]) => ({ value, count }));
-  }, [postings]);
+  // Location options now use canonicalized values
+  const locationOptions = canonicalLocationOptions;
 
   // Derive unique work modes from data with counts
   const workModeOptions = useMemo(() => {
@@ -236,6 +296,10 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
     location ? 1 : 0,
     paidOnly ? 1 : 0,
     newThisWeekOnly ? 1 : 0,
+    durationFilter ? 1 : 0,
+    housingFilter ? 1 : 0,
+    selectedSkills.length > 0 ? 1 : 0,
+    selectedMajors.length > 0 ? 1 : 0,
   ].reduce((a, b) => a + b, 0);
 
   // Filter
@@ -254,9 +318,69 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
   }
   if (vertical) filtered = filtered.filter((p) => p.vertical === vertical);
   if (workMode) filtered = filtered.filter((p) => p.work_mode === workMode);
-  if (location) filtered = filtered.filter((p) => p.location === location);
+  if (location) {
+    filtered = filtered.filter((p) => {
+      const ext = extractionCache.get(p.id);
+      return ext ? ext.canonicalLocation.canonical === location : false;
+    });
+  }
   if (paidOnly) filtered = filtered.filter((p) => p.pay !== null && p.pay.trim() !== "");
   if (newThisWeekOnly) filtered = filtered.filter((p) => isNewThisWeek(p.first_seen_at));
+
+  // Duration filter
+  if (durationFilter) {
+    filtered = filtered.filter((p) => {
+      const ext = extractionCache.get(p.id);
+      if (!ext || ext.duration.length === 0) return false;
+      for (const chip of ext.duration) {
+        // Parse the chip label to get weeks
+        const rangeMatch = chip.label.match(/^(\d+)–(\d+)\s+weeks$/);
+        const singleMatch = chip.label.match(/^(\d+)\s+weeks$/);
+        if (rangeMatch) {
+          const low = parseInt(rangeMatch[1], 10);
+          const high = parseInt(rangeMatch[2], 10);
+          if (durationFilter === "lte10" && low <= 10) return true;
+          if (durationFilter === "11-12" && high >= 11 && low <= 12) return true;
+          if (durationFilter === "13plus" && high >= 13) return true;
+        } else if (singleMatch) {
+          const n = parseInt(singleMatch[1], 10);
+          if (durationFilter === "lte10" && n <= 10) return true;
+          if (durationFilter === "11-12" && n >= 11 && n <= 12) return true;
+          if (durationFilter === "13plus" && n >= 13) return true;
+        }
+      }
+      return false;
+    });
+  }
+
+  // Housing/relocation filter
+  if (housingFilter) {
+    filtered = filtered.filter((p) => {
+      const ext = extractionCache.get(p.id);
+      return ext ? ext.housing.length > 0 : false;
+    });
+  }
+
+  // Skills filter (AND semantics — all selected skills must be present)
+  if (selectedSkills.length > 0) {
+    filtered = filtered.filter((p) => {
+      const ext = extractionCache.get(p.id);
+      if (!ext) return false;
+      const postingSkills = new Set(ext.skills.map(s => s.skill));
+      return selectedSkills.every(s => postingSkills.has(s));
+    });
+  }
+
+  // Majors filter (OR semantics — any selected major matches; "all majors" postings always included)
+  if (selectedMajors.length > 0) {
+    filtered = filtered.filter((p) => {
+      const ext = extractionCache.get(p.id);
+      if (!ext) return false;
+      if (ext.majorsResult.allMajors) return true;
+      const postingMajors = new Set(ext.majorsResult.majors.map(m => m.major));
+      return selectedMajors.some(m => postingMajors.has(m));
+    });
+  }
 
   function clearAllFilters() {
     setSearch("");
@@ -266,7 +390,52 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
     setPaidOnly(false);
     setNewThisWeekOnly(false);
     setSortMode("deadline");
+    setDurationFilter("");
+    setHousingFilter(false);
+    setSelectedSkills([]);
+    setSelectedMajors([]);
   }
+
+  // Count postings with housing/relocation for the filter label
+  const housingCount = useMemo(() => {
+    let count = 0;
+    for (const [, ext] of extractionCache) {
+      if (ext.housing.length > 0) count++;
+    }
+    return count;
+  }, [extractionCache]);
+
+  // Duration bucket counts
+  const durationBuckets = useMemo(() => {
+    let lte10 = 0, mid = 0, gte13 = 0;
+    for (const [, ext] of extractionCache) {
+      if (ext.duration.length === 0) continue;
+      let inLte10 = false, inMid = false, inGte13 = false;
+      for (const chip of ext.duration) {
+        const rangeMatch = chip.label.match(/^(\d+)–(\d+)\s+weeks$/);
+        const singleMatch = chip.label.match(/^(\d+)\s+weeks$/);
+        if (rangeMatch) {
+          const low = parseInt(rangeMatch[1], 10);
+          const high = parseInt(rangeMatch[2], 10);
+          if (low <= 10) inLte10 = true;
+          if (high >= 11 && low <= 12) inMid = true;
+          if (high >= 13) inGte13 = true;
+        } else if (singleMatch) {
+          const n = parseInt(singleMatch[1], 10);
+          if (n <= 10) inLte10 = true;
+          if (n >= 11 && n <= 12) inMid = true;
+          if (n >= 13) inGte13 = true;
+        }
+      }
+      if (inLte10) lte10++;
+      if (inMid) mid++;
+      if (inGte13) gte13++;
+    }
+    return { lte10, mid, gte13 };
+  }, [extractionCache]);
+
+  // All-majors count included in filter results
+  const allMajorsInSelection = selectedMajors.length > 0 ? majorCounts.allMajorsCount : 0;
 
   // Keyword search result count for display
   const isSearching = search.trim().length > 0;
@@ -281,7 +450,12 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
           </div>
           <h1 className="text-3xl font-extrabold" style={{ color: "#29232B" }}>Internships</h1>
         </div>
-        <p style={{ color: "#71646C" }}>{postings.length} verified positions · Updated daily</p>
+        <p style={{ color: "#71646C" }}>
+          {postings.length} verified positions · Updated daily ·{" "}
+          <Link href="/internships/locations" className="underline hover:no-underline" style={{ color: "#801C45" }}>
+            Browse by city
+          </Link>
+        </p>
       </div>
 
       {/* Keyword Search Box — prominent, above all sections */}
@@ -576,7 +750,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
 
           <div>
             <p className="text-xs font-semibold mb-2" style={{ color: "#71646C" }}>Options</p>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <button
                 onClick={() => setPaidOnly(!paidOnly)}
                 className={`rounded-full px-3 py-2 text-xs font-semibold border transition-colors ${
@@ -601,9 +775,114 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                 <Sparkles className="h-3 w-3 inline -mt-0.5 mr-0.5" />
                 New This Week
               </button>
+              <button
+                onClick={() => setHousingFilter(!housingFilter)}
+                className={`rounded-full px-3 py-2 text-xs font-semibold border transition-colors ${
+                  housingFilter
+                    ? "text-white border-transparent"
+                    : "bg-white border-gray-200 hover:border-gray-300"
+                }`}
+                style={housingFilter ? { background: "#16a34a", color: "#fff" } : { color: "#29232B" }}
+              >
+                <Home className="h-3 w-3 inline -mt-0.5 mr-0.5" />
+                Housing / relocation help ({housingCount})
+              </button>
             </div>
           </div>
         </div>
+
+        {/* Filter row 4: Duration (where stated) */}
+        <div className="mt-3">
+          <p className="text-xs font-semibold mb-2" style={{ color: "#71646C" }}>Duration (where stated)</p>
+          <div className="flex flex-wrap gap-2">
+            <button
+              onClick={() => setDurationFilter("")}
+              className={`rounded-full px-3 py-1.5 text-xs font-semibold border transition-colors ${
+                durationFilter === ""
+                  ? "text-white border-transparent"
+                  : "bg-white border-gray-200 hover:border-gray-300"
+              }`}
+              style={durationFilter === "" ? { background: "#801C45", color: "#fff" } : { color: "#29232B" }}
+            >
+              Any duration
+            </button>
+            {[
+              { key: "lte10", label: "\u226410 weeks", count: durationBuckets.lte10 },
+              { key: "11-12", label: "11\u201312 weeks", count: durationBuckets.mid },
+              { key: "13plus", label: "13+ weeks", count: durationBuckets.gte13 },
+            ].map(({ key, label, count }) => (
+              <button
+                key={key}
+                onClick={() => setDurationFilter(durationFilter === key ? "" : key)}
+                className={`rounded-full px-3 py-1.5 text-xs font-semibold border transition-colors ${
+                  durationFilter === key
+                    ? "text-white border-transparent"
+                    : "bg-white border-gray-200 hover:border-gray-300"
+                }`}
+                style={durationFilter === key ? { background: "#801C45", color: "#fff" } : { color: "#29232B" }}
+              >
+                {label} ({count})
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Filter row 5: Skill mentioned (where stated) */}
+        {skillCounts.length > 0 && (
+          <div className="mt-3">
+            <p className="text-xs font-semibold mb-2" style={{ color: "#71646C" }}>Skill mentioned (where stated)</p>
+            <div className="flex flex-wrap gap-1.5">
+              {skillCounts.slice(0, 20).map(([skill, count]) => {
+                const active = selectedSkills.includes(skill);
+                return (
+                  <button
+                    key={skill}
+                    onClick={() => setSelectedSkills(active ? selectedSkills.filter(s => s !== skill) : [...selectedSkills, skill])}
+                    className={`rounded-full px-2.5 py-1 text-[11px] font-semibold border transition-colors ${
+                      active
+                        ? "text-white border-transparent"
+                        : "bg-white border-gray-200 hover:border-gray-300"
+                    }`}
+                    style={active ? { background: "#801C45", color: "#fff" } : { color: "#29232B" }}
+                  >
+                    {skill} ({count})
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Filter row 6: Major mentioned (where stated) */}
+        {majorCounts.entries.length > 0 && (
+          <div className="mt-3">
+            <p className="text-xs font-semibold mb-2" style={{ color: "#71646C" }}>Major mentioned (where stated)</p>
+            <div className="flex flex-wrap gap-1.5">
+              {majorCounts.entries.slice(0, 20).map(([major, count]) => {
+                const active = selectedMajors.includes(major);
+                return (
+                  <button
+                    key={major}
+                    onClick={() => setSelectedMajors(active ? selectedMajors.filter(m => m !== major) : [...selectedMajors, major])}
+                    className={`rounded-full px-2.5 py-1 text-[11px] font-semibold border transition-colors ${
+                      active
+                        ? "text-white border-transparent"
+                        : "bg-white border-gray-200 hover:border-gray-300"
+                    }`}
+                    style={active ? { background: "#801C45", color: "#fff" } : { color: "#29232B" }}
+                  >
+                    {major} ({count})
+                  </button>
+                );
+              })}
+            </div>
+            {selectedMajors.length > 0 && allMajorsInSelection > 0 && (
+              <p className="mt-1.5 text-[11px]" style={{ color: "#71646C" }}>
+                Includes {allMajorsInSelection} &lsquo;all majors welcome&rsquo; posting{allMajorsInSelection !== 1 ? "s" : ""}
+              </p>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Results summary + Sort controls */}
@@ -665,6 +944,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
         <div className="space-y-3">
           {filtered.map((p) => {
             const isNew = isNewThisWeek(p.first_seen_at);
+            const ext = extractionCache.get(p.id);
             return (
               <a
                 key={p.id}
@@ -704,9 +984,125 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                     {p.description && (
                       <p className="mt-1 text-sm line-clamp-2" style={{ color: "#71646C" }}>{p.description}</p>
                     )}
+
+                    {/* Extracted chips: Duration, Housing, Skills, Majors */}
+                    {ext && (
+                      <div className="mt-2 flex flex-col gap-1.5">
+                        {/* Duration chips */}
+                        {ext.duration.length > 0 && (
+                          <div className="flex items-center gap-1.5">
+                            <Timer className="h-3 w-3 flex-shrink-0" style={{ color: "#71646C" }} />
+                            {ext.duration.map((d, i) => (
+                              <span
+                                key={i}
+                                className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold cursor-help"
+                                style={{ background: "#EDE9FE", color: "#6D28D9" }}
+                                title={d.sourceSentence}
+                                onClick={(e) => { e.preventDefault(); e.stopPropagation(); setChipTooltip(chipTooltip === `dur-${p.id}-${i}` ? null : `dur-${p.id}-${i}`); }}
+                              >
+                                {d.label}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+
+                        {/* Housing/relocation chips */}
+                        {ext.housing.length > 0 && (
+                          <div className="flex items-center gap-1.5">
+                            <Home className="h-3 w-3 flex-shrink-0" style={{ color: "#71646C" }} />
+                            {ext.housing.map((h, i) => (
+                              <span
+                                key={i}
+                                className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold cursor-help"
+                                style={{ background: "#DBEAFE", color: "#1D4ED8" }}
+                                title={h.sourceSentence}
+                                onClick={(e) => { e.preventDefault(); e.stopPropagation(); setChipTooltip(chipTooltip === `hsg-${p.id}-${i}` ? null : `hsg-${p.id}-${i}`); }}
+                              >
+                                {h.label}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+
+                        {/* Skills chips */}
+                        {ext.skills.length > 0 && (
+                          <div className="flex items-center gap-1 flex-wrap">
+                            <Wrench className="h-3 w-3 flex-shrink-0" style={{ color: "#71646C" }} />
+                            <span className="text-[9px] font-semibold uppercase tracking-wider" style={{ color: "#71646C" }}>Skills</span>
+                            {ext.skills.slice(0, 5).map((s, i) => (
+                              <span
+                                key={i}
+                                className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold cursor-help"
+                                style={{ background: "#FEF3C7", color: "#92400E" }}
+                                title={s.sourceSentence}
+                                onClick={(e) => { e.preventDefault(); e.stopPropagation(); setChipTooltip(chipTooltip === `sk-${p.id}-${i}` ? null : `sk-${p.id}-${i}`); }}
+                              >
+                                {s.skill}{s.preferred ? " (preferred)" : ""}
+                              </span>
+                            ))}
+                            {ext.skills.length > 5 && (
+                              <span className="text-[10px] font-semibold" style={{ color: "#71646C" }}>+{ext.skills.length - 5} more</span>
+                            )}
+                          </div>
+                        )}
+
+                        {/* Majors chips */}
+                        {(ext.majorsResult.majors.length > 0 || ext.majorsResult.allMajors) && (
+                          <div className="flex items-center gap-1 flex-wrap">
+                            <GraduationCap className="h-3 w-3 flex-shrink-0" style={{ color: "#71646C" }} />
+                            <span className="text-[9px] font-semibold uppercase tracking-wider" style={{ color: "#71646C" }}>Majors</span>
+                            {ext.majorsResult.allMajors && (
+                              <span
+                                className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold cursor-help"
+                                style={{ background: "#D1FAE5", color: "#065F46" }}
+                                title={ext.majorsResult.allMajorsSentence}
+                                onClick={(e) => { e.preventDefault(); e.stopPropagation(); }}
+                              >
+                                All majors
+                              </span>
+                            )}
+                            {ext.majorsResult.majors.slice(0, 5).map((m, i) => (
+                              <span
+                                key={i}
+                                className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold cursor-help"
+                                style={{ background: "#FCE7F3", color: "#9D174D" }}
+                                title={m.sourceSentence}
+                                onClick={(e) => { e.preventDefault(); e.stopPropagation(); setChipTooltip(chipTooltip === `mj-${p.id}-${i}` ? null : `mj-${p.id}-${i}`); }}
+                              >
+                                {m.major}
+                              </span>
+                            ))}
+                            {ext.majorsResult.majors.length > 5 && (
+                              <span className="text-[10px] font-semibold" style={{ color: "#71646C" }}>+{ext.majorsResult.majors.length - 5} more</span>
+                            )}
+                            {ext.majorsResult.orRelatedField && (
+                              <span className="text-[10px]" style={{ color: "#71646C" }}>(or related field)</span>
+                            )}
+                            {ext.majorsResult.preferred && (
+                              <span className="text-[10px]" style={{ color: "#71646C" }}>(preferred)</span>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    )}
+
                     <div className="mt-2 flex flex-wrap items-center gap-3 text-xs" style={{ color: "#71646C" }}>
                       {p.location && (
-                        <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{p.location}</span>
+                        <span className="flex items-center gap-1">
+                          <MapPin className="h-3 w-3" />
+                          {ext?.canonicalLocation.bucket === 'city' ? (
+                            <Link
+                              href={`/internships/location/${ext.canonicalLocation.slug}`}
+                              onClick={(e) => e.stopPropagation()}
+                              className="hover:underline"
+                              style={{ color: "#71646C" }}
+                            >
+                              {p.location}
+                            </Link>
+                          ) : (
+                            p.location
+                          )}
+                        </span>
                       )}
                       {p.term && (
                         <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{p.term}</span>

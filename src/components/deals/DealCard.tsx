@@ -28,6 +28,7 @@ import {
   markWatchHintShown,
   getChristmasDeliveryStatus,
 } from "@/lib/deals";
+import { Gift, Store } from "lucide-react";
 
 /** Overnight price movement data passed from DealsBoard */
 export interface OvernightMove {
@@ -49,6 +50,8 @@ interface DealCardProps {
   isComparing?: boolean;
   onCompareToggle?: (deal: TechDeal) => void;
   compareCount?: number;
+  isOnGiftList?: boolean;
+  onGiftToggle?: (deal: TechDeal) => void;
 }
 
 function getPriceVerdict(deal: TechDeal): { label: string; color: string } | null {
@@ -62,7 +65,7 @@ function getPriceVerdict(deal: TechDeal): { label: string; color: string } | nul
   return null;
 }
 
-export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, overnightMove, isHold, isComparing, onCompareToggle, compareCount = 0 }: DealCardProps) {
+export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, overnightMove, isHold, isComparing, onCompareToggle, compareCount = 0, isOnGiftList, onGiftToggle }: DealCardProps) {
   const [expanded, setExpanded] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const hintTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -291,6 +294,41 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, ov
           </div>
         )}
 
+        {/* Pickup status (Day 25) */}
+        {deal.pickup_state === 'pickup_verified' && (
+          <div className="mt-2 flex items-center gap-1.5 text-xs text-emerald-700">
+            <Store className="h-3.5 w-3.5 flex-shrink-0" />
+            <span className="font-medium">Store pickup offered &mdash; check your store</span>
+          </div>
+        )}
+        {deal.pickup_state === 'pickup_possible' && (
+          <div className="mt-2 flex items-center gap-1.5 text-xs" style={{ color: "#71646C" }}>
+            <Store className="h-3.5 w-3.5 flex-shrink-0" />
+            <span>Pickup may be available at {deal.retailer} stores</span>
+          </div>
+        )}
+
+        {/* Price adjustment (Day 27) */}
+        {deal.price_adjustment_offered === true && deal.adjustment_window_days != null && (
+          <div className="mt-2 rounded-lg bg-blue-50 px-3 py-2 text-xs text-blue-800 border border-blue-200">
+            <p className="font-medium leading-snug">
+              Price drops within {deal.adjustment_window_days} days? {deal.retailer} refunds the difference
+              {deal.adjustment_claim_method ? ` — ${deal.adjustment_claim_method}` : ''}.
+              {deal.adjustment_policy_url && (
+                <> <a href={deal.adjustment_policy_url} target="_blank" rel="noopener noreferrer" className="underline hover:no-underline">Policy</a></>
+              )}
+            </p>
+            {deal.adjustment_exclusions && (
+              <p className="mt-0.5 text-[11px] text-blue-600">{deal.adjustment_exclusions}</p>
+            )}
+          </div>
+        )}
+        {deal.price_adjustment_offered === false && (
+          <div className="mt-2 text-xs" style={{ color: "#71646C" }}>
+            No price adjustment at {deal.retailer} &mdash; today&apos;s price is final.
+          </div>
+        )}
+
         {/* Carrier warning */}
         {carrier && (
           <p className="mt-2 rounded-lg bg-amber-500/10 px-3 py-2 text-xs font-medium text-amber-300">
@@ -424,6 +462,25 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, ov
             }`}
           >
             {isComparing ? "✓ In Comparison" : compareCount >= 4 ? "Max 4 selected" : "Compare"}
+          </button>
+        )}
+
+        {/* Gift list button (Day 26) */}
+        {onGiftToggle && (
+          <button
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              onGiftToggle(deal);
+            }}
+            className={`mt-3 flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition-all ${
+              isOnGiftList
+                ? "bg-pink-600 text-white"
+                : "bg-pink-50 text-pink-700 hover:bg-pink-100"
+            }`}
+          >
+            <Gift className="h-3.5 w-3.5" />
+            {isOnGiftList ? "✓ On your list" : "+ Gift list"}
           </button>
         )}
 

@@ -50,12 +50,40 @@ interface DealPayload {
   delivery_cutoff_standard?: string | null
   delivery_cutoff_expedited?: string | null
   delivery_cutoff_note?: string | null
+  // Day 25
+  pickup_state?: 'pickup_verified' | 'pickup_possible' | 'ship_only' | null
+  // Day 27
+  price_adjustment_offered?: boolean | null
+  adjustment_window_days?: number | null
+  adjustment_claim_method?: string | null
+  adjustment_exclusions?: string | null
+  adjustment_policy_url?: string | null
+}
+
+interface GiftBundlePayload {
+  main_name: string
+  main_price: number
+  main_retailer: string
+  main_url: string
+  main_image_url: string
+  add_on_name: string
+  add_on_price: number
+  add_on_retailer: string
+  add_on_url: string
+  add_on_image_url: string
+  relation: string
+  label: string
+  combined_total: number
+  combined_list: number
+  combined_savings: number
+  combined_discount_pct: number
 }
 
 interface FeedPayload {
   date: string
   generated_at: string
   deals: DealPayload[]
+  gift_bundles?: GiftBundlePayload[]
 }
 
 function validateDeal(deal: DealPayload, index: number): string | null {
@@ -181,6 +209,12 @@ export async function PUT(request: NextRequest) {
     delivery_cutoff_standard: deal.delivery_cutoff_standard ?? null,
     delivery_cutoff_expedited: deal.delivery_cutoff_expedited ?? null,
     delivery_cutoff_note: deal.delivery_cutoff_note ?? null,
+    pickup_state: deal.pickup_state ?? null,
+    price_adjustment_offered: deal.price_adjustment_offered ?? null,
+    adjustment_window_days: deal.adjustment_window_days ?? null,
+    adjustment_claim_method: deal.adjustment_claim_method ?? null,
+    adjustment_exclusions: deal.adjustment_exclusions ?? null,
+    adjustment_policy_url: deal.adjustment_policy_url ?? null,
   }))
 
   const { error: insertError } = await supabase
@@ -194,19 +228,21 @@ export async function PUT(request: NextRequest) {
     )
   }
 
-  // Upsert feed metadata
+  // Upsert feed metadata (including gift_bundles if present)
+  const feedRow: Record<string, unknown> = {
+    feed_date: feedDate,
+    deal_count: accepted.length,
+    rejected_count: rejected.length,
+    pushed_at: new Date().toISOString(),
+    pushed_by: 'gundya',
+  }
+  if (body.gift_bundles && Array.isArray(body.gift_bundles) && body.gift_bundles.length > 0) {
+    feedRow.gift_bundles = body.gift_bundles
+  }
+
   const { error: feedError } = await supabase
     .from('tech_deals_feeds')
-    .upsert(
-      {
-        feed_date: feedDate,
-        deal_count: accepted.length,
-        rejected_count: rejected.length,
-        pushed_at: new Date().toISOString(),
-        pushed_by: 'gundya',
-      },
-      { onConflict: 'feed_date' }
-    )
+    .upsert(feedRow, { onConflict: 'feed_date' })
 
   if (feedError) {
     console.error('Failed to update feed metadata:', feedError)

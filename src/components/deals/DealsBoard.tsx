@@ -14,10 +14,18 @@ import {
   DollarSign,
   ShieldAlert,
   X,
+  Gift,
+  Store,
+  ShieldCheck,
+  ChevronDown,
+  ChevronUp,
+  Check,
 } from "lucide-react";
 import {
   type TechDeal,
   type WatchedDealsMap,
+  type GiftBundle,
+  type GiftListMap,
   groupByCategory,
   CATEGORY_ICONS,
   CATEGORY_ORDER,
@@ -35,6 +43,12 @@ import {
   canArriveByChristmas,
   getChristmasDeliveryStatus,
   getVerdict,
+  getGiftList,
+  setGiftList,
+  toggleGiftListItem,
+  toggleGiftBought,
+  getGiftBudget,
+  setGiftBudget,
 } from "@/lib/deals";
 import { proxyImg } from "@/lib/imgProxy";
 import DealCard from "./DealCard";
@@ -46,6 +60,7 @@ interface DealsBoardProps {
   lastVerified: string | null;
   previousDeals: TechDeal[];
   previousFeedDate: string | null;
+  giftBundles?: GiftBundle[];
 }
 
 type FilterMode = "all" | "historical-low" | "biggest-savings" | "christmas-delivery";
@@ -57,6 +72,7 @@ export default function DealsBoard({
   lastVerified,
   previousDeals,
   previousFeedDate,
+  giftBundles = [],
 }: DealsBoardProps) {
   const [search, setSearch] = useState("");
   const [filterMode, setFilterMode] = useState<FilterMode>("all");
@@ -65,6 +81,14 @@ export default function DealsBoard({
   const [watchedDeals, setWatchedDealsState] = useState<WatchedDealsMap>({});
   const [compareIds, setCompareIds] = useState<Set<string>>(new Set());
   const [showCompareModal, setShowCompareModal] = useState(false);
+  // Day 25: Pickup filter
+  const [pickupFilter, setPickupFilter] = useState(false);
+  // Day 26: Gift list
+  const [giftListItems, setGiftListItems] = useState<GiftListMap>({});
+  const [showGiftList, setShowGiftList] = useState(false);
+  const [giftBudget, setGiftBudgetState] = useState<number | null>(null);
+  // Day 27: Price adjustment filter
+  const [priceAdjFilter, setPriceAdjFilter] = useState(false);
 
   const handleCompareToggle = useCallback((deal: TechDeal) => {
     setCompareIds((prev) => {
@@ -89,9 +113,11 @@ export default function DealsBoard({
   const compareDeals = deals.filter((d) => compareIds.has(d.id));
   const today = new Date().toISOString().slice(0, 10);
 
-  // Load watched deals from localStorage on mount
+  // Load watched deals and gift list from localStorage on mount
   useEffect(() => {
     setWatchedDealsState(getWatchedDeals());
+    setGiftListItems(getGiftList());
+    setGiftBudgetState(getGiftBudget());
   }, []);
 
   const handleWatch = useCallback(
@@ -297,6 +323,91 @@ export default function DealsBoard({
     .sort((a, b) => getHoldOverpay(b) - getHoldOverpay(a));
   const holdDealIds = new Set(holdListDeals.map((d) => d.id));
 
+  // ── Gift list handlers ─────────────────────────────────────────
+  const handleGiftToggle = useCallback(
+    (deal: TechDeal) => {
+      const next = toggleGiftListItem(deal, giftListItems);
+      setGiftListItems(next);
+    },
+    [giftListItems]
+  );
+
+  const handleGiftBought = useCallback(
+    (key: string) => {
+      const next = toggleGiftBought(key, giftListItems);
+      setGiftListItems(next);
+    },
+    [giftListItems]
+  );
+
+  const handleBudgetChange = useCallback((val: string) => {
+    const n = val === '' ? null : parseFloat(val);
+    if (n !== null && isNaN(n)) return;
+    setGiftBudgetState(n);
+    setGiftBudget(n);
+  }, []);
+
+  // Gift list computed values
+  const giftListEntries = Object.entries(giftListItems);
+  const giftListCount = giftListEntries.length;
+  const giftTotal = giftListEntries
+    .filter(([, item]) => !item.bought && !item.is_carrier)
+    .reduce((sum, [, item]) => sum + item.price_at_add, 0);
+  const giftSaved = giftListEntries
+    .filter(([, item]) => !item.bought && !item.is_carrier)
+    .reduce((sum, [, item]) => {
+      const deal = deals.find(d => d.product_name === item.product_name && d.retailer === item.retailer);
+      return sum + (deal ? deal.price_list - deal.price_current : 0);
+    }, 0);
+  const giftBoughtCount = giftListEntries.filter(([, item]) => item.bought).length;
+
+  // Group gift list by retailer
+  const giftByRetailer = new Map<string, [string, typeof giftListItems[string]][]>();
+  for (const entry of giftListEntries) {
+    const retailer = entry[1].retailer;
+    const existing = giftByRetailer.get(retailer);
+    if (existing) existing.push(entry);
+    else giftByRetailer.set(retailer, [entry]);
+  }
+
+  // Earliest deadline among gift list items
+  const giftEarliestDeadline = (() => {
+    let earliest: string | null = null;
+    for (const [, item] of giftListEntries) {
+      if (item.bought) continue;
+      // Find this deal's sale_end or delivery cutoff
+      const deal = deals.find(d => d.product_name === item.product_name && d.retailer === item.retailer);
+      if (deal?.delivery_cutoff_standard && deal.delivery_cutoff_standard >= today) {
+        if (!earliest || deal.delivery_cutoff_standard < earliest) earliest = deal.delivery_cutoff_standard;
+      }
+    }
+    return earliest;
+  })();
+
+  // Pickup counts for filter
+  const pickupVerifiedCount = deals.filter(d => d.pickup_state === 'pickup_verified').length;
+
+  // Price adjustment counts for filter
+  const priceAdjCount = deals.filter(d => d.price_adjustment_offered === true).length;
+
+  // December strip for price adjustment
+  const hasDealsEndingSoon = deals.some(d => {
+    if (!d.delivery_cutoff_standard) return false;
+    const cutoffDate = new Date(d.delivery_cutoff_standard + 'T23:59:59');
+    const nowDate = new Date();
+    return (cutoffDate.getTime() - nowDate.getTime()) / (1000 * 60 * 60) <= 48;
+  });
+
+  // Filter: valid gift bundles (both items on board and in stock, not $0 carrier)
+  const validBundles = giftBundles.filter(b => {
+    const main = deals.find(d => d.product_name === b.main_name || d.product_url === b.main_url);
+    const addon = deals.find(d => d.product_name === b.add_on_name || d.product_url === b.add_on_url);
+    if (!main || !addon) return false;
+    if (!main.in_stock || !addon.in_stock) return false;
+    if (isCarrierDeal(main) || isCarrierDeal(addon)) return false;
+    return true;
+  }).sort((a, b) => b.combined_discount_pct - a.combined_discount_pct).slice(0, 8);
+
   // Apply filters
   let filtered = deals;
 
@@ -332,6 +443,16 @@ export default function DealsBoard({
     filtered = filtered.filter((d) => d.price_current > 0 && d.price_current < 250);
   } else if (activePriceBand === "250plus") {
     filtered = filtered.filter((d) => d.price_current >= 250);
+  }
+
+  // Day 25: Pickup filter
+  if (pickupFilter) {
+    filtered = filtered.filter((d) => d.pickup_state === 'pickup_verified');
+  }
+
+  // Day 27: Price adjustment filter
+  if (priceAdjFilter) {
+    filtered = filtered.filter((d) => d.price_adjustment_offered === true);
   }
 
   const grouped = groupByCategory(filtered);
@@ -1071,6 +1192,79 @@ export default function DealsBoard({
         </div>
       )}
 
+      {/* Complete the Gift bundles rail (Day 24) */}
+      {validBundles.length > 0 && (
+        <div className="mb-6 rounded-2xl border border-purple-200 bg-gradient-to-r from-purple-50 via-white to-pink-50 p-5">
+          <div className="flex items-center gap-2 mb-1">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-600 px-3 py-1 text-xs font-bold text-white">
+              <Gift className="h-3 w-3" /> Complete the gift ({validBundles.length})
+            </span>
+          </div>
+          <p className="mb-3 text-[11px]" style={{ color: "#71646C" }}>
+            Pairs already on today&apos;s board &mdash; combined price, both links direct to the retailer.
+          </p>
+          <div className="flex gap-4 overflow-x-auto pb-2">
+            {validBundles.map((bundle, i) => (
+              <div key={i} className="flex-shrink-0 w-[300px] rounded-xl border border-purple-100 bg-white p-4 hover:shadow-md transition-all">
+                {/* Two thumbnails */}
+                <div className="flex items-center gap-2 mb-3">
+                  {bundle.main_image_url && (
+                    <div className="h-16 w-16 rounded-lg bg-gray-50 flex items-center justify-center p-1.5 flex-shrink-0">
+                      <img src={bundle.main_image_url} alt="" className="max-h-full max-w-full object-contain" loading="lazy" />
+                    </div>
+                  )}
+                  <span className="text-lg font-bold" style={{ color: "#801C45" }}>+</span>
+                  {bundle.add_on_image_url && (
+                    <div className="h-16 w-16 rounded-lg bg-gray-50 flex items-center justify-center p-1.5 flex-shrink-0">
+                      <img src={bundle.add_on_image_url} alt="" className="max-h-full max-w-full object-contain" loading="lazy" />
+                    </div>
+                  )}
+                </div>
+                <p className="text-[10px] font-medium mb-1" style={{ color: "#71646C" }}>{bundle.label}</p>
+                <p className="text-xs font-semibold leading-snug line-clamp-1" style={{ color: "#29232B" }}>{bundle.main_name}</p>
+                <p className="text-xs leading-snug line-clamp-1 mb-2" style={{ color: "#71646C" }}>+ {bundle.add_on_name}</p>
+                {/* Pricing */}
+                <div className="flex items-baseline gap-2 mb-2">
+                  <span className="text-lg font-extrabold text-emerald-600">{formatPrice(bundle.combined_total)}</span>
+                  {bundle.combined_list > bundle.combined_total && (
+                    <span className="text-xs text-gray-400 line-through">{formatPrice(bundle.combined_list)}</span>
+                  )}
+                  {bundle.combined_discount_pct > 0 && (
+                    <span className="text-xs font-bold text-red-500">-{Math.round(bundle.combined_discount_pct)}%</span>
+                  )}
+                </div>
+                {bundle.combined_savings > 0 && (
+                  <p className="text-[10px] font-medium text-emerald-600 mb-3">
+                    Saves {formatPrice(bundle.combined_savings)} vs combined list
+                  </p>
+                )}
+                {/* Two shop buttons */}
+                <div className="flex gap-2">
+                  <a href={bundle.main_url} target="_blank" rel="noopener noreferrer"
+                    className="flex-1 text-center rounded-lg py-2 text-[11px] font-bold text-white" style={{ background: "#801C45" }}>
+                    {bundle.main_retailer} &mdash; {formatPrice(bundle.main_price)}
+                  </a>
+                  <a href={bundle.add_on_url} target="_blank" rel="noopener noreferrer"
+                    className="flex-1 text-center rounded-lg py-2 text-[11px] font-bold text-white" style={{ background: "#801C45" }}>
+                    {bundle.add_on_retailer} &mdash; {formatPrice(bundle.add_on_price)}
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Price adjustment December strip (Day 27) */}
+      {priceAdjCount > 0 && hasDealsEndingSoon && (
+        <div className="mb-4 rounded-xl border border-blue-200 bg-blue-50/50 px-4 py-2.5 flex items-center gap-2">
+          <ShieldCheck className="h-4 w-4 text-blue-600 flex-shrink-0" />
+          <p className="text-xs font-medium text-blue-800">
+            Buying against tonight&apos;s deadline? {priceAdjCount} of today&apos;s deals refund the difference if the price drops after you buy.
+          </p>
+        </div>
+      )}
+
       {/* Filter bar */}
       <div className="mb-6 space-y-3">
         {/* Mode filters */}
@@ -1175,6 +1369,34 @@ export default function DealsBoard({
               {label}
             </button>
           ))}
+          {/* Day 25: Pickup filter */}
+          {pickupVerifiedCount > 0 && (
+            <button
+              onClick={() => setPickupFilter(!pickupFilter)}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
+                pickupFilter
+                  ? "bg-green-700 text-white"
+                  : "bg-surface text-muted hover:text-foreground hover:bg-surface-hover"
+              }`}
+            >
+              <Store className="h-3 w-3" />
+              Pickup available ({pickupVerifiedCount})
+            </button>
+          )}
+          {/* Day 27: Price adjustment filter */}
+          {priceAdjCount > 0 && (
+            <button
+              onClick={() => setPriceAdjFilter(!priceAdjFilter)}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
+                priceAdjFilter
+                  ? "bg-blue-600 text-white"
+                  : "bg-surface text-muted hover:text-foreground hover:bg-surface-hover"
+              }`}
+            >
+              <ShieldCheck className="h-3 w-3" />
+              Price-adjustment protected ({priceAdjCount})
+            </button>
+          )}
         </div>
       </div>
 
@@ -1190,7 +1412,7 @@ export default function DealsBoard({
         // Single category — flat grid
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((deal) => (
-            <DealCard key={deal.id} deal={deal} isNew={newDealIds.has(deal.id)} feedDate={feedDate} isWatched={!!watchedDeals[deal.product_name]} onWatch={handleWatch} overnightMove={overnightMoveMap.get(`${deal.product_name}|||${deal.retailer}`) || null} isHold={holdDealIds.has(deal.id)} isComparing={compareIds.has(deal.id)} onCompareToggle={handleCompareToggle} compareCount={compareIds.size} />
+            <DealCard key={deal.id} deal={deal} isNew={newDealIds.has(deal.id)} feedDate={feedDate} isWatched={!!watchedDeals[deal.product_name]} onWatch={handleWatch} overnightMove={overnightMoveMap.get(`${deal.product_name}|||${deal.retailer}`) || null} isHold={holdDealIds.has(deal.id)} isComparing={compareIds.has(deal.id)} onCompareToggle={handleCompareToggle} compareCount={compareIds.size} isOnGiftList={!!giftListItems[`${deal.product_name}|||${deal.retailer}`]} onGiftToggle={handleGiftToggle} />
           ))}
         </div>
       ) : (
@@ -1209,11 +1431,122 @@ export default function DealsBoard({
               </div>
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {catDeals.map((deal) => (
-                  <DealCard key={deal.id} deal={deal} isNew={newDealIds.has(deal.id)} feedDate={feedDate} isWatched={!!watchedDeals[deal.product_name]} onWatch={handleWatch} overnightMove={overnightMoveMap.get(`${deal.product_name}|||${deal.retailer}`) || null} isHold={holdDealIds.has(deal.id)} isComparing={compareIds.has(deal.id)} onCompareToggle={handleCompareToggle} compareCount={compareIds.size} />
+                  <DealCard key={deal.id} deal={deal} isNew={newDealIds.has(deal.id)} feedDate={feedDate} isWatched={!!watchedDeals[deal.product_name]} onWatch={handleWatch} overnightMove={overnightMoveMap.get(`${deal.product_name}|||${deal.retailer}`) || null} isHold={holdDealIds.has(deal.id)} isComparing={compareIds.has(deal.id)} onCompareToggle={handleCompareToggle} compareCount={compareIds.size} isOnGiftList={!!giftListItems[`${deal.product_name}|||${deal.retailer}`]} onGiftToggle={handleGiftToggle} />
                 ))}
               </div>
             </section>
           ))}
+        </div>
+      )}
+
+      {/* Sticky Gift List bar (Day 26) */}
+      {giftListCount > 0 && (
+        <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-pink-200 bg-white/95 backdrop-blur-md shadow-2xl shadow-black/10">
+          <div className="mx-auto max-w-7xl px-4 py-2">
+            <button
+              onClick={() => setShowGiftList(!showGiftList)}
+              className="w-full flex items-center justify-between"
+            >
+              <div className="flex items-center gap-2">
+                <Gift className="h-4 w-4 text-pink-600" />
+                <span className="text-sm font-bold text-[#29232B]">
+                  My Gift List ({giftListCount})
+                </span>
+                <span className="text-xs text-[#71646C]">
+                  {formatPrice(giftTotal)} total
+                  {giftSaved > 0 && ` · saves ${formatPrice(giftSaved)} vs list`}
+                </span>
+                {giftBoughtCount > 0 && (
+                  <span className="text-xs text-emerald-600 font-medium">
+                    {giftBoughtCount} of {giftListCount} bought
+                  </span>
+                )}
+              </div>
+              {showGiftList ? <ChevronDown className="h-4 w-4 text-[#71646C]" /> : <ChevronUp className="h-4 w-4 text-[#71646C]" />}
+            </button>
+
+            {/* Expanded gift list panel */}
+            {showGiftList && (
+              <div className="mt-3 pb-3 max-h-[60vh] overflow-auto">
+                {/* Budget input */}
+                <div className="flex items-center gap-3 mb-3 pb-3 border-b border-pink-100">
+                  <label className="text-xs font-medium text-[#71646C]">Budget:</label>
+                  <div className="relative">
+                    <DollarSign className="absolute left-2 top-1/2 -translate-y-1/2 h-3 w-3 text-[#71646C]" />
+                    <input
+                      type="number"
+                      placeholder="Set budget"
+                      value={giftBudget ?? ''}
+                      onChange={(e) => handleBudgetChange(e.target.value)}
+                      className="w-28 rounded-lg border border-pink-200 bg-white pl-6 pr-2 py-1.5 text-xs"
+                    />
+                  </div>
+                  {giftBudget !== null && (
+                    <span className={`text-xs font-semibold ${giftTotal > giftBudget ? 'text-amber-600' : 'text-emerald-600'}`}>
+                      {formatPrice(giftTotal)} of {formatPrice(giftBudget)} · {formatPrice(Math.max(0, giftBudget - giftTotal))} left
+                    </span>
+                  )}
+                  {giftEarliestDeadline && (
+                    <span className="text-xs text-amber-600 font-medium ml-auto">
+                      Earliest deadline in your list: {new Date(giftEarliestDeadline + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                    </span>
+                  )}
+                </div>
+
+                {/* Items grouped by retailer */}
+                {Array.from(giftByRetailer.entries()).map(([retailer, items]) => {
+                  const subtotal = items.filter(([, i]) => !i.bought && !i.is_carrier).reduce((s, [, i]) => s + i.price_at_add, 0);
+                  return (
+                    <div key={retailer} className="mb-3">
+                      <div className="flex items-center justify-between mb-1.5">
+                        <span className="text-xs font-bold text-[#29232B]">{retailer} &mdash; {items.length} item{items.length !== 1 ? 's' : ''}</span>
+                        <span className="text-xs text-[#71646C]">{formatPrice(subtotal)}</span>
+                      </div>
+                      {items.map(([key, item]) => {
+                        const liveDeal = deals.find(d => d.product_name === item.product_name && d.retailer === item.retailer);
+                        const priceChanged = liveDeal && liveDeal.price_current !== item.price_at_add;
+                        const gone = !liveDeal;
+                        return (
+                          <div key={key} className={`flex items-center gap-3 py-1.5 px-2 rounded-lg ${item.bought ? 'opacity-60' : ''}`}>
+                            <button
+                              onClick={() => handleGiftBought(key)}
+                              className={`flex-shrink-0 h-5 w-5 rounded border flex items-center justify-center transition-colors ${
+                                item.bought ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-gray-300 hover:border-emerald-500'
+                              }`}
+                            >
+                              {item.bought && <Check className="h-3 w-3" />}
+                            </button>
+                            <span className={`text-xs flex-1 ${item.bought ? 'line-through' : 'font-medium'} text-[#29232B]`}>
+                              {item.product_name}
+                            </span>
+                            {item.is_carrier ? (
+                              <span className="text-[10px] text-amber-600">Carrier terms</span>
+                            ) : (
+                              <span className="text-xs font-semibold text-[#29232B]">{formatPrice(item.price_at_add)}</span>
+                            )}
+                            {priceChanged && liveDeal && (
+                              <span className="text-[10px] text-amber-600">
+                                Price changed: {formatPrice(item.price_at_add)} → {formatPrice(liveDeal.price_current)}
+                              </span>
+                            )}
+                            {gone && (
+                              <span className="text-[10px] text-red-500">No longer on today&apos;s board</span>
+                            )}
+                            <button
+                              onClick={() => { const next = { ...giftListItems }; delete next[key]; setGiftList(next); setGiftListItems(next); }}
+                              className="text-[#71646C] hover:text-red-500 transition-colors"
+                            >
+                              <X className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
         </div>
       )}
 

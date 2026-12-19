@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { Suspense } from "react";
 import { createClient } from "@supabase/supabase-js";
 import DealsBoard from "@/components/deals/DealsBoard";
-import { type TechDeal, normalizeAllCategories } from "@/lib/deals";
+import { type TechDeal, type GiftBundle, normalizeAllCategories } from "@/lib/deals";
 
 export const metadata: Metadata = {
   title: "Tech Deals — Verified Daily Deals on Electronics | Zaxise",
@@ -16,28 +16,30 @@ async function getLatestDeals(): Promise<{
   lastVerified: string | null;
   previousDeals: TechDeal[];
   previousFeedDate: string | null;
+  giftBundles: GiftBundle[];
 }> {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
   if (!supabaseUrl || !supabaseKey) {
-    return { deals: [], feedDate: "", lastVerified: null, previousDeals: [], previousFeedDate: null };
+    return { deals: [], feedDate: "", lastVerified: null, previousDeals: [], previousFeedDate: null, giftBundles: [] };
   }
 
   const supabase = createClient(supabaseUrl, supabaseKey);
 
-  // Fetch the two most recent feed dates for the "gone" strip
+  // Fetch the two most recent feed dates for the "gone" strip (include gift_bundles)
   const { data: feedDates } = await supabase
     .from("tech_deals_feeds")
-    .select("feed_date")
+    .select("feed_date,gift_bundles")
     .order("feed_date", { ascending: false })
     .limit(2);
 
   if (!feedDates || feedDates.length === 0) {
-    return { deals: [], feedDate: "", lastVerified: null, previousDeals: [], previousFeedDate: null };
+    return { deals: [], feedDate: "", lastVerified: null, previousDeals: [], previousFeedDate: null, giftBundles: [] };
   }
 
   const feedDate = feedDates[0].feed_date;
+  const giftBundles: GiftBundle[] = Array.isArray(feedDates[0].gift_bundles) ? feedDates[0].gift_bundles : [];
   const previousFeedDate = feedDates.length > 1 ? feedDates[1].feed_date : null;
 
   const { data: deals } = await supabase
@@ -60,7 +62,7 @@ async function getLatestDeals(): Promise<{
   }
 
   if (!deals || deals.length === 0) {
-    return { deals: [], feedDate, lastVerified: null, previousDeals: [], previousFeedDate: null };
+    return { deals: [], feedDate, lastVerified: null, previousDeals: [], previousFeedDate: null, giftBundles: [] };
   }
 
   const lastVerified = deals.reduce<string | null>((latest, deal) => {
@@ -79,11 +81,12 @@ async function getLatestDeals(): Promise<{
     lastVerified,
     previousDeals: normalizedPrevious,
     previousFeedDate,
+    giftBundles,
   };
 }
 
 async function DealsContent() {
-  const { deals, feedDate, lastVerified, previousDeals, previousFeedDate } = await getLatestDeals();
+  const { deals, feedDate, lastVerified, previousDeals, previousFeedDate, giftBundles } = await getLatestDeals();
 
   if (deals.length === 0) {
     return (
@@ -110,6 +113,7 @@ async function DealsContent() {
         lastVerified={lastVerified}
         previousDeals={previousDeals}
         previousFeedDate={previousFeedDate}
+        giftBundles={giftBundles}
       />
     </div>
   );
