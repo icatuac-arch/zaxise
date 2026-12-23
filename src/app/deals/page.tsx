@@ -27,10 +27,10 @@ async function getLatestDeals(): Promise<{
 
   const supabase = createClient(supabaseUrl, supabaseKey);
 
-  // Fetch the two most recent feed dates for the "gone" strip (include gift_bundles)
+  // Fetch the two most recent feed dates for the "gone" strip
   const { data: feedDates } = await supabase
     .from("tech_deals_feeds")
-    .select("feed_date,gift_bundles")
+    .select("feed_date")
     .order("feed_date", { ascending: false })
     .limit(2);
 
@@ -39,7 +39,21 @@ async function getLatestDeals(): Promise<{
   }
 
   const feedDate = feedDates[0].feed_date;
-  const giftBundles: GiftBundle[] = Array.isArray(feedDates[0].gift_bundles) ? feedDates[0].gift_bundles : [];
+
+  // Try to fetch gift_bundles separately (column may not exist yet)
+  let giftBundles: GiftBundle[] = [];
+  try {
+    const { data: feedMeta } = await supabase
+      .from("tech_deals_feeds")
+      .select("gift_bundles")
+      .eq("feed_date", feedDate)
+      .maybeSingle();
+    if (feedMeta && Array.isArray(feedMeta.gift_bundles)) {
+      giftBundles = feedMeta.gift_bundles;
+    }
+  } catch {
+    // Column doesn't exist yet — no bundles
+  }
   const previousFeedDate = feedDates.length > 1 ? feedDates[1].feed_date : null;
 
   const { data: deals } = await supabase
