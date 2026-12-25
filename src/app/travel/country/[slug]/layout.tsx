@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const country = COUNTRIES.find((c) => c.slug === slug);
   if (!country) {
-    return { title: 'Country Not Found | Zaxise' };
+    return { title: 'Country Not Found | Jayoti' };
   }
 
   const topAttractions = country.states
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const description = `Explore ${country.name}: top attractions, cities, travel tips, visa info, safety, weather, and more.${attractionMention} ${country.tagline}`;
 
   return {
-    title: `${country.name} Travel Guide — Top Attractions & Trip Planner | Zaxise`,
+    title: `${country.name} Travel Guide — Top Attractions & Trip Planner | Jayoti`,
     description,
     keywords: [
       `${country.name} travel guide`,
@@ -41,26 +41,26 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       `${country.name} safety`,
     ],
     alternates: {
-      canonical: `https://zaxise.com/country/${country.slug}`,
+      canonical: `https://jayoti.com/country/${country.slug}`,
     },
     openGraph: {
       type: 'article',
-      title: `${country.name} Travel Guide — Top Attractions & Trip Planner | Zaxise`,
+      title: `${country.name} Travel Guide — Top Attractions & Trip Planner | Jayoti`,
       description,
-      url: `https://zaxise.com/country/${country.slug}`,
-      siteName: 'Zaxise',
+      url: `https://jayoti.com/country/${country.slug}`,
+      siteName: 'Jayoti',
       images: [
         {
           url: '/og-image.png',
           width: 1200,
           height: 630,
-          alt: `${country.name} Travel Guide | Zaxise`,
+          alt: `${country.name} Travel Guide | Jayoti`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${country.name} Travel Guide | Zaxise`,
+      title: `${country.name} Travel Guide | Jayoti`,
       description,
       images: ['/og-image.png'],
     },

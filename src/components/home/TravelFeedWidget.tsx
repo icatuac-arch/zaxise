@@ -164,7 +164,7 @@ export default function TravelFeedWidget() {
             }}
           >
             <span style={{ color: "#ba8d46", marginRight: 5 }}>✦</span>
-            ZAXISE TRAVEL{" "}
+            JAYOTI TRAVEL{" "}
             <span
               style={{
                 background: "#f5e3e8",
@@ -256,7 +256,7 @@ export default function TravelFeedWidget() {
               fontSize: 12,
               fontWeight: 650,
               textDecoration: "none",
-              color: "#29232B",
+              color: "var(--ink)",
               transition: "background .2s, transform .2s",
             }}
             onMouseEnter={(e) => {

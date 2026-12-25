@@ -54,8 +54,8 @@ export default function DealsPane() {
   return (
     <section
       id="deals"
-      className="rounded-[20px] border border-[#E9DFE4] bg-white p-[21px]"
-      style={{ boxShadow: "0 12px 36px #6A30400A" }}
+      className="rounded-[20px] bg-white p-[21px]"
+      style={{ border: "1px solid var(--line)", boxShadow: "0 12px 36px #6A30400A" }}
     >
       <div className="flex items-start justify-between gap-3">
         <div>
@@ -71,7 +71,8 @@ export default function DealsPane() {
         </div>
         <a
           href="/deals"
-          className="shrink-0 text-[13px] font-[750] text-[#801C45] hover:text-[#631437] transition-colors"
+          className="shrink-0 text-[13px] font-[750] transition-colors"
+          style={{ color: "var(--primary)" }}
         >
           View all →
         </a>
@@ -108,7 +109,8 @@ export default function DealsPane() {
               href={deal.product_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 py-[11px] border-b border-[#E9DFE4] min-h-[76px] transition-colors hover:bg-[#FAF4F7] -mx-1 px-1 rounded-lg"
+              className="flex items-center gap-3 py-[11px] min-h-[76px] transition-colors hover:bg-[#FAF4F7] -mx-1 px-1 rounded-lg"
+              style={{ borderBottom: "1px solid var(--line)" }}
             >
               <div
                 className="relative w-[60px] h-[60px] rounded-[14px] grid place-items-center shrink-0 overflow-hidden"
@@ -125,7 +127,7 @@ export default function DealsPane() {
                   <span className="text-[20px]">🏷️</span>
                 )}
                 {isNew && (
-                  <span className="absolute top-0 left-0 bg-[#801C45] text-white text-[8px] font-[800] px-1 py-[1px] rounded-br-md">NEW</span>
+                  <span className="absolute top-0 left-0 text-white text-[8px] font-[800] px-1 py-[1px] rounded-br-md" style={{ background: "var(--primary)" }}>NEW</span>
                 )}
               </div>
               <div className="min-w-0 flex-1">
@@ -134,7 +136,7 @@ export default function DealsPane() {
                     {deal.product_name}
                   </b>
                   {isLowest && (
-                    <span className="shrink-0 text-[8px] font-[800] text-[#801C45] bg-[#F3E6ED] px-1 py-[1px] rounded">LOWEST</span>
+                    <span className="shrink-0 text-[8px] font-[800] px-1 py-[1px] rounded" style={{ color: "var(--primary)", background: "var(--tint)" }}>LOWEST</span>
                   )}
                 </div>
                 <small className="block text-[12px] text-[#77758a] mt-[3px]">
@@ -165,7 +167,8 @@ export default function DealsPane() {
 
       <a
         href="/deals"
-        className="mt-3 inline-block text-[13px] font-[750] text-[#801C45] hover:text-[#631437] transition-colors"
+        className="mt-3 inline-block text-[13px] font-[750] transition-colors"
+        style={{ color: "var(--primary)" }}
       >
         Browse all tech deals →
       </a>

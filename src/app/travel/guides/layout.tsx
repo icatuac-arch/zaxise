@@ -1,11 +1,11 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Travel Guides | Zaxise',
+  title: 'Travel Guides | Jayoti',
   description:
     'Browse curated travel guides — from first-time traveler tips to solo safety, budget travel, family trips, and more.',
   openGraph: {
-    title: 'Travel Guides | Zaxise',
+    title: 'Travel Guides | Jayoti',
     description: 'Curated travel guides for every kind of traveler.',
   },
 };

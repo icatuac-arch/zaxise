@@ -1,0 +1,26 @@
+{
+  "default": "luminous-blue",
+  "themes": {
+    "luminous-blue": {
+      "dark": "#14234B",
+      "primary": "#2454E6",
+      "accent": "#FF7939",
+      "tint": "#EDF2FF",
+      "surface": "#FFFFFF"
+    },
+    "cherry-burgundy": {
+      "dark": "#801B40",
+      "primary": "#B92D55",
+      "accent": "#F9DF85",
+      "tint": "#FFF9E9",
+      "surface": "#FFFFFF"
+    },
+    "ocean-blue": {
+      "dark": "#123D65",
+      "primary": "#007DB6",
+      "accent": "#FFB526",
+      "tint": "#EDF7FC",
+      "surface": "#FFFFFF"
+    }
+  }
+}

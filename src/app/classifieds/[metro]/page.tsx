@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!metro) return { title: 'Not Found' }
 
   return {
-    title: `Indian Businesses in ${metro.name} — Verified Listings | Zaxise`,
+    title: `Indian Businesses in ${metro.name} — Verified Listings | Jayoti`,
     description: `Find verified Indian professionals, event planners, temples, tutors, salons, and more in ${metro.name}. Every listing hand-verified by real people.`,
   }
 }

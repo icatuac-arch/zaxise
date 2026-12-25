@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Adventure & Activities Guide — Zaxise',
+  title: 'Adventure & Activities Guide — Jayoti',
   description:
     'Hiking, diving, surfing, climbing, cycling, skiing, and more — difficulty ratings, best seasons, costs, and safety tips for adventure travelers.',
 }

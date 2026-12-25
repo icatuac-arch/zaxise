@@ -1,4 +1,4 @@
-// Zaxise — Destination data (modular index)
+// Jayoti — Destination data (modular index)
 
 import { Country } from './types'
 import { ASIA_COUNTRIES } from './countries/asia'

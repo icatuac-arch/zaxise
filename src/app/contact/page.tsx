@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Contact Us — ZAXISE',
+  title: 'Contact Us — Jayoti',
   description:
-    'Get in touch with the ZAXISE team — general inquiries, advertising, feedback, and partnership opportunities.',
+    'Get in touch with the Jayoti team — general inquiries, advertising, feedback, and partnership opportunities.',
 };
 
 export default function ContactPage() {
@@ -45,7 +45,7 @@ export default function ContactPage() {
           <section>
             <h2 className="text-xl font-semibold text-ink mb-3">Advertising &amp; Partnerships</h2>
             <p>
-              Interested in advertising on ZAXISE or exploring a partnership? We work with brands
+              Interested in advertising on Jayoti or exploring a partnership? We work with brands
               and organizations that serve the Indian-American community. Our site reaches a highly
               engaged audience across events, deals, travel, and tools.
             </p>
@@ -66,7 +66,7 @@ export default function ContactPage() {
           <section>
             <h2 className="text-xl font-semibold text-ink mb-3">Feedback &amp; Feature Requests</h2>
             <p>
-              ZAXISE is built for the community, and your feedback directly shapes what we build
+              Jayoti is built for the community, and your feedback directly shapes what we build
               next. Whether you have an idea for a new tool, want to see events from a specific
               city, or think something could work better &mdash; we want to know.
             </p>
@@ -105,7 +105,7 @@ export default function ContactPage() {
               <strong>ZAXIS Ventures LLC</strong>
             </p>
             <p className="text-muted mt-1">
-              ZAXISE is proudly built and operated in the United States.
+              Jayoti is proudly built and operated in the United States.
             </p>
           </section>
         </div>

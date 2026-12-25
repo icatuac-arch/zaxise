@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
 export const metadata: Metadata = {
-  title: 'Search — ZAXISE',
-  description: 'Search across all tools, calculators, travel guides, facts, and more on ZAXISE.',
+  title: 'Search — Jayoti',
+  description: 'Search across all tools, calculators, travel guides, facts, and more on Jayoti.',
 };
 
 export default function SearchLayout({ children }: { children: React.ReactNode }) {

@@ -2,7 +2,7 @@ import { Suspense } from 'react'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'DateZonely — World Clock, Astronomy & Space | ZAXISE',
+  title: 'DateZonely — World Clock, Astronomy & Space | Jayoti',
   description:
     'World clocks, timezone converter, ISS tracker, eclipse calendar, sunrise/sunset times, astronomy tools, and live space data — all in one place.',
 }

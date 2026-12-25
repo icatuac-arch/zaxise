@@ -7,7 +7,7 @@ import { MapPin, ArrowLeft } from "lucide-react";
 import { canonicalizeLocation } from "@/lib/internships-extractors";
 
 export const metadata: Metadata = {
-  title: "Internships by City | Zaxise",
+  title: "Internships by City | Jayoti",
   description: "Browse internship opportunities by city. Find positions in New York, Houston, San Francisco, and more.",
 };
 
@@ -93,18 +93,18 @@ async function LocationsContent() {
     <div className="min-h-screen bg-paper">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         {/* Back link */}
-        <Link href="/internships" className="inline-flex items-center gap-1.5 text-sm font-medium mb-6 transition-colors hover:opacity-80" style={{ color: "#801C45" }}>
+        <Link href="/internships" className="inline-flex items-center gap-1.5 text-sm font-medium mb-6 transition-colors hover:opacity-80" style={{ color: "var(--primary)" }}>
           <ArrowLeft className="h-4 w-4" />All Internships
         </Link>
 
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ background: "#F3E6ED" }}>
-              <MapPin className="h-5 w-5" style={{ color: "#801C45" }} />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ background: "var(--tint)" }}>
+              <MapPin className="h-5 w-5" style={{ color: "var(--primary)" }} />
             </div>
-            <h1 className="text-3xl font-extrabold" style={{ color: "#29232B" }}>Internships by City</h1>
+            <h1 className="text-3xl font-extrabold" style={{ color: "var(--ink)" }}>Internships by City</h1>
           </div>
-          <p style={{ color: "#71646C" }}>
+          <p style={{ color: "var(--muted)" }}>
             {cities.length} cities with 3+ internship postings
           </p>
         </div>
@@ -113,17 +113,17 @@ async function LocationsContent() {
         <div className="space-y-6">
           {sortedStates.map(([state, stateCities]) => (
             <div key={state}>
-              <h2 className="text-sm font-bold uppercase tracking-wider mb-3" style={{ color: "#71646C" }}>{state}</h2>
+              <h2 className="text-sm font-bold uppercase tracking-wider mb-3" style={{ color: "var(--muted)" }}>{state}</h2>
               <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 {stateCities.map((city) => (
                   <Link
                     key={city.slug}
                     href={`/internships/location/${city.slug}`}
-                    className="flex items-center justify-between gap-2 rounded-xl border bg-white px-4 py-3 transition-all hover:shadow-md hover:border-[#801C45]/30"
-                    style={{ borderColor: "#E9DFE4" }}
+                    className="flex items-center justify-between gap-2 rounded-xl border bg-white px-4 py-3 transition-all hover:shadow-md hover:border-[var(--primary)]"
+                    style={{ borderColor: "var(--line)" }}
                   >
-                    <span className="text-sm font-semibold" style={{ color: "#29232B" }}>{city.canonical}</span>
-                    <span className="text-xs" style={{ color: "#71646C" }}>
+                    <span className="text-sm font-semibold" style={{ color: "var(--ink)" }}>{city.canonical}</span>
+                    <span className="text-xs" style={{ color: "var(--muted)" }}>
                       {city.count} internship{city.count !== 1 ? "s" : ""} · {city.companies} compan{city.companies !== 1 ? "ies" : "y"}
                     </span>
                   </Link>
@@ -134,16 +134,16 @@ async function LocationsContent() {
         </div>
 
         {/* Buckets */}
-        <div className="mt-8 border-t pt-6" style={{ borderColor: "#E9DFE4" }}>
+        <div className="mt-8 border-t pt-6" style={{ borderColor: "var(--line)" }}>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {multipleCount > 0 && (
               <Link
                 href="/internships/location/multiple-locations"
-                className="flex items-center justify-between gap-2 rounded-xl border bg-white px-4 py-3 transition-all hover:shadow-md hover:border-[#801C45]/30"
-                style={{ borderColor: "#E9DFE4" }}
+                className="flex items-center justify-between gap-2 rounded-xl border bg-white px-4 py-3 transition-all hover:shadow-md hover:border-[var(--primary)]"
+                style={{ borderColor: "var(--line)" }}
               >
-                <span className="text-sm font-semibold" style={{ color: "#29232B" }}>Multiple Locations</span>
-                <span className="text-xs" style={{ color: "#71646C" }}>
+                <span className="text-sm font-semibold" style={{ color: "var(--ink)" }}>Multiple Locations</span>
+                <span className="text-xs" style={{ color: "var(--muted)" }}>
                   {multipleCount} internship{multipleCount !== 1 ? "s" : ""}
                 </span>
               </Link>
@@ -151,11 +151,11 @@ async function LocationsContent() {
             {remoteCount > 0 && (
               <Link
                 href="/internships/location/remote"
-                className="flex items-center justify-between gap-2 rounded-xl border bg-white px-4 py-3 transition-all hover:shadow-md hover:border-[#801C45]/30"
-                style={{ borderColor: "#E9DFE4" }}
+                className="flex items-center justify-between gap-2 rounded-xl border bg-white px-4 py-3 transition-all hover:shadow-md hover:border-[var(--primary)]"
+                style={{ borderColor: "var(--line)" }}
               >
-                <span className="text-sm font-semibold" style={{ color: "#29232B" }}>Remote</span>
-                <span className="text-xs" style={{ color: "#71646C" }}>
+                <span className="text-sm font-semibold" style={{ color: "var(--ink)" }}>Remote</span>
+                <span className="text-xs" style={{ color: "var(--muted)" }}>
                   {remoteCount} internship{remoteCount !== 1 ? "s" : ""}
                 </span>
               </Link>

@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Rent or Buy Calculator Disclaimer — ZAXISE',
-  description: 'Important disclaimer for the Rent or Buy calculator and housing tools on zaxise.com.',
+  title: 'Rent or Buy Calculator Disclaimer — Jayoti',
+  description: 'Important disclaimer for the Rent or Buy calculator and housing tools on jayoti.com.',
 };
 
 export default function RentOrBuyDisclaimerPage() {
@@ -38,7 +38,7 @@ export default function RentOrBuyDisclaimerPage() {
             <h2 className="text-xl font-semibold text-ink mb-3">1. Not Financial or Real Estate Advice</h2>
             <p>
               The Rent or Buy calculator, affordability estimator, pre-qualification tool, mortgage comparisons,
-              and all related content on zaxise.com are provided by ZAXIS Ventures LLC for informational and
+              and all related content on jayoti.com are provided by ZAXIS Ventures LLC for informational and
               educational purposes only. <strong>We are not financial advisors, mortgage brokers, real estate
               agents, or licensed professionals.</strong> Nothing on these pages should be interpreted as a
               recommendation to buy, sell, rent, or enter into any financial transaction.
@@ -133,8 +133,8 @@ export default function RentOrBuyDisclaimerPage() {
             <h2 className="text-xl font-semibold text-ink mb-3">9. Contact</h2>
             <p>
               If you have questions about this disclaimer, please contact us at{' '}
-              <a href="mailto:hello@zaxise.com" className="text-[var(--accent)] hover:underline font-medium">
-                hello@zaxise.com
+              <a href="mailto:hello@jayoti.com" className="text-[var(--accent)] hover:underline font-medium">
+                hello@jayoti.com
               </a>.
             </p>
           </section>

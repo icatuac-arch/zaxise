@@ -87,15 +87,16 @@ export default function InternshipsWidget() {
         </div>
         <Link
           href="/internships"
-          className="shrink-0 text-[13px] font-[750] text-[#801C45] hover:text-[#631437] transition-colors"
+          className="shrink-0 text-[13px] font-[750] transition-colors"
+          style={{ color: "var(--primary)" }}
         >
           View all ↗
         </Link>
       </div>
 
       <div
-        className="rounded-[20px] border border-[#E9DFE4] bg-white p-[21px]"
-        style={{ boxShadow: "0 12px 36px #6A30400A" }}
+        className="rounded-[20px] bg-white p-[21px]"
+        style={{ border: "1px solid var(--line)", boxShadow: "0 12px 36px #6A30400A" }}
       >
         {loading ? (
           <div className="py-12 text-center text-muted text-sm">
@@ -111,18 +112,19 @@ export default function InternshipsWidget() {
               return (
                 <div
                   key={p.id}
-                  className="group relative rounded-xl border border-[#E9DFE4] p-4 transition-all hover:border-[#801C45] hover:shadow-sm"
+                  className="group relative rounded-xl p-4 transition-all hover:shadow-sm"
+                  style={{ border: "1px solid var(--line)" }}
                 >
                   {/* Badges */}
                   <div className="flex items-center gap-1.5 mb-2">
                     {isNew && (
-                      <span className="text-[10px] font-bold text-white bg-[#801C45] px-1.5 py-0.5 rounded">
+                      <span className="text-[10px] font-bold text-white px-1.5 py-0.5 rounded" style={{ background: "var(--primary)" }}>
                         NEW
                       </span>
                     )}
                     <span
                       className="text-[10px] font-[700] px-1.5 py-0.5 rounded"
-                      style={{ background: bgColor, color: "#29232B" }}
+                      style={{ background: bgColor, color: "var(--ink)" }}
                     >
                       {p.vertical}
                     </span>
@@ -154,7 +156,8 @@ export default function InternshipsWidget() {
                     href={p.apply_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-block text-[12px] font-[700] text-[#801C45] hover:text-[#631437] transition-colors"
+                    className="mt-3 inline-block text-[12px] font-[700] transition-colors"
+                    style={{ color: "var(--primary)" }}
                   >
                     Apply now →
                   </a>

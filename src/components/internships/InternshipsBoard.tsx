@@ -137,7 +137,7 @@ function downloadICS(posting: Posting) {
   const d = posting.application_deadline.replace(/-/g, "");
   const summary = `Deadline: ${posting.title} at ${posting.company}`;
   const ics = [
-    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Zaxise//Internships//EN",
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Jayoti//Internships//EN",
     "BEGIN:VEVENT",
     `DTSTART;VALUE=DATE:${d}`,
     `DTEND;VALUE=DATE:${d}`,
@@ -549,14 +549,14 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
       {/* Header */}
       <div className="mb-6">
         <div className="flex items-center gap-3 mb-2">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ background: "#F3E6ED" }}>
-            <Briefcase className="h-5 w-5" style={{ color: "#801C45" }} />
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ background: "var(--tint)" }}>
+            <Briefcase className="h-5 w-5" style={{ color: "var(--primary)" }} />
           </div>
-          <h1 className="text-3xl font-extrabold" style={{ color: "#29232B" }}>Internships</h1>
+          <h1 className="text-3xl font-extrabold" style={{ color: "var(--ink)" }}>Internships</h1>
         </div>
-        <p style={{ color: "#71646C" }}>
+        <p style={{ color: "var(--muted)" }}>
           {postings.length} verified positions · Updated daily ·{" "}
-          <Link href="/internships/locations" className="underline hover:no-underline" style={{ color: "#801C45" }}>
+          <Link href="/internships/locations" className="underline hover:no-underline" style={{ color: "var(--primary)" }}>
             Browse by city
           </Link>
         </p>
@@ -565,20 +565,20 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
       {/* Keyword Search Box — prominent, above all sections */}
       <div className="mb-6">
         <div className="relative">
-          <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2" style={{ color: "#801C45" }} />
+          <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2" style={{ color: "var(--primary)" }} />
           <input
             type="text"
             placeholder={`Search ${postings.length} internships...`}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="w-full rounded-2xl border-2 py-3.5 pl-12 pr-12 text-base outline-none bg-white shadow-sm transition-all focus:shadow-md"
-            style={{ borderColor: search.trim() ? "#801C45" : "#E9DFE4" }}
+            style={{ borderColor: search.trim() ? "var(--primary)" : "var(--line)" }}
           />
           {search && (
             <button
               onClick={() => setSearch("")}
               className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full p-1 transition-colors hover:bg-gray-100"
-              style={{ color: "#71646C" }}
+              style={{ color: "var(--muted)" }}
               aria-label="Clear search"
             >
               <X className="h-5 w-5" />
@@ -586,7 +586,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
           )}
         </div>
         {isSearching && (
-          <p className="mt-2 text-sm font-semibold" style={{ color: "#801C45" }}>
+          <p className="mt-2 text-sm font-semibold" style={{ color: "var(--primary)" }}>
             {filtered.length} result{filtered.length !== 1 ? "s" : ""} for &lsquo;{search.trim()}&rsquo;
           </p>
         )}
@@ -594,12 +594,12 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
 
       {/* New Today strip */}
       {stripPostings.length > 0 && (
-        <div className="mb-6 rounded-2xl border p-5" style={{ borderColor: "#E9DFE4", background: "linear-gradient(135deg, #FFF5F8, #fff, #FFF5F8)" }}>
+        <div className="mb-6 rounded-2xl border p-5" style={{ borderColor: "var(--line)", background: "linear-gradient(135deg, #FFF5F8, #fff, #FFF5F8)" }}>
           <div className="flex items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-white" style={{ background: "#801C45" }}>
+            <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-white" style={{ background: "var(--primary)" }}>
               ✦ {stripTitle}
             </span>
-            <span className="text-xs" style={{ color: "#71646C" }}>{stripPostings.length} posting{stripPostings.length !== 1 ? "s" : ""}</span>
+            <span className="text-xs" style={{ color: "var(--muted)" }}>{stripPostings.length} posting{stripPostings.length !== 1 ? "s" : ""}</span>
           </div>
           <div className="flex gap-3 overflow-x-auto pb-2">
             {stripPostings.map((p) => (
@@ -609,18 +609,18 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-shrink-0 w-[220px] rounded-xl border bg-white p-3 hover:shadow-md transition-all"
-                style={{ borderColor: "#E9DFE4" }}
+                style={{ borderColor: "var(--line)" }}
               >
                 <Link
                   href={`/internships/company/${companyToSlug(p.company)}`}
                   onClick={(e) => e.stopPropagation()}
                   className="text-xs font-bold hover:underline block"
-                  style={{ color: "#801C45" }}
+                  style={{ color: "var(--primary)" }}
                 >
                   {p.company}
                 </Link>
-                <p className="text-sm font-semibold leading-snug line-clamp-2 mt-1" style={{ color: "#29232B" }}>{p.title}</p>
-                <div className="flex items-center gap-2 mt-2 text-[10px]" style={{ color: "#71646C" }}>
+                <p className="text-sm font-semibold leading-snug line-clamp-2 mt-1" style={{ color: "var(--ink)" }}>{p.title}</p>
+                <div className="flex items-center gap-2 mt-2 text-[10px]" style={{ color: "var(--muted)" }}>
                   <span>{p.location || p.work_mode}</span>
                   {p.application_deadline && (
                     <span>· Due {formatDate(p.application_deadline)}</span>
@@ -659,7 +659,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-between gap-3 rounded-xl border bg-white p-3 transition-all hover:shadow-md"
-                  style={{ borderColor: days !== null && days <= 3 ? "#fca5a5" : "#E9DFE4" }}
+                  style={{ borderColor: days !== null && days <= 3 ? "#fca5a5" : "var(--line)" }}
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
@@ -667,7 +667,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                         href={`/internships/company/${companyToSlug(p.company)}`}
                         onClick={(e) => e.stopPropagation()}
                         className="text-sm font-bold hover:underline"
-                        style={{ color: "#801C45" }}
+                        style={{ color: "var(--primary)" }}
                       >
                         {p.company}
                       </Link>
@@ -683,15 +683,15 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                         </span>
                       )}
                     </div>
-                    <p className="text-sm font-semibold leading-snug mt-0.5" style={{ color: "#29232B" }}>{p.title}</p>
-                    <div className="flex items-center gap-3 mt-1 text-xs" style={{ color: "#71646C" }}>
+                    <p className="text-sm font-semibold leading-snug mt-0.5" style={{ color: "var(--ink)" }}>{p.title}</p>
+                    <div className="flex items-center gap-3 mt-1 text-xs" style={{ color: "var(--muted)" }}>
                       {p.location && <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{p.location}</span>}
                       <span className="flex items-center gap-1">
                         <Calendar className="h-3 w-3" />Apply by {formatDate(p.application_deadline)}
                       </span>
                     </div>
                   </div>
-                  <div className="shrink-0 flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold text-white" style={{ background: "#801C45" }}>
+                  <div className="shrink-0 flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold text-white" style={{ background: "var(--primary)" }}>
                     Apply <ExternalLink className="h-3 w-3" />
                   </div>
                 </a>
@@ -708,7 +708,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
             <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-white" style={{ background: "#16a34a" }}>
               <Sparkles className="h-3 w-3" /> New This Week ({newThisWeek.length})
             </span>
-            <span className="text-xs" style={{ color: "#71646C" }}>{newThisWeek.length} new this week</span>
+            <span className="text-xs" style={{ color: "var(--muted)" }}>{newThisWeek.length} new this week</span>
           </div>
           <div className="flex gap-3 overflow-x-auto pb-2">
             {newThisWeek.slice(0, 15).map((p) => (
@@ -725,19 +725,19 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                     href={`/internships/company/${companyToSlug(p.company)}`}
                     onClick={(e) => e.stopPropagation()}
                     className="text-xs font-bold hover:underline"
-                    style={{ color: "#801C45" }}
+                    style={{ color: "var(--primary)" }}
                   >
                     {p.company}
                   </Link>
                   <NewBadge />
                 </div>
-                <p className="text-sm font-semibold leading-snug line-clamp-2" style={{ color: "#29232B" }}>{p.title}</p>
-                <div className="flex items-center gap-2 mt-2 text-[10px]" style={{ color: "#71646C" }}>
+                <p className="text-sm font-semibold leading-snug line-clamp-2" style={{ color: "var(--ink)" }}>{p.title}</p>
+                <div className="flex items-center gap-2 mt-2 text-[10px]" style={{ color: "var(--muted)" }}>
                   <span>{p.location || (WORK_MODES[p.work_mode] || p.work_mode)}</span>
                   {p.pay && <span className="font-semibold" style={{ color: "#16a34a" }}>· {p.pay}</span>}
                 </div>
                 {p.application_deadline && (
-                  <div className="mt-1 text-[10px]" style={{ color: "#71646C" }}>
+                  <div className="mt-1 text-[10px]" style={{ color: "var(--muted)" }}>
                     Due {formatDate(p.application_deadline)}
                   </div>
                 )}
@@ -748,13 +748,13 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
       )}
 
       {/* Filters */}
-      <div className="mb-6 rounded-2xl border p-5" style={{ borderColor: "#E9DFE4", background: "#FAF8F9" }}>
+      <div className="mb-6 rounded-2xl border p-5" style={{ borderColor: "var(--line)", background: "var(--paper)" }}>
         <div className="flex items-center gap-2 mb-4">
-          <Filter className="h-4 w-4" style={{ color: "#801C45" }} />
-          <span className="text-sm font-bold" style={{ color: "#29232B" }}>Filters</span>
+          <Filter className="h-4 w-4" style={{ color: "var(--primary)" }} />
+          <span className="text-sm font-bold" style={{ color: "var(--ink)" }}>Filters</span>
           {activeFilterCount > 0 && (
             <>
-              <span className="text-xs font-semibold px-2 py-0.5 rounded-full text-white" style={{ background: "#801C45" }}>
+              <span className="text-xs font-semibold px-2 py-0.5 rounded-full text-white" style={{ background: "var(--primary)" }}>
                 {activeFilterCount} active
               </span>
               <button
@@ -771,7 +771,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
 
         {/* Filter row 1: Vertical chips */}
         <div className="mb-3">
-          <p className="text-xs font-semibold mb-2" style={{ color: "#71646C" }}>Vertical</p>
+          <p className="text-xs font-semibold mb-2" style={{ color: "var(--muted)" }}>Vertical</p>
           <div className="flex flex-wrap gap-2">
             <button
               onClick={() => setVertical("")}
@@ -780,7 +780,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                   ? "text-white border-transparent"
                   : "bg-white border-gray-200 hover:border-gray-300"
               }`}
-              style={vertical === "" ? { background: "#801C45", color: "#fff" } : { color: "#29232B" }}
+              style={vertical === "" ? { background: "var(--primary)", color: "#fff" } : { color: "var(--ink)" }}
             >
               All ({postings.length})
             </button>
@@ -793,7 +793,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                     ? "text-white border-transparent"
                     : "bg-white border-gray-200 hover:border-gray-300"
                 }`}
-                style={vertical === v.value ? { background: "#801C45", color: "#fff" } : { color: "#29232B" }}
+                style={vertical === v.value ? { background: "var(--primary)", color: "#fff" } : { color: "var(--ink)" }}
               >
                 {v.label} ({v.count})
               </button>
@@ -803,7 +803,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
 
         {/* Filter row 2: Work mode chips */}
         <div className="mb-3">
-          <p className="text-xs font-semibold mb-2" style={{ color: "#71646C" }}>Work Mode</p>
+          <p className="text-xs font-semibold mb-2" style={{ color: "var(--muted)" }}>Work Mode</p>
           <div className="flex flex-wrap gap-2">
             <button
               onClick={() => setWorkMode("")}
@@ -812,7 +812,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                   ? "text-white border-transparent"
                   : "bg-white border-gray-200 hover:border-gray-300"
               }`}
-              style={workMode === "" ? { background: "#801C45", color: "#fff" } : { color: "#29232B" }}
+              style={workMode === "" ? { background: "var(--primary)", color: "#fff" } : { color: "var(--ink)" }}
             >
               All
             </button>
@@ -825,7 +825,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                     ? "text-white border-transparent"
                     : "bg-white border-gray-200 hover:border-gray-300"
                 }`}
-                style={workMode === wm.value ? { background: "#801C45", color: "#fff" } : { color: "#29232B" }}
+                style={workMode === wm.value ? { background: "var(--primary)", color: "#fff" } : { color: "var(--ink)" }}
               >
                 {wm.label} ({wm.count})
               </button>
@@ -836,12 +836,12 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
         {/* Filter row 3: Location dropdown + Paid only + New This Week */}
         <div className="flex flex-wrap items-center gap-3">
           <div>
-            <p className="text-xs font-semibold mb-2" style={{ color: "#71646C" }}>Location</p>
+            <p className="text-xs font-semibold mb-2" style={{ color: "var(--muted)" }}>Location</p>
             <select
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               className="rounded-xl border px-3 py-2 text-sm bg-white min-w-[180px]"
-              style={{ borderColor: "#E9DFE4" }}
+              style={{ borderColor: "var(--line)" }}
             >
               <option value="">All Locations</option>
               {locationOptions.map((loc) => (
@@ -853,7 +853,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
           </div>
 
           <div>
-            <p className="text-xs font-semibold mb-2" style={{ color: "#71646C" }}>Options</p>
+            <p className="text-xs font-semibold mb-2" style={{ color: "var(--muted)" }}>Options</p>
             <div className="flex flex-wrap gap-2">
               <button
                 onClick={() => setPaidOnly(!paidOnly)}
@@ -862,7 +862,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                     ? "text-white border-transparent"
                     : "bg-white border-gray-200 hover:border-gray-300"
                 }`}
-                style={paidOnly ? { background: "#16a34a", color: "#fff" } : { color: "#29232B" }}
+                style={paidOnly ? { background: "#16a34a", color: "#fff" } : { color: "var(--ink)" }}
               >
                 <DollarSign className="h-3 w-3 inline -mt-0.5 mr-0.5" />
                 Paid Only
@@ -874,7 +874,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                     ? "text-white border-transparent"
                     : "bg-white border-gray-200 hover:border-gray-300"
                 }`}
-                style={newThisWeekOnly ? { background: "#16a34a", color: "#fff" } : { color: "#29232B" }}
+                style={newThisWeekOnly ? { background: "#16a34a", color: "#fff" } : { color: "var(--ink)" }}
               >
                 <Sparkles className="h-3 w-3 inline -mt-0.5 mr-0.5" />
                 New This Week
@@ -886,7 +886,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                     ? "text-white border-transparent"
                     : "bg-white border-gray-200 hover:border-gray-300"
                 }`}
-                style={housingFilter ? { background: "#16a34a", color: "#fff" } : { color: "#29232B" }}
+                style={housingFilter ? { background: "#16a34a", color: "#fff" } : { color: "var(--ink)" }}
               >
                 <Home className="h-3 w-3 inline -mt-0.5 mr-0.5" />
                 Housing / relocation help ({housingCount})
@@ -897,7 +897,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
 
         {/* Filter row 4: Duration (where stated) */}
         <div className="mt-3">
-          <p className="text-xs font-semibold mb-2" style={{ color: "#71646C" }}>Duration (where stated)</p>
+          <p className="text-xs font-semibold mb-2" style={{ color: "var(--muted)" }}>Duration (where stated)</p>
           <div className="flex flex-wrap gap-2">
             <button
               onClick={() => setDurationFilter("")}
@@ -906,7 +906,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                   ? "text-white border-transparent"
                   : "bg-white border-gray-200 hover:border-gray-300"
               }`}
-              style={durationFilter === "" ? { background: "#801C45", color: "#fff" } : { color: "#29232B" }}
+              style={durationFilter === "" ? { background: "var(--primary)", color: "#fff" } : { color: "var(--ink)" }}
             >
               Any duration
             </button>
@@ -923,7 +923,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                     ? "text-white border-transparent"
                     : "bg-white border-gray-200 hover:border-gray-300"
                 }`}
-                style={durationFilter === key ? { background: "#801C45", color: "#fff" } : { color: "#29232B" }}
+                style={durationFilter === key ? { background: "var(--primary)", color: "#fff" } : { color: "var(--ink)" }}
               >
                 {label} ({count})
               </button>
@@ -934,7 +934,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
         {/* Filter row 5: Skill mentioned (where stated) */}
         {skillCounts.length > 0 && (
           <div className="mt-3">
-            <p className="text-xs font-semibold mb-2" style={{ color: "#71646C" }}>Skill mentioned (where stated)</p>
+            <p className="text-xs font-semibold mb-2" style={{ color: "var(--muted)" }}>Skill mentioned (where stated)</p>
             <div className="flex flex-wrap gap-1.5">
               {skillCounts.slice(0, 20).map(([skill, count]) => {
                 const active = selectedSkills.includes(skill);
@@ -947,7 +947,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                         ? "text-white border-transparent"
                         : "bg-white border-gray-200 hover:border-gray-300"
                     }`}
-                    style={active ? { background: "#801C45", color: "#fff" } : { color: "#29232B" }}
+                    style={active ? { background: "var(--primary)", color: "#fff" } : { color: "var(--ink)" }}
                   >
                     {skill} ({count})
                   </button>
@@ -960,7 +960,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
         {/* Filter row 6: Major mentioned (where stated) */}
         {majorCounts.entries.length > 0 && (
           <div className="mt-3">
-            <p className="text-xs font-semibold mb-2" style={{ color: "#71646C" }}>Major mentioned (where stated)</p>
+            <p className="text-xs font-semibold mb-2" style={{ color: "var(--muted)" }}>Major mentioned (where stated)</p>
             <div className="flex flex-wrap gap-1.5">
               {majorCounts.entries.slice(0, 20).map(([major, count]) => {
                 const active = selectedMajors.includes(major);
@@ -973,7 +973,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                         ? "text-white border-transparent"
                         : "bg-white border-gray-200 hover:border-gray-300"
                     }`}
-                    style={active ? { background: "#801C45", color: "#fff" } : { color: "#29232B" }}
+                    style={active ? { background: "var(--primary)", color: "#fff" } : { color: "var(--ink)" }}
                   >
                     {major} ({count})
                   </button>
@@ -981,7 +981,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
               })}
             </div>
             {selectedMajors.length > 0 && allMajorsInSelection > 0 && (
-              <p className="mt-1.5 text-[11px]" style={{ color: "#71646C" }}>
+              <p className="mt-1.5 text-[11px]" style={{ color: "var(--muted)" }}>
                 Includes {allMajorsInSelection} &lsquo;all majors welcome&rsquo; posting{allMajorsInSelection !== 1 ? "s" : ""}
               </p>
             )}
@@ -991,7 +991,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
         {/* Filter row 7: Term filter */}
         {termOptions.length > 1 && (
           <div className="mt-3">
-            <p className="text-xs font-semibold mb-2" style={{ color: "#71646C" }}>Term</p>
+            <p className="text-xs font-semibold mb-2" style={{ color: "var(--muted)" }}>Term</p>
             <div className="flex flex-wrap gap-1.5">
               {termOptions.map(([term, count]) => {
                 const active = termFilter.includes(term);
@@ -1002,7 +1002,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                     className={`rounded-full px-2.5 py-1 text-[11px] font-semibold border transition-colors ${
                       active ? "text-white border-transparent" : "bg-white border-gray-200 hover:border-gray-300"
                     }`}
-                    style={active ? { background: "#801C45", color: "#fff" } : { color: "#29232B" }}
+                    style={active ? { background: "var(--primary)", color: "#fff" } : { color: "var(--ink)" }}
                   >
                     {term} ({count})
                   </button>
@@ -1019,7 +1019,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
             className={`rounded-full px-3 py-2 text-xs font-semibold border transition-colors ${
               showSavedOnly ? "text-white border-transparent" : "bg-white border-gray-200 hover:border-gray-300"
             }`}
-            style={showSavedOnly ? { background: "#801C45", color: "#fff" } : { color: "#29232B" }}
+            style={showSavedOnly ? { background: "var(--primary)", color: "#fff" } : { color: "var(--ink)" }}
           >
             <Bookmark className="h-3 w-3 inline -mt-0.5 mr-0.5" />
             Saved ({savedIds.size})
@@ -1028,7 +1028,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
             <button
               onClick={() => { setMutedCompanies(new Set()); saveSet(MUTED_KEY, new Set()); }}
               className="rounded-full px-3 py-2 text-xs font-semibold bg-white border border-gray-200 hover:border-gray-300"
-              style={{ color: "#71646C" }}
+              style={{ color: "var(--muted)" }}
             >
               <EyeOff className="h-3 w-3 inline -mt-0.5 mr-0.5" />
               Unmute all ({mutedCompanies.size} companies)
@@ -1038,7 +1038,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
             <button
               onClick={() => { setHiddenIds(new Set()); saveSet(HIDDEN_KEY, new Set()); }}
               className="rounded-full px-3 py-2 text-xs font-semibold bg-white border border-gray-200 hover:border-gray-300"
-              style={{ color: "#71646C" }}
+              style={{ color: "var(--muted)" }}
             >
               Show {hiddenIds.size} hidden
             </button>
@@ -1049,7 +1049,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
       {/* Results summary + Sort controls */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <p className="text-sm font-semibold" style={{ color: "#71646C" }}>
+          <p className="text-sm font-semibold" style={{ color: "var(--muted)" }}>
             {activeFilterCount > 0
               ? `Showing ${filtered.length} of ${postings.length} internships`
               : `${postings.length} internships`
@@ -1062,7 +1062,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
           )}
         </div>
         <div className="flex items-center gap-1.5">
-          <ArrowUpDown className="h-3.5 w-3.5" style={{ color: "#71646C" }} />
+          <ArrowUpDown className="h-3.5 w-3.5" style={{ color: "var(--muted)" }} />
           {(
             [
               { value: "deadline", label: "Deadline first" },
@@ -1079,7 +1079,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                   ? "text-white border-transparent"
                   : "bg-white border-gray-200 hover:border-gray-300"
               }`}
-              style={sortMode === opt.value ? { background: "#801C45", color: "#fff" } : { color: "#29232B" }}
+              style={sortMode === opt.value ? { background: "var(--primary)", color: "#fff" } : { color: "var(--ink)" }}
             >
               {opt.label}
             </button>
@@ -1089,13 +1089,13 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
 
       {/* Postings */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border bg-white py-16 text-center" style={{ borderColor: "#E9DFE4" }}>
-          <p className="text-lg font-semibold" style={{ color: "#71646C" }}>No internships match your filters</p>
+        <div className="rounded-2xl border bg-white py-16 text-center" style={{ borderColor: "var(--line)" }}>
+          <p className="text-lg font-semibold" style={{ color: "var(--muted)" }}>No internships match your filters</p>
           {activeFilterCount > 0 && (
             <button
               onClick={clearAllFilters}
               className="mt-3 text-sm font-semibold underline"
-              style={{ color: "#801C45" }}
+              style={{ color: "var(--primary)" }}
             >
               Clear all filters
             </button>
@@ -1113,7 +1113,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block rounded-xl border bg-white p-5 transition-all hover:shadow-md"
-                style={{ borderColor: isNew ? "#bbf7d0" : "#E9DFE4" }}
+                style={{ borderColor: isNew ? "#bbf7d0" : "var(--line)" }}
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0 flex-1">
@@ -1122,7 +1122,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                         href={`/internships/company/${companyToSlug(p.company)}`}
                         onClick={(e) => e.stopPropagation()}
                         className="text-sm font-bold hover:underline"
-                        style={{ color: "#801C45" }}
+                        style={{ color: "var(--primary)" }}
                       >
                         {p.company}
                       </Link>
@@ -1141,9 +1141,9 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                       {isNew && <NewBadge />}
                       <DeadlineBadge deadline={p.application_deadline} />
                     </div>
-                    <h3 className="mt-1 text-base font-semibold" style={{ color: "#29232B" }}>{p.title}</h3>
+                    <h3 className="mt-1 text-base font-semibold" style={{ color: "var(--ink)" }}>{p.title}</h3>
                     {p.description && (
-                      <p className="mt-1 text-sm line-clamp-2" style={{ color: "#71646C" }}>{p.description}</p>
+                      <p className="mt-1 text-sm line-clamp-2" style={{ color: "var(--muted)" }}>{p.description}</p>
                     )}
 
                     {/* Extracted chips: Duration, Housing, Skills, Majors */}
@@ -1152,7 +1152,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                         {/* Duration chips */}
                         {ext.duration.length > 0 && (
                           <div className="flex items-center gap-1.5">
-                            <Timer className="h-3 w-3 flex-shrink-0" style={{ color: "#71646C" }} />
+                            <Timer className="h-3 w-3 flex-shrink-0" style={{ color: "var(--muted)" }} />
                             {ext.duration.map((d, i) => (
                               <span
                                 key={i}
@@ -1170,7 +1170,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                         {/* Housing/relocation chips */}
                         {ext.housing.length > 0 && (
                           <div className="flex items-center gap-1.5">
-                            <Home className="h-3 w-3 flex-shrink-0" style={{ color: "#71646C" }} />
+                            <Home className="h-3 w-3 flex-shrink-0" style={{ color: "var(--muted)" }} />
                             {ext.housing.map((h, i) => (
                               <span
                                 key={i}
@@ -1188,8 +1188,8 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                         {/* Skills chips */}
                         {ext.skills.length > 0 && (
                           <div className="flex items-center gap-1 flex-wrap">
-                            <Wrench className="h-3 w-3 flex-shrink-0" style={{ color: "#71646C" }} />
-                            <span className="text-[9px] font-semibold uppercase tracking-wider" style={{ color: "#71646C" }}>Skills</span>
+                            <Wrench className="h-3 w-3 flex-shrink-0" style={{ color: "var(--muted)" }} />
+                            <span className="text-[9px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Skills</span>
                             {ext.skills.slice(0, 5).map((s, i) => (
                               <span
                                 key={i}
@@ -1202,7 +1202,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                               </span>
                             ))}
                             {ext.skills.length > 5 && (
-                              <span className="text-[10px] font-semibold" style={{ color: "#71646C" }}>+{ext.skills.length - 5} more</span>
+                              <span className="text-[10px] font-semibold" style={{ color: "var(--muted)" }}>+{ext.skills.length - 5} more</span>
                             )}
                           </div>
                         )}
@@ -1210,8 +1210,8 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                         {/* Majors chips */}
                         {(ext.majorsResult.majors.length > 0 || ext.majorsResult.allMajors) && (
                           <div className="flex items-center gap-1 flex-wrap">
-                            <GraduationCap className="h-3 w-3 flex-shrink-0" style={{ color: "#71646C" }} />
-                            <span className="text-[9px] font-semibold uppercase tracking-wider" style={{ color: "#71646C" }}>Majors</span>
+                            <GraduationCap className="h-3 w-3 flex-shrink-0" style={{ color: "var(--muted)" }} />
+                            <span className="text-[9px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Majors</span>
                             {ext.majorsResult.allMajors && (
                               <span
                                 className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold cursor-help"
@@ -1234,20 +1234,20 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                               </span>
                             ))}
                             {ext.majorsResult.majors.length > 5 && (
-                              <span className="text-[10px] font-semibold" style={{ color: "#71646C" }}>+{ext.majorsResult.majors.length - 5} more</span>
+                              <span className="text-[10px] font-semibold" style={{ color: "var(--muted)" }}>+{ext.majorsResult.majors.length - 5} more</span>
                             )}
                             {ext.majorsResult.orRelatedField && (
-                              <span className="text-[10px]" style={{ color: "#71646C" }}>(or related field)</span>
+                              <span className="text-[10px]" style={{ color: "var(--muted)" }}>(or related field)</span>
                             )}
                             {ext.majorsResult.preferred && (
-                              <span className="text-[10px]" style={{ color: "#71646C" }}>(preferred)</span>
+                              <span className="text-[10px]" style={{ color: "var(--muted)" }}>(preferred)</span>
                             )}
                           </div>
                         )}
                       </div>
                     )}
 
-                    <div className="mt-2 flex flex-wrap items-center gap-3 text-xs" style={{ color: "#71646C" }}>
+                    <div className="mt-2 flex flex-wrap items-center gap-3 text-xs" style={{ color: "var(--muted)" }}>
                       {p.location && (
                         <span className="flex items-center gap-1">
                           <MapPin className="h-3 w-3" />
@@ -1256,7 +1256,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                               href={`/internships/location/${ext.canonicalLocation.slug}`}
                               onClick={(e) => e.stopPropagation()}
                               className="hover:underline"
-                              style={{ color: "#71646C" }}
+                              style={{ color: "var(--muted)" }}
                             >
                               {p.location}
                             </Link>
@@ -1300,7 +1300,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                         className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-semibold border transition-colors ${
                           savedIds.has(p.id) ? "text-white border-transparent" : "bg-white border-gray-200 hover:border-gray-300"
                         }`}
-                        style={savedIds.has(p.id) ? { background: "#801C45", color: "#fff" } : { color: "#71646C" }}
+                        style={savedIds.has(p.id) ? { background: "var(--primary)", color: "#fff" } : { color: "var(--muted)" }}
                         title={savedIds.has(p.id) ? "Remove from saved" : "Save for later"}
                       >
                         {savedIds.has(p.id) ? <BookmarkCheck className="h-3 w-3" /> : <Bookmark className="h-3 w-3" />}
@@ -1311,7 +1311,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                         className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-semibold border transition-colors ${
                           appliedIds.has(p.id) ? "text-white border-transparent" : "bg-white border-gray-200 hover:border-gray-300"
                         }`}
-                        style={appliedIds.has(p.id) ? { background: "#16a34a", color: "#fff" } : { color: "#71646C" }}
+                        style={appliedIds.has(p.id) ? { background: "#16a34a", color: "#fff" } : { color: "var(--muted)" }}
                         title={appliedIds.has(p.id) ? "Mark as not applied" : "Mark as applied"}
                       >
                         <CheckCircle2 className="h-3 w-3" />
@@ -1321,7 +1321,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                         <button
                           onClick={(e) => { e.preventDefault(); e.stopPropagation(); downloadICS(p); }}
                           className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-semibold bg-white border border-gray-200 hover:border-gray-300 transition-colors"
-                          style={{ color: "#71646C" }}
+                          style={{ color: "var(--muted)" }}
                           title="Add deadline to calendar"
                         >
                           <CalendarPlus className="h-3 w-3" />
@@ -1346,7 +1346,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                       </button>
                     </div>
                   </div>
-                  <div className="shrink-0 flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold text-white" style={{ background: "#801C45" }}>
+                  <div className="shrink-0 flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold text-white" style={{ background: "var(--primary)" }}>
                     Apply <ExternalLink className="h-3 w-3" />
                   </div>
                 </div>

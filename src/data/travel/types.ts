@@ -1,4 +1,4 @@
-// Zaxise — Type definitions for destination data model
+// Jayoti — Type definitions for destination data model
 
 export interface Attraction {
   id: string

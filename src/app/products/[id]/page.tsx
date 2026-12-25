@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props) {
   const product = products.find((p) => p.id === id);
   if (!product) return {};
   return {
-    title: `${product.name} — ${product.tagline} | Zaxise`,
+    title: `${product.name} — ${product.tagline} | Jayoti`,
     description: product.description,
   };
 }

@@ -65,7 +65,7 @@ const WORK_MODE_COLORS: Record<string, string> = {
 /* ---------- metadata ---------- */
 
 export const metadata: Metadata = {
-  title: "Company Internships | Zaxise",
+  title: "Company Internships | Jayoti",
   description: "Browse internship opportunities at this company. Apply directly with verified links.",
 };
 
@@ -123,7 +123,7 @@ async function CompanyContent({ slug }: { slug: string }) {
         <Link
           href="/internships"
           className="inline-flex items-center gap-1.5 text-sm font-medium mb-6 transition-colors hover:opacity-80"
-          style={{ color: "#801C45" }}
+          style={{ color: "var(--primary)" }}
         >
           <ArrowLeft className="h-4 w-4" />
           All Internships
@@ -132,12 +132,12 @@ async function CompanyContent({ slug }: { slug: string }) {
         {/* Company header */}
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-2">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl" style={{ background: "#F3E6ED" }}>
-              <Building2 className="h-6 w-6" style={{ color: "#801C45" }} />
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl" style={{ background: "var(--tint)" }}>
+              <Building2 className="h-6 w-6" style={{ color: "var(--primary)" }} />
             </div>
             <div>
-              <h1 className="text-3xl font-extrabold" style={{ color: "#29232B" }}>{companyName}</h1>
-              <p style={{ color: "#71646C" }}>
+              <h1 className="text-3xl font-extrabold" style={{ color: "var(--ink)" }}>{companyName}</h1>
+              <p style={{ color: "var(--muted)" }}>
                 {postings.length} open position{postings.length !== 1 ? "s" : ""}
               </p>
             </div>
@@ -146,9 +146,9 @@ async function CompanyContent({ slug }: { slug: string }) {
 
         {/* Postings */}
         {postings.length === 0 ? (
-          <div className="rounded-2xl border bg-white py-16 text-center" style={{ borderColor: "#E9DFE4" }}>
-            <p className="text-lg font-semibold" style={{ color: "#71646C" }}>No open internships at this company right now</p>
-            <Link href="/internships" className="mt-3 inline-block text-sm font-medium" style={{ color: "#801C45" }}>
+          <div className="rounded-2xl border bg-white py-16 text-center" style={{ borderColor: "var(--line)" }}>
+            <p className="text-lg font-semibold" style={{ color: "var(--muted)" }}>No open internships at this company right now</p>
+            <Link href="/internships" className="mt-3 inline-block text-sm font-medium" style={{ color: "var(--primary)" }}>
               Browse all internships
             </Link>
           </div>
@@ -161,7 +161,7 @@ async function CompanyContent({ slug }: { slug: string }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block rounded-xl border bg-white p-5 transition-all hover:shadow-md"
-                style={{ borderColor: "#E9DFE4" }}
+                style={{ borderColor: "var(--line)" }}
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0 flex-1">
@@ -171,11 +171,11 @@ async function CompanyContent({ slug }: { slug: string }) {
                       </span>
                       <DeadlineBadge deadline={p.application_deadline} />
                     </div>
-                    <h3 className="mt-1 text-base font-semibold" style={{ color: "#29232B" }}>{p.title}</h3>
+                    <h3 className="mt-1 text-base font-semibold" style={{ color: "var(--ink)" }}>{p.title}</h3>
                     {p.description && (
-                      <p className="mt-1 text-sm line-clamp-2" style={{ color: "#71646C" }}>{p.description}</p>
+                      <p className="mt-1 text-sm line-clamp-2" style={{ color: "var(--muted)" }}>{p.description}</p>
                     )}
-                    <div className="mt-2 flex flex-wrap items-center gap-3 text-xs" style={{ color: "#71646C" }}>
+                    <div className="mt-2 flex flex-wrap items-center gap-3 text-xs" style={{ color: "var(--muted)" }}>
                       {p.location && (
                         <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{p.location}</span>
                       )}
@@ -193,7 +193,7 @@ async function CompanyContent({ slug }: { slug: string }) {
                       )}
                     </div>
                   </div>
-                  <div className="shrink-0 flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold text-white" style={{ background: "#801C45" }}>
+                  <div className="shrink-0 flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold text-white" style={{ background: "var(--primary)" }}>
                     Apply <ExternalLink className="h-3 w-3" />
                   </div>
                 </div>

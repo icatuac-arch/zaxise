@@ -79,7 +79,7 @@ function getClocks(indices: number[]): ClockData[] {
 
 function loadSavedClocks(): number[] {
   try {
-    const saved = localStorage.getItem("zaxise_clocks");
+    const saved = localStorage.getItem("jayoti_clocks");
     if (saved) {
       const parsed = JSON.parse(saved);
       if (Array.isArray(parsed) && parsed.length === DEFAULT_SELECTIONS.length) return parsed;
@@ -113,14 +113,15 @@ export default function HeroSection() {
     next[slotIndex] = zoneIndex;
     setSelections(next);
     setClocks(getClocks(next));
-    localStorage.setItem("zaxise_clocks", JSON.stringify(next));
+    localStorage.setItem("jayoti_clocks", JSON.stringify(next));
     setEditing(null);
   };
 
   return (
     <section
       id="clocks"
-      className="hero-gradient relative overflow-hidden rounded-[28px] text-[#29232B] grid gap-8 p-[45px_44px] lg:grid-cols-[1.25fr_1fr]"
+      className="hero-gradient relative overflow-hidden rounded-[28px] grid gap-8 p-[45px_44px] lg:grid-cols-[1.25fr_1fr]"
+      style={{ color: "var(--ink)" }}
     >
       {/* Decorative circle */}
       <div
@@ -135,7 +136,7 @@ export default function HeroSection() {
       />
 
       <div className="relative">
-        <div className="text-[11px] font-[800] uppercase tracking-[1.4px] text-[#801C45]">
+        <div className="text-[11px] font-[800] uppercase tracking-[1.4px]" style={{ color: "var(--primary)" }}>
           Built for the Indian-American community
         </div>
         <h1
@@ -144,7 +145,7 @@ export default function HeroSection() {
         >
           {greeting}
           <br />
-          Your world, <em className="not-italic font-[780] text-[#801C45]">closer.</em>
+          Your world, <em className="not-italic font-[780]" style={{ color: "var(--primary)" }}>closer.</em>
         </h1>
         <p className="max-w-[480px] text-[16px] leading-[1.65] text-[#65545F]">
           Discover Indian events across America, stay connected to home, find
@@ -153,14 +154,15 @@ export default function HeroSection() {
         <div className="mt-7 flex flex-wrap gap-3">
           <a
             href="#community"
-            className="inline-block rounded-[12px] bg-[#801C45] px-5 py-3 text-[13px] font-[700] text-white transition-all hover:bg-[#631437] hover:-translate-y-0.5"
-            style={{ boxShadow: "0 5px 12px rgba(128,28,69,0.18)" }}
+            className="inline-block rounded-[12px] px-5 py-3 text-[13px] font-[700] text-white transition-all hover:-translate-y-0.5"
+            style={{ background: "var(--primary)", boxShadow: "0 5px 12px rgba(128,28,69,0.18)" }}
           >
             Explore what&apos;s happening →
           </a>
           <a
             href="#tools"
-            className="inline-block rounded-[12px] border border-[#E9DFE4] bg-white/80 px-5 py-3 text-[13px] font-[700] text-[#801C45]"
+            className="inline-block rounded-[12px] bg-white/80 px-5 py-3 text-[13px] font-[700]"
+            style={{ borderColor: "var(--line)", border: "1px solid var(--line)", color: "var(--primary)" }}
           >
             Explore free tools
           </a>
@@ -184,33 +186,36 @@ export default function HeroSection() {
             (c, i) => (
               <div
                 key={i}
-                className="relative rounded-[10px] border border-[#E9DFE4] bg-white px-2 py-1.5 cursor-pointer hover:border-[#801C45]/30 transition-colors"
+                className="relative rounded-[10px] bg-white px-2 py-1.5 cursor-pointer transition-colors"
+                style={{ border: "1px solid var(--line)" }}
                 onClick={() => setEditing(editing === i ? null : i)}
               >
                 <div className="flex items-center justify-between gap-1">
                   <span className="text-[10px] font-[650] text-muted truncate">{c.city}</span>
-                  {c.zone && <span className="text-[8px] font-[700] tracking-[0.5px] text-[#801C45] bg-[#F3E6ED] px-1 py-0.5 rounded shrink-0">{c.zone}</span>}
+                  {c.zone && <span className="text-[8px] font-[700] tracking-[0.5px] px-1 py-0.5 rounded shrink-0" style={{ color: "var(--primary)", background: "var(--tint)" }}>{c.zone}</span>}
                 </div>
                 <div
-                  className="text-[clamp(13px,1.5vw,17px)] font-[750] leading-tight tabular-nums text-[#29232B] whitespace-nowrap"
-                  style={{ letterSpacing: "-0.5px" }}
+                  className="text-[clamp(13px,1.5vw,17px)] font-[750] leading-tight tabular-nums whitespace-nowrap"
+                  style={{ color: "var(--ink)", letterSpacing: "-0.5px" }}
                 >
                   {c.time}
                 </div>
-                <div className="text-[9px] text-[#71646C]">{c.day}</div>
+                <div className="text-[9px]" style={{ color: "var(--muted)" }}>{c.day}</div>
                 {/* City picker dropdown */}
                 {editing === i && (
                   <div
-                    className="absolute left-0 top-full mt-1 z-20 w-[180px] max-h-[200px] overflow-y-auto rounded-xl border border-[#E9DFE4] bg-white shadow-lg"
+                    className="absolute left-0 top-full mt-1 z-20 w-[180px] max-h-[200px] overflow-y-auto rounded-xl bg-white shadow-lg"
+                    style={{ border: "1px solid var(--line)" }}
                     onClick={(e) => e.stopPropagation()}
                   >
                     {ALL_ZONES.map((zone, zi) => (
                       <button
                         key={zone.label}
                         onClick={() => updateClock(i, zi)}
-                        className={`block w-full text-left px-3 py-2 text-[12px] hover:bg-[#F3E6ED] transition-colors ${
-                          selections[i] === zi ? "font-bold text-[#801C45] bg-[#F3E6ED]" : ""
-                        }`}
+                        className="block w-full text-left px-3 py-2 text-[12px] transition-colors"
+                        style={{
+                          ...(selections[i] === zi ? { fontWeight: "bold", color: "var(--primary)", background: "var(--tint)" } : {}),
+                        }}
                       >
                         {zone.label}
                       </button>
@@ -221,7 +226,7 @@ export default function HeroSection() {
             )
           )}
         </div>
-        <p className="mt-2 text-[9px] text-center text-[#71646C]/60">Click a clock to change city</p>
+        <p className="mt-2 text-[9px] text-center" style={{ color: "var(--muted)", opacity: 0.6 }}>Click a clock to change city</p>
       </div>
     </section>
   );

@@ -45,7 +45,7 @@ export default function EventsPane() {
 
   useEffect(() => {
     // Try to get saved metro preference
-    const saved = localStorage.getItem("zaxise_metro");
+    const saved = localStorage.getItem("jayoti_metro");
     if (saved) setMetro(saved);
   }, []);
 
@@ -60,7 +60,7 @@ export default function EventsPane() {
 
   const handleMetroChange = (newMetro: string) => {
     setMetro(newMetro);
-    localStorage.setItem("zaxise_metro", newMetro);
+    localStorage.setItem("jayoti_metro", newMetro);
   };
 
   const formatDate = (dateStr: string) => {

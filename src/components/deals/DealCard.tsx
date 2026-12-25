@@ -85,9 +85,9 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, ov
   const christmasDelivery = getChristmasDeliveryStatus(deal, today);
 
   return (
-    <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#E9DFE4] bg-white transition-all hover:border-[#801C45]/40 hover:shadow-xl hover:shadow-[#801C45]/10">
+    <div className="group relative flex flex-col overflow-hidden rounded-2xl border bg-white transition-all hover:shadow-xl" style={{ borderColor: "var(--line)" }}>
       {/* Image */}
-      <div className="relative h-48 bg-[#F3E6ED] flex items-center justify-center p-4">
+      <div className="relative h-48 flex items-center justify-center p-4" style={{ background: "var(--tint)" }}>
         <img
           src={proxyImg(deal.image_url)}
           alt={deal.product_name}
@@ -98,7 +98,7 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, ov
         {/* Badges */}
         <div className="absolute left-3 top-3 flex flex-col gap-1.5">
           {isNewToday && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#801C45] px-2.5 py-1 text-xs font-bold text-white shadow-lg">
+            <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold text-white shadow-lg" style={{ background: "var(--primary)" }}>
               NEW TODAY
             </span>
           )}
@@ -168,9 +168,10 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, ov
             }}
             className={`absolute right-3 bottom-3 z-10 flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[11px] font-semibold shadow-md transition-all ${
               isWatched
-                ? "bg-[#801C45] text-white"
-                : "bg-white/90 text-[#801C45] hover:bg-[#801C45]/10 backdrop-blur-sm"
+                ? "text-white"
+                : "bg-white/90 backdrop-blur-sm"
             }`}
+            style={isWatched ? { background: "var(--primary)" } : { color: "var(--primary)" }}
             title={isWatched ? "Stop watching" : "Watch this deal"}
           >
             {isWatched ? (
@@ -194,10 +195,11 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, ov
               initial={{ opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 4 }}
-              className="absolute right-3 bottom-12 z-20 rounded-lg bg-[#29232B] px-3 py-2 text-[11px] text-white shadow-lg max-w-[180px] leading-snug"
+              className="absolute right-3 bottom-12 z-20 rounded-lg px-3 py-2 text-[11px] text-white shadow-lg max-w-[180px] leading-snug"
+              style={{ background: "var(--ink)" }}
             >
               Watch it — we&apos;ll flag it here if the price drops.
-              <div className="absolute -bottom-1 right-4 h-2 w-2 rotate-45 bg-[#29232B]" />
+              <div className="absolute -bottom-1 right-4 h-2 w-2 rotate-45" style={{ background: "var(--ink)" }} />
             </motion.div>
           )}
         </AnimatePresence>
@@ -207,7 +209,7 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, ov
       <div className="flex flex-1 flex-col p-5">
         {/* Retailer */}
         <div className="mb-2 flex items-center gap-2">
-          <span className="rounded-full bg-[#801C45]/10 px-2.5 py-0.5 text-xs font-semibold text-[#801C45]">
+          <span className="rounded-full px-2.5 py-0.5 text-xs font-semibold" style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)", color: "var(--primary)" }}>
             {deal.retailer}
           </span>
           {deal.brand && (
@@ -240,22 +242,22 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, ov
 
         {/* Shipping & delivered cost */}
         {deal.shipping_cost != null && deal.shipping_cost > 0 && (
-          <p className="mt-1 text-xs text-[#71646C]">
+          <p className="mt-1 text-xs text-muted">
             🚚 +{formatPrice(deal.shipping_cost)} shipping
           </p>
         )}
         {deal.price_total != null && (
-          <p className="mt-1 text-xs font-semibold text-[#29232B]">
+          <p className="mt-1 text-xs font-semibold" style={{ color: "var(--ink)" }}>
             Delivered: {formatPrice(deal.price_total)}
             {deal.shipping_note ? (
-              <span className="ml-1 font-normal text-[#71646C]">({deal.shipping_note})</span>
+              <span className="ml-1 font-normal text-muted">({deal.shipping_note})</span>
             ) : null}
           </p>
         )}
 
         {/* Price context line */}
         {deal.price_90d_low && deal.price_90d_low > 0 && (
-          <p className="mt-1 text-[11px] text-[#71646C]">
+          <p className="mt-1 text-[11px] text-muted">
             Lowest tracked: {formatPrice(deal.price_90d_low)}
             {deal.price_current <= deal.price_90d_low && (
               <span className="text-emerald-400"> — today&apos;s price is the lowest we&apos;ve seen</span>
@@ -301,9 +303,9 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, ov
         {deal.rating != null && deal.rating > 0 && (
           <div className="mt-2 flex items-center gap-1.5 text-xs">
             <Star size={14} className="text-amber-400 fill-amber-400" />
-            <span className="font-semibold" style={{ color: '#29232B' }}>{deal.rating.toFixed(1)}</span>
+            <span className="font-semibold" style={{ color: 'var(--ink)' }}>{deal.rating.toFixed(1)}</span>
             {deal.review_count != null && deal.review_count > 0 && (
-              <span style={{ color: '#71646C' }}>({deal.review_count.toLocaleString()} reviews)</span>
+              <span style={{ color: 'var(--muted)' }}>({deal.review_count.toLocaleString()} reviews)</span>
             )}
             {deal.rating >= 4.5 && (
               <span className="rounded-full px-1.5 py-0.5 text-[9px] font-bold bg-amber-100 text-amber-700">Top rated</span>
@@ -326,7 +328,7 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, ov
           const rd = getRealDiscount(deal);
           if (!rd || !rd.isInflated) return null;
           return (
-            <div className="mt-2 text-[11px]" style={{ color: '#71646C' }}>
+            <div className="mt-2 text-[11px]" style={{ color: 'var(--muted)' }}>
               List says -{rd.vsListPct}% but lowest tracked price is only {rd.realPct}% below list
             </div>
           );
@@ -334,7 +336,7 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, ov
 
         {/* Seller/warranty (Day 20) */}
         {deal.seller_type && deal.seller_type !== 'retailer' && (
-          <div className="mt-2 text-xs" style={{ color: '#71646C' }}>
+          <div className="mt-2 text-xs" style={{ color: 'var(--muted)' }}>
             {deal.seller_type === 'marketplace' ? '🏪 Marketplace seller' : '♻️ Refurbished'}
             {deal.warranty_note && ` — ${deal.warranty_note}`}
           </div>
@@ -389,7 +391,7 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, ov
           </div>
         )}
         {deal.pickup_state === 'pickup_possible' && (
-          <div className="mt-2 flex items-center gap-1.5 text-xs" style={{ color: "#71646C" }}>
+          <div className="mt-2 flex items-center gap-1.5 text-xs" style={{ color: "var(--muted)" }}>
             <Store className="h-3.5 w-3.5 flex-shrink-0" />
             <span>Pickup may be available at {deal.retailer} stores</span>
           </div>
@@ -411,7 +413,7 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, ov
           </div>
         )}
         {deal.price_adjustment_offered === false && (
-          <div className="mt-2 text-xs" style={{ color: "#71646C" }}>
+          <div className="mt-2 text-xs" style={{ color: "var(--muted)" }}>
             No price adjustment at {deal.retailer} &mdash; today&apos;s price is final.
           </div>
         )}
@@ -430,7 +432,7 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, ov
               <Clock className="h-3 w-3" />
               {ageLabel}
               {verifiedShort && (
-                <span className="text-[#71646C]"> · Verified {verifiedShort}</span>
+                <span className="text-muted"> · Verified {verifiedShort}</span>
               )}
             </span>
           )}
@@ -445,7 +447,8 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, ov
         {/* Expand/collapse for details */}
         <button
           onClick={() => setExpanded(!expanded)}
-          className="mt-3 flex items-center gap-1 text-xs font-medium text-[#801C45] transition-colors hover:text-[#631437]"
+          className="mt-3 flex items-center gap-1 text-xs font-medium transition-colors"
+          style={{ color: "var(--primary)" }}
         >
           {expanded ? (
             <>
@@ -474,7 +477,7 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, ov
                     <p className="mb-1 text-xs font-semibold text-muted uppercase tracking-wider">
                       Deal Details
                     </p>
-                    <p className="text-xs leading-relaxed text-[#29232B]">
+                    <p className="text-xs leading-relaxed" style={{ color: "var(--ink)" }}>
                       {deal.deal_note}
                     </p>
                   </div>
@@ -486,7 +489,7 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, ov
                     <p className="mb-1 text-xs font-semibold text-muted uppercase tracking-wider">
                       Stock
                     </p>
-                    <p className="text-xs text-[#71646C]">{deal.stock_note}</p>
+                    <p className="text-xs text-muted">{deal.stock_note}</p>
                   </div>
                 )}
 
@@ -496,30 +499,30 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, ov
                     Price Context
                   </p>
                   <div className="grid grid-cols-2 gap-2 text-xs">
-                    <div className="rounded-lg bg-[#F3E6ED] px-3 py-2">
+                    <div className="rounded-lg px-3 py-2" style={{ background: "var(--tint)" }}>
                       <span className="text-muted">List price</span>
-                      <span className="ml-2 font-semibold text-[#29232B]">
+                      <span className="ml-2 font-semibold" style={{ color: "var(--ink)" }}>
                         {formatPrice(deal.price_list)}
                       </span>
                     </div>
                     {deal.price_90d_low !== null && (
-                      <div className="rounded-lg bg-[#F3E6ED] px-3 py-2">
+                      <div className="rounded-lg px-3 py-2" style={{ background: "var(--tint)" }}>
                         <span className="text-muted">90-day low</span>
-                        <span className="ml-2 font-semibold text-[#29232B]">
+                        <span className="ml-2 font-semibold" style={{ color: "var(--ink)" }}>
                           {formatPrice(deal.price_90d_low)}
                         </span>
                       </div>
                     )}
-                    <div className="rounded-lg bg-[#F3E6ED] px-3 py-2">
+                    <div className="rounded-lg px-3 py-2" style={{ background: "var(--tint)" }}>
                       <span className="text-muted">Yesterday</span>
-                      <span className="ml-2 font-semibold text-[#29232B]">
+                      <span className="ml-2 font-semibold" style={{ color: "var(--ink)" }}>
                         {formatPrice(deal.price_previous)}
                       </span>
                     </div>
                     {deal.first_posted_at && (
-                      <div className="rounded-lg bg-[#F3E6ED] px-3 py-2">
+                      <div className="rounded-lg px-3 py-2" style={{ background: "var(--tint)" }}>
                         <span className="text-muted">First posted</span>
-                        <span className="ml-2 font-semibold text-[#29232B]">
+                        <span className="ml-2 font-semibold" style={{ color: "var(--ink)" }}>
                           {formatDate(deal.first_posted_at)}
                         </span>
                       </div>
@@ -542,11 +545,12 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, ov
             disabled={!isComparing && compareCount >= 4}
             className={`mt-3 flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition-all ${
               isComparing
-                ? "bg-[#801C45] text-white"
+                ? "text-white"
                 : compareCount >= 4
                 ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                : "bg-[#801C45]/10 text-[#801C45] hover:bg-[#801C45]/20"
+                : ""
             }`}
+            style={isComparing ? { background: "var(--primary)" } : compareCount >= 4 ? {} : { background: "color-mix(in srgb, var(--primary) 10%, transparent)", color: "var(--primary)" }}
           >
             {isComparing ? "✓ In Comparison" : compareCount >= 4 ? "Max 4 selected" : "Compare"}
           </button>
@@ -576,7 +580,8 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, ov
           href={deal.product_url}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#801C45] to-[#9E3D63] py-3 text-sm font-bold text-white shadow-lg shadow-[#801C45]/20 transition-all hover:shadow-[#801C45]/30 hover:brightness-110"
+          className="mt-4 flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold text-white shadow-lg transition-all hover:brightness-110"
+          style={{ background: "linear-gradient(to right, var(--primary), var(--primary-light))" }}
         >
           Get Deal
           <ExternalLink className="h-4 w-4" />

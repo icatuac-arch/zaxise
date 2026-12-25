@@ -284,10 +284,10 @@ export default function ToolPageWrapper({
 
       {/* Related Tools — only on individual tool pages */}
       {!isIndexPage && (
-        <section className="border-t py-10" style={{ background: '#F3E6ED', borderColor: '#E9DFE4' }}>
+        <section className="border-t py-10" style={{ background: 'var(--tint)', borderColor: 'var(--line)' }}>
           <div className="max-w-5xl mx-auto px-4">
-            <h3 className="text-lg font-bold mb-4 flex items-center gap-2" style={{ color: '#29232B' }}>
-              <Wrench className="w-5 h-5" style={{ color: '#801C45' }} />
+            <h3 className="text-lg font-bold mb-4 flex items-center gap-2" style={{ color: 'var(--ink)' }}>
+              <Wrench className="w-5 h-5" style={{ color: 'var(--primary)' }} />
               You Might Also Like
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -296,17 +296,17 @@ export default function ToolPageWrapper({
                   key={tool.href}
                   href={tool.href}
                   className="bg-white rounded-xl p-4 hover:shadow-md transition-all group"
-                  style={{ border: '1px solid #E9DFE4' }}
-                  onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#BA7396')}
-                  onMouseLeave={(e) => (e.currentTarget.style.borderColor = '#E9DFE4')}
+                  style={{ border: '1px solid var(--line)' }}
+                  onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'var(--focus-ring)')}
+                  onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'var(--line)')}
                 >
-                  <h4 className="font-semibold transition-colors" style={{ color: '#29232B' }}
-                    onMouseEnter={(e) => (e.currentTarget.style.color = '#801C45')}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = '#29232B')}
+                  <h4 className="font-semibold transition-colors" style={{ color: 'var(--ink)' }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--primary)')}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--ink)')}
                   >
                     {tool.name}
                   </h4>
-                  <p className="text-sm mt-1" style={{ color: '#71646C' }}>{tool.desc}</p>
+                  <p className="text-sm mt-1" style={{ color: 'var(--muted)' }}>{tool.desc}</p>
                 </Link>
               ))}
             </div>

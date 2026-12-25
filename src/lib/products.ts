@@ -107,7 +107,7 @@ export const products: Product[] = [
       "QR code generator",
       "Developer utilities",
     ],
-    url: "https://mediatoolkit.zaxise.com",
+    url: "https://mediatoolkit.jayoti.com",
     category: "tools",
     badge: "Free",
   },
@@ -126,7 +126,7 @@ export const products: Product[] = [
       "Unit converters",
       "Scientific calculations",
     ],
-    url: "https://allcalc.zaxise.com",
+    url: "https://allcalc.jayoti.com",
     category: "tools",
   },
   {
@@ -181,7 +181,7 @@ export const products: Product[] = [
       "Break-even timeline",
       "Tax benefit analysis",
     ],
-    url: "https://rentorbuy.zaxise.com",
+    url: "https://rentorbuy.jayoti.com",
     category: "finance",
   },
   {
@@ -199,7 +199,7 @@ export const products: Product[] = [
       "Difficulty levels",
       "Daily streaks",
     ],
-    url: "https://didyouknow.zaxise.com",
+    url: "https://didyouknow.jayoti.com",
     category: "knowledge",
     badge: "40K+ Facts",
   },
@@ -255,7 +255,7 @@ export const products: Product[] = [
       "Auto phrase boundaries",
       "Batch processing",
     ],
-    url: "https://reelmaker.zaxise.com",
+    url: "https://reelmaker.jayoti.com",
     category: "creative",
   },
   {
@@ -273,7 +273,7 @@ export const products: Product[] = [
       "Performance logs",
       "IB integration",
     ],
-    url: "https://tradebot.zaxise.com",
+    url: "https://tradebot.jayoti.com",
     category: "finance",
   },
 ];

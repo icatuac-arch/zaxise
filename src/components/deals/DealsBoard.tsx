@@ -507,20 +507,20 @@ export default function DealsBoard({
         <div
           className="mb-8 rounded-2xl border-2 p-6 shadow-lg"
           style={{
-            borderColor: "#801C45",
+            borderColor: "var(--primary)",
             background: "linear-gradient(135deg, #FDF2F6, #FFFFFF, #FDF2F6)",
             boxShadow: "0 8px 32px rgba(128, 28, 69, 0.12)",
           }}
         >
           <div className="flex items-center gap-2 mb-4">
             <span className="text-2xl">⭐</span>
-            <h2 className="text-xl font-extrabold" style={{ color: "#801C45" }}>Deal of the Day</h2>
+            <h2 className="text-xl font-extrabold" style={{ color: "var(--primary)" }}>Deal of the Day</h2>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-6">
             {/* Product image */}
             {dealOfTheDay.deal.image_url && (
-              <div className="flex-shrink-0 w-full sm:w-48 h-48 rounded-xl bg-white flex items-center justify-center p-4 border" style={{ borderColor: "#E9DFE4" }}>
+              <div className="flex-shrink-0 w-full sm:w-48 h-48 rounded-xl bg-white flex items-center justify-center p-4 border" style={{ borderColor: "var(--line)" }}>
                 <img
                   src={proxyImg(dealOfTheDay.deal.image_url)}
                   alt={dealOfTheDay.deal.product_name}
@@ -532,7 +532,7 @@ export default function DealsBoard({
             {/* Deal details */}
             <div className="flex-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2 mb-2">
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: "#F3E6ED", color: "#801C45" }}>
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: "var(--tint)", color: "var(--primary)" }}>
                   {dealOfTheDay.deal.retailer}
                 </span>
                 <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-gray-100 text-gray-600">
@@ -540,13 +540,13 @@ export default function DealsBoard({
                 </span>
               </div>
 
-              <h3 className="text-lg font-bold leading-snug mb-3" style={{ color: "#29232B" }}>
+              <h3 className="text-lg font-bold leading-snug mb-3" style={{ color: "var(--ink)" }}>
                 {dealOfTheDay.deal.product_name}
               </h3>
 
               {/* Pricing row */}
               <div className="flex flex-wrap items-baseline gap-3 mb-3">
-                <span className="text-3xl font-extrabold" style={{ color: "#801C45" }}>
+                <span className="text-3xl font-extrabold" style={{ color: "var(--primary)" }}>
                   {formatPrice(dealOfTheDay.deal.price_current)}
                 </span>
                 {dealOfTheDay.deal.price_list > dealOfTheDay.deal.price_current && (
@@ -578,7 +578,7 @@ export default function DealsBoard({
                 </div>
               )}
 
-              <p className="text-xs mb-4" style={{ color: "#71646C" }}>
+              <p className="text-xs mb-4" style={{ color: "var(--muted)" }}>
                 Selected for best value today
               </p>
 
@@ -588,7 +588,7 @@ export default function DealsBoard({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold text-white transition-all hover:brightness-110 shadow-md"
-                style={{ background: "linear-gradient(135deg, #801C45, #9E3D63)", boxShadow: "0 4px 16px rgba(128, 28, 69, 0.3)" }}
+                style={{ background: "linear-gradient(135deg, var(--primary), var(--primary-light))", boxShadow: "0 4px 16px rgba(128, 28, 69, 0.3)" }}
               >
                 Get This Deal
                 <Zap className="h-4 w-4" />
@@ -600,9 +600,9 @@ export default function DealsBoard({
 
       {/* Moved Overnight rail */}
       {sortedMovedDeals.length > 0 && previousFeedDate && (
-        <div className="mb-6 rounded-2xl border border-[#E9DFE4] bg-gradient-to-r from-[#F3E6ED] via-white to-[#F3E6ED] p-5">
+        <div className="mb-6 rounded-2xl border bg-gradient-to-r from-[var(--tint)] via-white to-[var(--tint)] p-5">
           <div className="flex items-center gap-2 mb-1">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#29232B] px-3 py-1 text-xs font-bold text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--ink)] px-3 py-1 text-xs font-bold text-white">
               <TrendingUp className="h-3 w-3" /> Moved Overnight
             </span>
             <span className="text-xs text-muted">
@@ -634,7 +634,7 @@ export default function DealsBoard({
                 )}
                 <p className="text-xs font-semibold leading-snug line-clamp-2 text-gray-900">{deal.product_name}</p>
                 <div className="mt-1.5 flex items-baseline gap-1.5 text-xs">
-                  <span className="text-[#71646C] line-through">{formatPrice(move.oldPrice)}</span>
+                  <span className="text-muted line-through">{formatPrice(move.oldPrice)}</span>
                   <span className="font-extrabold text-sm">
                     {move.direction === 'dropped' ? (
                       <span className="text-emerald-600">{formatPrice(move.newPrice)}</span>
@@ -718,11 +718,11 @@ export default function DealsBoard({
 
       {/* Black Friday strip */}
       {bfMessage && (
-        <div className="mb-6 rounded-2xl border border-[#801C45]/20 bg-gradient-to-r from-[#801C45]/5 via-[#F3E6ED]/60 to-[#801C45]/5 px-5 py-4">
+        <div className="mb-6 rounded-2xl border border-[var(--primary)] bg-gradient-to-r from-[var(--tint)] via-white to-[var(--tint)] px-5 py-4">
           <div className="flex items-start gap-3">
             <span className="mt-0.5 text-lg flex-shrink-0">{daysToBF > 0 ? '\uD83D\uDDD3\uFE0F' : '\uD83C\uDF1F'}</span>
             <div>
-              <p className="text-sm font-semibold text-[#29232B] leading-relaxed">
+              <p className="text-sm font-semibold text-[var(--ink)] leading-relaxed">
                 {bfMessage}
               </p>
               <div className="mt-2 flex flex-wrap gap-3 text-xs">
@@ -811,7 +811,7 @@ export default function DealsBoard({
 
         {/* Search result count */}
         {search.trim() && (
-          <p className="mt-3 text-sm font-medium text-[#801C45]">
+          <p className="mt-3 text-sm font-medium text-[var(--primary)]">
             {filtered.length} result{filtered.length !== 1 ? "s" : ""} for &lsquo;{search.trim()}&rsquo;
           </p>
         )}
@@ -819,9 +819,9 @@ export default function DealsBoard({
 
       {/* "Gone since yesterday" strip */}
       {goneDeals.length > 0 && previousFeedDate && (
-        <div className="mb-4 rounded-xl border border-[#E9DFE4] bg-[#F3E6ED]/50 px-4 py-2.5 flex items-center gap-2">
+        <div className="mb-4 rounded-xl border bg-[var(--tint)] px-4 py-2.5 flex items-center gap-2">
           <span className="text-sm">📉</span>
-          <p className="text-xs font-medium text-[#801C45]/80">
+          <p className="text-xs font-medium text-[var(--primary)]/80">
             {goneDeals.length} deal{goneDeals.length !== 1 ? "s" : ""} ended overnight{goneCategoryInfo}
           </p>
         </div>
@@ -829,9 +829,9 @@ export default function DealsBoard({
 
       {/* New Today / Latest Additions strip */}
       {stripDeals.length > 0 && (
-        <div className="mb-6 rounded-2xl border border-[#E9DFE4] bg-gradient-to-r from-[#F3E6ED] via-white to-[#F3E6ED] p-5">
+        <div className="mb-6 rounded-2xl border bg-gradient-to-r from-[var(--tint)] via-white to-[var(--tint)] p-5">
           <div className="flex items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#801C45] px-3 py-1 text-xs font-bold text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-3 py-1 text-xs font-bold text-white">
               ✦ {stripTitle}
             </span>
             <span className="text-xs text-muted">
@@ -845,7 +845,7 @@ export default function DealsBoard({
                 href={deal.product_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-shrink-0 w-[200px] rounded-xl border border-[#E9DFE4] bg-white p-3 hover:border-[#801C45]/40 hover:shadow-md transition-all"
+                className="flex-shrink-0 w-[200px] rounded-xl border bg-white p-3 hover:border-[var(--primary)] hover:shadow-md transition-all"
               >
                 {deal.image_url && (
                   <div className="h-20 w-full rounded-lg bg-gray-50 flex items-center justify-center p-2 mb-2">
@@ -938,7 +938,7 @@ export default function DealsBoard({
             </span>
             <span className="text-xs text-muted">{lastChanceDeals.length} deal{lastChanceDeals.length !== 1 ? "s" : ""}</span>
           </div>
-          <p className="mb-3 text-[11px] text-[#71646C]">
+          <p className="mb-3 text-[11px] text-muted">
             These deals have run unusually long and can be pulled by the retailer at any time.
           </p>
           <div className="flex gap-3 overflow-x-auto pb-2">
@@ -971,7 +971,7 @@ export default function DealsBoard({
                   <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-amber-700">
                     LAST CHANCE
                   </span>
-                  <span className="text-[10px] text-[#71646C]">
+                  <span className="text-[10px] text-muted">
                     Day {getDealAgeDays(deal.first_posted_at, feedDate) + 1}
                   </span>
                 </div>
@@ -983,9 +983,9 @@ export default function DealsBoard({
 
       {/* My Watchlist rail */}
       {(watchedOnBoard.length > 0 || goneWatchedNames.length > 0) && (
-        <div className="mb-6 rounded-2xl border border-[#801C45]/30 bg-gradient-to-r from-[#F3E6ED] via-white to-[#F3E6ED] p-5">
+        <div className="mb-6 rounded-2xl border border-[var(--primary)] bg-gradient-to-r from-[var(--tint)] via-white to-[var(--tint)] p-5">
           <div className="flex items-center gap-2 mb-1">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#801C45] px-3 py-1 text-xs font-bold text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-3 py-1 text-xs font-bold text-white">
               <Eye className="h-3 w-3" /> My Watchlist ({watchedOnBoard.length})
             </span>
             {droppedCount > 0 && (
@@ -1014,7 +1014,7 @@ export default function DealsBoard({
                 return (
                   <div
                     key={deal.id}
-                    className="flex-shrink-0 w-[220px] rounded-xl border border-[#E9DFE4] bg-white p-3 hover:border-[#801C45]/40 hover:shadow-md transition-all relative"
+                    className="flex-shrink-0 w-[220px] rounded-xl border bg-white p-3 hover:border-[var(--primary)] hover:shadow-md transition-all relative"
                   >
                     {deal.image_url && (
                       <div className="h-20 w-full rounded-lg bg-gray-50 flex items-center justify-center p-2 mb-2">
@@ -1032,7 +1032,7 @@ export default function DealsBoard({
 
                     {/* Price when watched -> current */}
                     <div className="mt-1.5 flex items-baseline gap-1.5 text-xs">
-                      <span className="text-[#71646C] line-through">
+                      <span className="text-muted line-through">
                         {formatPrice(w.price_at_watch)}
                       </span>
                       <span className="font-bold text-sm text-emerald-600">
@@ -1064,7 +1064,7 @@ export default function DealsBoard({
                     {/* Unwatch button */}
                     <button
                       onClick={() => handleWatch(deal)}
-                      className="mt-2 flex items-center gap-1 text-[10px] font-medium text-[#801C45]/60 hover:text-[#801C45] transition-colors"
+                      className="mt-2 flex items-center gap-1 text-[10px] font-medium text-[var(--primary)]/60 hover:text-[var(--primary)] transition-colors"
                     >
                       <Eye className="h-3 w-3" /> Unwatch
                     </button>
@@ -1076,7 +1076,7 @@ export default function DealsBoard({
 
           {/* Gone from the board */}
           {goneWatchedNames.length > 0 && (
-            <p className="mt-2 text-[11px] text-[#71646C]">
+            <p className="mt-2 text-[11px] text-muted">
               Gone from the board: {goneWatchedNames.join(", ")}
             </p>
           )}
@@ -1204,7 +1204,7 @@ export default function DealsBoard({
               <Gift className="h-3 w-3" /> Complete the gift ({validBundles.length})
             </span>
           </div>
-          <p className="mb-3 text-[11px]" style={{ color: "#71646C" }}>
+          <p className="mb-3 text-[11px]" style={{ color: "var(--muted)" }}>
             Pairs already on today&apos;s board &mdash; combined price, both links direct to the retailer.
           </p>
           <div className="flex gap-4 overflow-x-auto pb-2">
@@ -1217,16 +1217,16 @@ export default function DealsBoard({
                       <img src={bundle.main_image_url} alt="" className="max-h-full max-w-full object-contain" loading="lazy" />
                     </div>
                   )}
-                  <span className="text-lg font-bold" style={{ color: "#801C45" }}>+</span>
+                  <span className="text-lg font-bold" style={{ color: "var(--primary)" }}>+</span>
                   {bundle.add_on_image_url && (
                     <div className="h-16 w-16 rounded-lg bg-gray-50 flex items-center justify-center p-1.5 flex-shrink-0">
                       <img src={bundle.add_on_image_url} alt="" className="max-h-full max-w-full object-contain" loading="lazy" />
                     </div>
                   )}
                 </div>
-                <p className="text-[10px] font-medium mb-1" style={{ color: "#71646C" }}>{bundle.label}</p>
-                <p className="text-xs font-semibold leading-snug line-clamp-1" style={{ color: "#29232B" }}>{bundle.main_name}</p>
-                <p className="text-xs leading-snug line-clamp-1 mb-2" style={{ color: "#71646C" }}>+ {bundle.add_on_name}</p>
+                <p className="text-[10px] font-medium mb-1" style={{ color: "var(--muted)" }}>{bundle.label}</p>
+                <p className="text-xs font-semibold leading-snug line-clamp-1" style={{ color: "var(--ink)" }}>{bundle.main_name}</p>
+                <p className="text-xs leading-snug line-clamp-1 mb-2" style={{ color: "var(--muted)" }}>+ {bundle.add_on_name}</p>
                 {/* Pricing */}
                 <div className="flex items-baseline gap-2 mb-2">
                   <span className="text-lg font-extrabold text-emerald-600">{formatPrice(bundle.combined_total)}</span>
@@ -1245,11 +1245,11 @@ export default function DealsBoard({
                 {/* Two shop buttons */}
                 <div className="flex gap-2">
                   <a href={bundle.main_url} target="_blank" rel="noopener noreferrer"
-                    className="flex-1 text-center rounded-lg py-2 text-[11px] font-bold text-white" style={{ background: "#801C45" }}>
+                    className="flex-1 text-center rounded-lg py-2 text-[11px] font-bold text-white" style={{ background: "var(--primary)" }}>
                     {bundle.main_retailer} &mdash; {formatPrice(bundle.main_price)}
                   </a>
                   <a href={bundle.add_on_url} target="_blank" rel="noopener noreferrer"
-                    className="flex-1 text-center rounded-lg py-2 text-[11px] font-bold text-white" style={{ background: "#801C45" }}>
+                    className="flex-1 text-center rounded-lg py-2 text-[11px] font-bold text-white" style={{ background: "var(--primary)" }}>
                     {bundle.add_on_retailer} &mdash; {formatPrice(bundle.add_on_price)}
                   </a>
                 </div>
@@ -1326,7 +1326,7 @@ export default function DealsBoard({
             onClick={() => setActiveCategory(null)}
             className={`rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
               !activeCategory
-                ? "bg-[#801C45] text-white"
+                ? "bg-[var(--primary)] text-white"
                 : "bg-surface text-muted hover:text-foreground hover:bg-surface-hover"
             }`}
           >
@@ -1340,7 +1340,7 @@ export default function DealsBoard({
               }
               className={`rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
                 activeCategory === cat
-                  ? "bg-[#801C45] text-white"
+                  ? "bg-[var(--primary)] text-white"
                   : "bg-surface text-muted hover:text-foreground hover:bg-surface-hover"
               }`}
             >
@@ -1453,10 +1453,10 @@ export default function DealsBoard({
             >
               <div className="flex items-center gap-2">
                 <Gift className="h-4 w-4 text-pink-600" />
-                <span className="text-sm font-bold text-[#29232B]">
+                <span className="text-sm font-bold text-[var(--ink)]">
                   My Gift List ({giftListCount})
                 </span>
-                <span className="text-xs text-[#71646C]">
+                <span className="text-xs text-muted">
                   {formatPrice(giftTotal)} total
                   {giftSaved > 0 && ` · saves ${formatPrice(giftSaved)} vs list`}
                 </span>
@@ -1466,7 +1466,7 @@ export default function DealsBoard({
                   </span>
                 )}
               </div>
-              {showGiftList ? <ChevronDown className="h-4 w-4 text-[#71646C]" /> : <ChevronUp className="h-4 w-4 text-[#71646C]" />}
+              {showGiftList ? <ChevronDown className="h-4 w-4 text-muted" /> : <ChevronUp className="h-4 w-4 text-muted" />}
             </button>
 
             {/* Expanded gift list panel */}
@@ -1474,9 +1474,9 @@ export default function DealsBoard({
               <div className="mt-3 pb-3 max-h-[60vh] overflow-auto">
                 {/* Budget input */}
                 <div className="flex items-center gap-3 mb-3 pb-3 border-b border-pink-100">
-                  <label className="text-xs font-medium text-[#71646C]">Budget:</label>
+                  <label className="text-xs font-medium text-muted">Budget:</label>
                   <div className="relative">
-                    <DollarSign className="absolute left-2 top-1/2 -translate-y-1/2 h-3 w-3 text-[#71646C]" />
+                    <DollarSign className="absolute left-2 top-1/2 -translate-y-1/2 h-3 w-3 text-muted" />
                     <input
                       type="number"
                       placeholder="Set budget"
@@ -1503,8 +1503,8 @@ export default function DealsBoard({
                   return (
                     <div key={retailer} className="mb-3">
                       <div className="flex items-center justify-between mb-1.5">
-                        <span className="text-xs font-bold text-[#29232B]">{retailer} &mdash; {items.length} item{items.length !== 1 ? 's' : ''}</span>
-                        <span className="text-xs text-[#71646C]">{formatPrice(subtotal)}</span>
+                        <span className="text-xs font-bold text-[var(--ink)]">{retailer} &mdash; {items.length} item{items.length !== 1 ? 's' : ''}</span>
+                        <span className="text-xs text-muted">{formatPrice(subtotal)}</span>
                       </div>
                       {items.map(([key, item]) => {
                         const liveDeal = deals.find(d => d.product_name === item.product_name && d.retailer === item.retailer);
@@ -1520,13 +1520,13 @@ export default function DealsBoard({
                             >
                               {item.bought && <Check className="h-3 w-3" />}
                             </button>
-                            <span className={`text-xs flex-1 ${item.bought ? 'line-through' : 'font-medium'} text-[#29232B]`}>
+                            <span className={`text-xs flex-1 ${item.bought ? 'line-through' : 'font-medium'} text-[var(--ink)]`}>
                               {item.product_name}
                             </span>
                             {item.is_carrier ? (
                               <span className="text-[10px] text-amber-600">Carrier terms</span>
                             ) : (
-                              <span className="text-xs font-semibold text-[#29232B]">{formatPrice(item.price_at_add)}</span>
+                              <span className="text-xs font-semibold text-[var(--ink)]">{formatPrice(item.price_at_add)}</span>
                             )}
                             {priceChanged && liveDeal && (
                               <span className="text-[10px] text-amber-600">
@@ -1538,7 +1538,7 @@ export default function DealsBoard({
                             )}
                             <button
                               onClick={() => { const next = { ...giftListItems }; delete next[key]; setGiftList(next); setGiftListItems(next); }}
-                              className="text-[#71646C] hover:text-red-500 transition-colors"
+                              className="text-muted hover:text-red-500 transition-colors"
                             >
                               <X className="h-3.5 w-3.5" />
                             </button>
@@ -1556,19 +1556,19 @@ export default function DealsBoard({
 
       {/* Floating Compare Bar */}
       {compareIds.size >= 2 && (
-        <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-[#E9DFE4] bg-white/95 backdrop-blur-md shadow-2xl shadow-black/20">
+        <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-[var(--line)] bg-white/95 backdrop-blur-md shadow-2xl shadow-black/20">
           <div className="mx-auto max-w-7xl px-4 py-3 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <span className="text-sm font-bold text-[#29232B]">
+              <span className="text-sm font-bold text-[var(--ink)]">
                 Compare ({compareIds.size})
               </span>
               <div className="flex gap-2">
                 {compareDeals.map((deal) => (
-                  <div key={deal.id} className="flex items-center gap-1 rounded-full bg-[#F3E6ED] px-2.5 py-1 text-[11px] font-medium text-[#29232B]">
+                  <div key={deal.id} className="flex items-center gap-1 rounded-full bg-[var(--tint)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink)]">
                     <span className="max-w-[120px] truncate">{deal.product_name}</span>
                     <button
                       onClick={() => removeFromCompare(deal.id)}
-                      className="ml-0.5 text-[#801C45] hover:text-red-600"
+                      className="ml-0.5 text-[var(--primary)] hover:text-red-600"
                     >
                       <X className="h-3 w-3" />
                     </button>
@@ -1579,13 +1579,13 @@ export default function DealsBoard({
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setCompareIds(new Set())}
-                className="rounded-lg px-3 py-2 text-xs font-medium text-[#71646C] hover:text-[#29232B] transition-colors"
+                className="rounded-lg px-3 py-2 text-xs font-medium text-muted hover:text-[var(--ink)] transition-colors"
               >
                 Clear
               </button>
               <button
                 onClick={() => setShowCompareModal(true)}
-                className="rounded-xl bg-gradient-to-r from-[#801C45] to-[#9E3D63] px-5 py-2 text-sm font-bold text-white shadow-lg shadow-[#801C45]/20 hover:brightness-110 transition-all"
+                className="rounded-xl bg-gradient-to-r from-[var(--primary)] to-[var(--primary-light)] px-5 py-2 text-sm font-bold text-white shadow-lg shadow-[var(--primary)]/20 hover:brightness-110 transition-all"
               >
                 Compare Side by Side
               </button>
@@ -1599,13 +1599,13 @@ export default function DealsBoard({
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
           <div className="relative max-h-[90vh] w-full max-w-6xl overflow-auto rounded-2xl bg-white shadow-2xl">
             {/* Modal header */}
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E9DFE4] bg-white px-6 py-4 rounded-t-2xl">
-              <h2 className="text-lg font-bold text-[#29232B]">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[var(--line)] bg-white px-6 py-4 rounded-t-2xl">
+              <h2 className="text-lg font-bold text-[var(--ink)]">
                 Compare Deals ({compareDeals.length})
               </h2>
               <button
                 onClick={() => setShowCompareModal(false)}
-                className="rounded-lg p-2 text-[#71646C] hover:bg-[#F3E6ED] hover:text-[#29232B] transition-colors"
+                className="rounded-lg p-2 text-muted hover:bg-[var(--tint)] hover:text-[var(--ink)] transition-colors"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -1619,18 +1619,18 @@ export default function DealsBoard({
                   const age = getDealAgeDays(deal.first_posted_at, feedDate);
                   const ageText = age === 0 ? 'NEW TODAY' : `Day ${age + 1}`;
                   return (
-                    <div key={deal.id} className="rounded-xl border border-[#E9DFE4] p-4 relative">
+                    <div key={deal.id} className="rounded-xl border p-4 relative">
                       {/* Remove button */}
                       <button
                         onClick={() => removeFromCompare(deal.id)}
-                        className="absolute top-2 right-2 rounded-full p-1 text-[#71646C] hover:bg-red-50 hover:text-red-600 transition-colors"
+                        className="absolute top-2 right-2 rounded-full p-1 text-muted hover:bg-red-50 hover:text-red-600 transition-colors"
                       >
                         <X className="h-4 w-4" />
                       </button>
 
                       {/* Image */}
                       {deal.image_url && (
-                        <div className="h-32 w-full rounded-lg bg-[#F3E6ED] flex items-center justify-center p-3 mb-3">
+                        <div className="h-32 w-full rounded-lg bg-[var(--tint)] flex items-center justify-center p-3 mb-3">
                           <img
                             src={proxyImg(deal.image_url)}
                             alt={deal.product_name}
@@ -1640,35 +1640,35 @@ export default function DealsBoard({
                       )}
 
                       {/* Product name */}
-                      <h3 className="text-sm font-bold leading-snug mb-4 line-clamp-3 text-[#29232B]">
+                      <h3 className="text-sm font-bold leading-snug mb-4 line-clamp-3 text-[var(--ink)]">
                         {deal.product_name}
                       </h3>
 
                       {/* Comparison rows */}
                       <div className="space-y-3">
                         {/* Price */}
-                        <div className="rounded-lg bg-[#F3E6ED]/50 px-3 py-2">
-                          <p className="text-[10px] uppercase tracking-wider font-semibold text-[#71646C] mb-1">Current Price</p>
+                        <div className="rounded-lg bg-[var(--tint)] px-3 py-2">
+                          <p className="text-[10px] uppercase tracking-wider font-semibold text-muted mb-1">Current Price</p>
                           <p className="text-xl font-extrabold text-emerald-600">{formatPrice(deal.price_current)}</p>
                         </div>
 
                         {/* List Price */}
-                        <div className="rounded-lg bg-[#F3E6ED]/50 px-3 py-2">
-                          <p className="text-[10px] uppercase tracking-wider font-semibold text-[#71646C] mb-1">List Price</p>
-                          <p className="text-sm font-semibold text-[#29232B]">{formatPrice(deal.price_list)}</p>
+                        <div className="rounded-lg bg-[var(--tint)] px-3 py-2">
+                          <p className="text-[10px] uppercase tracking-wider font-semibold text-muted mb-1">List Price</p>
+                          <p className="text-sm font-semibold text-[var(--ink)]">{formatPrice(deal.price_list)}</p>
                         </div>
 
                         {/* Discount */}
-                        <div className="rounded-lg bg-[#F3E6ED]/50 px-3 py-2">
-                          <p className="text-[10px] uppercase tracking-wider font-semibold text-[#71646C] mb-1">Discount</p>
+                        <div className="rounded-lg bg-[var(--tint)] px-3 py-2">
+                          <p className="text-[10px] uppercase tracking-wider font-semibold text-muted mb-1">Discount</p>
                           <p className="text-sm font-bold text-red-600">
                             {deal.discount_pct > 0 ? `-${Math.round(deal.discount_pct)}%` : 'None'}
                           </p>
                         </div>
 
                         {/* Verdict */}
-                        <div className="rounded-lg bg-[#F3E6ED]/50 px-3 py-2">
-                          <p className="text-[10px] uppercase tracking-wider font-semibold text-[#71646C] mb-1">Price Verdict</p>
+                        <div className="rounded-lg bg-[var(--tint)] px-3 py-2">
+                          <p className="text-[10px] uppercase tracking-wider font-semibold text-muted mb-1">Price Verdict</p>
                           {v ? (
                             <p className={`text-xs font-semibold ${
                               v.color === 'green' ? 'text-emerald-600' : v.color === 'amber' ? 'text-amber-600' : 'text-red-600'
@@ -1676,44 +1676,44 @@ export default function DealsBoard({
                               {v.icon} {v.type === 'new_low' ? 'BUY — New Low' : v.type === 'at_low' ? 'BUY — At Low' : v.type === 'wait' ? 'WAIT' : 'CAUTION — Rose'}
                             </p>
                           ) : (
-                            <p className="text-xs text-[#71646C]">No verdict</p>
+                            <p className="text-xs text-muted">No verdict</p>
                           )}
                         </div>
 
                         {/* Retailer */}
-                        <div className="rounded-lg bg-[#F3E6ED]/50 px-3 py-2">
-                          <p className="text-[10px] uppercase tracking-wider font-semibold text-[#71646C] mb-1">Retailer</p>
-                          <p className="text-sm font-semibold text-[#29232B]">{deal.retailer}</p>
+                        <div className="rounded-lg bg-[var(--tint)] px-3 py-2">
+                          <p className="text-[10px] uppercase tracking-wider font-semibold text-muted mb-1">Retailer</p>
+                          <p className="text-sm font-semibold text-[var(--ink)]">{deal.retailer}</p>
                         </div>
 
                         {/* Category */}
-                        <div className="rounded-lg bg-[#F3E6ED]/50 px-3 py-2">
-                          <p className="text-[10px] uppercase tracking-wider font-semibold text-[#71646C] mb-1">Category</p>
-                          <p className="text-sm text-[#29232B]">{CATEGORY_ICONS[deal.category] || '📦'} {deal.category}</p>
+                        <div className="rounded-lg bg-[var(--tint)] px-3 py-2">
+                          <p className="text-[10px] uppercase tracking-wider font-semibold text-muted mb-1">Category</p>
+                          <p className="text-sm text-[var(--ink)]">{CATEGORY_ICONS[deal.category] || '📦'} {deal.category}</p>
                         </div>
 
                         {/* Age */}
-                        <div className="rounded-lg bg-[#F3E6ED]/50 px-3 py-2">
-                          <p className="text-[10px] uppercase tracking-wider font-semibold text-[#71646C] mb-1">Age on Board</p>
-                          <p className="text-sm font-semibold text-[#29232B]">{ageText}</p>
+                        <div className="rounded-lg bg-[var(--tint)] px-3 py-2">
+                          <p className="text-[10px] uppercase tracking-wider font-semibold text-muted mb-1">Age on Board</p>
+                          <p className="text-sm font-semibold text-[var(--ink)]">{ageText}</p>
                         </div>
 
                         {/* Historical Low */}
-                        <div className="rounded-lg bg-[#F3E6ED]/50 px-3 py-2">
-                          <p className="text-[10px] uppercase tracking-wider font-semibold text-[#71646C] mb-1">Historical Low</p>
+                        <div className="rounded-lg bg-[var(--tint)] px-3 py-2">
+                          <p className="text-[10px] uppercase tracking-wider font-semibold text-muted mb-1">Historical Low</p>
                           {deal.is_historical_low ? (
                             <span className="inline-flex items-center rounded bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-700">
                               Yes — lowest ever
                             </span>
                           ) : deal.price_90d_low && deal.price_90d_low > 0 ? (
-                            <p className="text-xs text-[#29232B]">
+                            <p className="text-xs text-[var(--ink)]">
                               90-day low: {formatPrice(deal.price_90d_low)}
                               {deal.price_current <= deal.price_90d_low && (
                                 <span className="ml-1 text-emerald-600 font-semibold">At low!</span>
                               )}
                             </p>
                           ) : (
-                            <p className="text-xs text-[#71646C]">No data</p>
+                            <p className="text-xs text-muted">No data</p>
                           )}
                         </div>
                       </div>
@@ -1723,7 +1723,7 @@ export default function DealsBoard({
                         href={deal.product_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#801C45] to-[#9E3D63] py-2.5 text-xs font-bold text-white shadow-md hover:brightness-110 transition-all"
+                        className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--primary)] to-[var(--primary-light)] py-2.5 text-xs font-bold text-white shadow-md hover:brightness-110 transition-all"
                       >
                         Get Deal
                       </a>

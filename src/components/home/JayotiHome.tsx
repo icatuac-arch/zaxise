@@ -13,7 +13,7 @@ import TravelFeedWidget from "./TravelFeedWidget";
 import DiscoverSection from "./DiscoverSection";
 import InternshipsWidget from "./InternshipsWidget";
 
-export default function ZaxiseHome() {
+export default function JayotiHome() {
   const [currentDate, setCurrentDate] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -67,14 +67,14 @@ export default function ZaxiseHome() {
         {/* 3.6 Your Next Escape — travel feed (self-contained margins) */}
         <TravelFeedWidget />
 
-        {/* 4. Explore ZAXISE ecosystem tiles */}
+        {/* 4. Explore Jayoti ecosystem tiles */}
         <div className="mt-[34px] mb-[14px] flex items-end justify-between gap-3">
           <div>
             <h2 className="text-[25px] font-[750] leading-[1.2]" style={{ letterSpacing: "-0.8px" }}>
-              Explore ZAXISE
+              Explore Jayoti
             </h2>
             <p className="mt-1 text-[13px] text-muted">
-              Discover the Zaxise ecosystem.
+              Discover the Jayoti ecosystem.
             </p>
           </div>
         </div>
@@ -95,7 +95,8 @@ export default function ZaxiseHome() {
           </div>
           <a
             href="/tools"
-            className="shrink-0 text-[13px] font-[750] text-[#801C45] hover:text-[#631437] transition-colors"
+            className="shrink-0 text-[13px] font-[750] transition-colors"
+            style={{ color: "var(--primary)" }}
           >
             Original tools directory ↗
           </a>

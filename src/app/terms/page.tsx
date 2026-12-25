@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service — ZAXISE',
-  description: 'Terms of Service for zaxise.com, operated by ZAXIS Ventures LLC.',
+  title: 'Terms of Service — Jayoti',
+  description: 'Terms of Service for jayoti.com, operated by ZAXIS Ventures LLC.',
 };
 
 export default function TermsPage() {
@@ -17,7 +17,7 @@ export default function TermsPage() {
           <section>
             <h2 className="text-xl font-semibold text-ink mb-3">1. Acceptance of Terms</h2>
             <p>
-              By accessing or using zaxise.com (the &ldquo;Site&rdquo;), operated by ZAXIS Ventures LLC
+              By accessing or using jayoti.com (the &ldquo;Site&rdquo;), operated by ZAXIS Ventures LLC
               (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;), you agree to be bound by these Terms of
               Service. If you do not agree to these terms, please do not use the Site. We reserve the right to
               update these terms at any time. Continued use of the Site after changes constitutes acceptance of
@@ -28,7 +28,7 @@ export default function TermsPage() {
           <section>
             <h2 className="text-xl font-semibold text-ink mb-3">2. Description of Service</h2>
             <p>
-              ZAXISE is a portal serving the Indian-American community, consolidating events, deals, tools,
+              Jayoti is a portal serving the Indian-American community, consolidating events, deals, tools,
               calculators, travel guides, trivia, social media utilities, and other resources under one platform.
               Some features are informational, some are interactive tools that run in your browser, and some
               involve community-contributed content.
@@ -124,8 +124,8 @@ export default function TermsPage() {
             <h2 className="text-xl font-semibold text-ink mb-3">11. Contact</h2>
             <p>
               If you have questions about these Terms of Service, please contact us at{' '}
-              <a href="mailto:hello@zaxise.com" className="text-[var(--accent)] hover:underline font-medium">
-                hello@zaxise.com
+              <a href="mailto:hello@jayoti.com" className="text-[var(--accent)] hover:underline font-medium">
+                hello@jayoti.com
               </a>.
             </p>
           </section>

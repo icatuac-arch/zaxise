@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import JayotiLogo from "@/components/JayotiLogo";
 
 interface Props {
   searchQuery: string;
@@ -37,15 +38,12 @@ export default function SiteHeader({ searchQuery, onSearch }: Props) {
 
   return (
     <header
-      className="sticky top-0 z-10 border-b border-[#E9DFE4] bg-white/95 backdrop-blur-[18px]"
-      style={{ boxShadow: "0 2px 22px #50243808" }}
+      className="sticky top-0 z-10 bg-white/95 backdrop-blur-[18px]"
+      style={{ borderBottom: "1px solid var(--line)", boxShadow: "0 2px 22px rgba(0,0,0,0.03)" }}
     >
       <div className="mx-auto flex max-w-[1260px] items-center gap-7 px-6 py-[19px]">
-        <Link
-          href="/"
-          className="text-[30px] font-[850] tracking-[-1.8px] text-[#29232B] whitespace-nowrap"
-        >
-          ZA<b style={{ color: "#801C45" }}>X</b>ISE
+        <Link href="/" aria-label="Jayoti home">
+          <JayotiLogo size="md" />
         </Link>
 
         <nav className="hidden flex-1 items-center gap-6 text-[14px] font-[650] md:flex">
@@ -56,7 +54,10 @@ export default function SiteHeader({ searchQuery, onSearch }: Props) {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors hover:text-[#801C45]"
+                className="transition-colors"
+                style={{ color: "var(--muted)" }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "var(--primary)")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "var(--muted)")}
               >
                 {link.label}
               </a>
@@ -64,7 +65,10 @@ export default function SiteHeader({ searchQuery, onSearch }: Props) {
               <a
                 key={link.label}
                 href={link.href}
-                className="transition-colors hover:text-[#801C45]"
+                className="transition-colors"
+                style={{ color: "var(--muted)" }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "var(--primary)")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "var(--muted)")}
               >
                 {link.label}
               </a>
@@ -78,7 +82,11 @@ export default function SiteHeader({ searchQuery, onSearch }: Props) {
           value={localQuery}
           onChange={(e) => handleChange(e.target.value)}
           onKeyDown={handleKeyDown}
-          className="min-w-0 w-[220px] rounded-[12px] border border-transparent bg-[#F3E6ED] px-3 py-[9px] text-sm outline-none focus:outline-[2px] focus:outline-[#BA7396]"
+          className="min-w-0 w-[220px] rounded-[12px] border border-transparent px-3 py-[9px] text-sm outline-none"
+          style={{
+            background: "var(--tint)",
+            color: "var(--ink)",
+          }}
           aria-label="Search services — press Enter to search"
         />
       </div>

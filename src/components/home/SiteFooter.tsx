@@ -1,16 +1,16 @@
 "use client";
 
+import JayotiLogo from "@/components/JayotiLogo";
+
 export default function SiteFooter() {
   return (
-    <footer className="bg-white border-t border-[#E9DFE4] px-6 py-8 text-muted">
+    <footer
+      className="px-6 py-8"
+      style={{ background: "var(--surface)", borderTop: "1px solid var(--line)", color: "var(--muted)" }}
+    >
       <div className="mx-auto flex max-w-[1208px] flex-wrap items-start justify-between gap-5">
         <div>
-          <div className="text-[29px] font-[850] tracking-[-1.8px] text-[#29232B]">
-            ZA<b style={{ color: "#801C45" }}>X</b>ISE
-          </div>
-          <small className="block text-sm">
-            Indian at heart. Connected in America.
-          </small>
+          <JayotiLogo size="lg" showTagline />
         </div>
         <div className="text-sm">
           <a
@@ -30,9 +30,8 @@ export default function SiteFooter() {
           >
             Tikvite
           </a>
-          <small className="block mt-1">Burgundy &amp; Blush · Homepage</small>
         </div>
-        <small className="text-sm">&copy; 2026 Zaxise</small>
+        <small className="text-sm">&copy; 2026 Jayoti</small>
       </div>
     </footer>
   );

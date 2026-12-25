@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Disclaimer — ZAXISE',
-  description: 'General disclaimer for zaxise.com, operated by ZAXIS Ventures LLC.',
+  title: 'Disclaimer — Jayoti',
+  description: 'General disclaimer for jayoti.com, operated by ZAXIS Ventures LLC.',
 };
 
 export default function DisclaimerPage() {
@@ -17,7 +17,7 @@ export default function DisclaimerPage() {
           <section>
             <h2 className="text-xl font-semibold text-ink mb-3">1. General Information Only</h2>
             <p>
-              The information provided on zaxise.com (the &ldquo;Site&rdquo;), operated by ZAXIS Ventures LLC,
+              The information provided on jayoti.com (the &ldquo;Site&rdquo;), operated by ZAXIS Ventures LLC,
               is for general informational and educational purposes only. Nothing on this Site should be
               construed as professional advice &mdash; whether financial, legal, medical, real estate, tax,
               or otherwise. You should consult qualified professionals before making decisions based on
@@ -112,8 +112,8 @@ export default function DisclaimerPage() {
             <h2 className="text-xl font-semibold text-ink mb-3">10. Contact</h2>
             <p>
               If you have questions about this Disclaimer, please contact us at{' '}
-              <a href="mailto:hello@zaxise.com" className="text-[var(--accent)] hover:underline font-medium">
-                hello@zaxise.com
+              <a href="mailto:hello@jayoti.com" className="text-[var(--accent)] hover:underline font-medium">
+                hello@jayoti.com
               </a>.
             </p>
           </section>

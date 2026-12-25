@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Language & Communication Guide — Zaxise',
+  title: 'Language & Communication Guide — Jayoti',
   description:
     'Essential phrases, translation apps, SIM card tips, and communication guidance for traveling in Japan, Italy, Thailand, France, and India.',
 }

@@ -33,7 +33,7 @@ import { METROS, CATEGORIES, HARD_TO_FIND } from '@/data/classifieds'
 import ClassifiedsSearch from '@/components/classifieds/ClassifiedsSearch'
 
 export const metadata: Metadata = {
-  title: 'Indian Businesses & Services Near You — Verified by Real People | Zaxise',
+  title: 'Indian Businesses & Services Near You — Verified by Real People | Jayoti',
   description:
     'Find verified Indian professionals, event planners, temples, tutors, travel agents, salons, and more across 24 metros in America. Every listing hand-verified.',
 }

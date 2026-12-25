@@ -80,7 +80,7 @@ const TOOLS: ToolConfig[] = [
     label: "JSON formatter",
     title: "JSON formatter",
     fields: [
-      { label: "JSON", type: "textarea", defaultValue: '{"hello":"Zaxise"}' },
+      { label: "JSON", type: "textarea", defaultValue: '{"hello":"Jayoti"}' },
     ],
     calculate: (v) => {
       try {
@@ -96,7 +96,7 @@ const TOOLS: ToolConfig[] = [
     label: "Color picker",
     title: "Color picker",
     fields: [
-      { label: "Choose color", type: "color", defaultValue: "#801C45" },
+      { label: "Choose color", type: "color", defaultValue: "#2563eb" },
     ],
     calculate: (v) => v[0],
   },
@@ -139,7 +139,7 @@ const TOOLS: ToolConfig[] = [
 
 // Alternating icon colors: burgundy, green, orange
 const ICON_STYLES = [
-  { bg: "#F3E6ED", color: "#801C45" },
+  { bg: "var(--tint)", color: "var(--primary)" },
   { bg: "#e4f7f1", color: "#087d70" },
   { bg: "#ffecdf", color: "#b45a27" },
 ];
@@ -182,7 +182,8 @@ export default function QuickTools({ searchQuery }: Props) {
             <button
               key={tool.id}
               onClick={() => openTool(tool)}
-              className="card-lift flex items-center gap-[10px] rounded-[14px] border border-[#E9DFE4] bg-white p-[16px_13px] text-left text-ink"
+              className="card-lift flex items-center gap-[10px] rounded-[14px] bg-white p-[16px_13px] text-left text-ink"
+              style={{ border: "1px solid var(--line)" }}
             >
               <span
                 className="grid place-items-center w-[34px] h-[34px] shrink-0 rounded-[10px] text-[14px] font-[600]"
@@ -198,7 +199,7 @@ export default function QuickTools({ searchQuery }: Props) {
 
       {/* No results */}
       {q && TOOLS.every((t) => !t.label.toLowerCase().includes(q)) && (
-        <div className="mt-3 rounded-[20px] border border-[#E9DFE4] bg-white p-5 text-sm text-muted">
+        <div className="mt-3 rounded-[20px] bg-white p-5 text-sm text-muted" style={{ border: "1px solid var(--line)" }}>
           No matching services. Try another search.
         </div>
       )}
@@ -247,7 +248,8 @@ export default function QuickTools({ searchQuery }: Props) {
                         next[i] = e.target.value;
                         setFieldValues(next);
                       }}
-                      className="mt-1 block w-full rounded-[8px] border border-[#E9DFE4] p-2.5 text-sm outline-none focus:border-[#BA7396]"
+                      className="mt-1 block w-full rounded-[8px] p-2.5 text-sm outline-none"
+                      style={{ border: "1px solid var(--line)" }}
                       rows={3}
                     />
                   ) : (
@@ -259,7 +261,8 @@ export default function QuickTools({ searchQuery }: Props) {
                         next[i] = e.target.value;
                         setFieldValues(next);
                       }}
-                      className="mt-1 block w-full rounded-[8px] border border-[#E9DFE4] p-2.5 text-sm outline-none focus:border-[#BA7396]"
+                      className="mt-1 block w-full rounded-[8px] p-2.5 text-sm outline-none"
+                      style={{ border: "1px solid var(--line)" }}
                     />
                   )}
                 </label>
@@ -268,14 +271,16 @@ export default function QuickTools({ searchQuery }: Props) {
 
             <button
               onClick={calculate}
-              className="mt-4 w-full rounded-[12px] bg-[#801C45] px-5 py-3 text-[13px] font-[700] text-white transition-colors hover:bg-[#631437]"
+              className="mt-4 w-full rounded-[12px] px-5 py-3 text-[13px] font-[700] text-white transition-colors"
+              style={{ background: "var(--primary)" }}
             >
               Calculate
             </button>
 
             {result && (
               <div
-                className="mt-4 whitespace-pre-wrap break-all text-[22px] font-bold text-[#801C45]"
+                className="mt-4 whitespace-pre-wrap break-all text-[22px] font-bold"
+                style={{ color: "var(--primary)" }}
                 aria-live="polite"
               >
                 {result}

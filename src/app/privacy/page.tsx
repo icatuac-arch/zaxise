@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — ZAXISE',
-  description: 'Privacy Policy for zaxise.com, operated by ZAXIS Ventures LLC.',
+  title: 'Privacy Policy — Jayoti',
+  description: 'Privacy Policy for jayoti.com, operated by ZAXIS Ventures LLC.',
 };
 
 export default function PrivacyPage() {
@@ -18,7 +18,7 @@ export default function PrivacyPage() {
             <h2 className="text-xl font-semibold text-ink mb-3">1. Introduction</h2>
             <p>
               ZAXIS Ventures LLC (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) operates
-              zaxise.com (the &ldquo;Site&rdquo;). This Privacy Policy explains how we collect, use, and
+              jayoti.com (the &ldquo;Site&rdquo;). This Privacy Policy explains how we collect, use, and
               protect information when you visit or use our Site. We are committed to safeguarding your privacy
               and being transparent about our data practices.
             </p>
@@ -47,7 +47,7 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-xl font-semibold text-ink mb-3">3. Client-Side Tools</h2>
             <p>
-              Many of the tools and calculators on ZAXISE &mdash; including image editors, PDF tools, text
+              Many of the tools and calculators on Jayoti &mdash; including image editors, PDF tools, text
               utilities, QR code generators, and financial calculators &mdash; run entirely in your browser
               using client-side JavaScript. <strong>These tools do not transmit your data to our servers.</strong>{' '}
               Files you upload to image or PDF tools are processed locally on your device and are never sent
@@ -133,8 +133,8 @@ export default function PrivacyPage() {
             </ul>
             <p className="mt-3">
               To exercise any of these rights, please contact us at{' '}
-              <a href="mailto:hello@zaxise.com" className="text-[var(--accent)] hover:underline font-medium">
-                hello@zaxise.com
+              <a href="mailto:hello@jayoti.com" className="text-[var(--accent)] hover:underline font-medium">
+                hello@jayoti.com
               </a>.
               We will respond to your request within a reasonable timeframe.
             </p>
@@ -170,8 +170,8 @@ export default function PrivacyPage() {
             <h2 className="text-xl font-semibold text-ink mb-3">12. Contact</h2>
             <p>
               If you have questions about this Privacy Policy, please contact us at{' '}
-              <a href="mailto:hello@zaxise.com" className="text-[var(--accent)] hover:underline font-medium">
-                hello@zaxise.com
+              <a href="mailto:hello@jayoti.com" className="text-[var(--accent)] hover:underline font-medium">
+                hello@jayoti.com
               </a>.
             </p>
           </section>

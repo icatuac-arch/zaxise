@@ -9,8 +9,8 @@ const TILES = [
     href: "https://indianprograms.com",
     title: "Indian Events",
     sub: "Find your community",
-    iconBg: "#F3E6ED",
-    iconColor: "#801C45",
+    iconBg: "var(--tint)",
+    iconColor: "var(--primary)",
     svg: (
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" width={23} height={23}>
         <rect width={18} height={16} x={3} y={5} rx={3} />
@@ -48,8 +48,8 @@ const TILES = [
     href: "/tools",
     title: "Media Tools",
     sub: "Create & convert",
-    iconBg: "#F3E6ED",
-    iconColor: "#801C45",
+    iconBg: "var(--tint)",
+    iconColor: "var(--primary)",
     svg: (
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" width={23} height={23}>
         <rect width={18} height={16} x={3} y={4} rx={3} />
@@ -87,8 +87,8 @@ const TILES = [
     href: "/rent-or-buy",
     title: "Rent or Buy",
     sub: "Compare housing costs",
-    iconBg: "#F3E6ED",
-    iconColor: "#801C45",
+    iconBg: "var(--tint)",
+    iconColor: "var(--primary)",
     svg: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" width={23} height={23}>
         <path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7" />
@@ -99,8 +99,8 @@ const TILES = [
     href: "/travel",
     title: "Travel",
     sub: "Explore & plan trips",
-    iconBg: "#F3E6ED",
-    iconColor: "#801C45",
+    iconBg: "var(--tint)",
+    iconColor: "var(--primary)",
     svg: null,
     emoji: "✈",
   },
@@ -134,8 +134,8 @@ export default function EcosystemTiles({ searchQuery }: Props) {
             key={tile.title}
             href={tile.href}
             {...(tile.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="card-lift rounded-[20px] border border-[#E9DFE4] bg-white p-[19px_15px]"
-            style={{ boxShadow: "0 12px 36px #6A30400A" }}
+            className="card-lift rounded-[20px] bg-white p-[19px_15px]"
+            style={{ border: "1px solid var(--line)", boxShadow: "0 12px 36px #6A30400A" }}
           >
             <div
               className="mb-3 grid h-[46px] w-[46px] place-items-center rounded-[14px] text-[23px]"

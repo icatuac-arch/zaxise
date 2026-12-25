@@ -41,7 +41,7 @@ const WORK_MODE_COLORS: Record<string, string> = { onsite: "bg-blue-50 text-blue
 /* ---------- metadata ---------- */
 
 export const metadata: Metadata = {
-  title: "Internships by Location | Zaxise",
+  title: "Internships by Location | Jayoti",
   description: "Browse internship opportunities by city. Apply directly with verified links.",
 };
 
@@ -112,21 +112,21 @@ async function LocationContent({ slug }: { slug: string }) {
     <div className="min-h-screen bg-paper">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         {/* Back link */}
-        <Link href="/internships" className="inline-flex items-center gap-1.5 text-sm font-medium mb-6 transition-colors hover:opacity-80" style={{ color: "#801C45" }}>
+        <Link href="/internships" className="inline-flex items-center gap-1.5 text-sm font-medium mb-6 transition-colors hover:opacity-80" style={{ color: "var(--primary)" }}>
           <ArrowLeft className="h-4 w-4" />All Internships
         </Link>
 
         {/* Header */}
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-2">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl" style={{ background: "#F3E6ED" }}>
-              <MapPin className="h-6 w-6" style={{ color: "#801C45" }} />
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl" style={{ background: "var(--tint)" }}>
+              <MapPin className="h-6 w-6" style={{ color: "var(--primary)" }} />
             </div>
             <div>
-              <h1 className="text-3xl font-extrabold" style={{ color: "#29232B" }}>
+              <h1 className="text-3xl font-extrabold" style={{ color: "var(--ink)" }}>
                 Internships in {locationName}
               </h1>
-              <p style={{ color: "#71646C" }}>
+              <p style={{ color: "var(--muted)" }}>
                 {postings.length} internship{postings.length !== 1 ? "s" : ""} · {companiesSet.size} compan{companiesSet.size !== 1 ? "ies" : "y"}
               </p>
             </div>
@@ -136,7 +136,7 @@ async function LocationContent({ slug }: { slug: string }) {
           {verticals.length > 0 && (
             <div className="mt-4 flex flex-wrap gap-2">
               {verticals.map(([v, count]) => (
-                <span key={v} className="rounded-full px-3 py-1 text-xs font-semibold" style={{ background: "#F3E6ED", color: "#801C45" }}>
+                <span key={v} className="rounded-full px-3 py-1 text-xs font-semibold" style={{ background: "var(--tint)", color: "var(--primary)" }}>
                   {verticalLabel(v)} ({count})
                 </span>
               ))}
@@ -145,7 +145,7 @@ async function LocationContent({ slug }: { slug: string }) {
 
           {/* Info line for buckets */}
           {slug === "multiple-locations" && (
-            <p className="mt-3 text-sm" style={{ color: "#71646C" }}>
+            <p className="mt-3 text-sm" style={{ color: "var(--muted)" }}>
               These internships span several locations. The exact site is listed in each posting.
             </p>
           )}
@@ -153,9 +153,9 @@ async function LocationContent({ slug }: { slug: string }) {
 
         {/* Postings */}
         {postings.length === 0 ? (
-          <div className="rounded-2xl border bg-white py-16 text-center" style={{ borderColor: "#E9DFE4" }}>
-            <p className="text-lg font-semibold" style={{ color: "#71646C" }}>No live internships in {locationName} right now</p>
-            <Link href="/internships" className="mt-3 inline-block text-sm font-medium" style={{ color: "#801C45" }}>Browse all internships</Link>
+          <div className="rounded-2xl border bg-white py-16 text-center" style={{ borderColor: "var(--line)" }}>
+            <p className="text-lg font-semibold" style={{ color: "var(--muted)" }}>No live internships in {locationName} right now</p>
+            <Link href="/internships" className="mt-3 inline-block text-sm font-medium" style={{ color: "var(--primary)" }}>Browse all internships</Link>
           </div>
         ) : (
           <div className="space-y-3">
@@ -166,7 +166,7 @@ async function LocationContent({ slug }: { slug: string }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block rounded-xl border bg-white p-5 transition-all hover:shadow-md"
-                style={{ borderColor: "#E9DFE4" }}
+                style={{ borderColor: "var(--line)" }}
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0 flex-1">
@@ -175,7 +175,7 @@ async function LocationContent({ slug }: { slug: string }) {
                         href={`/internships/company/${companyToSlug(p.company)}`}
                         onClick={(e) => e.stopPropagation()}
                         className="text-sm font-bold hover:underline"
-                        style={{ color: "#801C45" }}
+                        style={{ color: "var(--primary)" }}
                       >
                         {p.company}
                       </Link>
@@ -189,9 +189,9 @@ async function LocationContent({ slug }: { slug: string }) {
                         </span>
                       )}
                     </div>
-                    <h3 className="mt-1 text-base font-semibold" style={{ color: "#29232B" }}>{p.title}</h3>
-                    {p.description && <p className="mt-1 text-sm line-clamp-2" style={{ color: "#71646C" }}>{p.description}</p>}
-                    <div className="mt-2 flex flex-wrap items-center gap-3 text-xs" style={{ color: "#71646C" }}>
+                    <h3 className="mt-1 text-base font-semibold" style={{ color: "var(--ink)" }}>{p.title}</h3>
+                    {p.description && <p className="mt-1 text-sm line-clamp-2" style={{ color: "var(--muted)" }}>{p.description}</p>}
+                    <div className="mt-2 flex flex-wrap items-center gap-3 text-xs" style={{ color: "var(--muted)" }}>
                       {p.location && <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{p.location}</span>}
                       {p.term && <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{p.term}</span>}
                       {p.application_deadline && (
@@ -199,7 +199,7 @@ async function LocationContent({ slug }: { slug: string }) {
                       )}
                     </div>
                   </div>
-                  <div className="shrink-0 flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold text-white" style={{ background: "#801C45" }}>
+                  <div className="shrink-0 flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold text-white" style={{ background: "var(--primary)" }}>
                     Apply <ExternalLink className="h-3 w-3" />
                   </div>
                 </div>
@@ -210,7 +210,7 @@ async function LocationContent({ slug }: { slug: string }) {
 
         {/* Browse by city link */}
         <div className="mt-8 text-center">
-          <Link href="/internships/locations" className="text-sm font-medium hover:underline" style={{ color: "#801C45" }}>
+          <Link href="/internships/locations" className="text-sm font-medium hover:underline" style={{ color: "var(--primary)" }}>
             Browse all cities
           </Link>
         </div>

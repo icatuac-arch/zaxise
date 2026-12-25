@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Interactive Maps — Zaxise',
+  title: 'Interactive Maps — Jayoti',
   description:
-    'Explore destinations on interactive maps with color-coded attraction markers, city zoom, and category filters. Plan visually with Zaxise.',
+    'Explore destinations on interactive maps with color-coded attraction markers, city zoom, and category filters. Plan visually with Jayoti.',
 }
 
 export default function MapsLayout({ children }: { children: React.ReactNode }) {

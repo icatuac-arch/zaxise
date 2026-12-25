@@ -2,7 +2,7 @@ import { Suspense } from 'react'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Rent or Buy Calculator — Housing Decision Tool | ZAXISE',
+  title: 'Rent or Buy Calculator — Housing Decision Tool | Jayoti',
   description:
     'Compare the true cost of renting vs. buying a home. Includes tax benefits, wealth building, opportunity cost, break-even analysis, and affordability checks.',
 }

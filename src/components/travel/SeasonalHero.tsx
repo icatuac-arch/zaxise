@@ -450,7 +450,7 @@ function loadDebugOverride(): DebugOverride | null {
   if (typeof window === 'undefined') return null
   try {
     // Check shared LocationBar override first
-    const shared = localStorage.getItem('zaxise_location')
+    const shared = localStorage.getItem('jayoti_location')
     if (shared) {
       const loc = JSON.parse(shared)
       if (loc.lat !== undefined && loc.lng !== undefined) {
@@ -458,7 +458,7 @@ function loadDebugOverride(): DebugOverride | null {
       }
     }
     // Fall back to old debug override
-    const raw = localStorage.getItem('zaxise_debug_override')
+    const raw = localStorage.getItem('jayoti_debug_override')
     if (raw) return JSON.parse(raw)
   } catch {}
   return null
@@ -467,9 +467,9 @@ function loadDebugOverride(): DebugOverride | null {
 function saveDebugOverride(override: DebugOverride | null) {
   if (typeof window === 'undefined') return
   if (override) {
-    localStorage.setItem('zaxise_debug_override', JSON.stringify(override))
+    localStorage.setItem('jayoti_debug_override', JSON.stringify(override))
   } else {
-    localStorage.removeItem('zaxise_debug_override')
+    localStorage.removeItem('jayoti_debug_override')
   }
 }
 

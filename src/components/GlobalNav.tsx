@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import JayotiLogo from "@/components/JayotiLogo";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -27,15 +28,11 @@ export default function GlobalNav() {
   return (
     <header
       className="sticky top-0 z-10 bg-white/95 backdrop-blur-[18px]"
-      style={{ borderBottom: "1px solid #E9DFE4", boxShadow: "0 2px 22px #50243808" }}
+      style={{ borderBottom: "1px solid var(--line)", boxShadow: "0 2px 22px rgba(0,0,0,0.03)" }}
     >
       <div className="mx-auto flex max-w-[1260px] items-center gap-5 px-4 py-3 sm:px-6">
-        <Link
-          href="/"
-          className="text-[26px] font-[850] tracking-[-1.8px] whitespace-nowrap"
-          style={{ color: "#29232B" }}
-        >
-          ZA<b style={{ color: "#801C45" }}>X</b>ISE
+        <Link href="/" aria-label="Jayoti home">
+          <JayotiLogo size="sm" />
         </Link>
 
         <nav className="hidden flex-1 items-center gap-4 overflow-x-auto text-[13px] font-[650] md:flex">
@@ -46,8 +43,10 @@ export default function GlobalNav() {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="shrink-0 transition-colors hover:text-[#801C45]"
-                style={{ color: pathname === link.href ? "#801C45" : undefined }}
+                className="shrink-0 transition-colors"
+                style={{ color: pathname === link.href ? "var(--primary)" : undefined }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "var(--primary)")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = pathname === link.href ? "var(--primary)" : "")}
               >
                 {link.label}
               </a>
@@ -55,11 +54,16 @@ export default function GlobalNav() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="shrink-0 transition-colors hover:text-[#801C45]"
+                className="shrink-0 transition-colors"
                 style={{
                   color: pathname.startsWith(link.href) && link.href !== "/"
-                    ? "#801C45"
+                    ? "var(--primary)"
                     : undefined,
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "var(--primary)")}
+                onMouseLeave={(e) => {
+                  const isActive = pathname.startsWith(link.href) && link.href !== "/";
+                  e.currentTarget.style.color = isActive ? "var(--primary)" : "";
                 }}
               >
                 {link.label}
@@ -71,10 +75,10 @@ export default function GlobalNav() {
         {/* Search link */}
         <Link
           href="/search"
-          className="hidden md:flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-[12px] font-[650] transition-colors hover:text-[#801C45]"
+          className="hidden md:flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-[12px] font-[650] transition-colors"
           style={{
-            background: "#F3E6ED",
-            color: pathname.startsWith("/search") ? "#801C45" : "#71646C",
+            background: "var(--tint)",
+            color: pathname.startsWith("/search") ? "var(--primary)" : "var(--muted)",
           }}
           aria-label="Search the site"
         >
@@ -87,7 +91,7 @@ export default function GlobalNav() {
           <Link
             href="/search"
             className="rounded-lg px-3 py-1.5 text-[12px] font-[700] flex items-center gap-1"
-            style={{ background: "#F3E6ED", color: "#801C45" }}
+            style={{ background: "var(--tint)", color: "var(--primary)" }}
             aria-label="Search"
           >
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -95,7 +99,7 @@ export default function GlobalNav() {
           <Link
             href="/"
             className="rounded-lg px-3 py-1.5 text-[12px] font-[700]"
-            style={{ background: "#F3E6ED", color: "#801C45" }}
+            style={{ background: "var(--tint)", color: "var(--primary)" }}
           >
             ← Home
           </Link>

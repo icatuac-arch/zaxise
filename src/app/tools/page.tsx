@@ -26,7 +26,7 @@ const CATEGORIES: Category[] = [
     label: 'PDF Tools',
     icon: '📄',
     accentBg: '#FDE8EF',
-    accentColor: '#801C45',
+    accentColor: 'var(--primary)',
     tools: [
       { slug: 'pdf-merge',    name: 'PDF Merge',      desc: 'Combine multiple PDFs into one' },
       { slug: 'pdf-split',    name: 'PDF Split',       desc: 'Extract or split PDF pages' },
@@ -43,8 +43,8 @@ const CATEGORIES: Category[] = [
     id: 'image',
     label: 'Image Tools',
     icon: '🖼️',
-    accentBg: '#F3E6ED',
-    accentColor: '#801C45',
+    accentBg: 'var(--tint)',
+    accentColor: 'var(--primary)',
     tools: [
       { slug: 'image-compress',    name: 'Image Compress',     desc: 'Reduce image file size' },
       { slug: 'image-resize',      name: 'Image Resize',       desc: 'Resize images to any dimension' },
@@ -62,8 +62,8 @@ const CATEGORIES: Category[] = [
     id: 'dev',
     label: 'Developer Tools',
     icon: '⌨️',
-    accentBg: '#F3E6ED',
-    accentColor: '#801C45',
+    accentBg: 'var(--tint)',
+    accentColor: 'var(--primary)',
     tools: [
       { slug: 'json-formatter',  name: 'JSON Formatter',   desc: 'Format and validate JSON' },
       { slug: 'base64',          name: 'Base64 Encoder',   desc: 'Encode / decode Base64' },
@@ -83,8 +83,8 @@ const CATEGORIES: Category[] = [
     id: 'text',
     label: 'Text Tools',
     icon: '✏️',
-    accentBg: '#F3E6ED',
-    accentColor: '#801C45',
+    accentBg: 'var(--tint)',
+    accentColor: 'var(--primary)',
     tools: [
       { slug: 'case-converter',    name: 'Case Converter',      desc: 'Change text case in one click' },
       { slug: 'text-counter',      name: 'Text Counter',        desc: 'Count words, characters & lines' },
@@ -101,8 +101,8 @@ const CATEGORIES: Category[] = [
     id: 'time',
     label: 'Time Tools',
     icon: '⏱️',
-    accentBg: '#F3E6ED',
-    accentColor: '#801C45',
+    accentBg: 'var(--tint)',
+    accentColor: 'var(--primary)',
     tools: [
       { slug: 'world-clock', name: 'World Clock',    desc: 'View time in any timezone' },
       { slug: 'pomodoro',    name: 'Pomodoro Timer', desc: 'Focus with Pomodoro sessions' },
@@ -113,8 +113,8 @@ const CATEGORIES: Category[] = [
     id: 'other',
     label: 'Other',
     icon: '✦',
-    accentBg: '#F3E6ED',
-    accentColor: '#801C45',
+    accentBg: 'var(--tint)',
+    accentColor: 'var(--primary)',
     tools: [
       { slug: 'qr-generator', name: 'QR Generator', desc: 'Create QR codes from any text' },
       { slug: 'checklist',    name: 'Checklist',    desc: 'Build and check off task lists' },
@@ -166,7 +166,7 @@ export default function ToolsIndexPage() {
               className="text-[38px] font-[850] leading-[1.1]"
               style={{ letterSpacing: '-1.4px' }}
             >
-              Tool<b style={{ color: '#801C45' }}>s</b>
+              Tool<b style={{ color: 'var(--primary)' }}>s</b>
             </h1>
             <span className="text-[14px] font-[650] text-muted">
               {TOTAL} free, browser-based utilities
@@ -188,7 +188,7 @@ export default function ToolsIndexPage() {
               placeholder="Search tools…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="w-full rounded-[14px] border border-[#E9DFE4] bg-white pl-9 pr-4 py-[10px] text-[14px] outline-none transition-all focus:border-[#BA7396] focus:ring-2 focus:ring-[#BA739620]"
+              className="w-full rounded-[14px] border border-[var(--line)] bg-white pl-9 pr-4 py-[10px] text-[14px] outline-none transition-all focus:border-[var(--focus-ring)] focus:ring-2 focus:ring-[var(--focus-ring)20]"
               aria-label="Search tools"
             />
             {query && (
@@ -208,8 +208,8 @@ export default function ToolsIndexPage() {
               onClick={() => setActiveCategory(null)}
               className={`rounded-full px-4 py-[6px] text-[13px] font-[650] transition-all border ${
                 activeCategory === null
-                  ? 'bg-[#801C45] text-white border-[#801C45]'
-                  : 'bg-white text-ink border-[#E9DFE4] hover:border-[#BA7396]'
+                  ? 'bg-[var(--primary)] text-white border-[var(--primary)]'
+                  : 'bg-white text-ink border-[var(--line)] hover:border-[var(--focus-ring)]'
               }`}
             >
               All
@@ -220,8 +220,8 @@ export default function ToolsIndexPage() {
                 onClick={() => setActiveCategory(activeCategory === c.id ? null : c.id)}
                 className={`rounded-full px-4 py-[6px] text-[13px] font-[650] transition-all border ${
                   activeCategory === c.id
-                    ? 'bg-[#801C45] text-white border-[#801C45]'
-                    : 'bg-white text-ink border-[#E9DFE4] hover:border-[#BA7396]'
+                    ? 'bg-[var(--primary)] text-white border-[var(--primary)]'
+                    : 'bg-white text-ink border-[var(--line)] hover:border-[var(--focus-ring)]'
                 }`}
               >
                 {c.icon}&nbsp; {c.label}
@@ -241,13 +241,13 @@ export default function ToolsIndexPage() {
 
         {/* ── Category sections ── */}
         {filtered.length === 0 ? (
-          <div className="mt-8 rounded-[20px] border border-[#E9DFE4] bg-white p-10 text-center text-muted">
+          <div className="mt-8 rounded-[20px] border border-[var(--line)] bg-white p-10 text-center text-muted">
             <div className="text-4xl mb-3">🔍</div>
             <p className="font-[650]">No tools found</p>
             <p className="text-sm mt-1">Try a different search term or clear the filter.</p>
             <button
               onClick={() => { setQuery(''); setActiveCategory(null); }}
-              className="mt-4 rounded-[12px] bg-[#801C45] px-5 py-2.5 text-[13px] font-[700] text-white hover:bg-[#631437] transition-colors"
+              className="mt-4 rounded-[12px] bg-[var(--primary)] px-5 py-2.5 text-[13px] font-[700] text-white hover:bg-[var(--primary-hover)] transition-colors"
             >
               Show all tools
             </button>
@@ -275,7 +275,7 @@ export default function ToolsIndexPage() {
                       {cat.tools.length} tool{cat.tools.length !== 1 ? 's' : ''}
                     </span>
                   </div>
-                  <div className="flex-1 h-px bg-[#E9DFE4] ml-2" />
+                  <div className="flex-1 h-px bg-[var(--line)] ml-2" />
                 </div>
 
                 {/* Tool grid */}
@@ -292,14 +292,14 @@ export default function ToolsIndexPage() {
         {/* ── Bottom stats strip ── */}
         {!q && !activeCategory && (
           <div
-            className="mt-14 rounded-[22px] border border-[#E9DFE4] bg-white px-7 py-5"
-            style={{ boxShadow: '0 6px 24px #801C4508' }}
+            className="mt-14 rounded-[22px] border border-[var(--line)] bg-white px-7 py-5"
+            style={{ boxShadow: '0 6px 24px var(--primary)08' }}
           >
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="text-[22px] font-[800]" style={{ letterSpacing: '-0.6px' }}>
                   {TOTAL} tools,{' '}
-                  <span style={{ color: '#801C45' }}>zero installs.</span>
+                  <span style={{ color: 'var(--primary)' }}>zero installs.</span>
                 </p>
                 <p className="text-[13px] text-muted mt-1">
                   Every tool runs entirely in your browser. Nothing is stored or sent.
@@ -337,7 +337,7 @@ function ToolCard({ tool, cat }: { tool: Tool; cat: Category }) {
   return (
     <Link
       href={`/tools/${tool.slug}`}
-      className="group flex flex-col gap-2 rounded-[16px] border border-[#E9DFE4] bg-white p-4 transition-all duration-200 hover:-translate-y-[3px] hover:border-[#BA7396] hover:shadow-[0_14px_32px_#801C4512]"
+      className="group flex flex-col gap-2 rounded-[16px] border border-[var(--line)] bg-white p-4 transition-all duration-200 hover:-translate-y-[3px] hover:border-[var(--focus-ring)] hover:shadow-[0_14px_32px_var(--primary)12]"
     >
       {/* Slug-based icon badge */}
       <span
@@ -349,7 +349,7 @@ function ToolCard({ tool, cat }: { tool: Tool; cat: Category }) {
       </span>
 
       <div className="flex-1 min-w-0">
-        <p className="text-[13px] font-[700] leading-snug text-ink group-hover:text-[#801C45] transition-colors">
+        <p className="text-[13px] font-[700] leading-snug text-ink group-hover:text-[var(--primary)] transition-colors">
           {tool.name}
         </p>
         <p className="mt-0.5 text-[11px] text-muted leading-snug line-clamp-2">

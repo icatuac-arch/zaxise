@@ -3,7 +3,7 @@ import fs from 'fs'
 import path from 'path'
 import { COUNTRIES } from '@/data/travel/destinations'
 
-const BASE_URL = 'https://zaxise.vercel.app'
+const BASE_URL = 'https://jayoti.com'
 
 /* ------------------------------------------------------------------ */
 /*  Route discovery helpers                                            */

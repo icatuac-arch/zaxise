@@ -1,11 +1,11 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Did You Know? — Fascinating Travel Facts | Zaxise',
+  title: 'Did You Know? — Fascinating Travel Facts | Jayoti',
   description:
     'Discover 50+ mind-blowing travel facts about geography, history, food, culture, nature, and language from around the world. Learn something new every day.',
   openGraph: {
-    title: 'Did You Know? — Fascinating Travel Facts | Zaxise',
+    title: 'Did You Know? — Fascinating Travel Facts | Jayoti',
     description:
       'Mind-blowing travel facts you can share with friends. A new fact every day!',
   },

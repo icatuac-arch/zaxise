@@ -1,5 +1,5 @@
-import ZaxiseHome from "@/components/home/ZaxiseHome";
+import JayotiHome from "@/components/home/JayotiHome";
 
 export default function Home() {
-  return <ZaxiseHome />;
+  return <JayotiHome />;
 }

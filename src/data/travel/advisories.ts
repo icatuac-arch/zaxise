@@ -1,4 +1,4 @@
-// Zaxise — US State Department Travel Advisory Data
+// Jayoti — US State Department Travel Advisory Data
 // Levels as of early 2026
 
 export interface TravelAdvisory {

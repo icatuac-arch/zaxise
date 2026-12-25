@@ -2,23 +2,23 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'About — ZAXISE',
+  title: 'About — Jayoti',
   description:
-    'About ZAXISE — a unified portal by ZAXIS Ventures LLC serving the Indian-American community with events, deals, tools, travel guides, and more.',
+    'About Jayoti — a unified portal by ZAXIS Ventures LLC serving the Indian-American community with events, deals, tools, travel guides, and more.',
 };
 
 export default function AboutPage() {
   return (
     <div className="bg-paper min-h-screen">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <h1 className="text-3xl sm:text-4xl font-bold text-ink mb-2">About ZAXISE</h1>
+        <h1 className="text-3xl sm:text-4xl font-bold text-ink mb-2">About Jayoti</h1>
         <p className="text-muted text-sm mb-10">Your community portal, all in one place</p>
 
         <div className="space-y-8 text-ink leading-relaxed">
           <section>
             <h2 className="text-xl font-semibold text-ink mb-3">Our Mission</h2>
             <p>
-              ZAXISE exists to bring the Indian-American community a single, trusted destination for
+              Jayoti exists to bring the Indian-American community a single, trusted destination for
               everything that matters in daily life &mdash; from discovering local events and snagging
               the best tech deals to planning travel, exploring career opportunities, and accessing
               powerful everyday tools. We believe the community deserves a purpose-built portal that
@@ -30,7 +30,7 @@ export default function AboutPage() {
           <section>
             <h2 className="text-xl font-semibold text-ink mb-3">What We Offer</h2>
             <p className="mb-4">
-              ZAXISE consolidates a growing suite of features under one roof, so you spend less time
+              Jayoti consolidates a growing suite of features under one roof, so you spend less time
               jumping between apps and more time doing what matters:
             </p>
             <ul className="list-disc pl-6 space-y-2">
@@ -76,13 +76,13 @@ export default function AboutPage() {
           <section>
             <h2 className="text-xl font-semibold text-ink mb-3">Our Story</h2>
             <p className="mb-3">
-              ZAXISE was born from a simple observation: the Indian-American community &mdash; one of
+              Jayoti was born from a simple observation: the Indian-American community &mdash; one of
               the fastest-growing and most vibrant in the United States &mdash; lacked a single,
               well-crafted hub that brought together the resources scattered across dozens of
               different sites and apps.
             </p>
             <p>
-              Built and operated by <strong>ZAXIS Ventures LLC</strong>, ZAXISE launched with an
+              Built and operated by <strong>ZAXIS Ventures LLC</strong>, Jayoti launched with an
               events portal and has since grown to encompass deals, tools, travel, trivia, and much
               more. We are a small, passionate team committed to building something the community
               can rely on &mdash; fast, ad-supported, free to use, and always improving. Every

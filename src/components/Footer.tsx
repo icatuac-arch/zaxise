@@ -102,7 +102,7 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 sm:flex-row">
           <p className="text-xs text-muted">
-            &copy; 2026 Zaxise. All rights reserved.
+            &copy; 2026 Jayoti. All rights reserved.
           </p>
           <p className="flex items-center gap-1 text-xs text-muted">
             Made with{" "}

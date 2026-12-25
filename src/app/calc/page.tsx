@@ -96,13 +96,13 @@ export default function CalcIndexPage() {
   return (
     <div className="min-h-screen bg-paper">
       {/* Header */}
-      <div className="text-white py-12 px-4" style={{ background: '#801C45' }}>
+      <div className="text-white py-12 px-4" style={{ background: 'var(--primary)' }}>
         <div className="max-w-5xl mx-auto">
           <div className="flex items-center gap-3 mb-3">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'rgba(243,230,237,0.2)' }}>
-              <Calculator className="w-5 h-5" style={{ color: '#F3E6ED' }} />
+              <Calculator className="w-5 h-5" style={{ color: 'var(--tint)' }} />
             </div>
-            <span className="text-sm font-semibold uppercase tracking-wider" style={{ color: '#F3E6ED' }}>Free Tools</span>
+            <span className="text-sm font-semibold uppercase tracking-wider" style={{ color: 'var(--tint)' }}>Free Tools</span>
           </div>
           <h1 className="text-4xl font-bold mb-2">Calculators &amp; Converters</h1>
           <p className="text-lg mb-8" style={{ color: 'rgba(255,255,255,0.75)' }}>
@@ -128,7 +128,7 @@ export default function CalcIndexPage() {
                     href={item.href}
                     className="flex items-center gap-3 px-5 py-3 text-sm text-ink hover:bg-paper transition border-b border-line last:border-b-0"
                   >
-                    <Calculator className="w-4 h-4 shrink-0" style={{ color: '#801C45' }} />
+                    <Calculator className="w-4 h-4 shrink-0" style={{ color: 'var(--primary)' }} />
                     <div>
                       <span className="font-medium">{item.name}</span>
                       <span className="text-muted ml-2">{item.desc}</span>
@@ -150,7 +150,7 @@ export default function CalcIndexPage() {
               className={`whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                 activeCategory === null ? 'text-white' : 'text-muted hover:text-ink hover:bg-paper'
               }`}
-              style={activeCategory === null ? { background: '#801C45' } : {}}
+              style={activeCategory === null ? { background: 'var(--primary)' } : {}}
             >
               All
             </button>
@@ -161,7 +161,7 @@ export default function CalcIndexPage() {
                 className={`whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                   activeCategory === cat.name ? 'text-white' : 'text-muted hover:text-ink hover:bg-paper'
                 }`}
-                style={activeCategory === cat.name ? { background: '#801C45' } : {}}
+                style={activeCategory === cat.name ? { background: 'var(--primary)' } : {}}
               >
                 {cat.icon} {cat.name}
               </button>
@@ -188,15 +188,15 @@ export default function CalcIndexPage() {
                   <Link
                     key={tool.href}
                     href={tool.href}
-                    className="group flex items-center justify-between bg-white border border-line rounded-xl px-4 py-4 hover:border-[#BA7396] hover:shadow-md transition-all"
+                    className="group flex items-center justify-between bg-white border border-line rounded-xl px-4 py-4 hover:border-[var(--focus-ring)] hover:shadow-md transition-all"
                   >
                     <div className="min-w-0">
-                      <p className="font-semibold text-ink group-hover:text-[#801C45] transition-colors truncate">
+                      <p className="font-semibold text-ink group-hover:text-[var(--primary)] transition-colors truncate">
                         {tool.name}
                       </p>
                       <p className="text-xs text-muted truncate mt-0.5">{tool.desc}</p>
                     </div>
-                    <ArrowRight className="h-4 w-4 shrink-0 text-muted group-hover:text-[#801C45] transition-colors ml-3" />
+                    <ArrowRight className="h-4 w-4 shrink-0 text-muted group-hover:text-[var(--primary)] transition-colors ml-3" />
                   </Link>
                 ))}
               </div>

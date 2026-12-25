@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
 
-// Public homepage feed — curated travel cards for the ZAXISE main page
+// Public homepage feed — curated travel cards for the Jayoti main page
 export async function GET(request: NextRequest) {
   const region = request.nextUrl.searchParams.get('region') || ''
   const theme = request.nextUrl.searchParams.get('theme') || ''

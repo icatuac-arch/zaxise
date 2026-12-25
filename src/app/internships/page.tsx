@@ -8,7 +8,7 @@ import InternshipsBoard from "@/components/internships/InternshipsBoard";
 import { companyToSlug } from "@/lib/internships";
 
 export const metadata: Metadata = {
-  title: "Internships — Find Your Next Opportunity | Zaxise",
+  title: "Internships — Find Your Next Opportunity | Jayoti",
   description: "Verified internship postings across tech, engineering, finance, and more. Direct apply links, updated daily.",
 };
 
@@ -69,21 +69,21 @@ async function InternshipsContent() {
 
       {/* Top Companies */}
       {topCompanies.length > 0 && (
-        <div className="mt-10 rounded-2xl border p-6" style={{ borderColor: "#E9DFE4", background: "linear-gradient(135deg, #FFF5F8, #fff, #F3E6ED)" }}>
+        <div className="mt-10 rounded-2xl border p-6" style={{ borderColor: "var(--line)", background: "linear-gradient(135deg, #FFF5F8, #fff, var(--tint))" }}>
           <div className="flex items-center gap-2 mb-4">
-            <Building2 className="h-5 w-5" style={{ color: "#801C45" }} />
-            <h2 className="text-lg font-extrabold" style={{ color: "#29232B" }}>Top Companies</h2>
+            <Building2 className="h-5 w-5" style={{ color: "var(--primary)" }} />
+            <h2 className="text-lg font-extrabold" style={{ color: "var(--ink)" }}>Top Companies</h2>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
             {topCompanies.map(([name, count]) => (
               <Link
                 key={name}
                 href={`/internships/company/${companyToSlug(name)}`}
-                className="flex items-center justify-between gap-2 rounded-xl border bg-white px-4 py-3 transition-all hover:shadow-md hover:border-[#801C45]/30"
-                style={{ borderColor: "#E9DFE4" }}
+                className="flex items-center justify-between gap-2 rounded-xl border bg-white px-4 py-3 transition-all hover:shadow-md hover:border-[var(--primary)]"
+                style={{ borderColor: "var(--line)" }}
               >
-                <span className="text-sm font-semibold truncate" style={{ color: "#29232B" }}>{name}</span>
-                <span className="shrink-0 text-xs font-bold rounded-full px-2 py-0.5" style={{ background: "#F3E6ED", color: "#801C45" }}>
+                <span className="text-sm font-semibold truncate" style={{ color: "var(--ink)" }}>{name}</span>
+                <span className="shrink-0 text-xs font-bold rounded-full px-2 py-0.5" style={{ background: "var(--tint)", color: "var(--primary)" }}>
                   {count}
                 </span>
               </Link>

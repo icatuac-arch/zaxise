@@ -2,14 +2,14 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'USA to India Travel Essentials | Zaxise Travel',
+  title: 'USA to India Travel Essentials | Jayoti Travel',
   description:
     'Complete guide for Indian Americans traveling from the USA to India. Covers visa/OCI, forex, SIM cards, travel insurance, packing tips, flight booking strategies, and what to bring back.',
 }
 
 /* ─── colour tokens (burgundy theme) ─── */
 const C = {
-  accent: '#801C45',
+  accent: 'var(--primary)',
   accentLight: '#a83e68',
   accentBg: '#fdf2f6',
   accentBorder: '#f3d4e0',
@@ -170,7 +170,7 @@ export default function UsaToIndiaPage() {
             marginBottom: 16,
           }}
         >
-          Zaxise Travel
+          Jayoti Travel
         </p>
         <h1
           style={{
@@ -428,7 +428,7 @@ export default function UsaToIndiaPage() {
             ← Back to Travel Hub
           </Link>
           <p style={{ color: C.muted, fontSize: 12, marginTop: 16, lineHeight: 1.6 }}>
-            This guide is maintained by the Zaxise team and updated regularly. Safe travels.
+            This guide is maintained by the Jayoti team and updated regularly. Safe travels.
           </p>
         </div>
       </main>

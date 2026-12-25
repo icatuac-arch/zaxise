@@ -35,12 +35,12 @@ export async function GET(request: NextRequest) {
     items = postings.filter(p => p.application_deadline && p.application_deadline <= weekStr);
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://zaxise.com";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://jayoti.com";
   const feedTitle = vertical
-    ? `Internships — ${vertical.split("-").map((w: string) => w[0].toUpperCase() + w.slice(1)).join(" ")} | Zaxise`
+    ? `Internships — ${vertical.split("-").map((w: string) => w[0].toUpperCase() + w.slice(1)).join(" ")} | Jayoti`
     : closing === "soon"
-    ? "Internships — Closing Soon | Zaxise"
-    : "Internships — Latest | Zaxise";
+    ? "Internships — Closing Soon | Jayoti"
+    : "Internships — Latest | Jayoti";
 
   const rssItems = items.map(p => {
     const desc = p.description ? p.description.slice(0, 300).replace(/&/g, "&amp;").replace(/</g, "&lt;") : "";

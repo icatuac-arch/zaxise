@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
 
   try {
     const res = await fetch(url, {
-      headers: { 'User-Agent': 'ZaxiseBot/1.0' },
+      headers: { 'User-Agent': 'JayotiBot/1.0' },
     })
 
     if (!res.ok) {

@@ -5,7 +5,7 @@ import ToolPageWrapper from '@/components/tools/ToolPageWrapper'
 export const metadata: Metadata = {
   title: {
     default: 'Free Online Tools',
-    template: '%s | Zaxise Tools',
+    template: '%s | Jayoti Tools',
   },
   description: 'Free browser-based tools for images, PDFs, text, and developers. No uploads, no signups, 100% private.',
 }

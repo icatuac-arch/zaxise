@@ -314,7 +314,7 @@ const SEARCH_INDEX: SearchItem[] = [
 /* ═══════════════════════════════════════════════════════════════════════════ */
 
 const SECTION_STYLES: Record<string, { bg: string; text: string; border: string }> = {
-  'Tools':        { bg: '#FDE8EF', text: '#801C45', border: '#E9C1D2' },
+  'Tools':        { bg: '#FDE8EF', text: 'var(--primary)', border: '#E9C1D2' },
   'Calculators':  { bg: '#E8F0FD', text: '#1C4580', border: '#B8CCE9' },
   'Time & Space': { bg: '#E8FDF0', text: '#1C8045', border: '#B8E9C1' },
   'Facts':        { bg: '#FDF3E8', text: '#805C1C', border: '#E9D6B8' },
@@ -322,7 +322,7 @@ const SECTION_STYLES: Record<string, { bg: string; text: string; border: string 
   'Rent or Buy':  { bg: '#E8F8FD', text: '#1C6A80', border: '#B8DEE9' },
   'Travel':       { bg: '#FDE8E8', text: '#801C1C', border: '#E9B8B8' },
   'Deals':        { bg: '#F5FDE8', text: '#5C801C', border: '#D2E9B8' },
-  'Other':        { bg: '#F3E6ED', text: '#801C45', border: '#E9DFE4' },
+  'Other':        { bg: 'var(--tint)', text: 'var(--primary)', border: 'var(--line)' },
 };
 
 /* ═══════════════════════════════════════════════════════════════════════════ */
@@ -412,13 +412,13 @@ export default function SearchPage() {
   return (
     <div className="min-h-screen bg-paper text-ink">
       {/* ── Hero / Search Bar ── */}
-      <div className="border-b border-line" style={{ background: 'linear-gradient(180deg, #FDE8EF 0%, #FAF8F9 100%)' }}>
+      <div className="border-b border-line" style={{ background: 'linear-gradient(180deg, var(--tint) 0%, var(--paper) 100%)' }}>
         <div className="mx-auto max-w-[800px] px-6 py-12 sm:py-16">
-          <h1 className="text-center text-[32px] sm:text-[40px] font-[850] leading-[1.1] mb-2" style={{ letterSpacing: '-1.4px', color: '#29232B' }}>
-            Search <span style={{ color: '#801C45' }}>Everything</span>
+          <h1 className="text-center text-[32px] sm:text-[40px] font-[850] leading-[1.1] mb-2" style={{ letterSpacing: '-1.4px', color: 'var(--ink)' }}>
+            Search <span style={{ color: 'var(--primary)' }}>Everything</span>
           </h1>
           <p className="text-center text-[14px] text-muted mb-8">
-            {SEARCH_INDEX.length}+ tools, calculators, guides, and pages across all of ZAXISE
+            {SEARCH_INDEX.length}+ tools, calculators, guides, and pages across all of Jayoti
           </p>
 
           <form onSubmit={handleSubmit} className="relative">
@@ -429,14 +429,14 @@ export default function SearchPage() {
               value={inputValue}
               onChange={(e) => handleSearch(e.target.value)}
               placeholder="Search tools, calculators, travel, facts..."
-              className="w-full pl-12 pr-12 py-4 rounded-2xl border border-line bg-white text-[16px] outline-none focus:ring-2 focus:ring-[#BA7396] focus:border-transparent shadow-sm transition-shadow focus:shadow-md"
+              className="w-full pl-12 pr-12 py-4 rounded-2xl border border-line bg-white text-[16px] outline-none focus:ring-2 focus:ring-[var(--focus-ring)] focus:border-transparent shadow-sm transition-shadow focus:shadow-md"
               aria-label="Search the site"
             />
             {inputValue && (
               <button
                 type="button"
                 onClick={() => handleSearch('')}
-                className="absolute right-4 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#E9DFE4] hover:bg-[#D4C5CC] flex items-center justify-center transition-colors"
+                className="absolute right-4 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[var(--line)] hover:bg-[#D4C5CC] flex items-center justify-center transition-colors"
                 aria-label="Clear search"
               >
                 <X className="w-3.5 h-3.5 text-muted" />
@@ -452,7 +452,7 @@ export default function SearchPage() {
                 <button
                   key={term}
                   onClick={() => handleSearch(term)}
-                  className="px-3 py-1.5 rounded-full bg-white border border-line text-xs font-medium text-ink hover:border-[#BA7396] hover:text-[#801C45] transition-colors"
+                  className="px-3 py-1.5 rounded-full bg-white border border-line text-xs font-medium text-ink hover:border-[var(--focus-ring)] hover:text-[var(--primary)] transition-colors"
                 >
                   {term}
                 </button>
@@ -470,7 +470,7 @@ export default function SearchPage() {
             <p className="text-sm text-muted">
               <span className="font-semibold text-ink">{results.length}</span>{' '}
               {results.length === 1 ? 'result' : 'results'} for{' '}
-              <span className="font-semibold text-[#801C45]">&ldquo;{query}&rdquo;</span>
+              <span className="font-semibold text-[var(--primary)]">&ldquo;{query}&rdquo;</span>
             </p>
             {grouped.length > 1 && (
               <p className="text-xs text-muted">
@@ -483,8 +483,8 @@ export default function SearchPage() {
         {/* No results */}
         {query && results.length === 0 && (
           <div className="text-center py-16">
-            <div className="w-16 h-16 rounded-full bg-[#F3E6ED] flex items-center justify-center mx-auto mb-4">
-              <Search className="w-7 h-7 text-[#801C45]" />
+            <div className="w-16 h-16 rounded-full bg-[var(--tint)] flex items-center justify-center mx-auto mb-4">
+              <Search className="w-7 h-7 text-[var(--primary)]" />
             </div>
             <h2 className="text-xl font-bold mb-2">No results found</h2>
             <p className="text-sm text-muted max-w-md mx-auto mb-6">
@@ -501,7 +501,7 @@ export default function SearchPage() {
                     section === 'Travel' ? '/travel' :
                     '/facts'
                   }
-                  className="px-4 py-2 rounded-lg border border-line text-sm font-medium hover:border-[#BA7396] hover:text-[#801C45] transition-colors"
+                  className="px-4 py-2 rounded-lg border border-line text-sm font-medium hover:border-[var(--focus-ring)] hover:text-[var(--primary)] transition-colors"
                 >
                   {section}
                 </Link>
@@ -533,11 +533,11 @@ export default function SearchPage() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="group flex items-center justify-between gap-4 rounded-xl border border-line bg-white px-5 py-4 hover:border-[#BA7396] hover:shadow-md transition-all"
+                    className="group flex items-center justify-between gap-4 rounded-xl border border-line bg-white px-5 py-4 hover:border-[var(--focus-ring)] hover:shadow-md transition-all"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 mb-0.5">
-                        <h3 className="font-semibold text-ink group-hover:text-[#801C45] transition-colors truncate">
+                        <h3 className="font-semibold text-ink group-hover:text-[var(--primary)] transition-colors truncate">
                           <HighlightMatch text={item.title} query={query} />
                         </h3>
                       </div>
@@ -545,7 +545,7 @@ export default function SearchPage() {
                         <HighlightMatch text={item.description} query={query} />
                       </p>
                     </div>
-                    <ArrowRight className="w-4 h-4 shrink-0 text-muted group-hover:text-[#801C45] transition-colors" />
+                    <ArrowRight className="w-4 h-4 shrink-0 text-muted group-hover:text-[var(--primary)] transition-colors" />
                   </Link>
                 ))}
               </div>
@@ -557,7 +557,7 @@ export default function SearchPage() {
         {!query && (
           <div>
             <div className="flex items-center gap-2 mb-6">
-              <Sparkles className="w-4 h-4 text-[#801C45]" />
+              <Sparkles className="w-4 h-4 text-[var(--primary)]" />
               <h2 className="text-lg font-bold">Browse Sections</h2>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -576,7 +576,7 @@ export default function SearchPage() {
                   <Link
                     key={s.title}
                     href={s.href}
-                    className="group flex items-center gap-4 rounded-xl border border-line bg-white px-5 py-4 hover:border-[#BA7396] hover:shadow-md transition-all"
+                    className="group flex items-center gap-4 rounded-xl border border-line bg-white px-5 py-4 hover:border-[var(--focus-ring)] hover:shadow-md transition-all"
                   >
                     <div
                       className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 text-sm font-bold"
@@ -585,10 +585,10 @@ export default function SearchPage() {
                       {s.count}
                     </div>
                     <div className="min-w-0">
-                      <h3 className="font-semibold text-ink group-hover:text-[#801C45] transition-colors">{s.title}</h3>
+                      <h3 className="font-semibold text-ink group-hover:text-[var(--primary)] transition-colors">{s.title}</h3>
                       <p className="text-xs text-muted">{s.desc}</p>
                     </div>
-                    <ArrowRight className="w-4 h-4 shrink-0 text-muted group-hover:text-[#801C45] transition-colors ml-auto" />
+                    <ArrowRight className="w-4 h-4 shrink-0 text-muted group-hover:text-[var(--primary)] transition-colors ml-auto" />
                   </Link>
                 );
               })}
@@ -618,7 +618,7 @@ function HighlightMatch({ text, query }: { text: string; query: string }) {
       {parts.map((part, i) => {
         const isMatch = terms.some(t => part.toLowerCase() === t);
         return isMatch ? (
-          <mark key={i} className="bg-[#FDE8EF] text-[#801C45] rounded-sm px-0.5 font-semibold" style={{ textDecoration: 'none' }}>
+          <mark key={i} className="bg-[#FDE8EF] text-[var(--primary)] rounded-sm px-0.5 font-semibold" style={{ textDecoration: 'none' }}>
             {part}
           </mark>
         ) : (
