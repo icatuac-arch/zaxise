@@ -27,8 +27,9 @@ import {
   isWatchHintShown,
   markWatchHintShown,
   getChristmasDeliveryStatus,
+  getRealDiscount,
 } from "@/lib/deals";
-import { Gift, Store } from "lucide-react";
+import { Gift, Store, Star, Zap } from "lucide-react";
 
 /** Overnight price movement data passed from DealsBoard */
 export interface OvernightMove {
@@ -52,6 +53,8 @@ interface DealCardProps {
   compareCount?: number;
   isOnGiftList?: boolean;
   onGiftToggle?: (deal: TechDeal) => void;
+  isCheapest?: boolean;
+  cheapestOthers?: { retailer: string; price: number }[];
 }
 
 function getPriceVerdict(deal: TechDeal): { label: string; color: string } | null {
@@ -65,7 +68,7 @@ function getPriceVerdict(deal: TechDeal): { label: string; color: string } | nul
   return null;
 }
 
-export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, overnightMove, isHold, isComparing, onCompareToggle, compareCount = 0, isOnGiftList, onGiftToggle }: DealCardProps) {
+export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, overnightMove, isHold, isComparing, onCompareToggle, compareCount = 0, isOnGiftList, onGiftToggle, isCheapest, cheapestOthers }: DealCardProps) {
   const [expanded, setExpanded] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const hintTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -291,6 +294,90 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, ov
                 {christmasDelivery.expressLabel}
               </span>
             )}
+          </div>
+        )}
+
+        {/* Star rating (Day 19) */}
+        {deal.rating != null && deal.rating > 0 && (
+          <div className="mt-2 flex items-center gap-1.5 text-xs">
+            <Star size={14} className="text-amber-400 fill-amber-400" />
+            <span className="font-semibold" style={{ color: '#29232B' }}>{deal.rating.toFixed(1)}</span>
+            {deal.review_count != null && deal.review_count > 0 && (
+              <span style={{ color: '#71646C' }}>({deal.review_count.toLocaleString()} reviews)</span>
+            )}
+            {deal.rating >= 4.5 && (
+              <span className="rounded-full px-1.5 py-0.5 text-[9px] font-bold bg-amber-100 text-amber-700">Top rated</span>
+            )}
+          </div>
+        )}
+
+        {/* Cheapest on the board (Day 18) */}
+        {isCheapest && cheapestOthers && cheapestOthers.length > 0 && (
+          <div className="mt-2 rounded-lg bg-emerald-50 px-3 py-2 text-xs border border-emerald-200">
+            <span className="font-semibold text-emerald-700">Cheapest on the board</span>
+            <span className="text-emerald-600 ml-1">
+              — also at {cheapestOthers.map(o => `${o.retailer} (${formatPrice(o.price)})`).join(', ')}
+            </span>
+          </div>
+        )}
+
+        {/* Real discount (Day 23) */}
+        {(() => {
+          const rd = getRealDiscount(deal);
+          if (!rd || !rd.isInflated) return null;
+          return (
+            <div className="mt-2 text-[11px]" style={{ color: '#71646C' }}>
+              List says -{rd.vsListPct}% but lowest tracked price is only {rd.realPct}% below list
+            </div>
+          );
+        })()}
+
+        {/* Seller/warranty (Day 20) */}
+        {deal.seller_type && deal.seller_type !== 'retailer' && (
+          <div className="mt-2 text-xs" style={{ color: '#71646C' }}>
+            {deal.seller_type === 'marketplace' ? '🏪 Marketplace seller' : '♻️ Refurbished'}
+            {deal.warranty_note && ` — ${deal.warranty_note}`}
+          </div>
+        )}
+
+        {/* Extra costs (Day 21) */}
+        {deal.extra_cost_note && (
+          <div className="mt-2 text-xs font-medium" style={{ color: '#d97706' }}>
+            💡 {deal.extra_cost_note}
+          </div>
+        )}
+
+        {/* Generation label (Day 29) */}
+        {deal.generation_label && (
+          <div className="mt-2">
+            <span className="rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ background: '#F3E8FF', color: '#7C3AED' }}>
+              {deal.generation_label}
+            </span>
+          </div>
+        )}
+
+        {/* Spec glossary chips (Day 31) */}
+        {deal.spec_glossary && deal.spec_glossary.length > 0 && (
+          <div className="mt-2 flex flex-wrap gap-1">
+            {deal.spec_glossary.slice(0, 3).map((s, i) => (
+              <span key={i} className="rounded-full px-2 py-0.5 text-[9px] font-medium cursor-help" style={{ background: '#F0F4FF', color: '#3B5998' }} title={s.meaning}>
+                {s.term}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {/* Digital delivery (Day 32) */}
+        {deal.delivery_type === 'digital' && (
+          <div className="mt-2 flex items-center gap-1 text-xs text-emerald-600 font-medium">
+            <Zap size={14} />
+            Instant delivery — email or download
+          </div>
+        )}
+        {deal.delivery_type === 'gift_card' && (
+          <div className="mt-2 flex items-center gap-1 text-xs text-emerald-600 font-medium">
+            <Zap size={14} />
+            Gift card — delivered by email
           </div>
         )}
 

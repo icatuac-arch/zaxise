@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { motion } from "framer-motion";
 import {
   Search,
@@ -26,6 +26,7 @@ import {
   type WatchedDealsMap,
   type GiftBundle,
   type GiftListMap,
+  findCheapestOnBoard,
   groupByCategory,
   CATEGORY_ICONS,
   CATEGORY_ORDER,
@@ -407,6 +408,9 @@ export default function DealsBoard({
     if (isCarrierDeal(main) || isCarrierDeal(addon)) return false;
     return true;
   }).sort((a, b) => b.combined_discount_pct - a.combined_discount_pct).slice(0, 8);
+
+  // Cheapest on the board map (Day 18)
+  const cheapestMap = useMemo(() => findCheapestOnBoard(deals), [deals]);
 
   // Apply filters
   let filtered = deals;
@@ -1412,7 +1416,7 @@ export default function DealsBoard({
         // Single category — flat grid
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((deal) => (
-            <DealCard key={deal.id} deal={deal} isNew={newDealIds.has(deal.id)} feedDate={feedDate} isWatched={!!watchedDeals[deal.product_name]} onWatch={handleWatch} overnightMove={overnightMoveMap.get(`${deal.product_name}|||${deal.retailer}`) || null} isHold={holdDealIds.has(deal.id)} isComparing={compareIds.has(deal.id)} onCompareToggle={handleCompareToggle} compareCount={compareIds.size} isOnGiftList={!!giftListItems[`${deal.product_name}|||${deal.retailer}`]} onGiftToggle={handleGiftToggle} />
+            <DealCard key={deal.id} deal={deal} isNew={newDealIds.has(deal.id)} feedDate={feedDate} isWatched={!!watchedDeals[deal.product_name]} onWatch={handleWatch} overnightMove={overnightMoveMap.get(`${deal.product_name}|||${deal.retailer}`) || null} isHold={holdDealIds.has(deal.id)} isComparing={compareIds.has(deal.id)} onCompareToggle={handleCompareToggle} compareCount={compareIds.size} isOnGiftList={!!giftListItems[`${deal.product_name}|||${deal.retailer}`]} onGiftToggle={handleGiftToggle} isCheapest={!!cheapestMap.get(deal.id)} cheapestOthers={cheapestMap.get(deal.id)?.otherPrices} />
           ))}
         </div>
       ) : (
@@ -1431,7 +1435,7 @@ export default function DealsBoard({
               </div>
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {catDeals.map((deal) => (
-                  <DealCard key={deal.id} deal={deal} isNew={newDealIds.has(deal.id)} feedDate={feedDate} isWatched={!!watchedDeals[deal.product_name]} onWatch={handleWatch} overnightMove={overnightMoveMap.get(`${deal.product_name}|||${deal.retailer}`) || null} isHold={holdDealIds.has(deal.id)} isComparing={compareIds.has(deal.id)} onCompareToggle={handleCompareToggle} compareCount={compareIds.size} isOnGiftList={!!giftListItems[`${deal.product_name}|||${deal.retailer}`]} onGiftToggle={handleGiftToggle} />
+                  <DealCard key={deal.id} deal={deal} isNew={newDealIds.has(deal.id)} feedDate={feedDate} isWatched={!!watchedDeals[deal.product_name]} onWatch={handleWatch} overnightMove={overnightMoveMap.get(`${deal.product_name}|||${deal.retailer}`) || null} isHold={holdDealIds.has(deal.id)} isComparing={compareIds.has(deal.id)} onCompareToggle={handleCompareToggle} compareCount={compareIds.size} isOnGiftList={!!giftListItems[`${deal.product_name}|||${deal.retailer}`]} onGiftToggle={handleGiftToggle} isCheapest={!!cheapestMap.get(deal.id)} cheapestOthers={cheapestMap.get(deal.id)?.otherPrices} />
                 ))}
               </div>
             </section>

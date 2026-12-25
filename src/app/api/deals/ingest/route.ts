@@ -58,6 +58,22 @@ interface DealPayload {
   adjustment_claim_method?: string | null
   adjustment_exclusions?: string | null
   adjustment_policy_url?: string | null
+  // Day 19
+  rating?: number | null
+  review_count?: number | null
+  // Day 20
+  seller_type?: string | null
+  warranty_note?: string | null
+  // Day 21
+  extra_cost_note?: string | null
+  // Day 28
+  ecosystem?: string | null
+  // Day 29
+  generation_label?: string | null
+  // Day 31
+  spec_glossary?: { term: string; meaning: string }[] | null
+  // Day 32
+  delivery_type?: string | null
 }
 
 interface GiftBundlePayload {
@@ -215,6 +231,15 @@ export async function PUT(request: NextRequest) {
     adjustment_claim_method: deal.adjustment_claim_method ?? null,
     adjustment_exclusions: deal.adjustment_exclusions ?? null,
     adjustment_policy_url: deal.adjustment_policy_url ?? null,
+    rating: deal.rating ?? null,
+    review_count: deal.review_count ?? null,
+    seller_type: deal.seller_type ?? null,
+    warranty_note: deal.warranty_note ?? null,
+    extra_cost_note: deal.extra_cost_note ?? null,
+    ecosystem: deal.ecosystem ?? null,
+    generation_label: deal.generation_label ?? null,
+    spec_glossary: deal.spec_glossary ?? null,
+    delivery_type: deal.delivery_type ?? null,
   }))
 
   const { error: insertError } = await supabase

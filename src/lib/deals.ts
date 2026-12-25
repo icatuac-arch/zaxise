@@ -55,6 +55,58 @@ export interface TechDeal {
   adjustment_claim_method: string | null
   adjustment_exclusions: string | null
   adjustment_policy_url: string | null
+  // Day 19: Star ratings
+  rating: number | null
+  review_count: number | null
+  // Day 20: Seller/warranty
+  seller_type: string | null    // 'retailer' | 'marketplace' | 'refurbished'
+  warranty_note: string | null
+  // Day 21: Extra costs
+  extra_cost_note: string | null
+  // Day 28: Ecosystem
+  ecosystem: string | null      // 'apple' | 'google' | 'amazon' | 'samsung' etc.
+  // Day 29: Generation
+  generation_label: string | null
+  // Day 31: Spec glossary
+  spec_glossary: { term: string; meaning: string }[] | null
+  // Day 32: Delivery type
+  delivery_type: string | null  // 'physical' | 'digital' | 'gift_card'
+}
+
+// ── Cheapest on the board (Day 18) ────────────────────────────────
+/** Find products listed at multiple retailers and mark the cheapest */
+export function findCheapestOnBoard(deals: TechDeal[]): Map<string, { cheapestId: string; otherPrices: { retailer: string; price: number }[] }> {
+  // Group by normalized product name
+  const groups = new Map<string, TechDeal[]>()
+  for (const d of deals) {
+    if (d.price_current <= 0) continue
+    const key = d.product_name.toLowerCase().trim()
+    const arr = groups.get(key) || []
+    arr.push(d)
+    groups.set(key, arr)
+  }
+
+  const result = new Map<string, { cheapestId: string; otherPrices: { retailer: string; price: number }[] }>()
+  for (const [, group] of groups) {
+    if (group.length < 2) continue
+    // Find cheapest
+    const sorted = [...group].sort((a, b) => a.price_current - b.price_current)
+    const cheapest = sorted[0]
+    const others = sorted.slice(1).map(d => ({ retailer: d.retailer, price: d.price_current }))
+    result.set(cheapest.id, { cheapestId: cheapest.id, otherPrices: others })
+  }
+  return result
+}
+
+// ── Real discount (Day 23) ────────────────────────────────────────
+/** Compute real discount from 90-day low vs list price */
+export function getRealDiscount(deal: TechDeal): { realPct: number; vsListPct: number; isInflated: boolean } | null {
+  if (!deal.price_90d_low || deal.price_90d_low <= 0 || deal.price_list <= 0) return null
+  const vsListPct = deal.discount_pct
+  const realSavings = deal.price_list - deal.price_90d_low
+  const realPct = deal.price_list > 0 ? (realSavings / deal.price_list) * 100 : 0
+  const isInflated = vsListPct > 0 && realPct < vsListPct * 0.7 // list discount is >30% more than real
+  return { realPct: Math.round(realPct), vsListPct: Math.round(vsListPct), isInflated }
 }
 
 // Day 24: Gift bundle from feed
