@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import JayotiLogo from "@/components/JayotiLogo";
 import MetroPicker from "@/components/MetroPicker";
+import ThemeSwitcher from "@/components/ThemeSwitcher";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -78,6 +79,7 @@ export default function GlobalNav() {
         {/* Metro + Search */}
         <div className="ml-auto hidden items-center gap-3 lg:flex">
           <MetroPicker compact />
+          <ThemeSwitcher />
         </div>
         <Link
           href="/search"

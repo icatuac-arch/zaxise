@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import JayotiLogo from "@/components/JayotiLogo";
 import MetroPicker from "@/components/MetroPicker";
+import ThemeSwitcher from "@/components/ThemeSwitcher";
 
 interface Props {
   searchQuery: string;
@@ -77,9 +78,10 @@ export default function SiteHeader({ searchQuery, onSearch }: Props) {
           )}
         </nav>
 
-        {/* Metro + Search */}
+        {/* Metro + Theme + Search */}
         <div className="ml-auto hidden items-center gap-3 lg:flex">
           <MetroPicker compact />
+          <ThemeSwitcher />
         </div>
         <Link
           href="/search"
