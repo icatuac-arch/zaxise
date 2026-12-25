@@ -1,121 +1,127 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
-import HeroSection from "./HeroSection";
-import EcosystemTiles from "./EcosystemTiles";
-import EventsPane from "./EventsPane";
-import DealsPane from "./DealsPane";
-import HousingCalcPane from "./HousingCalcPane";
-import QuickTools from "./QuickTools";
-import TravelFeedWidget from "./TravelFeedWidget";
-import DiscoverSection from "./DiscoverSection";
-import InternshipsWidget from "./InternshipsWidget";
+import WorldClocks from "./modern/WorldClocks";
+import QuickShortcuts from "./modern/QuickShortcuts";
+import FactsPanel from "./modern/FactsPanel";
+import EventsGrid from "./modern/EventsGrid";
+import RentOrBuyMini from "./modern/RentOrBuyMini";
+import DealsPanel from "./modern/DealsPanel";
+import InternshipsStrip from "./modern/InternshipsStrip";
+import LifeBand from "./modern/LifeBand";
+import ToolsSplit from "./modern/ToolsSplit";
+import CommunityBand from "./modern/CommunityBand";
+import TravelInspiration from "./modern/TravelInspiration";
 
 export default function JayotiHome() {
-  const [currentDate, setCurrentDate] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
 
-  useEffect(() => {
-    setCurrentDate(
-      new Date().toLocaleDateString("en-US", {
-        weekday: "long",
-        month: "long",
-        day: "numeric",
-        year: "numeric",
-      })
-    );
-  }, []);
-
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="min-h-screen" style={{ background: "var(--surface)", color: "var(--ink)" }}>
       <SiteHeader searchQuery={searchQuery} onSearch={setSearchQuery} />
 
-      <main className="mx-auto max-w-[1260px] px-6 pb-14 pt-6">
-        {/* Top line */}
-        <div className="mb-4 flex items-center justify-between text-muted text-[12px] font-[600]">
-          <span>{currentDate}</span>
-          <span>🇺🇸 &nbsp; Made for the Indian-American community</span>
-        </div>
-
-        {/* 1. Hero */}
-        <HeroSection />
-
-        {/* 2. Your daily pulse — Events + Deals side by side */}
-        <div className="mt-[34px] mb-[14px]">
-          <h2 className="text-[25px] font-[750] leading-[1.2]" style={{ letterSpacing: "-0.8px" }}>
-            Your daily pulse
-          </h2>
-          <p className="mt-1 text-[13px] text-muted">
-            Community, savings and useful discoveries.
-          </p>
-        </div>
-        <div className="grid gap-[18px] lg:grid-cols-2">
-          <EventsPane />
-          <DealsPane />
-        </div>
-
-        {/* 3. Rent or Buy housing calculator */}
-        <div className="mt-[20px]">
-          <HousingCalcPane />
-        </div>
-
-        {/* 3.5 Internship opportunities */}
-        <InternshipsWidget />
-
-        {/* 3.6 Your Next Escape — travel feed (self-contained margins) */}
-        <TravelFeedWidget />
-
-        {/* 4. Explore Jayoti ecosystem tiles */}
-        <div className="mt-[34px] mb-[14px] flex items-end justify-between gap-3">
+      <main className="mx-auto max-w-[1512px] px-5 pb-16 pt-6 sm:px-10">
+        {/* Intro */}
+        <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-[25px] font-[750] leading-[1.2]" style={{ letterSpacing: "-0.8px" }}>
-              Explore Jayoti
-            </h2>
-            <p className="mt-1 text-[13px] text-muted">
-              Discover the Jayoti ecosystem.
+            <h1
+              className="text-[clamp(29px,3.4vw,34px)] font-[650] leading-[1.08]"
+              style={{ letterSpacing: "-1.7px", color: "var(--ink)" }}
+            >
+              Your world, a little closer.
+            </h1>
+            <p className="mt-1 text-[14px]" style={{ color: "var(--muted)" }}>
+              Discover what&apos;s happening, plan what&apos;s next, and make everyday life easier.
             </p>
           </div>
-        </div>
-        <EcosystemTiles searchQuery={searchQuery} />
-
-        {/* 5. Your everyday toolkit */}
-        <div
-          id="tools"
-          className="mt-[34px] mb-[14px] flex items-end justify-between gap-3"
-        >
-          <div>
-            <h2 className="text-[25px] font-[750] leading-[1.2]" style={{ letterSpacing: "-0.8px" }}>
-              Your everyday toolkit
-            </h2>
-            <p className="mt-1 text-[13px] text-muted">
-              Quick utilities for work, home and everyday life.
-            </p>
-          </div>
-          <a
-            href="/tools"
-            className="shrink-0 text-[13px] font-[750] transition-colors"
-            style={{ color: "var(--primary)" }}
+          <Link
+            href="/search"
+            className="flex shrink-0 items-center gap-3 rounded-full px-[18px] py-[11px] text-[14px]"
+            style={{ background: "var(--tint)", color: "var(--muted)" }}
           >
-            Original tools directory ↗
-          </a>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Search Jayoti
+            <span style={{ color: "var(--primary)" }}>↗</span>
+          </Link>
         </div>
-        <QuickTools searchQuery={searchQuery} />
 
-        {/* 6. A little more to explore */}
-        <div id="discover" className="mt-[34px] mb-[14px]">
-          <h2 className="text-[25px] font-[750] leading-[1.2]" style={{ letterSpacing: "-0.8px" }}>
-            A little more to explore
-          </h2>
-          <p className="mt-1 text-[13px] text-muted">
-            Make curiosity part of your day.
-          </p>
+        {/* World Clocks */}
+        <WorldClocks />
+
+        {/* Quick Shortcuts */}
+        <QuickShortcuts />
+
+        {/* Feature Grid: Facts + Events */}
+        <div className="grid gap-[26px] lg:grid-cols-[1.05fr_1.6fr]">
+          <FactsPanel />
+          <div>
+            <div className="mb-4 flex items-center justify-between">
+              <h2 className="text-[26px] font-[650]" style={{ letterSpacing: "-1px" }}>
+                Happening near you
+              </h2>
+              <a
+                href="https://indianprograms.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[13px] font-[600]"
+                style={{ color: "var(--primary)" }}
+              >
+                All events ↗
+              </a>
+            </div>
+            <EventsGrid />
+          </div>
         </div>
-        <DiscoverSection />
+
+        {/* Rent or Buy + Deals */}
+        <SectionHead title="Make smarter everyday decisions" />
+        <div className="grid gap-6 lg:grid-cols-2">
+          <RentOrBuyMini />
+          <DealsPanel />
+        </div>
+
+        {/* Internships */}
+        <SectionHead title="Internship opportunities" linkText="All internships ↗" linkHref="/internships" />
+        <InternshipsStrip />
+
+        {/* Everyday Life in America */}
+        <SectionHead title="Everyday life in America" linkText="Explore essential guides →" linkHref="/life" />
+        <LifeBand />
+
+        {/* Tools */}
+        <SectionHead title="Get things done" />
+        <ToolsSplit />
+
+        {/* Community & India */}
+        <SectionHead title="Community & India connections" />
+        <CommunityBand />
+
+        {/* Travel */}
+        <SectionHead title="Travel inspiration" linkText="Explore travel →" linkHref="/travel" />
+        <TravelInspiration />
+
+        <p className="mt-10 text-[12px]" style={{ color: "var(--muted)" }}>
+          All existing tools, calculators and destination routes remain in scope. Sample content is illustrative where live data is pending.
+        </p>
       </main>
 
       <SiteFooter />
+    </div>
+  );
+}
+
+function SectionHead({ title, linkText, linkHref }: { title: string; linkText?: string; linkHref?: string }) {
+  return (
+    <div className="mt-10 mb-4 flex items-center justify-between">
+      <h2 className="text-[26px] font-[650]" style={{ letterSpacing: "-1px" }}>{title}</h2>
+      {linkText && linkHref && (
+        <Link href={linkHref} className="text-[13px] font-[600]" style={{ color: "var(--primary)" }}>
+          {linkText}
+        </Link>
+      )}
     </div>
   );
 }

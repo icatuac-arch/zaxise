@@ -6,17 +6,17 @@ import JayotiLogo from "@/components/JayotiLogo";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "#community", label: "Events", homeOnly: true },
-  { href: "/deals", label: "Deals" },
-  { href: "/tools", label: "Tools" },
-  { href: "/calc", label: "Calculators" },
+  { href: "/near-me", label: "Near me" },
+  { href: "https://indianprograms.com", label: "Events", external: true },
   { href: "/travel", label: "Travel" },
-  { href: "/time", label: "Time & Space" },
-  { href: "/classifieds", label: "Classifieds" },
+  { href: "/life", label: "Life in America" },
+  { href: "/internships", label: "Internships" },
+  { href: "/tools", label: "Tools & savings" },
+  { href: "/time", label: "Explore" },
+  { href: "/deals", label: "Deals" },
+  { href: "/calc", label: "Calculators" },
   { href: "/facts", label: "Did You Know" },
   { href: "/rent-or-buy", label: "Rent or Buy" },
-  { href: "https://indianprograms.com", label: "Events ↗", external: true },
-  { href: "https://tikvite.com/", label: "Ticketing ↗", external: true },
 ];
 
 export default function GlobalNav() {
@@ -36,7 +36,7 @@ export default function GlobalNav() {
         </Link>
 
         <nav className="hidden flex-1 items-center gap-4 overflow-x-auto text-[13px] font-[650] md:flex">
-          {NAV_LINKS.filter((l) => !l.homeOnly).map((link) =>
+          {NAV_LINKS.map((link) =>
             link.external ? (
               <a
                 key={link.label}

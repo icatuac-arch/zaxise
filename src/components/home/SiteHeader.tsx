@@ -11,24 +11,20 @@ interface Props {
 }
 
 const NAV_LINKS = [
-  { href: "#community", label: "Events" },
-  { href: "#deals", label: "Deals" },
-  { href: "#tools", label: "Tools" },
-  { href: "#clocks", label: "Time & Space" },
-  { href: "#discover", label: "Discover" },
-  { href: "https://tikvite.com/", label: "Ticketing ↗", external: true },
-  { href: "#housing", label: "Rent or Buy" },
+  { href: "/", label: "Home" },
+  { href: "/near-me", label: "Near me" },
+  { href: "https://indianprograms.com/", label: "Events", external: true },
   { href: "/travel", label: "Travel" },
+  { href: "/life", label: "Life in America" },
+  { href: "/internships", label: "Internships" },
+  { href: "/tools", label: "Tools & savings" },
+  { href: "/time", label: "Explore" },
 ];
 
 export default function SiteHeader({ searchQuery, onSearch }: Props) {
   const router = useRouter();
   const [localQuery, setLocalQuery] = useState(searchQuery);
-
-  const handleChange = (value: string) => {
-    setLocalQuery(value);
-    onSearch(value);
-  };
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter" && localQuery.trim()) {
@@ -38,15 +34,19 @@ export default function SiteHeader({ searchQuery, onSearch }: Props) {
 
   return (
     <header
-      className="sticky top-0 z-10 bg-white/95 backdrop-blur-[18px]"
-      style={{ borderBottom: "1px solid var(--line)", boxShadow: "0 2px 22px rgba(0,0,0,0.03)" }}
+      className="sticky top-0 z-30 bg-white/95 backdrop-blur-[18px]"
+      style={{ borderBottom: "1px solid var(--line)" }}
     >
-      <div className="mx-auto flex max-w-[1260px] items-center gap-7 px-6 py-[19px]">
+      <div className="mx-auto flex max-w-[1512px] items-center gap-6 px-5 py-0 sm:px-10" style={{ height: 72 }}>
         <Link href="/" aria-label="Jayoti home">
-          <JayotiLogo size="md" />
+          <JayotiLogo size="lg" />
         </Link>
 
-        <nav className="hidden flex-1 items-center gap-6 text-[14px] font-[650] md:flex">
+        <nav
+          className="hidden flex-1 items-center gap-6 text-[14px] font-[550] lg:flex"
+          id="primary-nav"
+          aria-label="Primary navigation"
+        >
           {NAV_LINKS.map((link) =>
             link.external ? (
               <a
@@ -62,7 +62,7 @@ export default function SiteHeader({ searchQuery, onSearch }: Props) {
                 {link.label}
               </a>
             ) : (
-              <a
+              <Link
                 key={link.label}
                 href={link.href}
                 className="transition-colors"
@@ -71,25 +71,73 @@ export default function SiteHeader({ searchQuery, onSearch }: Props) {
                 onMouseLeave={(e) => (e.currentTarget.style.color = "var(--muted)")}
               >
                 {link.label}
-              </a>
+              </Link>
             )
           )}
         </nav>
 
-        <input
-          type="text"
-          placeholder="⌕  Find a tool or service"
-          value={localQuery}
-          onChange={(e) => handleChange(e.target.value)}
-          onKeyDown={handleKeyDown}
-          className="min-w-0 w-[220px] rounded-[12px] border border-transparent px-3 py-[9px] text-sm outline-none"
-          style={{
-            background: "var(--tint)",
-            color: "var(--ink)",
-          }}
-          aria-label="Search services — press Enter to search"
-        />
+        {/* Search */}
+        <Link
+          href="/search"
+          className="ml-auto hidden shrink-0 items-center gap-2 rounded-full px-[18px] py-[11px] text-[14px] lg:flex"
+          style={{ background: "var(--tint)", color: "var(--muted)" }}
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Search
+        </Link>
+
+        {/* Mobile menu toggle */}
+        <button
+          className="ml-auto rounded-lg p-2 text-[20px] lg:hidden"
+          style={{ border: "1px solid var(--line)", background: "var(--surface)" }}
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Menu"
+          aria-expanded={menuOpen}
+          aria-controls="primary-nav"
+        >
+          {menuOpen ? "✕" : "☰"}
+        </button>
       </div>
+
+      {/* Mobile nav */}
+      {menuOpen && (
+        <nav
+          className="border-t px-5 py-4 lg:hidden"
+          style={{ borderColor: "var(--line)", background: "var(--surface)" }}
+        >
+          {NAV_LINKS.map((link) =>
+            link.external ? (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block py-2.5 text-[15px] font-[550]"
+                onClick={() => setMenuOpen(false)}
+              >
+                {link.label}
+              </a>
+            ) : (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="block py-2.5 text-[15px] font-[550]"
+                onClick={() => setMenuOpen(false)}
+              >
+                {link.label}
+              </Link>
+            )
+          )}
+          <Link
+            href="/search"
+            className="mt-2 block rounded-lg px-4 py-2.5 text-center text-[14px] font-[600]"
+            style={{ background: "var(--tint)", color: "var(--primary)" }}
+            onClick={() => setMenuOpen(false)}
+          >
+            Search Jayoti
+          </Link>
+        </nav>
+      )}
     </header>
   );
 }
