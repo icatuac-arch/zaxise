@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { Search, Briefcase, MapPin, Clock, ExternalLink, Calendar, DollarSign, X, Filter, Sparkles, ArrowUpDown, GraduationCap, Wrench, Home, Timer } from "lucide-react";
+import { Search, Briefcase, MapPin, Clock, ExternalLink, Calendar, DollarSign, X, Filter, Sparkles, ArrowUpDown, GraduationCap, Wrench, Home, Timer, Bookmark, BookmarkCheck, CheckCircle2, EyeOff, CalendarPlus, BarChart3 } from "lucide-react";
 import { companyToSlug } from "@/lib/internships";
 import {
   extractDuration, extractHousingRelocation, extractSkills, extractMajors,
@@ -117,6 +117,55 @@ function NewBadge() {
   );
 }
 
+// ─── localStorage helpers ──────────────────────────────────────────
+const SAVED_KEY = "zx-saved-internships";
+const APPLIED_KEY = "zx-applied-internships";
+const HIDDEN_KEY = "zx-hidden-internships";
+const MUTED_KEY = "zx-muted-companies";
+
+function getSet(key: string): Set<string> {
+  if (typeof window === "undefined") return new Set();
+  try { return new Set(JSON.parse(localStorage.getItem(key) || "[]")); } catch { return new Set(); }
+}
+function saveSet(key: string, s: Set<string>) {
+  localStorage.setItem(key, JSON.stringify([...s]));
+}
+
+// ─── ICS calendar export ───────────────────────────────────────────
+function downloadICS(posting: Posting) {
+  if (!posting.application_deadline) return;
+  const d = posting.application_deadline.replace(/-/g, "");
+  const summary = `Deadline: ${posting.title} at ${posting.company}`;
+  const ics = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Zaxise//Internships//EN",
+    "BEGIN:VEVENT",
+    `DTSTART;VALUE=DATE:${d}`,
+    `DTEND;VALUE=DATE:${d}`,
+    `SUMMARY:${summary}`,
+    `DESCRIPTION:Apply at ${posting.apply_url}`,
+    `URL:${posting.apply_url}`,
+    "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", `DESCRIPTION:${summary}`, "END:VALARM",
+    "END:VEVENT", "END:VCALENDAR",
+  ].join("\r\n");
+  const blob = new Blob([ics], { type: "text/calendar" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `deadline-${posting.company.replace(/[^a-z0-9]/gi, "-")}.ics`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+// ─── Term normalization ────────────────────────────────────────────
+function normalizeTerm(raw: string): string {
+  if (!raw) return "";
+  const t = raw.trim();
+  // Normalize slug-form: "summer-2027" → "Summer 2027"
+  const slugMatch = t.match(/^([a-z]+)-(\d{4})$/);
+  if (slugMatch) return slugMatch[1].charAt(0).toUpperCase() + slugMatch[1].slice(1) + " " + slugMatch[2];
+  // Capitalize first letter
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
 export default function InternshipsBoard({ postings, feedDate }: { postings: Posting[]; feedDate: string }) {
   const [search, setSearch] = useState("");
   const [vertical, setVertical] = useState("");
@@ -130,6 +179,34 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
   const [selectedSkills, setSelectedSkills] = useState<string[]>([]);
   const [selectedMajors, setSelectedMajors] = useState<string[]>([]);
   const [chipTooltip, setChipTooltip] = useState<string | null>(null);
+  const [termFilter, setTermFilter] = useState<string[]>([]);
+  // localStorage-backed state
+  const [savedIds, setSavedIds] = useState<Set<string>>(new Set());
+  const [appliedIds, setAppliedIds] = useState<Set<string>>(new Set());
+  const [hiddenIds, setHiddenIds] = useState<Set<string>>(new Set());
+  const [mutedCompanies, setMutedCompanies] = useState<Set<string>>(new Set());
+  const [showSavedOnly, setShowSavedOnly] = useState(false);
+
+  // Load localStorage on mount
+  useEffect(() => {
+    setSavedIds(getSet(SAVED_KEY));
+    setAppliedIds(getSet(APPLIED_KEY));
+    setHiddenIds(getSet(HIDDEN_KEY));
+    setMutedCompanies(getSet(MUTED_KEY));
+  }, []);
+
+  const toggleSaved = useCallback((id: string) => {
+    setSavedIds(prev => { const next = new Set(prev); next.has(id) ? next.delete(id) : next.add(id); saveSet(SAVED_KEY, next); return next; });
+  }, []);
+  const toggleApplied = useCallback((id: string) => {
+    setAppliedIds(prev => { const next = new Set(prev); next.has(id) ? next.delete(id) : next.add(id); saveSet(APPLIED_KEY, next); return next; });
+  }, []);
+  const toggleHidden = useCallback((id: string) => {
+    setHiddenIds(prev => { const next = new Set(prev); next.has(id) ? next.delete(id) : next.add(id); saveSet(HIDDEN_KEY, next); return next; });
+  }, []);
+  const toggleMuted = useCallback((company: string) => {
+    setMutedCompanies(prev => { const next = new Set(prev); next.has(company) ? next.delete(company) : next.add(company); saveSet(MUTED_KEY, next); return next; });
+  }, []);
 
   // ── Extraction caches (computed once per posting set) ──────────────
   const extractionCache = useMemo(() => {
@@ -247,6 +324,16 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
   // Location options now use canonicalized values
   const locationOptions = canonicalLocationOptions;
 
+  // Term options for filter
+  const termOptions = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const p of postings) {
+      const t = normalizeTerm(p.term);
+      if (t) counts[t] = (counts[t] || 0) + 1;
+    }
+    return Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  }, [postings]);
+
   // Derive unique work modes from data with counts
   const workModeOptions = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -300,6 +387,8 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
     housingFilter ? 1 : 0,
     selectedSkills.length > 0 ? 1 : 0,
     selectedMajors.length > 0 ? 1 : 0,
+    termFilter.length > 0 ? 1 : 0,
+    showSavedOnly ? 1 : 0,
   ].reduce((a, b) => a + b, 0);
 
   // Filter
@@ -382,6 +471,19 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
     });
   }
 
+  // Term filter
+  if (termFilter.length > 0) {
+    filtered = filtered.filter((p) => termFilter.includes(normalizeTerm(p.term)));
+  }
+
+  // Saved only
+  if (showSavedOnly) {
+    filtered = filtered.filter((p) => savedIds.has(p.id));
+  }
+
+  // Hide hidden postings and muted companies
+  filtered = filtered.filter((p) => !hiddenIds.has(p.id) && !mutedCompanies.has(p.company));
+
   function clearAllFilters() {
     setSearch("");
     setVertical("");
@@ -394,6 +496,8 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
     setHousingFilter(false);
     setSelectedSkills([]);
     setSelectedMajors([]);
+    setTermFilter([]);
+    setShowSavedOnly(false);
   }
 
   // Count postings with housing/relocation for the filter label
@@ -883,6 +987,63 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
             )}
           </div>
         )}
+
+        {/* Filter row 7: Term filter */}
+        {termOptions.length > 1 && (
+          <div className="mt-3">
+            <p className="text-xs font-semibold mb-2" style={{ color: "#71646C" }}>Term</p>
+            <div className="flex flex-wrap gap-1.5">
+              {termOptions.map(([term, count]) => {
+                const active = termFilter.includes(term);
+                return (
+                  <button
+                    key={term}
+                    onClick={() => setTermFilter(active ? termFilter.filter(t => t !== term) : [...termFilter, term])}
+                    className={`rounded-full px-2.5 py-1 text-[11px] font-semibold border transition-colors ${
+                      active ? "text-white border-transparent" : "bg-white border-gray-200 hover:border-gray-300"
+                    }`}
+                    style={active ? { background: "#801C45", color: "#fff" } : { color: "#29232B" }}
+                  >
+                    {term} ({count})
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Filter row 8: Saved / Applied / Hidden controls */}
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button
+            onClick={() => setShowSavedOnly(!showSavedOnly)}
+            className={`rounded-full px-3 py-2 text-xs font-semibold border transition-colors ${
+              showSavedOnly ? "text-white border-transparent" : "bg-white border-gray-200 hover:border-gray-300"
+            }`}
+            style={showSavedOnly ? { background: "#801C45", color: "#fff" } : { color: "#29232B" }}
+          >
+            <Bookmark className="h-3 w-3 inline -mt-0.5 mr-0.5" />
+            Saved ({savedIds.size})
+          </button>
+          {mutedCompanies.size > 0 && (
+            <button
+              onClick={() => { setMutedCompanies(new Set()); saveSet(MUTED_KEY, new Set()); }}
+              className="rounded-full px-3 py-2 text-xs font-semibold bg-white border border-gray-200 hover:border-gray-300"
+              style={{ color: "#71646C" }}
+            >
+              <EyeOff className="h-3 w-3 inline -mt-0.5 mr-0.5" />
+              Unmute all ({mutedCompanies.size} companies)
+            </button>
+          )}
+          {hiddenIds.size > 0 && (
+            <button
+              onClick={() => { setHiddenIds(new Set()); saveSet(HIDDEN_KEY, new Set()); }}
+              className="rounded-full px-3 py-2 text-xs font-semibold bg-white border border-gray-200 hover:border-gray-300"
+              style={{ color: "#71646C" }}
+            >
+              Show {hiddenIds.size} hidden
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Results summary + Sort controls */}
@@ -1105,14 +1266,84 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                         </span>
                       )}
                       {p.term && (
-                        <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{p.term}</span>
+                        <span className="flex items-center gap-1">
+                          <Clock className="h-3 w-3" />
+                          {normalizeTerm(p.term)}
+                          {normalizeTerm(p.term) !== "Summer 2027" && (
+                            <span className="inline-flex items-center rounded-full px-1.5 py-0.5 text-[9px] font-bold" style={{ background: "#DBEAFE", color: "#1D4ED8" }}>
+                              {normalizeTerm(p.term)}
+                            </span>
+                          )}
+                        </span>
                       )}
                       {p.application_deadline && (
                         <span className="flex items-center gap-1">
                           <Calendar className="h-3 w-3" />
-                          Apply by {formatDate(p.application_deadline)}
+                          {daysUntil(p.application_deadline) !== null && daysUntil(p.application_deadline)! < 0
+                            ? <span style={{ color: "#9CA3AF" }}>Deadline passed {formatDate(p.application_deadline)}</span>
+                            : <>Apply by {formatDate(p.application_deadline)}</>
+                          }
                         </span>
                       )}
+                      {/* Freshness: when added to board */}
+                      {p.first_seen_at && (
+                        <span className="text-[10px]" style={{ color: "#9CA3AF" }}>
+                          Added {formatDate(p.first_seen_at)}
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Action buttons: Save, Applied, ICS, Hide, Mute */}
+                    <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                      <button
+                        onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleSaved(p.id); }}
+                        className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-semibold border transition-colors ${
+                          savedIds.has(p.id) ? "text-white border-transparent" : "bg-white border-gray-200 hover:border-gray-300"
+                        }`}
+                        style={savedIds.has(p.id) ? { background: "#801C45", color: "#fff" } : { color: "#71646C" }}
+                        title={savedIds.has(p.id) ? "Remove from saved" : "Save for later"}
+                      >
+                        {savedIds.has(p.id) ? <BookmarkCheck className="h-3 w-3" /> : <Bookmark className="h-3 w-3" />}
+                        {savedIds.has(p.id) ? "Saved" : "Save"}
+                      </button>
+                      <button
+                        onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleApplied(p.id); }}
+                        className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-semibold border transition-colors ${
+                          appliedIds.has(p.id) ? "text-white border-transparent" : "bg-white border-gray-200 hover:border-gray-300"
+                        }`}
+                        style={appliedIds.has(p.id) ? { background: "#16a34a", color: "#fff" } : { color: "#71646C" }}
+                        title={appliedIds.has(p.id) ? "Mark as not applied" : "Mark as applied"}
+                      >
+                        <CheckCircle2 className="h-3 w-3" />
+                        {appliedIds.has(p.id) ? "Applied" : "Applied?"}
+                      </button>
+                      {p.application_deadline && daysUntil(p.application_deadline) !== null && daysUntil(p.application_deadline)! >= 0 && (
+                        <button
+                          onClick={(e) => { e.preventDefault(); e.stopPropagation(); downloadICS(p); }}
+                          className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-semibold bg-white border border-gray-200 hover:border-gray-300 transition-colors"
+                          style={{ color: "#71646C" }}
+                          title="Add deadline to calendar"
+                        >
+                          <CalendarPlus className="h-3 w-3" />
+                          .ics
+                        </button>
+                      )}
+                      <button
+                        onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleHidden(p.id); }}
+                        className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-semibold bg-white border border-gray-200 hover:border-gray-300 transition-colors"
+                        style={{ color: "#9CA3AF" }}
+                        title="Hide this posting"
+                      >
+                        <EyeOff className="h-3 w-3" />
+                      </button>
+                      <button
+                        onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleMuted(p.company); }}
+                        className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-semibold bg-white border border-gray-200 hover:border-gray-300 transition-colors"
+                        style={{ color: "#9CA3AF" }}
+                        title={`Mute all from ${p.company}`}
+                      >
+                        <X className="h-3 w-3" />{p.company.split(" ")[0]}
+                      </button>
                     </div>
                   </div>
                   <div className="shrink-0 flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold text-white" style={{ background: "#801C45" }}>
