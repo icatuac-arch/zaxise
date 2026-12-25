@@ -11,8 +11,8 @@ const CATEGORIES = [
   { icon: "🍽️", label: "Restaurants", desc: "Indian dining & vegetarian options", href: "/near-me/veg-food" },
   { icon: "🕉️", label: "Temples", desc: "Temples and spiritual centers", href: "/near-me/temples" },
   { icon: "🎵", label: "Classes", desc: "Music, dance & language classes" },
-  { icon: "🔧", label: "Services", desc: "Immigration, tax & professional services" },
-  { icon: "👥", label: "Community", desc: "Associations & cultural organizations" },
+  { icon: "🔧", label: "Services", desc: "Immigration, tax & professional services", href: "/near-me/professionals" },
+  { icon: "👥", label: "Community", desc: "Associations & cultural organizations", href: "/near-me/associations" },
 ];
 
 export default function NearMePage() {
