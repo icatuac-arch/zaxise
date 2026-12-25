@@ -24,7 +24,17 @@ export default function DealsPanel() {
   useEffect(() => {
     fetch("/api/portal/top-deals")
       .then((r) => r.json())
-      .then((d) => setDeals((d.deals ?? d.data ?? []).slice(0, 3)))
+      .then((d) => {
+        const raw = (d.deals ?? d.data ?? []).slice(0, 3);
+        // Map API fields to component fields
+        setDeals(raw.map((item: Record<string, unknown>) => ({
+          id: item.id || String(Math.random()),
+          title: item.product_name || item.title || "Deal",
+          category: item.category,
+          current_price: item.price_current || item.current_price,
+          currency: "$",
+        })));
+      })
       .catch(() => {});
   }, []);
 
