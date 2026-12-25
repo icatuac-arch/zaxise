@@ -15,10 +15,6 @@ const NAV_LINKS = [
   { href: "/internships", label: "Internships" },
   { href: "/tools-savings", label: "Tools & savings" },
   { href: "/explore", label: "Explore" },
-  { href: "/deals", label: "Deals" },
-  { href: "/calc", label: "Calculators" },
-  { href: "/facts", label: "Did You Know" },
-  { href: "/rent-or-buy", label: "Rent or Buy" },
 ];
 
 export default function GlobalNav() {
