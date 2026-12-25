@@ -331,6 +331,21 @@ const SEARCH_INDEX: SearchItem[] = [
   { title: 'Tools & Savings', description: '47 tools + 36 calculators + deals in one place', href: '/tools-savings', section: 'Tools', keywords: 'directory all tools calculators' },
   { title: 'Emergency Resources', description: '911, poison control, Indian consulates, crisis hotlines', href: '/life/emergency', section: 'Guides', keywords: 'emergency 911 consulate crisis poison hospital' },
   { title: 'Remittance Calculator', description: 'Compare delivered amounts after fees and exchange margins', href: '/life/remittance', section: 'Guides', keywords: 'money transfer INR USD rupee wire send' },
+  { title: 'NRE vs NRO Accounts', description: 'Complete guide to NRE and NRO bank accounts for NRIs', href: '/life/nre-nro', section: 'Guides', keywords: 'NRE NRO bank India savings repatriation FBAR' },
+  { title: 'Immigration Timelines', description: 'Step-by-step H-1B, Green Card, H-4 EAD, OCI timelines', href: '/life/immigration', section: 'Guides', keywords: 'H1B green card EAD OCI visa USCIS immigration timeline' },
+  { title: 'Tax Resources for NRIs', description: 'W-2, 1099, FBAR, FATCA, DTAA tax forms and deadlines', href: '/life/taxes', section: 'Guides', keywords: 'tax IRS FBAR FATCA DTAA W2 1099 filing NRI' },
+  { title: 'Driving License Guide', description: 'How to get a US driving license — DMV, written test, road test', href: '/life/driving', section: 'Guides', keywords: 'DMV driving license car permit road test' },
+  { title: 'Banking & Credit', description: 'Open a bank account and build credit from scratch', href: '/life/banking', section: 'Guides', keywords: 'bank account credit score FICO Chase' },
+  { title: 'Credit Cards for New Arrivals', description: 'Best first credit cards — secured, student, no-SSN options', href: '/life/credit-cards', section: 'Guides', keywords: 'credit card secured Discover Capital One' },
+  { title: 'School Enrollment', description: 'Public school enrollment, documents, ESL programs', href: '/life/schools', section: 'Guides', keywords: 'school enrollment education ESL children kids' },
+  { title: 'Healthcare Navigation', description: 'Insurance types, finding doctors, urgent vs ER', href: '/life/healthcare', section: 'Guides', keywords: 'healthcare insurance doctor HMO PPO hospital' },
+  { title: 'Indian Festival Calendar', description: 'Major Indian festivals with 2027 dates', href: '/life/festivals', section: 'Guides', keywords: 'Diwali Holi Navratri festival calendar dates' },
+  { title: 'Finding Housing', description: 'Apartment search, lease terms, tips for Indian renters', href: '/life/housing', section: 'Guides', keywords: 'apartment rent lease housing Zillow' },
+  { title: 'Insurance Guide', description: 'Health, auto, renters, life, visitor insurance explained', href: '/life/insurance', section: 'Guides', keywords: 'insurance health auto renters life visitor' },
+  { title: 'Setting Up Utilities', description: 'Electricity, internet, gas, water, phone setup guide', href: '/life/utilities', section: 'Guides', keywords: 'utilities electricity internet gas phone' },
+  { title: 'Indian Groceries', description: 'Find Indian grocery stores — Patel Brothers, online options, essentials', href: '/near-me/groceries', section: 'Local', keywords: 'grocery Patel Brothers spices dal rice' },
+  { title: 'Temples & Spiritual Centers', description: 'Hindu temples, Jain derasars, Sikh gurdwaras in America', href: '/near-me/temples', section: 'Local', keywords: 'temple gurdwara derasar BAPS ISKCON mandir' },
+  { title: 'Vegetarian & Jain Food', description: 'Guide to finding veg and Jain food in America', href: '/near-me/veg-food', section: 'Local', keywords: 'vegetarian Jain vegan food restaurant dining' },
 ];
 
 /* ═══════════════════════════════════════════════════════════════════════════ */
