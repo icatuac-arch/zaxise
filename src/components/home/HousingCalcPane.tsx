@@ -94,7 +94,7 @@ export default function HousingCalcPane() {
       className="rounded-[20px] p-[21px] grid gap-7 lg:grid-cols-[1fr_1.5fr]"
       style={{
         border: "1px solid var(--line)",
-        background: "linear-gradient(120deg, #FAF0F4, #fff 55%, #EAF4EB)",
+        background: "linear-gradient(120deg, var(--tint), #fff 55%, var(--tint))",
         boxShadow: "0 12px 36px #6A30400A",
       }}
     >

@@ -28,7 +28,7 @@ export default function DiscoverSection() {
       {/* Did You Know */}
       <section
         className="rounded-[20px] border bg-white p-5"
-        style={{ borderColor: "var(--line)", boxShadow: "0 12px 36px #6A30400A" }}
+        style={{ borderColor: "var(--line)", boxShadow: "0 12px 36px var(--card-shadow)" }}
       >
         <div className="text-[11px] font-[800] uppercase tracking-[1.4px]" style={{ color: "var(--primary)" }}>
           Did you know?
@@ -53,7 +53,7 @@ export default function DiscoverSection() {
       {/* Time & Space */}
       <section
         className="rounded-[20px] p-5"
-        style={{ background: "#FAF0F4", border: "1px solid var(--line)", boxShadow: "0 12px 36px #6A30400A" }}
+        style={{ background: "var(--tint)", border: "1px solid var(--line)", boxShadow: "0 12px 36px var(--card-shadow)" }}
       >
         <div className="text-[11px] font-[800] uppercase tracking-[1.4px]" style={{ color: "var(--primary)" }}>
           Beyond our world
@@ -72,7 +72,7 @@ export default function DiscoverSection() {
       {/* Social Media */}
       <section
         className="rounded-[20px] p-5"
-        style={{ background: "#FFF5F8", border: "1px solid var(--line)", boxShadow: "0 12px 36px #6A30400A" }}
+        style={{ background: "var(--tint)", border: "1px solid var(--line)", boxShadow: "0 12px 36px var(--card-shadow)" }}
       >
         <div className="text-[11px] font-[800] uppercase tracking-[1.4px]" style={{ color: "var(--primary)" }}>
           Grow your audience
@@ -91,7 +91,7 @@ export default function DiscoverSection() {
       {/* Travel */}
       <section
         className="rounded-[20px] p-5"
-        style={{ background: "#F5F8F5", border: "1px solid #DCE6DE", boxShadow: "0 12px 36px #6A30400A" }}
+        style={{ background: "var(--tint)", border: "1px solid var(--line)", boxShadow: "0 12px 36px var(--card-shadow)" }}
       >
         <div className="text-[11px] font-[800] uppercase tracking-[1.4px]" style={{ color: "var(--primary)" }}>
           Weekend inspiration

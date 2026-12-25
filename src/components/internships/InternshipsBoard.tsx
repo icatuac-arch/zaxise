@@ -594,7 +594,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
 
       {/* New Today strip */}
       {stripPostings.length > 0 && (
-        <div className="mb-6 rounded-2xl border p-5" style={{ borderColor: "var(--line)", background: "linear-gradient(135deg, #FFF5F8, #fff, #FFF5F8)" }}>
+        <div className="mb-6 rounded-2xl border p-5" style={{ borderColor: "var(--line)", background: "linear-gradient(135deg, var(--tint), #fff, var(--tint))" }}>
           <div className="flex items-center gap-2 mb-3">
             <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-white" style={{ background: "var(--primary)" }}>
               ✦ {stripTitle}

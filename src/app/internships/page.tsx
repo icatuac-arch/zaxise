@@ -69,7 +69,7 @@ async function InternshipsContent() {
 
       {/* Top Companies */}
       {topCompanies.length > 0 && (
-        <div className="mt-10 rounded-2xl border p-6" style={{ borderColor: "var(--line)", background: "linear-gradient(135deg, #FFF5F8, #fff, var(--tint))" }}>
+        <div className="mt-10 rounded-2xl border p-6" style={{ borderColor: "var(--line)", background: "linear-gradient(135deg, var(--tint), #fff, var(--tint))" }}>
           <div className="flex items-center gap-2 mb-4">
             <Building2 className="h-5 w-5" style={{ color: "var(--primary)" }} />
             <h2 className="text-lg font-extrabold" style={{ color: "var(--ink)" }}>Top Companies</h2>
