@@ -12,6 +12,7 @@ const TOPICS = [
     desc: "Compare remittance services by fees, exchange rate, speed and delivery method. We don't transfer money — we help you understand the options.",
     links: [
       { label: "Delivered amount calculator", href: "/calc/tip" },
+      { label: "Delivered amount calculator", href: "/life/remittance" },
       { label: "Compare services (external)", href: "https://wise.com/", external: true },
     ],
   },

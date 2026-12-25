@@ -31,6 +31,18 @@ const GUIDES = [
     href: "/life/family",
     icon: "👨‍👩‍👧‍👦",
   },
+  {
+    title: "Parents visiting from India",
+    desc: "Visa, insurance, transport, accessibility, food, emergency contacts — interactive checklist.",
+    href: "/life/parents",
+    icon: "✈️",
+  },
+  {
+    title: "Emergency resources",
+    desc: "911, poison control, crisis lines, Indian consulate directory. Save and share these numbers.",
+    href: "/life/emergency",
+    icon: "🚨",
+  },
 ];
 
 export default function LifePage() {

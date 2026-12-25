@@ -1,0 +1,99 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Emergency Resources | Life in America | Jayoti",
+  description: "Emergency contacts, Indian consulate directory, and crisis resources for the Indian-American community.",
+};
+
+const EMERGENCY = [
+  { number: "911", label: "Police, Fire, Medical Emergency", context: "Call from any phone. Available 24/7." },
+  { number: "211", label: "Social Services & Community Resources", context: "Food, housing, healthcare referrals." },
+  { number: "988", label: "Suicide & Crisis Lifeline", context: "Call or text 988. Available 24/7 in multiple languages." },
+  { number: "1-800-222-1222", label: "Poison Control", context: "Available 24/7. Keep this number on your refrigerator." },
+  { number: "1-800-799-7233", label: "National Domestic Violence Hotline", context: "Call, text, or chat. Confidential, 24/7." },
+];
+
+const CONSULATES = [
+  { city: "Washington DC (Embassy)", phone: "202-939-7000", url: "https://www.indianembassyusa.gov.in/", jurisdiction: "Embassy" },
+  { city: "New York", phone: "212-774-0600", url: "https://www.indiainnewyork.gov.in/", jurisdiction: "CT, ME, MA, NH, NJ, NY, OH, PA, RI, VT" },
+  { city: "San Francisco", phone: "415-668-0662", url: "https://www.cgisf.gov.in/", jurisdiction: "AK, AZ, CA (North), CO, HI, ID, MT, NV, NM, OR, UT, WA, WY" },
+  { city: "Chicago", phone: "312-595-0405", url: "https://www.cgichicago.gov.in/", jurisdiction: "IA, IL, IN, KS, MI, MN, MO, NE, ND, SD, WI" },
+  { city: "Houston", phone: "713-626-2148", url: "https://www.cgihouston.gov.in/", jurisdiction: "AL, AR, FL, GA, KY, LA, MS, NC, OK, SC, TN, TX, VA, WV" },
+  { city: "Atlanta", phone: "404-962-5505", url: "https://www.cgiatlanta.gov.in/", jurisdiction: "AL, FL, GA, MS, NC, PR, SC, TN, USVI" },
+];
+
+export default function EmergencyPage() {
+  return (
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+      <Link href="/life" className="text-[13px] font-[600] mb-4 inline-block" style={{ color: "var(--primary)" }}>
+        ← Life in America
+      </Link>
+      <h1 className="text-[34px] font-[700]" style={{ letterSpacing: "-1.5px", color: "var(--ink)" }}>
+        Emergency resources
+      </h1>
+      <p className="mt-2 text-[16px]" style={{ color: "var(--muted)" }}>
+        Save these numbers. Share with family members, especially visiting parents.
+      </p>
+
+      {/* Emergency numbers */}
+      <div className="mt-8 space-y-3">
+        {EMERGENCY.map((e) => (
+          <div key={e.number} className="flex items-center gap-4 rounded-[16px] border p-5"
+            style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
+            <a href={`tel:${e.number.replace(/-/g, "")}`}
+              className="shrink-0 rounded-full px-4 py-2 text-[18px] font-[800] text-white"
+              style={{ background: "#dc2626" }}>
+              {e.number}
+            </a>
+            <div>
+              <h3 className="text-[15px] font-[650]">{e.label}</h3>
+              <p className="text-[13px]" style={{ color: "var(--muted)" }}>{e.context}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Indian Consulates */}
+      <h2 className="mt-10 text-[22px] font-[650] mb-4" style={{ letterSpacing: "-0.8px" }}>
+        Indian consulates in the US
+      </h2>
+      <div className="space-y-3">
+        {CONSULATES.map((c) => (
+          <div key={c.city} className="rounded-[14px] border p-4"
+            style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h3 className="text-[15px] font-[650]">{c.city}</h3>
+                <p className="text-[12px] mt-0.5" style={{ color: "var(--muted)" }}>{c.jurisdiction}</p>
+              </div>
+              <a href={`tel:${c.phone.replace(/-/g, "")}`}
+                className="shrink-0 text-[14px] font-[600]" style={{ color: "var(--primary)" }}>
+                {c.phone}
+              </a>
+            </div>
+            <a href={c.url} target="_blank" rel="noopener noreferrer"
+              className="mt-2 inline-block text-[12px] font-[600]" style={{ color: "var(--primary)" }}>
+              Official website ↗
+            </a>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-8 rounded-[16px] p-5" style={{ background: "var(--tint)" }}>
+        <h3 className="text-[15px] font-[650] mb-2">Tips for visiting parents</h3>
+        <ul className="space-y-1 text-[14px]" style={{ color: "var(--muted)" }}>
+          <li>Write emergency numbers on a card in their language</li>
+          <li>Save your address and nearest hospital in their phone</li>
+          <li>Teach them to dial 911 and say the address</li>
+          <li>Keep insurance policy number easily accessible</li>
+        </ul>
+      </div>
+
+      <p className="mt-6 text-[12px]" style={{ color: "var(--muted)" }}>
+        Consulate information verified as of December 2026. Jurisdiction boundaries may overlap.
+        Always call the consulate to confirm services for your specific location.
+      </p>
+    </div>
+  );
+}
