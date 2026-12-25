@@ -1997,7 +1997,7 @@ export default function AstronomyQuizPage() {
   // ─── Menu ───────────────────────────────────────────────
   if (gameState === 'menu') {
     return (
-      <div className="min-h-screen bg-dark-bg text-[#E2E8F0]">
+      <div className="min-h-screen bg-dark-bg text-[var(--ink)]">
         <div className="max-w-2xl mx-auto px-4 pt-10 sm:pt-12 pb-8">
           <div className="text-center mb-12">
             <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-secondary/20 border border-secondary/30 mb-6">
@@ -2072,7 +2072,7 @@ export default function AstronomyQuizPage() {
             </ul>
           </div>
 
-          <Link href="/time/quiz" className="flex items-center justify-center gap-2 mt-6 text-muted hover:text-[#E2E8F0] transition-colors font-heading font-semibold">
+          <Link href="/time/quiz" className="flex items-center justify-center gap-2 mt-6 text-muted hover:text-[var(--ink)] transition-colors font-heading font-semibold">
             <ArrowLeft className="w-4 h-4" />Back to Quizzes
           </Link>
         </div>
@@ -2085,7 +2085,7 @@ export default function AstronomyQuizPage() {
     const q = questions[currentQ]
 
     return (
-      <div className="min-h-screen bg-dark-bg text-[#E2E8F0]">
+      <div className="min-h-screen bg-dark-bg text-[var(--ink)]">
         <div className="max-w-2xl mx-auto px-4 py-8">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-4">
@@ -2192,7 +2192,7 @@ export default function AstronomyQuizPage() {
   const isNewBest = score >= bestScore && score > 0
 
   return (
-    <div className="min-h-screen bg-dark-bg text-[#E2E8F0]">
+    <div className="min-h-screen bg-dark-bg text-[var(--ink)]">
       <div className="max-w-2xl mx-auto px-4 py-12">
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-secondary to-cyan-300 mb-6">
@@ -2251,7 +2251,7 @@ export default function AstronomyQuizPage() {
           </button>
         </div>
 
-        <Link href="/time/quiz" className="flex items-center justify-center gap-2 mt-4 text-muted hover:text-[#E2E8F0] transition-colors font-heading font-semibold py-3">
+        <Link href="/time/quiz" className="flex items-center justify-center gap-2 mt-4 text-muted hover:text-[var(--ink)] transition-colors font-heading font-semibold py-3">
           <ArrowLeft className="w-4 h-4" />Back to Quizzes
         </Link>
       </div>

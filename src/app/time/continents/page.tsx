@@ -113,7 +113,7 @@ const continents: Continent[] = [
     area: '30.4M km²',
     population: '1.4 billion',
     largest: 'Algeria',
-    color: '#F59E0B',
+    color: 'var(--accent)',
     countryList: [
       { name: 'Algeria', flag: '🇩🇿', capital: 'Algiers', timezone: 'UTC+1', population: '45M' },
       { name: 'Angola', flag: '🇦🇴', capital: 'Luanda', timezone: 'UTC+1', population: '35M' },
@@ -298,7 +298,7 @@ const continents: Continent[] = [
     area: '8.5M km²',
     population: '45 million',
     largest: 'Australia',
-    color: '#06B6D4',
+    color: 'var(--accent)',
     countryList: [
       { name: 'Australia', flag: '🇦🇺', capital: 'Canberra', timezone: 'UTC+8/+9.5/+10/+11', population: '26M' },
       { name: 'Fiji', flag: '🇫🇯', capital: 'Suva', timezone: 'UTC+12', population: '900K' },
@@ -325,7 +325,7 @@ const continents: Continent[] = [
     area: '14M km²',
     population: '~5,000 seasonal',
     largest: 'N/A (30+ nations operate stations)',
-    color: '#94A3B8',
+    color: 'var(--muted)',
     countryList: [],
   },
 ];
@@ -442,7 +442,7 @@ export default function ContinentsPage() {
   };
 
   return (
-    <main className="min-h-screen" style={{ background: '#030712', fontFamily: 'Inter, sans-serif' }}>
+    <main className="min-h-screen" style={{ background: 'var(--paper)', fontFamily: 'Inter, sans-serif' }}>
       {/* ── HERO ── */}
       <section className="relative overflow-hidden pt-10 sm:pt-12 pb-8">
         <div className="absolute inset-0 opacity-20">
@@ -456,7 +456,7 @@ export default function ContinentsPage() {
         </div>
         <div className="relative mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
           <div className="mb-6 flex items-center justify-center gap-3">
-            <Globe className="h-10 w-10" style={{ color: '#4F46E5' }} />
+            <Globe className="h-10 w-10" style={{ color: 'var(--primary)' }} />
             <span
               className="rounded-full px-4 py-1.5 text-sm font-medium"
               style={{ background: 'rgba(79,70,229,0.15)', color: '#A5B4FC', border: '1px solid rgba(79,70,229,0.3)' }}
@@ -466,13 +466,13 @@ export default function ContinentsPage() {
           </div>
           <h1
             className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
-            style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}
+            style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}
           >
             Continents &amp; Time Zones
             <br />
             <span
               style={{
-                background: 'linear-gradient(135deg, #4F46E5, #06B6D4)',
+                background: 'linear-gradient(135deg, var(--primary), var(--accent))',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
               }}
@@ -480,7 +480,7 @@ export default function ContinentsPage() {
               of the World
             </span>
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg" style={{ color: '#94A3B8' }}>
+          <p className="mx-auto mt-6 max-w-2xl text-lg" style={{ color: 'var(--muted)' }}>
             Explore every continent, country, capital, and time zone on Earth. Click a continent to reveal its nations, search any country instantly, and discover fascinating timezone facts.
           </p>
         </div>
@@ -491,23 +491,23 @@ export default function ContinentsPage() {
         <section className="mb-12">
           <div
             className="relative mx-auto max-w-2xl overflow-hidden rounded-2xl"
-            style={{ background: '#0F172A', border: '1px solid #1E293B' }}
+            style={{ background: 'var(--dark)', border: '1px solid var(--dark)' }}
           >
             <div className="flex items-center gap-3 px-5 py-4">
-              <Search className="h-5 w-5 flex-shrink-0" style={{ color: '#94A3B8' }} />
+              <Search className="h-5 w-5 flex-shrink-0" style={{ color: 'var(--muted)' }} />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search any country, capital, or time zone..."
                 className="w-full bg-transparent text-base outline-none placeholder:text-slate-500"
-                style={{ color: '#E2E8F0' }}
+                style={{ color: 'var(--ink)' }}
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
                   className="flex-shrink-0 rounded-lg px-3 py-1 text-sm transition-colors hover:bg-slate-700"
-                  style={{ color: '#94A3B8' }}
+                  style={{ color: 'var(--muted)' }}
                 >
                   Clear
                 </button>
@@ -518,7 +518,7 @@ export default function ContinentsPage() {
           {/* Search Results */}
           {searchResults && searchResults.length > 0 && (
             <div className="mx-auto mt-4 max-w-4xl">
-              <p className="mb-3 text-sm" style={{ color: '#94A3B8' }}>
+              <p className="mb-3 text-sm" style={{ color: 'var(--muted)' }}>
                 {searchResults.length} result{searchResults.length !== 1 ? 's' : ''} found
               </p>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -527,18 +527,18 @@ export default function ContinentsPage() {
                     key={i}
                     className="rounded-xl p-4 transition-all hover:scale-[1.02]"
                     style={{
-                      background: '#0F172A',
-                      border: '1px solid #1E293B',
+                      background: 'var(--dark)',
+                      border: '1px solid var(--dark)',
                       borderLeft: `3px solid ${r.color}`,
                     }}
                   >
                     <div className="mb-1 flex items-center gap-2">
                       <span className="text-xl">{r.country.flag}</span>
-                      <span className="font-semibold" style={{ color: '#E2E8F0', fontFamily: 'Outfit, sans-serif' }}>
+                      <span className="font-semibold" style={{ color: 'var(--ink)', fontFamily: 'Outfit, sans-serif' }}>
                         {r.country.name}
                       </span>
                     </div>
-                    <div className="space-y-1 text-sm" style={{ color: '#94A3B8' }}>
+                    <div className="space-y-1 text-sm" style={{ color: 'var(--muted)' }}>
                       <div className="flex items-center gap-1.5">
                         <MapPin className="h-3.5 w-3.5" /> {r.country.capital}
                       </div>
@@ -561,7 +561,7 @@ export default function ContinentsPage() {
             </div>
           )}
           {searchResults && searchResults.length === 0 && (
-            <p className="mt-4 text-center text-sm" style={{ color: '#94A3B8' }}>
+            <p className="mt-4 text-center text-sm" style={{ color: 'var(--muted)' }}>
               No countries found for &ldquo;{searchQuery}&rdquo;
             </p>
           )}
@@ -570,10 +570,10 @@ export default function ContinentsPage() {
         {/* ── CONTINENT CARDS ── */}
         <section className="mb-16">
           <div className="mb-8 flex items-center gap-3">
-            <LayoutGrid className="h-6 w-6" style={{ color: '#4F46E5' }} />
+            <LayoutGrid className="h-6 w-6" style={{ color: 'var(--primary)' }} />
             <h2
               className="text-2xl font-bold sm:text-3xl"
-              style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}
+              style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}
             >
               Continent Overview
             </h2>
@@ -588,8 +588,8 @@ export default function ContinentsPage() {
                     onClick={() => handleContinentClick(c.name)}
                     className="group relative flex flex-1 flex-col rounded-2xl p-5 text-left transition-all duration-300 hover:scale-[1.02]"
                     style={{
-                      background: '#0F172A',
-                      border: `1px solid ${isSelected ? c.color : '#1E293B'}`,
+                      background: 'var(--dark)',
+                      border: `1px solid ${isSelected ? c.color : 'var(--dark)'}`,
                       boxShadow: isSelected ? `0 0 24px ${c.color}20` : 'none',
                     }}
                   >
@@ -604,7 +604,7 @@ export default function ContinentsPage() {
                         <span className="text-3xl">{c.emoji}</span>
                         <h3
                           className="mt-1 text-xl font-bold"
-                          style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}
+                          style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}
                         >
                           {c.name}
                         </h3>
@@ -620,35 +620,35 @@ export default function ContinentsPage() {
                       </div>
                     </div>
 
-                    <div className="space-y-2 text-sm" style={{ color: '#94A3B8' }}>
+                    <div className="space-y-2 text-sm" style={{ color: 'var(--muted)' }}>
                       <div className="flex items-center justify-between">
                         <span className="flex items-center gap-1.5">
                           <Clock className="h-3.5 w-3.5" /> Time zones
                         </span>
-                        <span style={{ color: '#E2E8F0' }}>
+                        <span style={{ color: 'var(--ink)' }}>
                           {c.timezones > 0 ? c.timezones : '—'}
                         </span>
                       </div>
-                      <div className="text-xs" style={{ color: '#64748B' }}>
+                      <div className="text-xs" style={{ color: 'var(--muted)' }}>
                         {c.timezoneRange}
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="flex items-center gap-1.5">
                           <Maximize2 className="h-3.5 w-3.5" /> Area
                         </span>
-                        <span style={{ color: '#E2E8F0' }}>{c.area}</span>
+                        <span style={{ color: 'var(--ink)' }}>{c.area}</span>
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="flex items-center gap-1.5">
                           <Users className="h-3.5 w-3.5" /> Population
                         </span>
-                        <span style={{ color: '#E2E8F0' }}>{c.population}</span>
+                        <span style={{ color: 'var(--ink)' }}>{c.population}</span>
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="flex items-center gap-1.5">
                           <MapPin className="h-3.5 w-3.5" /> Largest
                         </span>
-                        <span className="text-right text-xs" style={{ color: '#E2E8F0' }}>
+                        <span className="text-right text-xs" style={{ color: 'var(--ink)' }}>
                           {c.largest}
                         </span>
                       </div>
@@ -658,7 +658,7 @@ export default function ContinentsPage() {
                       className="mt-4 flex items-center justify-center gap-1.5 rounded-lg py-2 text-sm font-medium transition-colors"
                       style={{
                         background: isSelected ? `${c.color}20` : 'rgba(30,41,59,0.5)',
-                        color: isSelected ? c.color : '#94A3B8',
+                        color: isSelected ? c.color : 'var(--muted)',
                       }}
                     >
                       {c.countryList.length > 0 ? (
@@ -693,7 +693,7 @@ export default function ContinentsPage() {
                 <div
                   className="overflow-hidden rounded-2xl"
                   style={{
-                    background: '#0F172A',
+                    background: 'var(--dark)',
                     border: `1px solid ${c.color}40`,
                   }}
                 >
@@ -705,7 +705,7 @@ export default function ContinentsPage() {
                       <span className="text-2xl">{c.emoji}</span>
                       <h3
                         className="text-xl font-bold"
-                        style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}
+                        style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}
                       >
                         Countries of {c.name}
                       </h3>
@@ -719,7 +719,7 @@ export default function ContinentsPage() {
                     <button
                       onClick={() => setSelectedContinent(null)}
                       className="rounded-lg px-3 py-1.5 text-sm transition-colors hover:bg-slate-700"
-                      style={{ color: '#94A3B8' }}
+                      style={{ color: 'var(--muted)' }}
                     >
                       Close
                     </button>
@@ -730,20 +730,20 @@ export default function ContinentsPage() {
                         key={country.name}
                         className="rounded-xl p-4 transition-all hover:scale-[1.01]"
                         style={{
-                          background: '#030712',
-                          border: '1px solid #1E293B',
+                          background: 'var(--paper)',
+                          border: '1px solid var(--dark)',
                         }}
                       >
                         <div className="mb-2 flex items-center gap-2">
                           <span className="text-xl">{country.flag}</span>
                           <span
                             className="font-semibold"
-                            style={{ color: '#E2E8F0', fontFamily: 'Outfit, sans-serif' }}
+                            style={{ color: 'var(--ink)', fontFamily: 'Outfit, sans-serif' }}
                           >
                             {country.name}
                           </span>
                         </div>
-                        <div className="space-y-1 text-sm" style={{ color: '#94A3B8' }}>
+                        <div className="space-y-1 text-sm" style={{ color: 'var(--muted)' }}>
                           <div className="flex items-center gap-1.5">
                             <MapPin className="h-3.5 w-3.5 flex-shrink-0" style={{ color: c.color }} />
                             <span>{country.capital}</span>
@@ -769,10 +769,10 @@ export default function ContinentsPage() {
         {/* ── TIME ZONE MAP / BREAKDOWN ── */}
         <section className="mb-16">
           <div className="mb-8 flex items-center gap-3">
-            <Map className="h-6 w-6" style={{ color: '#06B6D4' }} />
+            <Map className="h-6 w-6" style={{ color: 'var(--accent)' }} />
             <h2
               className="text-2xl font-bold sm:text-3xl"
-              style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}
+              style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}
             >
               Time Zones by Continent
             </h2>
@@ -782,13 +782,13 @@ export default function ContinentsPage() {
               <div
                 key={tb.name}
                 className="rounded-2xl p-5"
-                style={{ background: '#0F172A', border: '1px solid #1E293B' }}
+                style={{ background: 'var(--dark)', border: '1px solid var(--dark)' }}
               >
                 <div className="mb-4 flex items-center gap-2">
                   <span className="text-xl">{tb.emoji}</span>
                   <h3
                     className="text-lg font-bold"
-                    style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}
+                    style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}
                   >
                     {tb.name}
                   </h3>
@@ -817,7 +817,7 @@ export default function ContinentsPage() {
                           <span
                             key={cn}
                             className="rounded-md px-2 py-0.5 text-xs"
-                            style={{ background: '#1E293B', color: '#94A3B8' }}
+                            style={{ background: 'var(--dark)', color: 'var(--muted)' }}
                           >
                             {cn}
                           </span>
@@ -825,7 +825,7 @@ export default function ContinentsPage() {
                       </div>
                       <span
                         className="ml-auto flex-shrink-0 text-xs font-semibold"
-                        style={{ color: '#64748B' }}
+                        style={{ color: 'var(--muted)' }}
                       >
                         {countries.length}
                       </span>
@@ -840,10 +840,10 @@ export default function ContinentsPage() {
         {/* ── FUN FACTS ── */}
         <section className="mb-20">
           <div className="mb-8 flex items-center gap-3">
-            <Lightbulb className="h-6 w-6" style={{ color: '#F59E0B' }} />
+            <Lightbulb className="h-6 w-6" style={{ color: 'var(--accent)' }} />
             <h2
               className="text-2xl font-bold sm:text-3xl"
-              style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}
+              style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}
             >
               Fun Time Zone Facts
             </h2>
@@ -853,13 +853,13 @@ export default function ContinentsPage() {
               <div
                 key={i}
                 className="group rounded-2xl p-5 transition-all hover:scale-[1.02]"
-                style={{ background: '#0F172A', border: '1px solid #1E293B' }}
+                style={{ background: 'var(--dark)', border: '1px solid var(--dark)' }}
               >
                 <div
                   className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl text-lg font-bold"
                   style={{
                     background: 'linear-gradient(135deg, rgba(79,70,229,0.2), rgba(6,182,212,0.2))',
-                    color: '#06B6D4',
+                    color: 'var(--accent)',
                     fontFamily: 'Outfit, sans-serif',
                   }}
                 >
@@ -867,11 +867,11 @@ export default function ContinentsPage() {
                 </div>
                 <h3
                   className="mb-2 text-base font-bold"
-                  style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}
+                  style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}
                 >
                   {fact.title}
                 </h3>
-                <p className="text-sm leading-relaxed" style={{ color: '#94A3B8' }}>
+                <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
                   {fact.description}
                 </p>
               </div>

@@ -52,7 +52,7 @@ export default function CssGradientPage() {
   const [radialShape, setRadialShape] = useState<'circle' | 'ellipse'>('circle')
   const [radialPosition, setRadialPosition] = useState('center')
   const [stops, setStops] = useState<ColorStop[]>([
-    { color: '#E8970A', position: 0, id: 1 },
+    { color: 'var(--primary)', position: 0, id: 1 },
     { color: '#7c3aed', position: 100, id: 2 },
   ])
   const [copied, setCopied] = useState(false)
@@ -141,13 +141,13 @@ export default function CssGradientPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-12">
         <div className="mb-8 text-center">
           <div className="inline-flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 rounded-xl bg-[#E8970A]/10 flex items-center justify-center">
-              <Palette className="w-6 h-6 text-[#E8970A]" />
+            <div className="w-12 h-12 rounded-xl bg-[var(--primary)]/10 flex items-center justify-center">
+              <Palette className="w-6 h-6 text-[var(--primary)]" />
             </div>
             <h1 className="text-3xl font-bold text-white" style={{ fontFamily: 'Playfair Display, serif' }}>
               CSS Gradient Generator
@@ -157,18 +157,18 @@ export default function CssGradientPage() {
         </div>
 
         {/* Intro */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center mb-4">
-            <div className="w-64 h-10 rounded-lg" style={{ background: 'linear-gradient(90deg, #E8970A, #7c3aed, #2193b0, #38ef7d)' }} />
+            <div className="w-64 h-10 rounded-lg" style={{ background: 'linear-gradient(90deg, var(--primary), #7c3aed, #2193b0, #38ef7d)' }} />
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Pick colors</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Adjust direction</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Copy CSS code</span>
           </div>
           <p className="text-center text-xs text-gray-500">Now with visual angle wheel, Tailwind output, and 15 presets.</p>
@@ -177,52 +177,52 @@ export default function CssGradientPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Preview */}
           <div className="space-y-4">
-            <div className="rounded-xl border border-[#1A1726] bg-[#0F0D1A] p-4">
+            <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4">
               <label className="text-sm font-medium text-gray-300 mb-3 block">Preview</label>
               <div
-                className="w-full h-64 rounded-xl border border-[#1A1726]"
+                className="w-full h-64 rounded-xl border border-[var(--line)]"
                 style={{ background: cssValue }}
               />
             </div>
 
             {/* CSS Output */}
-            <div className="rounded-xl border border-[#1A1726] bg-[#0F0D1A] p-4">
+            <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4">
               <div className="flex items-center justify-between mb-2">
                 <label className="text-sm font-medium text-gray-300">CSS Output</label>
                 <button
                   onClick={copyCSS}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm bg-[#E8970A]/10 text-[#E8970A] hover:bg-[#E8970A]/20 transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm bg-[var(--primary)]/10 text-[var(--primary)] hover:bg-[var(--primary)]/20 transition-colors"
                 >
                   {copied ? <Check size={14} /> : <Copy size={14} />}
                   {copied ? 'Copied!' : 'Copy CSS'}
                 </button>
               </div>
-              <pre className="bg-[#070510] border border-[#1A1726] rounded-lg p-3 text-sm font-mono text-green-400 whitespace-pre-wrap break-all">
+              <pre className="bg-[var(--paper)] border border-[var(--line)] rounded-lg p-3 text-sm font-mono text-green-400 whitespace-pre-wrap break-all">
                 {cssOutput}
               </pre>
             </div>
 
             {/* Tailwind Output */}
             {tailwindOutput && (
-              <div className="rounded-xl border border-[#1A1726] bg-[#0F0D1A] p-4">
+              <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4">
                 <div className="flex items-center justify-between mb-2">
                   <label className="text-sm font-medium text-gray-300">Tailwind Classes</label>
                   <button
                     onClick={copyTailwind}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm bg-[#E8970A]/10 text-[#E8970A] hover:bg-[#E8970A]/20 transition-colors"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm bg-[var(--primary)]/10 text-[var(--primary)] hover:bg-[var(--primary)]/20 transition-colors"
                   >
                     {copiedTw ? <Check size={14} /> : <Copy size={14} />}
                     {copiedTw ? 'Copied!' : 'Copy'}
                   </button>
                 </div>
-                <pre className="bg-[#070510] border border-[#1A1726] rounded-lg p-3 text-sm font-mono text-blue-400 whitespace-pre-wrap break-all">
+                <pre className="bg-[var(--paper)] border border-[var(--line)] rounded-lg p-3 text-sm font-mono text-blue-400 whitespace-pre-wrap break-all">
                   {tailwindOutput}
                 </pre>
               </div>
             )}
 
             {/* Presets Gallery */}
-            <div className="rounded-xl border border-[#1A1726] bg-[#0F0D1A] p-4">
+            <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4">
               <label className="text-sm font-medium text-gray-300 mb-3 block">Gradient Gallery ({PRESETS.length} presets)</label>
               <div className="grid grid-cols-5 gap-2">
                 {PRESETS.map((preset, i) => {
@@ -235,7 +235,7 @@ export default function CssGradientPage() {
                     <button
                       key={i}
                       onClick={() => applyPreset(preset)}
-                      className="aspect-square rounded-lg border border-[#1A1726] hover:border-[#E8970A] transition-colors relative group"
+                      className="aspect-square rounded-lg border border-[var(--line)] hover:border-[var(--primary)] transition-colors relative group"
                       style={{ background: bg }}
                       title={preset.name}
                     >
@@ -252,7 +252,7 @@ export default function CssGradientPage() {
           {/* Controls */}
           <div className="space-y-4">
             {/* Type & angle */}
-            <div className="rounded-xl border border-[#1A1726] bg-[#0F0D1A] p-4 space-y-4">
+            <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4 space-y-4">
               <div>
                 <label className="text-sm font-medium text-gray-300 mb-2 block">Gradient Type</label>
                 <div className="flex gap-2">
@@ -262,8 +262,8 @@ export default function CssGradientPage() {
                       onClick={() => setGradientType(t)}
                       className={`px-4 py-2 rounded-lg text-sm capitalize transition-colors ${
                         gradientType === t
-                          ? 'bg-[#E8970A]/20 text-[#E8970A] border border-[#E8970A]/40'
-                          : 'bg-[#070510] text-gray-400 border border-[#1A1726] hover:text-white'
+                          ? 'bg-[var(--primary)]/20 text-[var(--primary)] border border-[var(--primary)]/40'
+                          : 'bg-[var(--paper)] text-gray-400 border border-[var(--line)] hover:text-white'
                       }`}
                     >
                       {t}
@@ -276,16 +276,16 @@ export default function CssGradientPage() {
                 <div>
                   <label className="text-sm font-medium text-gray-300 mb-2 flex items-center justify-between">
                     <span>Angle</span>
-                    <span className="text-[#E8970A]">{angle}deg</span>
+                    <span className="text-[var(--primary)]">{angle}deg</span>
                   </label>
                   <div className="flex items-center gap-4">
                     {/* Visual angle wheel */}
                     <svg width="100" height="100" viewBox="0 0 100 100" className="shrink-0 cursor-pointer" onClick={handleWheelClick}>
-                      <circle cx="50" cy="50" r="45" fill="none" stroke="#1A1726" strokeWidth="2" />
-                      <circle cx="50" cy="50" r="40" fill="none" stroke="#E8970A" strokeWidth="1" opacity="0.3" />
-                      <line x1="50" y1="50" x2={dotX} y2={dotY} stroke="#E8970A" strokeWidth="2" />
-                      <circle cx={dotX} cy={dotY} r="6" fill="#E8970A" />
-                      <circle cx="50" cy="50" r="3" fill="#E8970A" opacity="0.5" />
+                      <circle cx="50" cy="50" r="45" fill="none" stroke="var(--line)" strokeWidth="2" />
+                      <circle cx="50" cy="50" r="40" fill="none" stroke="var(--primary)" strokeWidth="1" opacity="0.3" />
+                      <line x1="50" y1="50" x2={dotX} y2={dotY} stroke="var(--primary)" strokeWidth="2" />
+                      <circle cx={dotX} cy={dotY} r="6" fill="var(--primary)" />
+                      <circle cx="50" cy="50" r="3" fill="var(--primary)" opacity="0.5" />
                     </svg>
                     <input
                       type="range"
@@ -293,7 +293,7 @@ export default function CssGradientPage() {
                       max={360}
                       value={angle}
                       onChange={(e) => setAngle(parseInt(e.target.value))}
-                      className="flex-1 accent-[#E8970A]"
+                      className="flex-1 accent-[var(--primary)]"
                     />
                   </div>
                 </div>
@@ -310,8 +310,8 @@ export default function CssGradientPage() {
                           onClick={() => setRadialShape(s)}
                           className={`px-4 py-2 rounded-lg text-sm capitalize transition-colors ${
                             radialShape === s
-                              ? 'bg-[#E8970A]/20 text-[#E8970A] border border-[#E8970A]/40'
-                              : 'bg-[#070510] text-gray-400 border border-[#1A1726] hover:text-white'
+                              ? 'bg-[var(--primary)]/20 text-[var(--primary)] border border-[var(--primary)]/40'
+                              : 'bg-[var(--paper)] text-gray-400 border border-[var(--line)] hover:text-white'
                           }`}
                         >
                           {s}
@@ -324,7 +324,7 @@ export default function CssGradientPage() {
                     <select
                       value={radialPosition}
                       onChange={(e) => setRadialPosition(e.target.value)}
-                      className="bg-[#070510] border border-[#1A1726] text-gray-300 text-sm rounded-lg px-3 py-2 w-full focus:outline-none focus:border-[#E8970A]"
+                      className="bg-[var(--paper)] border border-[var(--line)] text-gray-300 text-sm rounded-lg px-3 py-2 w-full focus:outline-none focus:border-[var(--primary)]"
                     >
                       {['center', 'top', 'top right', 'right', 'bottom right', 'bottom', 'bottom left', 'left', 'top left'].map(p => (
                         <option key={p} value={p}>{p}</option>
@@ -340,7 +340,7 @@ export default function CssGradientPage() {
                   <select
                     value={radialPosition}
                     onChange={(e) => setRadialPosition(e.target.value)}
-                    className="bg-[#070510] border border-[#1A1726] text-gray-300 text-sm rounded-lg px-3 py-2 w-full focus:outline-none focus:border-[#E8970A]"
+                    className="bg-[var(--paper)] border border-[var(--line)] text-gray-300 text-sm rounded-lg px-3 py-2 w-full focus:outline-none focus:border-[var(--primary)]"
                   >
                     {['center', 'top', 'top right', 'right', 'bottom right', 'bottom', 'bottom left', 'left', 'top left'].map(p => (
                       <option key={p} value={p}>{p}</option>
@@ -351,20 +351,20 @@ export default function CssGradientPage() {
             </div>
 
             {/* Color stops */}
-            <div className="rounded-xl border border-[#1A1726] bg-[#0F0D1A] p-4">
+            <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4">
               <div className="flex items-center justify-between mb-3">
                 <label className="text-sm font-medium text-gray-300">Color Stops</label>
                 <div className="flex gap-2">
                   <button
                     onClick={randomGradient}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm bg-[#070510] text-gray-400 border border-[#1A1726] hover:text-white transition-colors"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm bg-[var(--paper)] text-gray-400 border border-[var(--line)] hover:text-white transition-colors"
                   >
                     <Shuffle size={14} />
                     Random
                   </button>
                   <button
                     onClick={addStop}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm bg-[#E8970A]/10 text-[#E8970A] hover:bg-[#E8970A]/20 transition-colors"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm bg-[var(--primary)]/10 text-[var(--primary)] hover:bg-[var(--primary)]/20 transition-colors"
                   >
                     <Plus size={14} />
                     Add Stop
@@ -373,7 +373,7 @@ export default function CssGradientPage() {
               </div>
               <div className="space-y-3">
                 {stops.map((stop) => (
-                  <div key={stop.id} className="flex items-center gap-3 bg-[#070510] border border-[#1A1726] rounded-lg p-3">
+                  <div key={stop.id} className="flex items-center gap-3 bg-[var(--paper)] border border-[var(--line)] rounded-lg p-3">
                     <input
                       type="color"
                       value={stop.color}
@@ -384,7 +384,7 @@ export default function CssGradientPage() {
                       type="text"
                       value={stop.color}
                       onChange={(e) => updateStop(stop.id, 'color', e.target.value)}
-                      className="w-24 bg-[#0F0D1A] border border-[#1A1726] rounded px-2 py-1.5 text-white font-mono text-sm focus:outline-none focus:border-[#E8970A]"
+                      className="w-24 bg-[var(--paper)] border border-[var(--line)] rounded px-2 py-1.5 text-white font-mono text-sm focus:outline-none focus:border-[var(--primary)]"
                     />
                     <div className="flex-1 flex items-center gap-2">
                       <input
@@ -393,7 +393,7 @@ export default function CssGradientPage() {
                         max={100}
                         value={stop.position}
                         onChange={(e) => updateStop(stop.id, 'position', parseInt(e.target.value))}
-                        className="flex-1 accent-[#E8970A]"
+                        className="flex-1 accent-[var(--primary)]"
                       />
                       <span className="text-sm text-gray-400 w-10 text-right">{stop.position}%</span>
                     </div>

@@ -288,13 +288,13 @@ export default function CronBuilderPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-5xl mx-auto w-full px-4 py-12">
         <div className="mb-8 text-center">
           <div className="inline-flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 rounded-xl bg-[#E8970A]/10 flex items-center justify-center">
-              <Clock className="w-6 h-6 text-[#E8970A]" />
+            <div className="w-12 h-12 rounded-xl bg-[var(--primary)]/10 flex items-center justify-center">
+              <Clock className="w-6 h-6 text-[var(--primary)]" />
             </div>
             <h1 className="text-3xl font-bold text-white" style={{ fontFamily: 'Playfair Display, serif' }}>
               Cron Expression Builder
@@ -304,27 +304,27 @@ export default function CronBuilderPage() {
         </div>
 
         {/* Intro */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
-            <div className="px-4 py-2 rounded-lg border-2 border-[#E8970A]/60 bg-[#E8970A]/10 text-[#E8970A] text-sm font-mono font-bold">0 9 * * MON</div>
-            <span className="text-[#E8970A] text-2xl">&rarr;</span>
+            <div className="px-4 py-2 rounded-lg border-2 border-[var(--primary)]/60 bg-[var(--primary)]/10 text-[var(--primary)] text-sm font-mono font-bold">0 9 * * MON</div>
+            <span className="text-[var(--primary)] text-2xl">&rarr;</span>
             <div className="px-4 py-2 rounded-lg border-2 border-green-500/60 bg-green-500/10 text-green-400 text-sm font-bold">Every Monday at 9 AM</div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Select schedule</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>See cron expression</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Copy</span>
           </div>
-          <p className="text-center text-xs text-gray-500">&#128161; <strong>Tip:</strong> Shows next 5 execution times.</p>
+          <p className="text-center text-xs text-gray-500">&var(--green); <strong>Tip:</strong> Shows next 5 execution times.</p>
         </div>
 
         {/* Generated expression */}
-        <div className="rounded-xl border border-[#1A1726] bg-[#0F0D1A] p-4 mb-6">
+        <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4 mb-6">
           <div className="flex items-center justify-between mb-3">
             <label className="text-sm font-medium text-gray-300">Cron Expression</label>
             <div className="flex gap-2">
@@ -332,15 +332,15 @@ export default function CronBuilderPage() {
                 onClick={() => setUseManual(!useManual)}
                 className={`px-3 py-1 rounded-lg text-xs transition-colors ${
                   useManual
-                    ? 'bg-[#E8970A]/20 text-[#E8970A]'
-                    : 'bg-[#070510] text-gray-400 border border-[#1A1726] hover:text-white'
+                    ? 'bg-[var(--primary)]/20 text-[var(--primary)]'
+                    : 'bg-[var(--paper)] text-gray-400 border border-[var(--line)] hover:text-white'
                 }`}
               >
                 {useManual ? 'Manual Mode' : 'Switch to Manual'}
               </button>
               <button
                 onClick={copyCron}
-                className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs bg-[#E8970A]/10 text-[#E8970A] hover:bg-[#E8970A]/20 transition-colors"
+                className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs bg-[var(--primary)]/10 text-[var(--primary)] hover:bg-[var(--primary)]/20 transition-colors"
               >
                 {copied ? <Check size={12} /> : <Copy size={12} />}
                 {copied ? 'Copied!' : 'Copy'}
@@ -355,17 +355,17 @@ export default function CronBuilderPage() {
                 value={manualInput}
                 onChange={(e) => setManualInput(e.target.value)}
                 placeholder="* * * * *"
-                className="flex-1 bg-[#070510] border border-[#1A1726] rounded-lg px-4 py-3 text-white font-mono text-xl text-center focus:outline-none focus:border-[#E8970A]"
+                className="flex-1 bg-[var(--paper)] border border-[var(--line)] rounded-lg px-4 py-3 text-white font-mono text-xl text-center focus:outline-none focus:border-[var(--primary)]"
               />
               <button
                 onClick={syncManualToBuilder}
-                className="px-4 py-2 rounded-lg text-sm bg-[#0F0D1A] text-gray-300 border border-[#1A1726] hover:border-[#E8970A] transition-colors"
+                className="px-4 py-2 rounded-lg text-sm bg-[var(--paper)] text-gray-300 border border-[var(--line)] hover:border-[var(--primary)] transition-colors"
               >
                 Use in Builder
               </button>
             </div>
           ) : (
-            <div className="bg-[#070510] border border-[#1A1726] rounded-lg px-4 py-3 text-center">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-lg px-4 py-3 text-center">
               <span className="text-white font-mono text-2xl tracking-widest">{cronExpression}</span>
             </div>
           )}
@@ -388,7 +388,7 @@ export default function CronBuilderPage() {
 
           {!error && description && (
             <div className="mt-3 text-center">
-              <span className="text-sm text-[#E8970A]">Runs: </span>
+              <span className="text-sm text-[var(--primary)]">Runs: </span>
               <span className="text-sm text-gray-300 capitalize">{description}</span>
             </div>
           )}
@@ -398,7 +398,7 @@ export default function CronBuilderPage() {
           {/* Builder fields */}
           <div className="lg:col-span-2 space-y-3">
             {FIELDS.map((field, idx) => (
-              <div key={field.label} className="rounded-xl border border-[#1A1726] bg-[#0F0D1A] p-4">
+              <div key={field.label} className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4">
                 <div className="flex items-center justify-between mb-2">
                   <label className="text-sm font-medium text-gray-300">{field.label}</label>
                   <span className="text-xs text-gray-500 font-mono">{fields[idx]}</span>
@@ -410,8 +410,8 @@ export default function CronBuilderPage() {
                       onClick={() => updateField(idx, opt.value)}
                       className={`px-3 py-1.5 rounded-lg text-xs transition-colors ${
                         fields[idx] === opt.value
-                          ? 'bg-[#E8970A]/20 text-[#E8970A] border border-[#E8970A]/40'
-                          : 'bg-[#070510] text-gray-400 border border-[#1A1726] hover:text-white'
+                          ? 'bg-[var(--primary)]/20 text-[var(--primary)] border border-[var(--primary)]/40'
+                          : 'bg-[var(--paper)] text-gray-400 border border-[var(--line)] hover:text-white'
                       }`}
                     >
                       {opt.label}
@@ -421,7 +421,7 @@ export default function CronBuilderPage() {
                     type="text"
                     value={fields[idx]}
                     onChange={(e) => updateField(idx, e.target.value)}
-                    className="w-20 bg-[#070510] border border-[#1A1726] rounded-lg px-2 py-1.5 text-white font-mono text-xs text-center focus:outline-none focus:border-[#E8970A]"
+                    className="w-20 bg-[var(--paper)] border border-[var(--line)] rounded-lg px-2 py-1.5 text-white font-mono text-xs text-center focus:outline-none focus:border-[var(--primary)]"
                     placeholder="custom"
                   />
                 </div>
@@ -431,7 +431,7 @@ export default function CronBuilderPage() {
 
           {/* Sidebar: presets + next executions */}
           <div className="space-y-4">
-            <div className="rounded-xl border border-[#1A1726] bg-[#0F0D1A] p-4">
+            <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4">
               <h3 className="text-sm font-medium text-gray-300 mb-3">Common Presets</h3>
               <div className="space-y-1">
                 {PRESETS.map(preset => (
@@ -440,8 +440,8 @@ export default function CronBuilderPage() {
                     onClick={() => applyPreset(preset.cron)}
                     className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs transition-colors ${
                       cronExpression === preset.cron
-                        ? 'bg-[#E8970A]/20 text-[#E8970A]'
-                        : 'text-gray-400 hover:bg-[#070510] hover:text-white'
+                        ? 'bg-[var(--primary)]/20 text-[var(--primary)]'
+                        : 'text-gray-400 hover:bg-[var(--paper)] hover:text-white'
                     }`}
                   >
                     <span>{preset.name}</span>
@@ -452,12 +452,12 @@ export default function CronBuilderPage() {
             </div>
 
             {/* Timezone */}
-            <div className="rounded-xl border border-[#1A1726] bg-[#0F0D1A] p-4">
+            <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4">
               <h3 className="text-sm font-medium text-gray-300 mb-3">Timezone</h3>
               <select
                 value={timezone}
                 onChange={e => setTimezone(e.target.value)}
-                className="w-full bg-[#070510] border border-[#1A1726] text-gray-300 text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-[#E8970A]"
+                className="w-full bg-[var(--paper)] border border-[var(--line)] text-gray-300 text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-[var(--primary)]"
               >
                 {['America/New_York', 'America/Chicago', 'America/Denver', 'America/Los_Angeles', 'America/Phoenix',
                   'America/Toronto', 'America/Vancouver', 'Europe/London', 'Europe/Berlin', 'Europe/Paris',
@@ -471,9 +471,9 @@ export default function CronBuilderPage() {
             </div>
 
             {!error && nextExecutions.length > 0 && (
-              <div className="rounded-xl border border-[#1A1726] bg-[#0F0D1A] p-4">
+              <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4">
                 <div className="flex items-center gap-2 mb-3">
-                  <Calendar size={14} className="text-[#E8970A]" />
+                  <Calendar size={14} className="text-[var(--primary)]" />
                   <h3 className="text-sm font-medium text-gray-300">Next 5 Executions</h3>
                 </div>
                 <div className="space-y-2">

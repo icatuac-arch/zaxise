@@ -158,7 +158,7 @@ export default function MeetingPlannerPage() {
   }, [selectedCities, baseDate]);
 
   return (
-    <div className="min-h-screen bg-dark-bg text-[#E2E8F0]">
+    <div className="min-h-screen bg-dark-bg text-[var(--ink)]">
       <div className="max-w-7xl mx-auto px-4 py-8 sm:px-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
@@ -346,7 +346,7 @@ export default function MeetingPlannerPage() {
           )}
 
           {searchOpen && filteredCities.length > 0 && (
-            <div className="absolute top-full left-0 mt-2 w-72 max-h-60 overflow-y-auto rounded-xl border border-card-border bg-[#0F172A] shadow-2xl z-50">
+            <div className="absolute top-full left-0 mt-2 w-72 max-h-60 overflow-y-auto rounded-xl border border-card-border bg-[var(--dark)] shadow-2xl z-50">
               {filteredCities.map(city => (
                 <button
                   key={city.tz + city.name}

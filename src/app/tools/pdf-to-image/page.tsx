@@ -197,25 +197,25 @@ export default function PdfToImagePage() {
   const totalImageSize = pages.reduce((sum, p) => sum + p.blob.size, 0)
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-[#E8970A] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+          <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
             <ImageIcon size={28} /> PDF to Image
           </h1>
           <p className="text-gray-400 mt-1 text-sm">Convert PDF pages to PNG or JPEG images. Useful for extracting event flyer pages.</p>
         </div>
 
         {/* Intro Section */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
             <div className="flex flex-col items-center gap-1">
               <div className="w-12 h-14 rounded-lg border-2 border-red-500/60 bg-red-500/10 flex items-center justify-center text-red-400 text-xs font-bold">PDF</div>
               <span className="text-[10px] text-gray-500">Input</span>
             </div>
             <div className="flex flex-col items-center">
-              <span className="text-[#E8970A] text-2xl">&rarr;</span>
+              <span className="text-[var(--primary)] text-2xl">&rarr;</span>
             </div>
             <div className="flex gap-1">
               <div className="w-8 h-10 rounded border border-green-500/60 bg-green-500/10 flex items-center justify-center text-green-400 text-[8px] font-bold">P1</div>
@@ -224,13 +224,13 @@ export default function PdfToImagePage() {
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Upload PDF</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Convert pages</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Download images</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -239,7 +239,7 @@ export default function PdfToImagePage() {
         </div>
 
         {!file ? (
-          <div className="bg-[#0F0D1A] border-2 border-dashed border-[#1A1726] rounded-xl p-8">
+          <div className="bg-[var(--paper)] border-2 border-dashed border-[var(--line)] rounded-xl p-8">
             <label className="block text-center cursor-pointer">
               <input type="file" accept="application/pdf" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f) }} />
               <Upload size={40} className="mx-auto text-gray-500 mb-3" />
@@ -247,13 +247,13 @@ export default function PdfToImagePage() {
               <p className="text-xs text-gray-500 mt-1">All processing happens in your browser</p>
             </label>
             {!libReady && (
-              <div className="mt-4 text-center text-xs text-[#E8970A]">Loading PDF library...</div>
+              <div className="mt-4 text-center text-xs text-[var(--primary)]">Loading PDF library...</div>
             )}
           </div>
         ) : (
           <>
             {/* File info */}
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 mb-4 flex items-center justify-between gap-3">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 mb-4 flex items-center justify-between gap-3">
               <div>
                 <div className="text-white font-medium">{file.name}</div>
                 <div className="text-xs text-gray-500 flex items-center gap-2">
@@ -270,7 +270,7 @@ export default function PdfToImagePage() {
             </div>
 
             {/* Settings */}
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-5 mb-4">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-5 mb-4">
               <div className="flex items-center gap-2 mb-4">
                 <Settings size={14} className="text-gray-500" />
                 <span className="text-sm text-gray-300 font-medium">Output Settings</span>
@@ -283,8 +283,8 @@ export default function PdfToImagePage() {
                       onClick={() => setFormat('png')}
                       className={`py-2 rounded-lg text-sm font-medium border transition-colors ${
                         format === 'png'
-                          ? 'bg-[#E8970A]/15 border-[#E8970A] text-[#E8970A]'
-                          : 'border-[#1A1726] text-gray-400 hover:text-white'
+                          ? 'bg-[var(--primary)]/15 border-[var(--primary)] text-[var(--primary)]'
+                          : 'border-[var(--line)] text-gray-400 hover:text-white'
                       }`}
                     >
                       PNG (lossless)
@@ -293,8 +293,8 @@ export default function PdfToImagePage() {
                       onClick={() => setFormat('jpeg')}
                       className={`py-2 rounded-lg text-sm font-medium border transition-colors ${
                         format === 'jpeg'
-                          ? 'bg-[#E8970A]/15 border-[#E8970A] text-[#E8970A]'
-                          : 'border-[#1A1726] text-gray-400 hover:text-white'
+                          ? 'bg-[var(--primary)]/15 border-[var(--primary)] text-[var(--primary)]'
+                          : 'border-[var(--line)] text-gray-400 hover:text-white'
                       }`}
                     >
                       JPG (smaller)
@@ -310,8 +310,8 @@ export default function PdfToImagePage() {
                         onClick={() => setScale(opt.value)}
                         className={`py-2 rounded-lg text-xs font-medium border transition-colors ${
                           scale === opt.value
-                            ? 'bg-[#E8970A]/15 border-[#E8970A] text-[#E8970A]'
-                            : 'border-[#1A1726] text-gray-400 hover:text-white'
+                            ? 'bg-[var(--primary)]/15 border-[var(--primary)] text-[var(--primary)]'
+                            : 'border-[var(--line)] text-gray-400 hover:text-white'
                         }`}
                       >
                         {opt.label}
@@ -325,14 +325,14 @@ export default function PdfToImagePage() {
 
             {/* Progress */}
             {processing && (
-              <div className="bg-[#0F0D1A] border border-[#E8970A]/30 rounded-xl p-4 mb-4">
+              <div className="bg-[var(--paper)] border border-[var(--primary)]/30 rounded-xl p-4 mb-4">
                 <div className="flex items-center gap-3 mb-2">
-                  <Loader2 size={16} className="animate-spin text-[#E8970A]" />
-                  <span className="text-sm text-[#E8970A]">{progress}</span>
+                  <Loader2 size={16} className="animate-spin text-[var(--primary)]" />
+                  <span className="text-sm text-[var(--primary)]">{progress}</span>
                 </div>
-                <div className="w-full bg-[#070510] rounded-full h-2">
+                <div className="w-full bg-[var(--paper)] rounded-full h-2">
                   <div
-                    className="bg-[#E8970A] h-2 rounded-full transition-all duration-300"
+                    className="bg-[var(--primary)] h-2 rounded-full transition-all duration-300"
                     style={{ width: `${progressPercent}%` }}
                   />
                 </div>
@@ -342,7 +342,7 @@ export default function PdfToImagePage() {
 
             {/* Action buttons */}
             <div className="flex flex-wrap gap-2 mb-4 items-center">
-              <button onClick={convert} disabled={processing || !libReady} className="px-5 py-2 rounded-lg bg-[#E8970A] text-black font-medium hover:opacity-90 disabled:opacity-50">
+              <button onClick={convert} disabled={processing || !libReady} className="px-5 py-2 rounded-lg bg-[var(--primary)] text-black font-medium hover:opacity-90 disabled:opacity-50">
                 {processing ? <><Loader2 size={14} className="inline mr-1 animate-spin" />{progress}</> : 'Convert to Images'}
               </button>
               {pages.length > 0 && (
@@ -350,24 +350,24 @@ export default function PdfToImagePage() {
                   <Download size={14} className="inline mr-1" />Download All ({pages.length})
                 </button>
               )}
-              <button onClick={() => setShowShortcuts(!showShortcuts)} className="ml-auto px-3 py-2 rounded-lg text-gray-500 border border-[#1A1726] hover:text-gray-300" title="Keyboard shortcuts">
+              <button onClick={() => setShowShortcuts(!showShortcuts)} className="ml-auto px-3 py-2 rounded-lg text-gray-500 border border-[var(--line)] hover:text-gray-300" title="Keyboard shortcuts">
                 <Keyboard size={14} />
               </button>
             </div>
 
             {showShortcuts && (
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 text-sm space-y-1 mb-4">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 text-sm space-y-1 mb-4">
                 <p className="text-gray-400 font-medium mb-2">Keyboard Shortcuts</p>
                 <div className="flex justify-between text-gray-500">
                   <span>Convert to images</span>
-                  <kbd className="bg-[#070510] px-2 py-0.5 rounded text-xs border border-[#1A1726]">Ctrl/Cmd + Enter</kbd>
+                  <kbd className="bg-[var(--paper)] px-2 py-0.5 rounded text-xs border border-[var(--line)]">Ctrl/Cmd + Enter</kbd>
                 </div>
               </div>
             )}
 
             {/* Results summary */}
             {pages.length > 0 && (
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-3 mb-4 flex flex-wrap items-center gap-4 text-sm">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-3 mb-4 flex flex-wrap items-center gap-4 text-sm">
                 <div className="text-gray-400">
                   {pages.length} image{pages.length !== 1 ? 's' : ''} generated
                 </div>
@@ -383,14 +383,14 @@ export default function PdfToImagePage() {
             {pages.length > 0 && (
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                 {pages.map(p => (
-                  <div key={p.pageNum} className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-2 group">
+                  <div key={p.pageNum} className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-2 group">
                     <img src={p.dataUrl} alt={`Page ${p.pageNum}`} className="w-full h-auto rounded" />
                     <div className="flex items-center justify-between mt-2 text-xs px-1">
                       <div>
                         <span className="text-gray-500">Page {p.pageNum}</span>
                         <span className="text-gray-600 ml-1">({formatBytes(p.blob.size)})</span>
                       </div>
-                      <button onClick={() => downloadOne(p)} className="text-[#E8970A] hover:underline opacity-0 group-hover:opacity-100 transition-opacity">
+                      <button onClick={() => downloadOne(p)} className="text-[var(--primary)] hover:underline opacity-0 group-hover:opacity-100 transition-opacity">
                         <Download size={12} className="inline mr-1" />Save
                       </button>
                     </div>
@@ -413,7 +413,7 @@ export default function PdfToImagePage() {
               <span className="text-xs">{showHistory ? '(hide)' : '(show)'}</span>
             </button>
             {showHistory && (
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl divide-y divide-[#1A1726]">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl divide-y divide-[var(--line)]">
                 {history.map((entry, i) => (
                   <div key={i} className="px-4 py-3 flex items-center justify-between text-sm">
                     <div>

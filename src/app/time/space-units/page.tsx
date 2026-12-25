@@ -225,7 +225,7 @@ export default function SpaceUnitsPage() {
   const speedKmS = speedNum * (SPEED_UNITS.find((u) => u.key === speedUnit)?.toKmS ?? 1);
 
   return (
-    <main className="min-h-screen bg-dark-bg text-[#E2E8F0]">
+    <main className="min-h-screen bg-dark-bg text-[var(--ink)]">
       {/* Hero */}
       <section className="pt-10 sm:pt-12 pb-8 px-4">
         <div className="max-w-4xl mx-auto text-center">
@@ -259,7 +259,7 @@ export default function SpaceUnitsPage() {
                   className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm whitespace-nowrap transition-colors ${
                     tab === t.key
                       ? "bg-primary text-white"
-                      : "bg-card-bg border border-card-border text-muted hover:text-[#E2E8F0]"
+                      : "bg-card-bg border border-card-border text-muted hover:text-[var(--ink)]"
                   }`}
                 >
                   <t.icon className="w-4 h-4" />
@@ -285,7 +285,7 @@ export default function SpaceUnitsPage() {
                       placeholder="Enter a value"
                       value={distVal}
                       onChange={(e) => setDistVal(e.target.value)}
-                      className="w-full bg-dark-bg border border-card-border rounded-lg px-3 py-2 text-[#E2E8F0] placeholder-muted-dark focus:outline-none focus:border-primary transition-colors"
+                      className="w-full bg-dark-bg border border-card-border rounded-lg px-3 py-2 text-[var(--ink)] placeholder-muted-dark focus:outline-none focus:border-primary transition-colors"
                     />
                   </div>
                   <div>
@@ -294,7 +294,7 @@ export default function SpaceUnitsPage() {
                       <select
                         value={distUnit}
                         onChange={(e) => setDistUnit(e.target.value)}
-                        className="w-full appearance-none bg-dark-bg border border-card-border rounded-lg px-3 py-2 text-[#E2E8F0] focus:outline-none focus:border-primary transition-colors pr-8"
+                        className="w-full appearance-none bg-dark-bg border border-card-border rounded-lg px-3 py-2 text-[var(--ink)] focus:outline-none focus:border-primary transition-colors pr-8"
                       >
                         {DISTANCE_UNITS.map((u) => (
                           <option key={u.key} value={u.key}>{u.label}</option>
@@ -346,7 +346,7 @@ export default function SpaceUnitsPage() {
                       placeholder="Enter a value"
                       value={massVal}
                       onChange={(e) => setMassVal(e.target.value)}
-                      className="w-full bg-dark-bg border border-card-border rounded-lg px-3 py-2 text-[#E2E8F0] placeholder-muted-dark focus:outline-none focus:border-primary transition-colors"
+                      className="w-full bg-dark-bg border border-card-border rounded-lg px-3 py-2 text-[var(--ink)] placeholder-muted-dark focus:outline-none focus:border-primary transition-colors"
                     />
                   </div>
 
@@ -357,7 +357,7 @@ export default function SpaceUnitsPage() {
                       <select
                         value={massUnit}
                         onChange={(e) => setMassUnit(e.target.value)}
-                        className="w-full appearance-none bg-dark-bg border border-card-border rounded-lg px-3 py-2 text-[#E2E8F0] focus:outline-none focus:border-primary transition-colors pr-8"
+                        className="w-full appearance-none bg-dark-bg border border-card-border rounded-lg px-3 py-2 text-[var(--ink)] focus:outline-none focus:border-primary transition-colors pr-8"
                       >
                         {MASS_UNITS.map((u) => (
                           <option key={u.key} value={u.key}>{u.label}</option>
@@ -409,7 +409,7 @@ export default function SpaceUnitsPage() {
                       placeholder="Enter a value"
                       value={tempVal}
                       onChange={(e) => setTempVal(e.target.value)}
-                      className="w-full bg-dark-bg border border-card-border rounded-lg px-3 py-2 text-[#E2E8F0] placeholder-muted-dark focus:outline-none focus:border-primary transition-colors"
+                      className="w-full bg-dark-bg border border-card-border rounded-lg px-3 py-2 text-[var(--ink)] placeholder-muted-dark focus:outline-none focus:border-primary transition-colors"
                     />
                   </div>
                   <div>
@@ -418,7 +418,7 @@ export default function SpaceUnitsPage() {
                       <select
                         value={tempUnit}
                         onChange={(e) => setTempUnit(e.target.value)}
-                        className="w-full appearance-none bg-dark-bg border border-card-border rounded-lg px-3 py-2 text-[#E2E8F0] focus:outline-none focus:border-primary transition-colors pr-8"
+                        className="w-full appearance-none bg-dark-bg border border-card-border rounded-lg px-3 py-2 text-[var(--ink)] focus:outline-none focus:border-primary transition-colors pr-8"
                       >
                         {TEMP_UNITS.map((u) => (
                           <option key={u.key} value={u.key}>{u.label}</option>
@@ -493,7 +493,7 @@ export default function SpaceUnitsPage() {
                       placeholder="Enter a value"
                       value={speedVal}
                       onChange={(e) => setSpeedVal(e.target.value)}
-                      className="w-full bg-dark-bg border border-card-border rounded-lg px-3 py-2 text-[#E2E8F0] placeholder-muted-dark focus:outline-none focus:border-primary transition-colors"
+                      className="w-full bg-dark-bg border border-card-border rounded-lg px-3 py-2 text-[var(--ink)] placeholder-muted-dark focus:outline-none focus:border-primary transition-colors"
                     />
                   </div>
                   <div>
@@ -502,7 +502,7 @@ export default function SpaceUnitsPage() {
                       <select
                         value={speedUnit}
                         onChange={(e) => setSpeedUnit(e.target.value)}
-                        className="w-full appearance-none bg-dark-bg border border-card-border rounded-lg px-3 py-2 text-[#E2E8F0] focus:outline-none focus:border-primary transition-colors pr-8"
+                        className="w-full appearance-none bg-dark-bg border border-card-border rounded-lg px-3 py-2 text-[var(--ink)] focus:outline-none focus:border-primary transition-colors pr-8"
                       >
                         {SPEED_UNITS.map((u) => (
                           <option key={u.key} value={u.key}>{u.label}</option>

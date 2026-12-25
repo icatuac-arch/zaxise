@@ -6,7 +6,7 @@ import { useState, useMemo, useCallback } from 'react'
 import { Copy, Check, Regex, AlertCircle, Hash, List, Replace } from 'lucide-react'
 
 const MATCH_COLORS = [
-  'bg-[#E8970A]/30 text-[#E8970A]',
+  'bg-[var(--primary)]/30 text-[var(--primary)]',
   'bg-blue-500/30 text-blue-400',
   'bg-green-500/30 text-green-400',
   'bg-purple-500/30 text-purple-400',
@@ -210,13 +210,13 @@ export default function RegexTesterPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-12">
         <div className="mb-8 text-center">
           <div className="inline-flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 rounded-xl bg-[#E8970A]/10 flex items-center justify-center">
-              <Regex className="w-6 h-6 text-[#E8970A]" />
+            <div className="w-12 h-12 rounded-xl bg-[var(--primary)]/10 flex items-center justify-center">
+              <Regex className="w-6 h-6 text-[var(--primary)]" />
             </div>
             <h1 className="text-3xl font-bold text-white" style={{ fontFamily: 'Playfair Display, serif' }}>
               Regex Tester
@@ -226,22 +226,22 @@ export default function RegexTesterPage() {
         </div>
 
         {/* Intro */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
-            <div className="px-3 py-2 rounded-lg border-2 border-[#E8970A]/60 bg-[#E8970A]/10 text-[#E8970A] text-sm font-mono font-bold">/\d+/g</div>
-            <span className="text-[#E8970A] text-2xl">&rarr;</span>
+            <div className="px-3 py-2 rounded-lg border-2 border-[var(--primary)]/60 bg-[var(--primary)]/10 text-[var(--primary)] text-sm font-mono font-bold">/\d+/g</div>
+            <span className="text-[var(--primary)] text-2xl">&rarr;</span>
             <div className="px-3 py-2 rounded-lg border-2 border-green-500/60 bg-green-500/10 text-sm font-mono">
               <span className="text-gray-400">abc </span><span className="bg-green-500/30 text-green-400 px-0.5 rounded">123</span><span className="text-gray-400"> def </span><span className="bg-green-500/30 text-green-400 px-0.5 rounded">456</span>
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Enter pattern</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Paste test text</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>See matches highlighted</span>
           </div>
           <p className="text-center text-xs text-gray-500">Now with replace mode, regex explainer, and color-coded groups.</p>
@@ -251,11 +251,11 @@ export default function RegexTesterPage() {
           {/* Left column - inputs */}
           <div className="lg:col-span-2 space-y-4">
             {/* Pattern input */}
-            <div className="rounded-xl border border-[#1A1726] bg-[#0F0D1A] p-4">
+            <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4">
               <div className="flex items-center justify-between mb-3">
                 <label className="text-sm font-medium text-gray-300">Regular Expression</label>
                 <select
-                  className="bg-[#070510] border border-[#1A1726] text-gray-300 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#E8970A]"
+                  className="bg-[var(--paper)] border border-[var(--line)] text-gray-300 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-[var(--primary)]"
                   onChange={(e) => applyPreset(parseInt(e.target.value))}
                   defaultValue={0}
                 >
@@ -265,20 +265,20 @@ export default function RegexTesterPage() {
                 </select>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-[#E8970A] text-lg font-mono">/</span>
+                <span className="text-[var(--primary)] text-lg font-mono">/</span>
                 <input
                   type="text"
                   value={pattern}
                   onChange={(e) => setPattern(e.target.value)}
                   placeholder="Enter regex pattern..."
-                  className="flex-1 bg-[#070510] border border-[#1A1726] rounded-lg px-3 py-2 text-white font-mono text-sm focus:outline-none focus:border-[#E8970A]"
+                  className="flex-1 bg-[var(--paper)] border border-[var(--line)] rounded-lg px-3 py-2 text-white font-mono text-sm focus:outline-none focus:border-[var(--primary)]"
                 />
-                <span className="text-[#E8970A] text-lg font-mono">/</span>
+                <span className="text-[var(--primary)] text-lg font-mono">/</span>
                 <span className="text-gray-400 font-mono text-sm">{flags}</span>
                 <button
                   onClick={copyPattern}
                   disabled={!pattern}
-                  className="p-2 rounded-lg border border-[#1A1726] text-gray-400 hover:text-white hover:border-[#E8970A] transition-colors disabled:opacity-40"
+                  className="p-2 rounded-lg border border-[var(--line)] text-gray-400 hover:text-white hover:border-[var(--primary)] transition-colors disabled:opacity-40"
                 >
                   {copied ? <Check size={16} className="text-green-400" /> : <Copy size={16} />}
                 </button>
@@ -298,24 +298,24 @@ export default function RegexTesterPage() {
                     onClick={() => f.set(!f.state)}
                     className={`px-2.5 py-1 rounded text-xs font-mono transition-colors ${
                       f.state
-                        ? 'bg-[#E8970A]/20 text-[#E8970A] border border-[#E8970A]/40'
-                        : 'bg-[#070510] text-gray-500 border border-[#1A1726] hover:text-gray-300'
+                        ? 'bg-[var(--primary)]/20 text-[var(--primary)] border border-[var(--primary)]/40'
+                        : 'bg-[var(--paper)] text-gray-500 border border-[var(--line)] hover:text-gray-300'
                     }`}
                     title={f.label}
                   >
                     {f.key}
                   </button>
                 ))}
-                <div className="h-4 w-px bg-[#1A1726] mx-1" />
+                <div className="h-4 w-px bg-[var(--line)] mx-1" />
                 <button
                   onClick={() => setShowReplace(!showReplace)}
-                  className={`px-2.5 py-1 rounded text-xs transition-colors ${showReplace ? 'bg-blue-500/20 text-blue-400 border border-blue-500/40' : 'bg-[#070510] text-gray-500 border border-[#1A1726] hover:text-gray-300'}`}
+                  className={`px-2.5 py-1 rounded text-xs transition-colors ${showReplace ? 'bg-blue-500/20 text-blue-400 border border-blue-500/40' : 'bg-[var(--paper)] text-gray-500 border border-[var(--line)] hover:text-gray-300'}`}
                 >
                   <Replace size={10} className="inline mr-1" />Replace
                 </button>
                 <button
                   onClick={() => setShowExplain(!showExplain)}
-                  className={`px-2.5 py-1 rounded text-xs transition-colors ${showExplain ? 'bg-purple-500/20 text-purple-400 border border-purple-500/40' : 'bg-[#070510] text-gray-500 border border-[#1A1726] hover:text-gray-300'}`}
+                  className={`px-2.5 py-1 rounded text-xs transition-colors ${showExplain ? 'bg-purple-500/20 text-purple-400 border border-purple-500/40' : 'bg-[var(--paper)] text-gray-500 border border-[var(--line)] hover:text-gray-300'}`}
                 >
                   Explain
                 </button>
@@ -331,12 +331,12 @@ export default function RegexTesterPage() {
 
             {/* Explain regex */}
             {showExplain && pattern && !error && (
-              <div className="rounded-xl border border-purple-500/20 bg-[#0F0D1A] p-4">
+              <div className="rounded-xl border border-purple-500/20 bg-[var(--paper)] p-4">
                 <label className="text-sm font-medium text-purple-400 mb-2 block">Regex Breakdown</label>
                 <div className="space-y-1 max-h-48 overflow-y-auto">
                   {explanation.map((exp, i) => (
                     <div key={i} className="flex items-center gap-3 text-xs">
-                      <code className="text-[#E8970A] font-mono w-20 shrink-0 text-right">{exp.split(' - ')[0]}</code>
+                      <code className="text-[var(--primary)] font-mono w-20 shrink-0 text-right">{exp.split(' - ')[0]}</code>
                       <span className="text-gray-400">{exp.split(' - ').slice(1).join(' - ')}</span>
                     </div>
                   ))}
@@ -346,47 +346,47 @@ export default function RegexTesterPage() {
 
             {/* Replace mode */}
             {showReplace && (
-              <div className="rounded-xl border border-blue-500/20 bg-[#0F0D1A] p-4">
+              <div className="rounded-xl border border-blue-500/20 bg-[var(--paper)] p-4">
                 <label className="text-sm font-medium text-blue-400 mb-2 block">Replace With</label>
                 <input
                   type="text"
                   value={replaceText}
                   onChange={e => setReplaceText(e.target.value)}
                   placeholder="Replacement text ($1, $2 for groups)..."
-                  className="w-full bg-[#070510] border border-[#1A1726] rounded-lg px-3 py-2 text-white font-mono text-sm focus:outline-none focus:border-blue-500"
+                  className="w-full bg-[var(--paper)] border border-[var(--line)] rounded-lg px-3 py-2 text-white font-mono text-sm focus:outline-none focus:border-blue-500"
                 />
                 {replacePreview && (
                   <div className="mt-3">
                     <label className="text-xs text-gray-500 mb-1 block">Preview</label>
-                    <pre className="bg-[#070510] border border-[#1A1726] rounded-lg px-3 py-2 text-green-400 text-sm font-mono whitespace-pre-wrap break-all max-h-32 overflow-auto">{replacePreview}</pre>
+                    <pre className="bg-[var(--paper)] border border-[var(--line)] rounded-lg px-3 py-2 text-green-400 text-sm font-mono whitespace-pre-wrap break-all max-h-32 overflow-auto">{replacePreview}</pre>
                   </div>
                 )}
               </div>
             )}
 
             {/* Test string */}
-            <div className="rounded-xl border border-[#1A1726] bg-[#0F0D1A] p-4">
+            <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4">
               <label className="text-sm font-medium text-gray-300 mb-2 block">Test String</label>
               <textarea
                 value={testString}
                 onChange={(e) => setTestString(e.target.value)}
                 placeholder="Enter test string here..."
-                className="w-full h-32 bg-[#070510] border border-[#1A1726] rounded-lg px-3 py-2 text-white font-mono text-sm resize-y focus:outline-none focus:border-[#E8970A]"
+                className="w-full h-32 bg-[var(--paper)] border border-[var(--line)] rounded-lg px-3 py-2 text-white font-mono text-sm resize-y focus:outline-none focus:border-[var(--primary)]"
               />
             </div>
 
             {/* Highlighted output */}
             {testString && pattern && !error && (
-              <div className="rounded-xl border border-[#1A1726] bg-[#0F0D1A] p-4">
+              <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4">
                 <div className="flex items-center justify-between mb-2">
                   <label className="text-sm font-medium text-gray-300">Highlighted Matches</label>
-                  <span className="text-xs text-[#E8970A]">
+                  <span className="text-xs text-[var(--primary)]">
                     <Hash size={12} className="inline mr-1" />
                     {matches.length} match{matches.length !== 1 ? 'es' : ''}
                   </span>
                 </div>
                 <div
-                  className="bg-[#070510] border border-[#1A1726] rounded-lg px-3 py-2 font-mono text-sm text-white whitespace-pre-wrap break-all leading-relaxed"
+                  className="bg-[var(--paper)] border border-[var(--line)] rounded-lg px-3 py-2 font-mono text-sm text-white whitespace-pre-wrap break-all leading-relaxed"
                   dangerouslySetInnerHTML={{ __html: highlightedHtml || '<span class="text-gray-500">No matches</span>' }}
                 />
               </div>
@@ -395,9 +395,9 @@ export default function RegexTesterPage() {
 
           {/* Right column - matches */}
           <div className="space-y-4">
-            <div className="rounded-xl border border-[#1A1726] bg-[#0F0D1A] p-4">
+            <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4">
               <div className="flex items-center gap-2 mb-3">
-                <List size={16} className="text-[#E8970A]" />
+                <List size={16} className="text-[var(--primary)]" />
                 <h3 className="text-sm font-medium text-gray-300">Match Details</h3>
               </div>
               {matches.length === 0 ? (
@@ -407,14 +407,14 @@ export default function RegexTesterPage() {
               ) : (
                 <div className="space-y-2 max-h-[500px] overflow-y-auto">
                   {matches.map((m, i) => (
-                    <div key={i} className="bg-[#070510] border border-[#1A1726] rounded-lg p-3">
+                    <div key={i} className="bg-[var(--paper)] border border-[var(--line)] rounded-lg p-3">
                       <div className="flex items-center justify-between mb-1">
                         <span className={`text-xs font-medium ${MATCH_COLORS[i % MATCH_COLORS.length].split(' ')[1]}`}>Match {i + 1}</span>
                         <span className="text-xs text-gray-500">Index: {m.index}</span>
                       </div>
                       <p className="text-white font-mono text-sm break-all">&quot;{m.match}&quot;</p>
                       {m.groups.length > 0 && (
-                        <div className="mt-2 pt-2 border-t border-[#1A1726]">
+                        <div className="mt-2 pt-2 border-t border-[var(--line)]">
                           <span className="text-xs text-gray-500 mb-1 block">Captured Groups:</span>
                           {m.groups.map((g, gi) => (
                             <div key={gi} className="flex items-center gap-2 text-xs">

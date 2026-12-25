@@ -169,11 +169,11 @@ export default function ComparePage() {
   function Row({ label, values, highlight }: { label: string; values: string[]; highlight?: boolean }) {
     return (
       <tr className={highlight ? 'bg-sky-50/50' : ''}>
-        <td className="py-3 px-4 text-sm font-semibold whitespace-nowrap" style={{ color: '#0F172A' }}>
+        <td className="py-3 px-4 text-sm font-semibold whitespace-nowrap" style={{ color: 'var(--dark)' }}>
           {label}
         </td>
         {values.map((v, i) => (
-          <td key={i} className="py-3 px-4 text-sm text-center" style={{ color: '#475569' }}>
+          <td key={i} className="py-3 px-4 text-sm text-center" style={{ color: 'var(--muted)' }}>
             {v}
           </td>
         ))}
@@ -182,14 +182,14 @@ export default function ComparePage() {
   }
 
   return (
-    <div className="min-h-screen" style={{ background: '#FAFBFC' }}>
+    <div className="min-h-screen" style={{ background: 'var(--paper)' }}>
       <div className="mx-auto max-w-6xl px-4 py-16">
         {/* header */}
         <div className="text-center mb-12">
-          <h1 className="font-serif text-4xl md:text-5xl font-bold mb-3" style={{ color: '#0F172A' }}>
+          <h1 className="font-serif text-4xl md:text-5xl font-bold mb-3" style={{ color: 'var(--dark)' }}>
             Compare Destinations Side by Side
           </h1>
-          <p className="text-lg max-w-2xl mx-auto" style={{ color: '#64748B' }}>
+          <p className="text-lg max-w-2xl mx-auto" style={{ color: 'var(--muted)' }}>
             Can&apos;t decide? Pick 2 or 3 cities and compare everything that matters — budget, weather, safety, food, and more.
           </p>
         </div>
@@ -201,7 +201,7 @@ export default function ComparePage() {
               key={pc.label}
               onClick={() => handlePopular(pc.ids)}
               className="rounded-full px-5 py-2 text-sm font-semibold border-2 transition-all hover:shadow-md"
-              style={{ borderColor: '#0EA5E9', color: '#0EA5E9', background: '#fff' }}
+              style={{ borderColor: 'var(--primary)', color: 'var(--primary)', background: '#fff' }}
             >
               {pc.label}
             </button>
@@ -218,7 +218,7 @@ export default function ComparePage() {
                   value={selectedIds[idx] || ''}
                   onChange={(e) => handleSelectCity(idx, e.target.value)}
                   className="w-full rounded-xl border-2 px-4 py-3 text-sm font-medium appearance-none"
-                  style={{ borderColor: '#E2E8F0', color: '#0F172A', background: '#fff' }}
+                  style={{ borderColor: 'var(--ink)', color: 'var(--dark)', background: '#fff' }}
                 >
                   <option value="">Select a city...</option>
                   {COUNTRIES.map((country) => (
@@ -252,7 +252,7 @@ export default function ComparePage() {
             <button
               onClick={handleAddSlot}
               className="text-sm font-semibold underline"
-              style={{ color: '#0EA5E9' }}
+              style={{ color: 'var(--primary)' }}
             >
               + Add a third city
             </button>
@@ -261,11 +261,11 @@ export default function ComparePage() {
 
         {/* comparison table */}
         {selectedCities.length >= 2 && (
-          <div className="rounded-2xl border overflow-hidden mb-10" style={{ borderColor: '#E2E8F0', background: '#fff' }}>
+          <div className="rounded-2xl border overflow-hidden mb-10" style={{ borderColor: 'var(--ink)', background: '#fff' }}>
             <div className="overflow-x-auto">
               <table className="w-full border-collapse">
                 <thead>
-                  <tr style={{ background: '#0F172A' }}>
+                  <tr style={{ background: 'var(--dark)' }}>
                     <th className="py-4 px-4 text-left text-sm font-semibold text-white">Category</th>
                     {selectedCities.map((c) => (
                       <th key={c.id} className="py-4 px-4 text-center">
@@ -344,8 +344,8 @@ export default function ComparePage() {
 
         {/* verdict */}
         {verdicts.length > 0 && (
-          <div className="rounded-2xl p-8 border" style={{ background: '#fff', borderColor: '#E2E8F0' }}>
-            <h2 className="font-serif text-2xl font-bold mb-6 text-center" style={{ color: '#0F172A' }}>
+          <div className="rounded-2xl p-8 border" style={{ background: '#fff', borderColor: 'var(--ink)' }}>
+            <h2 className="font-serif text-2xl font-bold mb-6 text-center" style={{ color: 'var(--dark)' }}>
               The Verdict
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -356,7 +356,7 @@ export default function ComparePage() {
                   style={{ background: i % 2 === 0 ? '#F0F9FF' : '#FFFBEB' }}
                 >
                   <span className="text-xl">{['⛰️', '🍜', '🏛️', '💰', '👨‍👩‍👧'][i]}</span>
-                  <p className="text-sm font-medium" style={{ color: '#0F172A' }}>{v}</p>
+                  <p className="text-sm font-medium" style={{ color: 'var(--dark)' }}>{v}</p>
                 </div>
               ))}
             </div>
@@ -367,10 +367,10 @@ export default function ComparePage() {
         {selectedCities.length < 2 && (
           <div className="text-center py-20 rounded-2xl border-2 border-dashed" style={{ borderColor: '#CBD5E1' }}>
             <span className="text-5xl block mb-4">🔍</span>
-            <p className="text-lg font-medium" style={{ color: '#64748B' }}>
+            <p className="text-lg font-medium" style={{ color: 'var(--muted)' }}>
               Select at least 2 cities above to start comparing
             </p>
-            <p className="text-sm mt-2" style={{ color: '#94A3B8' }}>
+            <p className="text-sm mt-2" style={{ color: 'var(--muted)' }}>
               Or try one of the popular comparisons
             </p>
           </div>

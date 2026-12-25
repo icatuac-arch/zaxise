@@ -4,12 +4,12 @@ import React, { useState } from 'react';
 
 /* ─── colour tokens ─── */
 const C = {
-  primary: '#0EA5E9',
-  secondary: '#10B981',
-  dark: '#0F172A',
-  bg: '#FAFBFC',
+  primary: 'var(--primary)',
+  secondary: 'var(--green)',
+  dark: 'var(--dark)',
+  bg: 'var(--paper)',
   card: '#FFFFFF',
-  border: '#E2E8F0',
+  border: 'var(--ink)',
 };
 
 /* ─── tiny reusable bits ─── */
@@ -21,7 +21,7 @@ const SectionTitle = ({ children, sub }: { children: React.ReactNode; sub?: stri
     >
       {children}
     </h2>
-    {sub && <p className="text-lg max-w-3xl mx-auto" style={{ color: '#64748B' }}>{sub}</p>}
+    {sub && <p className="text-lg max-w-3xl mx-auto" style={{ color: 'var(--muted)' }}>{sub}</p>}
   </div>
 );
 
@@ -86,7 +86,7 @@ const routes: {
     title: 'New Zealand Road Trip',
     days: 14,
     tag: 'Adventure',
-    tagColor: '#10B981',
+    tagColor: 'var(--green)',
     overview: 'Both islands of New Zealand by campervan or rental car, from geothermal wonders to alpine landscapes.',
     cities: [
       { name: 'Auckland', country: 'New Zealand', stay: 'Days 1-2', highlights: ['Sky Tower', 'Waiheke Island wine tasting', 'Rangitoto Island hike', 'Viaduct Harbour', 'Mission Bay'] },
@@ -105,7 +105,7 @@ const routes: {
     title: 'Combined AU + NZ',
     days: 21,
     tag: 'Grand Tour',
-    tagColor: '#F59E0B',
+    tagColor: 'var(--accent)',
     overview: 'The ultimate Oceania adventure combining Australia\'s highlights with New Zealand\'s stunning landscapes in three weeks.',
     cities: [
       { name: 'Sydney', country: 'Australia', stay: 'Days 1-3', highlights: ['Opera House', 'Harbour Bridge', 'Bondi Beach', 'The Rocks', 'Royal Botanic Garden'] },
@@ -141,7 +141,7 @@ export default function OceaniaGuidePage() {
       <section
         className="relative overflow-hidden py-24 md:py-32 text-center text-white"
         style={{
-          background: `linear-gradient(135deg, ${C.primary} 0%, #0369A1 40%, #065F46 70%, ${C.dark} 100%)`,
+          background: `linear-gradient(135deg, ${C.primary} 0%, var(--primary-hover) 40%, #065F46 70%, ${C.dark} 100%)`,
         }}
       >
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")' }} />
@@ -207,7 +207,7 @@ export default function OceaniaGuidePage() {
             <div>
               <h4 className="font-bold text-lg mb-1" style={{ color: C.dark }}>Australia</h4>
               <Badge color={C.primary}>ETA / eVisitor Required</Badge>
-              <div className="mt-3 space-y-2 text-sm leading-relaxed" style={{ color: '#475569' }}>
+              <div className="mt-3 space-y-2 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
                 <p><strong>US citizens:</strong> Electronic Travel Authority (ETA) via the Australian ETA app. Cost: AU$20. Valid for 12 months, stays up to 3 months.</p>
                 <p><strong>UK &amp; EU citizens:</strong> eVisitor (subclass 651) — free, apply online. Valid for 12 months, stays up to 3 months per visit.</p>
                 <p><strong>India:</strong> Visitor visa (subclass 600) required. Apply online via ImmiAccount. Cost: AU$190. Processing: 20-30 days.</p>
@@ -226,7 +226,7 @@ export default function OceaniaGuidePage() {
             <div>
               <h4 className="font-bold text-lg mb-1" style={{ color: C.dark }}>New Zealand</h4>
               <Badge color={C.secondary}>NZeTA Required</Badge>
-              <div className="mt-3 space-y-2 text-sm leading-relaxed" style={{ color: '#475569' }}>
+              <div className="mt-3 space-y-2 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
                 <p><strong>US, UK &amp; EU citizens:</strong> New Zealand Electronic Travel Authority (NZeTA) required. Apply via the NZeTA app (NZ$17) or online (NZ$23). Valid for 2 years, stays up to 3 months.</p>
                 <p><strong>International Visitor Conservation and Tourism Levy (IVL):</strong> NZ$35 per person, paid during NZeTA application.</p>
                 <p><strong>India:</strong> Visitor visa required. Apply online. Cost: NZ$211. Processing: 20-25 working days.</p>
@@ -239,13 +239,13 @@ export default function OceaniaGuidePage() {
         {/* Pacific Islands */}
         <Card className="mb-8">
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center text-xl" style={{ backgroundColor: '#F59E0B20' }}>
+            <div className="w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center text-xl" style={{ backgroundColor: 'var(--accent)20' }}>
               &#127796;
             </div>
             <div>
               <h4 className="font-bold text-lg mb-1" style={{ color: C.dark }}>Pacific Islands</h4>
-              <Badge color="#F59E0B">Generally Visa-Free</Badge>
-              <div className="mt-3 space-y-2 text-sm leading-relaxed" style={{ color: '#475569' }}>
+              <Badge color="var(--accent)">Generally Visa-Free</Badge>
+              <div className="mt-3 space-y-2 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
                 <p><strong>Fiji:</strong> Visa-free for most nationalities (4 months for US/UK/EU). Permit issued on arrival.</p>
                 <p><strong>French Polynesia (Tahiti):</strong> Same rules as France/Schengen. US/UK visa-free 90 days. EU citizens: no visa needed.</p>
                 <p><strong>Samoa:</strong> Entry permit on arrival for most nationalities (60 days).</p>
@@ -291,11 +291,11 @@ export default function OceaniaGuidePage() {
                   <div>
                     <Badge color={route.tagColor}>{route.tag}</Badge>
                     <h3 className="font-serif text-2xl md:text-3xl font-bold mt-2" style={{ color: C.dark }}>{route.title}</h3>
-                    <p className="mt-2" style={{ color: '#64748B' }}>{route.overview}</p>
+                    <p className="mt-2" style={{ color: 'var(--muted)' }}>{route.overview}</p>
                   </div>
                   <div className="text-right">
                     <div className="text-3xl font-bold" style={{ color: C.primary }}>{route.days}</div>
-                    <div className="text-sm" style={{ color: '#64748B' }}>days</div>
+                    <div className="text-sm" style={{ color: 'var(--muted)' }}>days</div>
                   </div>
                 </div>
 
@@ -307,7 +307,7 @@ export default function OceaniaGuidePage() {
                   ].map((b) => (
                     <div key={b.label} className="text-center p-3 rounded-xl" style={{ backgroundColor: C.bg }}>
                       <div className="text-xl mb-1" dangerouslySetInnerHTML={{ __html: b.icon }} />
-                      <div className="text-xs font-medium mb-1" style={{ color: '#64748B' }}>{b.label}</div>
+                      <div className="text-xs font-medium mb-1" style={{ color: 'var(--muted)' }}>{b.label}</div>
                       <div className="text-sm font-bold" style={{ color: C.dark }}>{b.value}</div>
                     </div>
                   ))}
@@ -343,7 +343,7 @@ export default function OceaniaGuidePage() {
 
                         <div className="flex flex-wrap gap-2">
                           {city.highlights.map((h) => (
-                            <span key={h} className="text-xs px-3 py-1 rounded-full" style={{ backgroundColor: `${C.primary}08`, color: '#475569', border: `1px solid ${C.border}` }}>
+                            <span key={h} className="text-xs px-3 py-1 rounded-full" style={{ backgroundColor: `${C.primary}08`, color: 'var(--muted)', border: `1px solid ${C.border}` }}>
                               {h}
                             </span>
                           ))}
@@ -372,7 +372,7 @@ export default function OceaniaGuidePage() {
               </div>
               <h3 className="font-serif text-xl font-bold" style={{ color: C.dark }}>Campervan Rentals</h3>
             </div>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <p><strong>The Oceania way to travel:</strong> Campervans let you combine transport and accommodation, saving money and offering ultimate freedom. Hugely popular in both Australia and New Zealand.</p>
               <div className="grid grid-cols-2 gap-2 mb-3">
                 {['Jucy', 'Wicked Campers', 'Britz', 'Maui', 'Spaceships', 'Travellers Autobarn'].map((a) => (
@@ -391,7 +391,7 @@ export default function OceaniaGuidePage() {
               </div>
               <h3 className="font-serif text-xl font-bold" style={{ color: C.dark }}>Domestic Flights</h3>
             </div>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <div className="grid grid-cols-2 gap-2 mb-3">
                 {['Qantas', 'Jetstar', 'Air New Zealand', 'Rex Airlines'].map((a) => (
                   <div key={a} className="px-3 py-2 rounded-lg text-center font-medium text-xs" style={{ backgroundColor: C.bg, border: `1px solid ${C.border}` }}>{a}</div>
@@ -405,12 +405,12 @@ export default function OceaniaGuidePage() {
 
           <Card>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: '#F59E0B15' }}>
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'var(--accent)15' }}>
                 <span className="text-xl">&#128652;</span>
               </div>
               <h3 className="font-serif text-xl font-bold" style={{ color: C.dark }}>Bus &amp; Coach</h3>
             </div>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <p><strong>Greyhound Australia:</strong> The main long-distance bus network. Hop-on hop-off passes available (e.g., AU$249 for Sydney to Cairns). Comfortable with WiFi and charging.</p>
               <p><strong>InterCity (NZ):</strong> New Zealand&apos;s main bus network connecting all major towns. FlexiPass lets you buy travel hours to use flexibly.</p>
               <p><strong>Stray &amp; Kiwi Experience (NZ):</strong> Hop-on hop-off backpacker buses with fun guides, activity stops, and social atmosphere. Great for solo travelers.</p>
@@ -420,12 +420,12 @@ export default function OceaniaGuidePage() {
 
           <Card>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: '#8B5CF615' }}>
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'var(--primary-light)15' }}>
                 <span className="text-xl">&#9973;</span>
               </div>
               <h3 className="font-serif text-xl font-bold" style={{ color: C.dark }}>Ferries</h3>
             </div>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <p><strong>Interislander &amp; Bluebridge (NZ):</strong> Ferry between Wellington (North Island) and Picton (South Island). 3.5 hours through the stunning Marlborough Sounds. NZ$55-150 per person; vehicles extra.</p>
               <p><strong>Spirit of Tasmania:</strong> Melbourne to Devonport (Tasmania). 9-11 hour overnight crossing. From AU$99 per person.</p>
               <p><strong>Sydney Harbour ferries:</strong> Part of the public transport network. Great for getting to Manly Beach and Taronga Zoo.</p>
@@ -460,7 +460,7 @@ export default function OceaniaGuidePage() {
               {
                 region: 'Australia (Tropical North)',
                 emoji: '&#127796;',
-                color: '#F59E0B',
+                color: 'var(--accent)',
                 details: [
                   'Dry season (May-Oct): Best time to visit Cairns, Great Barrier Reef, and Darwin',
                   'Wet season (Nov-Apr): Heavy rain, humidity, cyclone risk. Cheaper prices.',
@@ -505,7 +505,7 @@ export default function OceaniaGuidePage() {
                 </div>
                 <ul className="space-y-2 mb-4">
                   {s.details.map((h) => (
-                    <li key={h} className="flex items-start gap-2 text-sm" style={{ color: '#475569' }}>
+                    <li key={h} className="flex items-start gap-2 text-sm" style={{ color: 'var(--muted)' }}>
                       <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: s.color }} />
                       {h}
                     </li>
@@ -528,7 +528,7 @@ export default function OceaniaGuidePage() {
 
         <Card className="mb-8">
           <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>Average Daily Costs</h3>
-          <p className="text-sm mb-4" style={{ color: '#64748B' }}>Approximate daily cost per person including accommodation, food, transport, and 1-2 activities.</p>
+          <p className="text-sm mb-4" style={{ color: 'var(--muted)' }}>Approximate daily cost per person including accommodation, food, transport, and 1-2 activities.</p>
           <div className="space-y-2">
             {[
               { region: 'Fiji / Pacific Islands', cost: 'AU$60-150/day', bar: 25 },
@@ -559,7 +559,7 @@ export default function OceaniaGuidePage() {
         <div className="grid md:grid-cols-2 gap-6">
           <Card>
             <h3 className="font-serif text-lg font-bold mb-3" style={{ color: C.dark }}>Money-Saving Tips</h3>
-            <ul className="space-y-2 text-sm" style={{ color: '#475569' }}>
+            <ul className="space-y-2 text-sm" style={{ color: 'var(--muted)' }}>
               {[
                 'Campervan travel saves on accommodation (AU$30-60/day vs AU$100+ for hotels)',
                 'Free/low-cost DOC campsites throughout New Zealand',
@@ -580,7 +580,7 @@ export default function OceaniaGuidePage() {
 
           <Card>
             <h3 className="font-serif text-lg font-bold mb-3" style={{ color: C.dark }}>Currency &amp; Payments</h3>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <div className="space-y-2">
                 {[
                   { country: 'Australia', currency: 'Australian Dollar (AUD)', rate: '~0.65 USD' },
@@ -589,7 +589,7 @@ export default function OceaniaGuidePage() {
                 ].map((c) => (
                   <div key={c.country} className="flex justify-between px-2 py-1 rounded" style={{ backgroundColor: C.bg }}>
                     <span style={{ color: C.dark }}>{c.country}</span>
-                    <span style={{ color: '#64748B' }}>{c.currency}</span>
+                    <span style={{ color: 'var(--muted)' }}>{c.currency}</span>
                   </div>
                 ))}
               </div>
@@ -615,8 +615,8 @@ export default function OceaniaGuidePage() {
                   <h4 className="font-bold text-lg" style={{ color: C.dark }}>{op.name}</h4>
                   <span className="text-xs font-bold px-2 py-1 rounded-full" style={{ backgroundColor: `${C.secondary}15`, color: C.secondary }}>{op.price}</span>
                 </div>
-                <p className="text-sm mb-2" style={{ color: '#475569' }}>{op.desc}</p>
-                <p className="text-xs mb-3" style={{ color: '#94A3B8' }}>Best for: {op.who}</p>
+                <p className="text-sm mb-2" style={{ color: 'var(--muted)' }}>{op.desc}</p>
+                <p className="text-xs mb-3" style={{ color: 'var(--muted)' }}>Best for: {op.who}</p>
                 <div className="px-3 py-2 rounded-lg text-sm font-medium text-center" style={{ backgroundColor: C.bg, color: C.primary, border: `1px solid ${C.border}` }}>
                   {op.url}
                 </div>
@@ -629,10 +629,10 @@ export default function OceaniaGuidePage() {
       {/* ════════ FOOTER-ISH ════════ */}
       <section className="text-center py-16 px-4">
         <p className="font-serif text-2xl font-bold mb-3" style={{ color: C.dark }}>Ready to Explore Oceania?</p>
-        <p className="text-sm max-w-xl mx-auto" style={{ color: '#64748B' }}>
+        <p className="text-sm max-w-xl mx-auto" style={{ color: 'var(--muted)' }}>
           From the Great Barrier Reef to Milford Sound, from Sydney&apos;s harbour to Auckland&apos;s volcanoes, Oceania offers some of the planet&apos;s most extraordinary natural landscapes. Grab a campervan and go!
         </p>
-        <p className="text-xs mt-6" style={{ color: '#94A3B8' }}>
+        <p className="text-xs mt-6" style={{ color: 'var(--muted)' }}>
           Last updated: April 2026. Information is subject to change — always verify visa and entry requirements with official government websites before traveling.
         </p>
       </section>

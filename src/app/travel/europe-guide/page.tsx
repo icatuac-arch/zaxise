@@ -4,12 +4,12 @@ import React, { useState } from 'react';
 
 /* ─── colour tokens ─── */
 const C = {
-  primary: '#0EA5E9',
-  secondary: '#F59E0B',
-  dark: '#0F172A',
-  bg: '#FAFBFC',
+  primary: 'var(--primary)',
+  secondary: 'var(--accent)',
+  dark: 'var(--dark)',
+  bg: 'var(--paper)',
   card: '#FFFFFF',
-  border: '#E2E8F0',
+  border: 'var(--ink)',
 };
 
 /* ─── tiny reusable bits ─── */
@@ -21,7 +21,7 @@ const SectionTitle = ({ children, sub }: { children: React.ReactNode; sub?: stri
     >
       {children}
     </h2>
-    {sub && <p className="text-lg max-w-3xl mx-auto" style={{ color: '#64748B' }}>{sub}</p>}
+    {sub && <p className="text-lg max-w-3xl mx-auto" style={{ color: 'var(--muted)' }}>{sub}</p>}
   </div>
 );
 
@@ -128,7 +128,7 @@ const routes: {
     title: 'Mediterranean Coast',
     days: 10,
     tag: 'Sun & Sea',
-    tagColor: '#F59E0B',
+    tagColor: 'var(--accent)',
     overview: 'Sun-drenched beaches, world-class cuisine, and ancient history along the Mediterranean coastline.',
     cities: [
       { name: 'Barcelona', country: 'Spain', stay: 'Days 1-3', highlights: ['Sagrada Familia', 'Park Guell', 'La Boqueria Market', 'Barceloneta Beach'] },
@@ -145,7 +145,7 @@ const routes: {
     title: 'Eastern Europe Budget',
     days: 12,
     tag: 'Best Value',
-    tagColor: '#10B981',
+    tagColor: 'var(--green)',
     overview: 'Incredible architecture, rich history, and vibrant nightlife at a fraction of Western Europe prices.',
     cities: [
       { name: 'Prague', country: 'Czech Republic', stay: 'Days 1-3', highlights: ['Charles Bridge at sunrise', 'Prague Castle', 'Old Town Square astronomical clock', 'Beer gardens (beer cheaper than water!)'] },
@@ -161,7 +161,7 @@ const routes: {
     title: 'Scandinavian Explorer',
     days: 8,
     tag: 'Nature',
-    tagColor: '#8B5CF6',
+    tagColor: 'var(--primary-light)',
     overview: 'Dramatic fjords, design capitals, and the magic of northern lights or midnight sun depending on season.',
     cities: [
       { name: 'Copenhagen', country: 'Denmark', stay: 'Days 1-2', highlights: ['Nyhavn colorful harbor', 'Tivoli Gardens', 'Christiania freetown', 'Danish pastries'] },
@@ -222,7 +222,7 @@ export default function EuropeGuidePage() {
       <section
         className="relative overflow-hidden py-24 md:py-32 text-center text-white"
         style={{
-          background: `linear-gradient(135deg, ${C.primary} 0%, #0369A1 40%, #1E3A5F 70%, ${C.dark} 100%)`,
+          background: `linear-gradient(135deg, ${C.primary} 0%, var(--primary-hover) 40%, #1E3A5F 70%, ${C.dark} 100%)`,
         }}
       >
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")' }} />
@@ -284,12 +284,12 @@ export default function EuropeGuidePage() {
         {/* What is Schengen */}
         <Card className="mb-8">
           <h3 className="font-serif text-2xl font-bold mb-4" style={{ color: C.dark }}>What is the Schengen Area?</h3>
-          <p className="leading-relaxed mb-4" style={{ color: '#475569' }}>
+          <p className="leading-relaxed mb-4" style={{ color: 'var(--muted)' }}>
             The Schengen Area is a zone of <strong>27 European countries</strong> that have abolished passport and border controls at their mutual borders.
             With a single <strong>Schengen visa</strong>, you can travel freely between all 27 countries without showing your passport at each border.
             It is named after the 1985 Schengen Agreement, signed in the village of Schengen, Luxembourg.
           </p>
-          <p className="leading-relaxed" style={{ color: '#475569' }}>
+          <p className="leading-relaxed" style={{ color: 'var(--muted)' }}>
             This means you go through immigration <strong>once</strong> when you enter the Schengen Area, and once when you leave. Between countries, you simply walk, drive, or take a train across the border with no checks.
           </p>
         </Card>
@@ -314,7 +314,7 @@ export default function EuropeGuidePage() {
         {/* Non-Schengen EU */}
         <Card className="mb-8">
           <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>Non-Schengen EU Countries</h3>
-          <p className="text-sm mb-4" style={{ color: '#64748B' }}>These EU countries are NOT part of the Schengen Area. You may need separate entry requirements.</p>
+          <p className="text-sm mb-4" style={{ color: 'var(--muted)' }}>These EU countries are NOT part of the Schengen Area. You may need separate entry requirements.</p>
           <div className="flex flex-wrap gap-3">
             {nonSchengenEU.map((c) => (
               <div
@@ -335,15 +335,15 @@ export default function EuropeGuidePage() {
         {/* Visa-free */}
         <Card className="mb-6">
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center text-xl" style={{ backgroundColor: '#10B98120' }}>
+            <div className="w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center text-xl" style={{ backgroundColor: 'var(--green)20' }}>
               &#10003;
             </div>
             <div>
               <h4 className="font-bold text-lg mb-1" style={{ color: C.dark }}>
                 US, UK, Canada, Australia, Japan &amp; 60+ countries
               </h4>
-              <Badge color="#10B981">Visa-Free</Badge>
-              <div className="mt-3 space-y-2 text-sm leading-relaxed" style={{ color: '#475569' }}>
+              <Badge color="var(--green)">Visa-Free</Badge>
+              <div className="mt-3 space-y-2 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
                 <p><strong>Duration:</strong> 90 days in any 180-day rolling period. No visa application needed.</p>
                 <p><strong>ETIAS (from 2025):</strong> The European Travel Information and Authorisation System will require pre-registration online. Cost: <strong>€7</strong>, valid for <strong>3 years</strong>. Simple online form, usually approved within minutes.</p>
                 <p><strong>What you need:</strong> Valid passport (at least 6 months validity and 2 blank pages), proof of accommodation, proof of sufficient funds, return/onward ticket.</p>
@@ -363,7 +363,7 @@ export default function EuropeGuidePage() {
                 India
               </h4>
               <Badge color={C.secondary}>Schengen Visa Required</Badge>
-              <div className="mt-3 space-y-3 text-sm leading-relaxed" style={{ color: '#475569' }}>
+              <div className="mt-3 space-y-3 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
                 <p><strong>Cost:</strong> €80 (adults), €40 (children 6-12), free (children under 6).</p>
                 <p><strong>Where to apply:</strong> VFS Global center or the embassy/consulate of the country where you will spend the MOST days.</p>
                 <p><strong>Processing time:</strong> 15-45 calendar days. <span className="font-semibold" style={{ color: C.primary }}>Apply at least 2 months before your travel date.</span></p>
@@ -408,7 +408,7 @@ export default function EuropeGuidePage() {
             <div>
               <h4 className="font-bold text-lg mb-1" style={{ color: C.dark }}>China</h4>
               <Badge color={C.secondary}>Schengen Visa Required</Badge>
-              <div className="mt-3 text-sm leading-relaxed" style={{ color: '#475569' }}>
+              <div className="mt-3 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
                 <p><strong>Cost:</strong> €80. Process is similar to Indian nationals. Apply at the embassy of the primary destination country.</p>
                 <p className="mt-2"><strong>Documents:</strong> Same as above — passport, financials, insurance (€30,000 minimum), hotel bookings, itinerary, cover letter, and employer/school letter.</p>
                 <p className="mt-2"><strong>Processing:</strong> 15-45 days. Some consulates may request an interview. Apply early.</p>
@@ -420,7 +420,7 @@ export default function EuropeGuidePage() {
         {/* 90/180 rule */}
         <Card className="mb-8">
           <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>The 90/180 Day Rule Explained</h3>
-          <div className="space-y-4 text-sm leading-relaxed" style={{ color: '#475569' }}>
+          <div className="space-y-4 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
             <p>You can stay in the Schengen Area for a maximum of <strong>90 days within any 180-day period</strong>. This is a rolling window, not a calendar year.</p>
             <div className="p-4 rounded-xl" style={{ backgroundColor: `${C.primary}08` }}>
               <p className="font-bold mb-2" style={{ color: C.dark }}>Example:</p>
@@ -445,7 +445,7 @@ export default function EuropeGuidePage() {
             ].map((tip) => (
               <div key={tip.title} className="p-4 rounded-xl" style={{ backgroundColor: C.bg }}>
                 <p className="font-bold text-sm mb-1" style={{ color: C.primary }}>{tip.title}</p>
-                <p className="text-sm" style={{ color: '#475569' }}>{tip.text}</p>
+                <p className="text-sm" style={{ color: 'var(--muted)' }}>{tip.text}</p>
               </div>
             ))}
           </div>
@@ -486,11 +486,11 @@ export default function EuropeGuidePage() {
                   <div>
                     <Badge color={route.tagColor}>{route.tag}</Badge>
                     <h3 className="font-serif text-2xl md:text-3xl font-bold mt-2" style={{ color: C.dark }}>{route.title}</h3>
-                    <p className="mt-2" style={{ color: '#64748B' }}>{route.overview}</p>
+                    <p className="mt-2" style={{ color: 'var(--muted)' }}>{route.overview}</p>
                   </div>
                   <div className="text-right">
                     <div className="text-3xl font-bold" style={{ color: C.primary }}>{route.days}</div>
-                    <div className="text-sm" style={{ color: '#64748B' }}>days</div>
+                    <div className="text-sm" style={{ color: 'var(--muted)' }}>days</div>
                   </div>
                 </div>
 
@@ -503,7 +503,7 @@ export default function EuropeGuidePage() {
                   ].map((b) => (
                     <div key={b.label} className="text-center p-3 rounded-xl" style={{ backgroundColor: C.bg }}>
                       <div className="text-xl mb-1">{b.icon}</div>
-                      <div className="text-xs font-medium mb-1" style={{ color: '#64748B' }}>{b.label}</div>
+                      <div className="text-xs font-medium mb-1" style={{ color: 'var(--muted)' }}>{b.label}</div>
                       <div className="text-sm font-bold" style={{ color: C.dark }}>{b.value}</div>
                     </div>
                   ))}
@@ -542,7 +542,7 @@ export default function EuropeGuidePage() {
 
                         <div className="flex flex-wrap gap-2">
                           {city.highlights.map((h) => (
-                            <span key={h} className="text-xs px-3 py-1 rounded-full" style={{ backgroundColor: `${C.primary}08`, color: '#475569', border: `1px solid ${C.border}` }}>
+                            <span key={h} className="text-xs px-3 py-1 rounded-full" style={{ backgroundColor: `${C.primary}08`, color: 'var(--muted)', border: `1px solid ${C.border}` }}>
                               {h}
                             </span>
                           ))}
@@ -572,7 +572,7 @@ export default function EuropeGuidePage() {
               </div>
               <h3 className="font-serif text-xl font-bold" style={{ color: C.dark }}>Eurail / Interrail Pass</h3>
             </div>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <p><strong>What it is:</strong> A single pass that gives you unlimited train travel across 33 European countries. Eurail is for non-European residents; Interrail is for European residents.</p>
               <p><strong>Approximate costs:</strong></p>
               <ul className="list-disc list-inside space-y-1 ml-2">
@@ -594,7 +594,7 @@ export default function EuropeGuidePage() {
               </div>
               <h3 className="font-serif text-xl font-bold" style={{ color: C.dark }}>Budget Airlines</h3>
             </div>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <div className="grid grid-cols-2 gap-2 mb-3">
                 {['Ryanair', 'EasyJet', 'Wizz Air', 'Vueling'].map((a) => (
                   <div key={a} className="px-3 py-2 rounded-lg text-center font-medium text-xs" style={{ backgroundColor: C.bg, border: `1px solid ${C.border}` }}>{a}</div>
@@ -616,12 +616,12 @@ export default function EuropeGuidePage() {
           {/* FlixBus */}
           <Card>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: '#10B98115' }}>
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'var(--green)15' }}>
                 <span className="text-xl">🚌</span>
               </div>
               <h3 className="font-serif text-xl font-bold" style={{ color: C.dark }}>FlixBus</h3>
             </div>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <p><strong>What it is:</strong> Europe&apos;s largest long-distance bus network with bright green buses connecting 2,000+ destinations in 40+ countries.</p>
               <p><strong>Prices:</strong> Often the cheapest option. Routes from €5-25 for medium distances. Wi-Fi and power outlets on board.</p>
               <p><strong>Comfort:</strong> Decent for the price. Reclining seats, air conditioning, toilet on board. Overnight buses save hotel costs.</p>
@@ -633,12 +633,12 @@ export default function EuropeGuidePage() {
           {/* BlaBlaCar */}
           <Card>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: '#8B5CF615' }}>
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'var(--primary-light)15' }}>
                 <span className="text-xl">🚗</span>
               </div>
               <h3 className="font-serif text-xl font-bold" style={{ color: C.dark }}>BlaBlaCar</h3>
             </div>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <p><strong>What it is:</strong> A ridesharing platform where drivers offer empty seats in their car for long-distance trips. You share the fuel cost.</p>
               <p><strong>How it works:</strong> Search your route on blablacar.com or the app. Book and pay online. Meet the driver at the pickup point.</p>
               <p><strong>Prices:</strong> Usually 30-50% cheaper than trains. Paris to Lyon might cost €15-25 vs €30-50 by train.</p>
@@ -662,7 +662,7 @@ export default function EuropeGuidePage() {
             ].map((s) => (
               <div key={s.name} className="p-3 rounded-xl" style={{ backgroundColor: C.bg }}>
                 <p className="font-bold text-sm mb-1" style={{ color: C.primary }}>{s.name}</p>
-                <p className="text-xs" style={{ color: '#64748B' }}>{s.desc}</p>
+                <p className="text-xs" style={{ color: 'var(--muted)' }}>{s.desc}</p>
               </div>
             ))}
           </div>
@@ -696,7 +696,7 @@ export default function EuropeGuidePage() {
                 season: 'Summer',
                 months: 'June - August',
                 emoji: '☀️',
-                color: '#F59E0B',
+                color: 'var(--accent)',
                 highlights: [
                   'Music festivals, cultural events, and outdoor dining everywhere',
                   'Greek islands, Croatian coast, and Mediterranean beaches in full swing',
@@ -745,7 +745,7 @@ export default function EuropeGuidePage() {
                 </div>
                 <ul className="space-y-2 mb-4">
                   {s.highlights.map((h) => (
-                    <li key={h} className="flex items-start gap-2 text-sm" style={{ color: '#475569' }}>
+                    <li key={h} className="flex items-start gap-2 text-sm" style={{ color: 'var(--muted)' }}>
                       <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: s.color }} />
                       {h}
                     </li>
@@ -770,7 +770,7 @@ export default function EuropeGuidePage() {
         <div className="grid md:grid-cols-2 gap-6 mb-8">
           <Card>
             <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>Euro Zone (20 countries)</h3>
-            <p className="text-sm mb-3" style={{ color: '#64748B' }}>These countries use the Euro (€). One currency, no exchange needed between them.</p>
+            <p className="text-sm mb-3" style={{ color: 'var(--muted)' }}>These countries use the Euro (€). One currency, no exchange needed between them.</p>
             <div className="flex flex-wrap gap-2">
               {['Austria', 'Belgium', 'Croatia', 'Cyprus', 'Estonia', 'Finland', 'France', 'Germany', 'Greece', 'Ireland', 'Italy', 'Latvia', 'Lithuania', 'Luxembourg', 'Malta', 'Netherlands', 'Portugal', 'Slovakia', 'Slovenia', 'Spain'].map((c) => (
                 <span key={c} className="text-xs px-2 py-1 rounded-full" style={{ backgroundColor: `${C.primary}10`, color: C.primary }}>{c}</span>
@@ -780,7 +780,7 @@ export default function EuropeGuidePage() {
 
           <Card>
             <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>Non-Euro Currencies</h3>
-            <p className="text-sm mb-3" style={{ color: '#64748B' }}>These countries have their own currency. You will need to exchange or use your card.</p>
+            <p className="text-sm mb-3" style={{ color: 'var(--muted)' }}>These countries have their own currency. You will need to exchange or use your card.</p>
             <div className="space-y-2">
               {[
                 { country: 'United Kingdom', currency: 'British Pound (GBP)' },
@@ -797,7 +797,7 @@ export default function EuropeGuidePage() {
               ].map((c) => (
                 <div key={c.country} className="flex justify-between text-sm px-2 py-1 rounded" style={{ backgroundColor: C.bg }}>
                   <span style={{ color: C.dark }}>{c.country}</span>
-                  <span style={{ color: '#64748B' }}>{c.currency}</span>
+                  <span style={{ color: 'var(--muted)' }}>{c.currency}</span>
                 </div>
               ))}
             </div>
@@ -808,7 +808,7 @@ export default function EuropeGuidePage() {
         <Card className="mb-8">
           <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>Best Exchange &amp; Payment Tips</h3>
           <div className="grid md:grid-cols-2 gap-6">
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <div className="p-3 rounded-xl" style={{ backgroundColor: `${C.primary}08` }}>
                 <p className="font-bold mb-1" style={{ color: C.primary }}>Use Revolut or Wise Card</p>
                 <p>These fintech cards offer real mid-market exchange rates with zero or minimal forex fees. Get one before your trip. Works in ATMs and shops worldwide.</p>
@@ -822,7 +822,7 @@ export default function EuropeGuidePage() {
                 <p>Use ATMs from major local banks (not independent ATMs). Always choose &quot;charge in local currency&quot; (decline dynamic currency conversion). Withdraw larger amounts less often to minimize per-transaction fees.</p>
               </div>
             </div>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <div className="p-3 rounded-xl" style={{ backgroundColor: C.bg }}>
                 <p className="font-bold mb-1" style={{ color: C.dark }}>Cards vs Cash</p>
                 <p>Western/Northern Europe is nearly cashless — cards accepted everywhere including street vendors. Eastern and Southern Europe are more cash-dependent. Always carry some cash as backup.</p>
@@ -855,7 +855,7 @@ export default function EuropeGuidePage() {
             ].map((t) => (
               <div key={t.country} className="p-3 rounded-lg" style={{ backgroundColor: C.bg }}>
                 <p className="font-bold text-sm mb-1" style={{ color: C.dark }}>{t.country}</p>
-                <p className="text-xs" style={{ color: '#64748B' }}>{t.tip}</p>
+                <p className="text-xs" style={{ color: 'var(--muted)' }}>{t.tip}</p>
               </div>
             ))}
           </div>
@@ -864,7 +864,7 @@ export default function EuropeGuidePage() {
         {/* Daily costs */}
         <Card>
           <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>Average Daily Costs (Budget Traveler)</h3>
-          <p className="text-sm mb-4" style={{ color: '#64748B' }}>Approximate daily cost for a budget-conscious traveler (hostel + street food + public transport + 1-2 attractions).</p>
+          <p className="text-sm mb-4" style={{ color: 'var(--muted)' }}>Approximate daily cost for a budget-conscious traveler (hostel + street food + public transport + 1-2 attractions).</p>
           <div className="space-y-2">
             {[
               { country: 'Turkey', cost: '€20-35', bar: 15 },
@@ -912,8 +912,8 @@ export default function EuropeGuidePage() {
                   <h4 className="font-bold text-lg" style={{ color: C.dark }}>{op.name}</h4>
                   <span className="text-xs font-bold px-2 py-1 rounded-full" style={{ backgroundColor: `${C.secondary}15`, color: C.secondary }}>{op.price}</span>
                 </div>
-                <p className="text-sm mb-2" style={{ color: '#475569' }}>{op.desc}</p>
-                <p className="text-xs mb-3" style={{ color: '#94A3B8' }}>Best for: {op.who}</p>
+                <p className="text-sm mb-2" style={{ color: 'var(--muted)' }}>{op.desc}</p>
+                <p className="text-xs mb-3" style={{ color: 'var(--muted)' }}>Best for: {op.who}</p>
                 <div className="px-3 py-2 rounded-lg text-sm font-medium text-center" style={{ backgroundColor: C.bg, color: C.primary, border: `1px solid ${C.border}` }}>
                   {op.url}
                 </div>
@@ -926,8 +926,8 @@ export default function EuropeGuidePage() {
             {bookingResources.map((r) => (
               <Card key={r.name} className="text-center">
                 <h4 className="font-bold mb-1" style={{ color: C.dark }}>{r.name}</h4>
-                <p className="text-xs mb-2" style={{ color: '#64748B' }}>{r.desc}</p>
-                <p className="text-xs mb-3" style={{ color: '#94A3B8' }}>For: {r.who}</p>
+                <p className="text-xs mb-2" style={{ color: 'var(--muted)' }}>{r.desc}</p>
+                <p className="text-xs mb-3" style={{ color: 'var(--muted)' }}>For: {r.who}</p>
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold px-2 py-1 rounded-full" style={{ backgroundColor: `${C.secondary}15`, color: C.secondary }}>{r.price}</span>
                   <span className="text-xs font-medium" style={{ color: C.primary }}>{r.url}</span>
@@ -950,7 +950,7 @@ export default function EuropeGuidePage() {
             <h3 className="font-serif text-lg font-bold mb-4 flex items-center gap-2" style={{ color: C.dark }}>
               <span className="text-xl">📄</span> Essential Documents
             </h3>
-            <ul className="space-y-2 text-sm" style={{ color: '#475569' }}>
+            <ul className="space-y-2 text-sm" style={{ color: 'var(--muted)' }}>
               {[
                 'Valid passport (6+ months validity)',
                 'Visa / ETIAS confirmation',
@@ -975,7 +975,7 @@ export default function EuropeGuidePage() {
             <h3 className="font-serif text-lg font-bold mb-4 flex items-center gap-2" style={{ color: C.dark }}>
               <span className="text-xl">💳</span> Money &amp; Cards
             </h3>
-            <ul className="space-y-2 text-sm" style={{ color: '#475569' }}>
+            <ul className="space-y-2 text-sm" style={{ color: 'var(--muted)' }}>
               {[
                 '2 different debit cards (from different banks for backup)',
                 '1 credit card (Visa or Mastercard widely accepted)',
@@ -997,7 +997,7 @@ export default function EuropeGuidePage() {
             <h3 className="font-serif text-lg font-bold mb-4 flex items-center gap-2" style={{ color: C.dark }}>
               <span className="text-xl">🔌</span> Tech &amp; Gadgets
             </h3>
-            <ul className="space-y-2 text-sm" style={{ color: '#475569' }}>
+            <ul className="space-y-2 text-sm" style={{ color: 'var(--muted)' }}>
               {[
                 'Universal power adapter (Type C/F for continental Europe, Type G for UK)',
                 'Portable charger / power bank (10,000+ mAh)',
@@ -1008,7 +1008,7 @@ export default function EuropeGuidePage() {
                 'European SIM card or eSIM (Airalo, Holafly) for data',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2">
-                  <span className="mt-1 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: '#10B981' }} />
+                  <span className="mt-1 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: 'var(--green)' }} />
                   {item}
                 </li>
               ))}
@@ -1020,7 +1020,7 @@ export default function EuropeGuidePage() {
             <h3 className="font-serif text-lg font-bold mb-4 flex items-center gap-2" style={{ color: C.dark }}>
               <span className="text-xl">👕</span> Clothing (Spring/Summer)
             </h3>
-            <ul className="space-y-2 text-sm" style={{ color: '#475569' }}>
+            <ul className="space-y-2 text-sm" style={{ color: 'var(--muted)' }}>
               {[
                 '4-5 t-shirts / tops (quick-dry material)',
                 '2 pairs of pants (1 jeans, 1 lightweight)',
@@ -1046,7 +1046,7 @@ export default function EuropeGuidePage() {
             <h3 className="font-serif text-lg font-bold mb-4 flex items-center gap-2" style={{ color: C.dark }}>
               <span className="text-xl">🧥</span> Clothing (Autumn/Winter)
             </h3>
-            <ul className="space-y-2 text-sm" style={{ color: '#475569' }}>
+            <ul className="space-y-2 text-sm" style={{ color: 'var(--muted)' }}>
               {[
                 'Warm waterproof jacket',
                 'Layers: thermal base + fleece mid-layer',
@@ -1070,7 +1070,7 @@ export default function EuropeGuidePage() {
             <h3 className="font-serif text-lg font-bold mb-4 flex items-center gap-2" style={{ color: C.dark }}>
               <span className="text-xl">🎒</span> Day Bag Essentials
             </h3>
-            <ul className="space-y-2 text-sm" style={{ color: '#475569' }}>
+            <ul className="space-y-2 text-sm" style={{ color: 'var(--muted)' }}>
               {[
                 'Reusable water bottle',
                 'Sunscreen (SPF 30+)',
@@ -1084,7 +1084,7 @@ export default function EuropeGuidePage() {
                 'Laundry bag',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2">
-                  <span className="mt-1 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: '#8B5CF6' }} />
+                  <span className="mt-1 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: 'var(--primary-light)' }} />
                   {item}
                 </li>
               ))}
@@ -1104,7 +1104,7 @@ export default function EuropeGuidePage() {
             {/* General safety */}
             <Card>
               <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>General Safety</h3>
-              <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+              <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
                 <p>Europe is <strong>generally very safe</strong> for tourists. Violent crime against tourists is rare. The main concern is petty theft and scams in popular tourist areas.</p>
                 <div className="p-4 rounded-xl" style={{ backgroundColor: `${C.primary}08` }}>
                   <p className="font-bold text-lg mb-1" style={{ color: C.primary }}>112</p>
@@ -1116,7 +1116,7 @@ export default function EuropeGuidePage() {
             {/* Pickpocket hotspots */}
             <Card>
               <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>Pickpocket Hotspots</h3>
-              <p className="text-sm mb-4" style={{ color: '#64748B' }}>These areas are famous for skilled pickpockets. Stay alert and keep valuables secure.</p>
+              <p className="text-sm mb-4" style={{ color: 'var(--muted)' }}>These areas are famous for skilled pickpockets. Stay alert and keep valuables secure.</p>
               <div className="space-y-3">
                 {[
                   { city: 'Barcelona', area: 'La Rambla, Metro, Sagrada Familia queues' },
@@ -1127,7 +1127,7 @@ export default function EuropeGuidePage() {
                 ].map((h) => (
                   <div key={h.city} className="flex items-start gap-3 text-sm">
                     <span className="font-bold w-24 flex-shrink-0" style={{ color: '#DC2626' }}>{h.city}</span>
-                    <span style={{ color: '#475569' }}>{h.area}</span>
+                    <span style={{ color: 'var(--muted)' }}>{h.area}</span>
                   </div>
                 ))}
               </div>
@@ -1136,7 +1136,7 @@ export default function EuropeGuidePage() {
             {/* Train safety */}
             <Card>
               <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>Train &amp; Transit Safety</h3>
-              <ul className="space-y-2 text-sm" style={{ color: '#475569' }}>
+              <ul className="space-y-2 text-sm" style={{ color: 'var(--muted)' }}>
                 {[
                   'Keep bags in sight or use luggage racks above your seat (not by the door)',
                   'On overnight trains, use a cable lock to secure bags to the luggage rack',
@@ -1156,7 +1156,7 @@ export default function EuropeGuidePage() {
             {/* Common scams */}
             <Card>
               <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>Common Scams to Avoid</h3>
-              <ul className="space-y-2 text-sm" style={{ color: '#475569' }}>
+              <ul className="space-y-2 text-sm" style={{ color: 'var(--muted)' }}>
                 {[
                   'Friendship bracelet scam (Paris, Rome): Someone ties a bracelet on your wrist then demands payment. Keep hands in pockets when approached.',
                   'Petition scam: Someone asks you to sign a petition, then demands a donation or pickpockets you while distracted.',
@@ -1179,10 +1179,10 @@ export default function EuropeGuidePage() {
       {/* ════════ FOOTER-ISH ════════ */}
       <section className="text-center py-16 px-4">
         <p className="font-serif text-2xl font-bold mb-3" style={{ color: C.dark }}>Ready to Explore Europe?</p>
-        <p className="text-sm max-w-xl mx-auto" style={{ color: '#64748B' }}>
+        <p className="text-sm max-w-xl mx-auto" style={{ color: 'var(--muted)' }}>
           This guide covers the essentials for planning your European adventure. Bookmark this page and refer back as you plan. Safe travels!
         </p>
-        <p className="text-xs mt-6" style={{ color: '#94A3B8' }}>
+        <p className="text-xs mt-6" style={{ color: 'var(--muted)' }}>
           Last updated: April 2026. Information is subject to change — always verify visa requirements with official embassy websites before applying.
         </p>
       </section>

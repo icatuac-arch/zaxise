@@ -176,7 +176,7 @@ export default function PdfToTextPage() {
   const highlightText = (text: string) => {
     if (!searchQuery.trim()) return text
     const regex = new RegExp(`(${searchQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi')
-    return text.replace(regex, '<mark class="bg-[#E8970A]/30 text-[#E8970A] rounded px-0.5">$1</mark>')
+    return text.replace(regex, '<mark class="bg-[var(--primary)]/30 text-[var(--primary)] rounded px-0.5">$1</mark>')
   }
 
   const totalWordCount = pageTexts.reduce((sum, p) => sum + p.wordCount, 0)
@@ -198,25 +198,25 @@ export default function PdfToTextPage() {
   }, [extractedText])
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-[#E8970A] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+          <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
             <FileText size={28} /> PDF to Text
           </h1>
           <p className="text-gray-400 mt-1 text-sm">Extract text content from your PDF. Runs entirely in your browser.</p>
         </div>
 
         {/* Intro Section */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
             <div className="flex flex-col items-center gap-1">
               <div className="w-12 h-14 rounded-lg border-2 border-red-500/60 bg-red-500/10 flex items-center justify-center text-red-400 text-xs font-bold">PDF</div>
               <span className="text-[10px] text-gray-500">Input</span>
             </div>
             <div className="flex flex-col items-center">
-              <span className="text-[#E8970A] text-2xl">&rarr;</span>
+              <span className="text-[var(--primary)] text-2xl">&rarr;</span>
             </div>
             <div className="flex flex-col items-center gap-1">
               <div className="w-14 h-14 rounded-lg border-2 border-green-500/60 bg-green-500/10 flex flex-col items-center justify-center text-green-400 gap-0.5 p-1">
@@ -229,13 +229,13 @@ export default function PdfToTextPage() {
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Upload PDF</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Extract text</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Copy or download</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -245,7 +245,7 @@ export default function PdfToTextPage() {
 
         {!file && (
           <div
-            className="bg-[#0F0D1A] border-2 border-dashed border-[#1A1726] rounded-xl p-8 mb-4"
+            className="bg-[var(--paper)] border-2 border-dashed border-[var(--line)] rounded-xl p-8 mb-4"
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => { e.preventDefault(); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]) }}
           >
@@ -260,7 +260,7 @@ export default function PdfToTextPage() {
 
         {loading && (
           <div className="text-center py-10">
-            <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[#E8970A] border-r-transparent" />
+            <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[var(--primary)] border-r-transparent" />
             <p className="text-gray-400 mt-3">Extracting text...</p>
           </div>
         )}
@@ -280,46 +280,46 @@ export default function PdfToTextPage() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setShowSearch(!showSearch)}
-                  className="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#1A1726] hover:border-[#E8970A] text-sm text-gray-400 hover:text-[#E8970A] transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[var(--line)] hover:border-[var(--primary)] text-sm text-gray-400 hover:text-[var(--primary)] transition-colors"
                 >
                   <Search size={14} /> Search
                 </button>
                 <button
                   onClick={copyAll}
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#1A1726] hover:border-[#E8970A] text-sm text-gray-400 hover:text-[#E8970A] transition-colors"
+                  className="flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[var(--line)] hover:border-[var(--primary)] text-sm text-gray-400 hover:text-[var(--primary)] transition-colors"
                 >
                   {copied ? <Check size={14} /> : <Copy size={14} />}
                   {copied ? 'Copied!' : 'Copy All'}
                 </button>
                 <button
                   onClick={downloadTxt}
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#E8970A] text-black text-sm font-semibold hover:bg-[#d18a09] transition-colors"
+                  className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--primary)] text-black text-sm font-semibold hover:bg-[var(--primary-hover)] transition-colors"
                 >
                   <Download size={14} /> Download .txt
                 </button>
-                <button onClick={() => setShowShortcuts(!showShortcuts)} className="px-3 py-2 rounded-lg text-gray-500 border border-[#1A1726] hover:text-gray-300" title="Keyboard shortcuts">
+                <button onClick={() => setShowShortcuts(!showShortcuts)} className="px-3 py-2 rounded-lg text-gray-500 border border-[var(--line)] hover:text-gray-300" title="Keyboard shortcuts">
                   <Keyboard size={14} />
                 </button>
               </div>
             </div>
 
             {showShortcuts && (
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 text-sm space-y-1 mb-4">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 text-sm space-y-1 mb-4">
                 <p className="text-gray-400 font-medium mb-2">Keyboard Shortcuts</p>
                 <div className="flex justify-between text-gray-500">
                   <span>Search in text</span>
-                  <kbd className="bg-[#070510] px-2 py-0.5 rounded text-xs border border-[#1A1726]">Ctrl/Cmd + F</kbd>
+                  <kbd className="bg-[var(--paper)] px-2 py-0.5 rounded text-xs border border-[var(--line)]">Ctrl/Cmd + F</kbd>
                 </div>
                 <div className="flex justify-between text-gray-500">
                   <span>Close search</span>
-                  <kbd className="bg-[#070510] px-2 py-0.5 rounded text-xs border border-[#1A1726]">Escape</kbd>
+                  <kbd className="bg-[var(--paper)] px-2 py-0.5 rounded text-xs border border-[var(--line)]">Escape</kbd>
                 </div>
               </div>
             )}
 
             {/* Search bar */}
             {showSearch && (
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-3 mb-4 flex items-center gap-3">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-3 mb-4 flex items-center gap-3">
                 <Search size={16} className="text-gray-500 flex-shrink-0" />
                 <input
                   type="text"
@@ -341,7 +341,7 @@ export default function PdfToTextPage() {
             )}
 
             {/* Word count summary */}
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-3 mb-4 flex flex-wrap items-center gap-4 text-sm">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-3 mb-4 flex flex-wrap items-center gap-4 text-sm">
               <div className="text-gray-400">
                 Total: {totalWordCount.toLocaleString()} words
               </div>
@@ -354,15 +354,15 @@ export default function PdfToTextPage() {
             {/* Per-page text with copy buttons */}
             <div className="space-y-3 mb-4">
               {pageTexts.map(pt => (
-                <div key={pt.pageNum} className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl overflow-hidden">
-                  <div className="flex items-center justify-between px-4 py-2 border-b border-[#1A1726] bg-[#070510]/50">
+                <div key={pt.pageNum} className="bg-[var(--paper)] border border-[var(--line)] rounded-xl overflow-hidden">
+                  <div className="flex items-center justify-between px-4 py-2 border-b border-[var(--line)] bg-[var(--paper)]/50">
                     <div className="flex items-center gap-3">
                       <span className="text-xs font-medium text-gray-300">Page {pt.pageNum}</span>
                       <span className="text-xs text-gray-600">{pt.wordCount} words</span>
                     </div>
                     <button
                       onClick={() => copyPage(pt.pageNum)}
-                      className="flex items-center gap-1 px-2 py-1 rounded text-xs text-gray-500 hover:text-[#E8970A] transition-colors"
+                      className="flex items-center gap-1 px-2 py-1 rounded text-xs text-gray-500 hover:text-[var(--primary)] transition-colors"
                     >
                       {copiedPage === pt.pageNum ? <Check size={12} /> : <Copy size={12} />}
                       {copiedPage === pt.pageNum ? 'Copied!' : 'Copy'}
@@ -384,8 +384,8 @@ export default function PdfToTextPage() {
               ))}
             </div>
 
-            <div className="mt-4 flex items-start gap-2 bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4">
-              <AlertTriangle size={16} className="text-[#E8970A] flex-shrink-0 mt-0.5" />
+            <div className="mt-4 flex items-start gap-2 bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4">
+              <AlertTriangle size={16} className="text-[var(--primary)] flex-shrink-0 mt-0.5" />
               <p className="text-xs text-gray-400">
                 This tool works best with text-based PDFs. Scanned images or PDFs containing only images will not yield text.
                 For scanned documents, consider using an OCR (Optical Character Recognition) tool.
@@ -395,11 +395,11 @@ export default function PdfToTextPage() {
         )}
 
         {file && !loading && !extractedText && (
-          <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-8 text-center">
-            <AlertTriangle size={32} className="mx-auto text-[#E8970A] mb-3" />
+          <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-8 text-center">
+            <AlertTriangle size={32} className="mx-auto text-[var(--primary)] mb-3" />
             <p className="text-gray-400">No text could be extracted from this PDF.</p>
             <p className="text-xs text-gray-500 mt-1">This PDF may contain only images or scanned content.</p>
-            <button onClick={() => { setFile(null); setExtractedText(''); setPageTexts([]) }} className="mt-4 text-sm text-[#E8970A] hover:underline">Try another file</button>
+            <button onClick={() => { setFile(null); setExtractedText(''); setPageTexts([]) }} className="mt-4 text-sm text-[var(--primary)] hover:underline">Try another file</button>
           </div>
         )}
 
@@ -415,7 +415,7 @@ export default function PdfToTextPage() {
               <span className="text-xs">{showHistory ? '(hide)' : '(show)'}</span>
             </button>
             {showHistory && (
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl divide-y divide-[#1A1726]">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl divide-y divide-[var(--line)]">
                 {history.map((entry, i) => (
                   <div key={i} className="px-4 py-3 flex items-center justify-between text-sm">
                     <div>

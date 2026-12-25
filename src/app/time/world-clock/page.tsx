@@ -308,7 +308,7 @@ function AnalogClock({ hours, minutes, seconds, size = 120 }: { hours: number; m
   const r = cx - 2
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
-      <circle cx={cx} cy={cy} r={r} fill="#0F172A" stroke="#4F46E5" strokeWidth="2.5" opacity="0.7" />
+      <circle cx={cx} cy={cy} r={r} fill="var(--dark)" stroke="var(--primary)" strokeWidth="2.5" opacity="0.7" />
       {[...Array(12)].map((_, i) => {
         const angle = (i * 30 - 90) * Math.PI / 180
         const isMajor = i % 3 === 0
@@ -316,12 +316,12 @@ function AnalogClock({ hours, minutes, seconds, size = 120 }: { hours: number; m
         const y1 = cy + Math.sin(angle) * (r - (isMajor ? 10 : 6))
         const x2 = cx + Math.cos(angle) * (r - 3)
         const y2 = cy + Math.sin(angle) * (r - 3)
-        return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={isMajor ? '#94A3B8' : '#334155'} strokeWidth={isMajor ? 2 : 1} strokeLinecap="round" />
+        return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={isMajor ? 'var(--muted)' : 'var(--muted)'} strokeWidth={isMajor ? 2 : 1} strokeLinecap="round" />
       })}
-      <line x1={cx} y1={cy} x2={cx + Math.cos(toRad(hourAngle)) * hourLen} y2={cy + Math.sin(toRad(hourAngle)) * hourLen} stroke="#4F46E5" strokeWidth="3" strokeLinecap="round" />
-      <line x1={cx} y1={cy} x2={cx + Math.cos(toRad(minAngle)) * minLen} y2={cy + Math.sin(toRad(minAngle)) * minLen} stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
-      <line x1={cx} y1={cy} x2={cx + Math.cos(toRad(secAngle)) * secLen} y2={cy + Math.sin(toRad(secAngle)) * secLen} stroke="#06B6D4" strokeWidth="1" strokeLinecap="round" opacity="0.8" />
-      <circle cx={cx} cy={cy} r={3} fill="#4F46E5" />
+      <line x1={cx} y1={cy} x2={cx + Math.cos(toRad(hourAngle)) * hourLen} y2={cy + Math.sin(toRad(hourAngle)) * hourLen} stroke="var(--primary)" strokeWidth="3" strokeLinecap="round" />
+      <line x1={cx} y1={cy} x2={cx + Math.cos(toRad(minAngle)) * minLen} y2={cy + Math.sin(toRad(minAngle)) * minLen} stroke="var(--muted)" strokeWidth="2" strokeLinecap="round" />
+      <line x1={cx} y1={cy} x2={cx + Math.cos(toRad(secAngle)) * secLen} y2={cy + Math.sin(toRad(secAngle)) * secLen} stroke="var(--accent)" strokeWidth="1" strokeLinecap="round" opacity="0.8" />
+      <circle cx={cx} cy={cy} r={3} fill="var(--primary)" />
     </svg>
   )
 }
@@ -415,7 +415,7 @@ export default function WorldClockPage() {
   if (!mounted) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="animate-pulse text-[#4F46E5] text-2xl">Loading World Clock...</div>
+        <div className="animate-pulse text-[var(--primary)] text-2xl">Loading World Clock...</div>
       </div>
     )
   }
@@ -478,22 +478,22 @@ export default function WorldClockPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl sm:text-5xl font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
+          <h1 className="text-4xl sm:text-5xl font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
             World Clock
           </h1>
-          <p className="text-sm sm:text-base mt-3 max-w-2xl mx-auto" style={{ color: '#94A3B8' }}>
+          <p className="text-sm sm:text-base mt-3 max-w-2xl mx-auto" style={{ color: 'var(--muted)' }}>
             Every timezone in the world covered. {CITIES.length} cities across {ALL_OFFSETS.length} UTC offsets, updating live.
           </p>
         </div>
 
         {/* ── Interactive World Map (desktop) ── */}
-        <div className="hidden md:block mb-8" style={{ background: '#0F172A', border: '1px solid #1E293B', borderRadius: '12px', overflow: 'hidden' }}>
+        <div className="hidden md:block mb-8" style={{ background: 'var(--dark)', border: '1px solid var(--dark)', borderRadius: '12px', overflow: 'hidden' }}>
           <div className="px-6 pt-5 pb-3 flex items-center justify-between">
             <div>
-              <h3 className="text-xl font-bold" style={{ color: '#E2E8F0', fontFamily: 'Outfit, sans-serif' }}>
+              <h3 className="text-xl font-bold" style={{ color: 'var(--ink)', fontFamily: 'Outfit, sans-serif' }}>
                 Live World Map
               </h3>
-              <p className="text-xs mt-1" style={{ color: '#94A3B8', fontFamily: 'Inter, sans-serif' }}>
+              <p className="text-xs mt-1" style={{ color: 'var(--muted)', fontFamily: 'Inter, sans-serif' }}>
                 Hover over any city for details
               </p>
             </div>
@@ -512,7 +512,7 @@ export default function WorldClockPage() {
                       fontFamily: 'Inter, sans-serif',
                       fontWeight: mapStyle === s.key ? 600 : 400,
                       background: mapStyle === s.key ? 'rgba(79,70,229,0.15)' : 'transparent',
-                      color: mapStyle === s.key ? '#4F46E5' : '#94A3B8',
+                      color: mapStyle === s.key ? 'var(--primary)' : 'var(--muted)',
                       border: mapStyle === s.key ? '1px solid rgba(79,70,229,0.3)' : '1px solid transparent',
                     }}
                   >
@@ -520,7 +520,7 @@ export default function WorldClockPage() {
                   </button>
                 ))}
               </div>
-              <div style={{ width: '1px', height: '20px', background: '#1E293B' }} />
+              <div style={{ width: '1px', height: '20px', background: 'var(--dark)' }} />
               <div className="flex items-center gap-1.5">
                 {([
                   { key: 'ocean' as const, label: 'Ocean', colors: ['#0a1628', '#1e3a5f'] },
@@ -535,7 +535,7 @@ export default function WorldClockPage() {
                       fontFamily: 'Inter, sans-serif',
                       fontWeight: mapTheme === t.key ? 600 : 400,
                       background: mapTheme === t.key ? 'rgba(79,70,229,0.15)' : 'transparent',
-                      color: mapTheme === t.key ? '#4F46E5' : '#94A3B8',
+                      color: mapTheme === t.key ? 'var(--primary)' : 'var(--muted)',
                       border: mapTheme === t.key ? '1px solid rgba(79,70,229,0.3)' : '1px solid transparent',
                     }}
                   >
@@ -636,7 +636,7 @@ export default function WorldClockPage() {
                         <circle cx={x} cy={y} r={isHovered ? 14 : 8} fill={dotColor} fillOpacity={isHovered ? 0.25 : 0.12} />
                         <circle cx={x} cy={y} r={isHovered ? 5 : 3.5} fill={dotColor} stroke={th.bg} strokeWidth="1.5" />
                         <rect x={bgX} y={y - 8} width={labelW} height={16} rx="3" fill={th.labelBg} stroke={isHovered ? 'rgba(129,140,248,0.5)' : th.labelStroke} strokeWidth="0.5" />
-                        <text x={labelX} y={y + 2} textAnchor={anchor} fill={isHovered ? '#A5B4FC' : '#E2E8F0'} fontSize="8.5" fontFamily="Inter, sans-serif" fontWeight="600">
+                        <text x={labelX} y={y + 2} textAnchor={anchor} fill={isHovered ? '#A5B4FC' : 'var(--ink)'} fontSize="8.5" fontFamily="Inter, sans-serif" fontWeight="600">
                           {isDaytime ? '\u{2600} ' : '\u{1F319} '}{city.name}
                         </text>
                         <text x={labelOnLeft ? bgX + 3 : bgX + labelW - 3} y={y + 2} textAnchor={labelOnLeft ? 'start' : 'end'} fill={timeColor} fontSize="8.5" fontFamily="Inter, sans-serif" fontWeight="700">
@@ -645,13 +645,13 @@ export default function WorldClockPage() {
                         {isHovered && (
                           <foreignObject x={x - 90} y={y - 95} width="180" height="85">
                             <div style={{ background: 'rgba(11,22,36,0.97)', border: '1px solid rgba(79,70,229,0.4)', borderRadius: '10px', padding: '8px 12px', boxShadow: '0 8px 32px rgba(0,0,0,0.5)', textAlign: 'center' }}>
-                              <div style={{ fontSize: '13px', fontWeight: 700, color: '#4F46E5', fontFamily: 'Inter, sans-serif' }}>
+                              <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--primary)', fontFamily: 'Inter, sans-serif' }}>
                                 {city.flag} {city.name}, {city.country}
                               </div>
                               <div style={{ fontSize: '18px', fontWeight: 700, color: '#fff', fontFamily: 'Inter, sans-serif', marginTop: '4px' }}>
                                 {timeFmt}
                               </div>
-                              <div style={{ fontSize: '10px', color: '#CBD5E1', fontFamily: 'Inter, sans-serif', marginTop: '2px' }}>
+                              <div style={{ fontSize: '10px', color: 'var(--line)', fontFamily: 'Inter, sans-serif', marginTop: '2px' }}>
                                 {isDaytime ? '\u{2600}\u{FE0F} Day' : '\u{1F319} Night'} · {new Intl.DateTimeFormat('en-US', { timeZone: city.timezone, weekday: 'short', month: 'short', day: 'numeric' }).format(now)}
                               </div>
                             </div>
@@ -672,19 +672,19 @@ export default function WorldClockPage() {
         <div className="space-y-4 mb-8">
           {/* Search bar */}
           <div className="relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[#94A3B8]" size={18} />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--muted)]" size={18} />
             <input
               type="text"
               placeholder="Search by city, country, or offset (e.g. UTC+5:30)..."
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="w-full pl-11 pr-4 py-3 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
-              style={{ background: '#0F172A', border: '1px solid #1E293B', color: '#E2E8F0', fontFamily: 'Inter, sans-serif' }}
+              className="w-full pl-11 pr-4 py-3 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+              style={{ background: 'var(--dark)', border: '1px solid var(--dark)', color: 'var(--ink)', fontFamily: 'Inter, sans-serif' }}
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#E2E8F0] text-xs"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-[var(--muted)] hover:text-[var(--ink)] text-xs"
               >
                 Clear
               </button>
@@ -694,24 +694,24 @@ export default function WorldClockPage() {
           {/* View toggle + stats */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <div className="flex rounded-lg overflow-hidden" style={{ border: '1px solid #334155' }}>
+              <div className="flex rounded-lg overflow-hidden" style={{ border: '1px solid var(--muted)' }}>
                 <button
                   className="px-4 py-2 text-sm font-medium transition-colors flex items-center gap-1.5"
-                  style={viewMode === 'offset' ? { background: '#4F46E5', color: '#fff' } : { background: '#1E293B', color: '#E2E8F0' }}
+                  style={viewMode === 'offset' ? { background: 'var(--primary)', color: '#fff' } : { background: 'var(--dark)', color: 'var(--ink)' }}
                   onClick={() => setViewMode('offset')}
                 >
                   <Clock size={14} /> By Time Zone
                 </button>
                 <button
                   className="px-4 py-2 text-sm font-medium transition-colors flex items-center gap-1.5"
-                  style={viewMode === 'region' ? { background: '#4F46E5', color: '#fff' } : { background: '#1E293B', color: '#E2E8F0' }}
+                  style={viewMode === 'region' ? { background: 'var(--primary)', color: '#fff' } : { background: 'var(--dark)', color: 'var(--ink)' }}
                   onClick={() => setViewMode('region')}
                 >
                   <Globe size={14} /> By Region
                 </button>
               </div>
             </div>
-            <div className="text-xs" style={{ color: '#94A3B8' }}>
+            <div className="text-xs" style={{ color: 'var(--muted)' }}>
               <MapPin size={12} className="inline mr-1" />
               Showing {filteredCities.length} of {CITIES.length} cities
             </div>
@@ -721,7 +721,7 @@ export default function WorldClockPage() {
           <div className="flex flex-wrap gap-1.5">
             <button
               className="px-3 py-1.5 rounded-lg text-xs font-medium transition-colors"
-              style={selectedOffset === 'all' ? { background: '#4F46E5', color: '#fff' } : { background: '#1E293B', color: '#94A3B8', border: '1px solid #334155' }}
+              style={selectedOffset === 'all' ? { background: 'var(--primary)', color: '#fff' } : { background: 'var(--dark)', color: 'var(--muted)', border: '1px solid var(--muted)' }}
               onClick={() => setSelectedOffset('all')}
             >
               All Offsets
@@ -730,7 +730,7 @@ export default function WorldClockPage() {
               <button
                 key={offset}
                 className="px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors"
-                style={selectedOffset === offset ? { background: '#4F46E5', color: '#fff' } : { background: '#1E293B', color: '#94A3B8', border: '1px solid #334155' }}
+                style={selectedOffset === offset ? { background: 'var(--primary)', color: '#fff' } : { background: 'var(--dark)', color: 'var(--muted)', border: '1px solid var(--muted)' }}
                 onClick={() => setSelectedOffset(offset)}
               >
                 {offset}
@@ -740,14 +740,14 @@ export default function WorldClockPage() {
         </div>
 
         {/* ── Your Local Time ── */}
-        <div className="rounded-xl p-5 border-2 mb-8" style={{ background: '#0F172A', borderColor: '#4F46E5' }}>
-          <div className="text-xs uppercase tracking-wider mb-1" style={{ color: '#4F46E5', fontFamily: 'Inter, sans-serif' }}>Your Local Time</div>
+        <div className="rounded-xl p-5 border-2 mb-8" style={{ background: 'var(--dark)', borderColor: 'var(--primary)' }}>
+          <div className="text-xs uppercase tracking-wider mb-1" style={{ color: 'var(--primary)', fontFamily: 'Inter, sans-serif' }}>Your Local Time</div>
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-3xl font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: '#4F46E5' }}>
+              <div className="text-3xl font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--primary)' }}>
                 {localTime.hours >= 6 && localTime.hours < 18 ? '\u{2600}\u{FE0F}' : '\u{1F319}'} {localTime.fullStr}
               </div>
-              <div className="text-sm mt-1" style={{ color: '#94A3B8' }}>
+              <div className="text-sm mt-1" style={{ color: 'var(--muted)' }}>
                 {localTime.dateStr} &middot; {localTz}
               </div>
             </div>
@@ -758,9 +758,9 @@ export default function WorldClockPage() {
         {/* ── City Cards Grid — grouped ── */}
         {groupedCities.length === 0 ? (
           <div className="text-center py-16">
-            <Search size={48} className="mx-auto mb-4" style={{ color: '#334155' }} />
-            <p className="text-lg" style={{ color: '#94A3B8' }}>No cities match your search.</p>
-            <button onClick={() => { setSearchQuery(''); setSelectedOffset('all') }} className="mt-3 text-sm underline" style={{ color: '#4F46E5' }}>
+            <Search size={48} className="mx-auto mb-4" style={{ color: 'var(--muted)' }} />
+            <p className="text-lg" style={{ color: 'var(--muted)' }}>No cities match your search.</p>
+            <button onClick={() => { setSearchQuery(''); setSelectedOffset('all') }} className="mt-3 text-sm underline" style={{ color: 'var(--primary)' }}>
               Clear filters
             </button>
           </div>
@@ -770,11 +770,11 @@ export default function WorldClockPage() {
               <div key={group.label}>
                 {/* Group header */}
                 <div className="flex items-center gap-3 mb-4">
-                  <h3 className="text-sm font-bold uppercase tracking-widest whitespace-nowrap" style={{ color: '#4F46E5', fontFamily: 'Inter, sans-serif', letterSpacing: '2px' }}>
+                  <h3 className="text-sm font-bold uppercase tracking-widest whitespace-nowrap" style={{ color: 'var(--primary)', fontFamily: 'Inter, sans-serif', letterSpacing: '2px' }}>
                     {group.label}
                   </h3>
                   <div className="flex-1 h-px" style={{ background: 'linear-gradient(90deg, rgba(79,70,229,0.3) 0%, transparent 100%)' }} />
-                  <span className="text-xs" style={{ color: '#64748B' }}>{group.cities.length} {group.cities.length === 1 ? 'city' : 'cities'}</span>
+                  <span className="text-xs" style={{ color: 'var(--muted)' }}>{group.cities.length} {group.cities.length === 1 ? 'city' : 'cities'}</span>
                 </div>
                 {/* Cards grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
@@ -788,8 +788,8 @@ export default function WorldClockPage() {
                         key={`${city.name}-${city.country}`}
                         className="group relative rounded-xl overflow-hidden transition-all duration-200 hover:scale-[1.02]"
                         style={{
-                          background: '#0F172A',
-                          border: '1px solid #1E293B',
+                          background: 'var(--dark)',
+                          border: '1px solid var(--dark)',
                           padding: '16px',
                         }}
                       >
@@ -798,17 +798,17 @@ export default function WorldClockPage() {
                           <div className="flex items-center gap-2.5 min-w-0">
                             <span className="text-xl leading-none flex-shrink-0">{city.flag}</span>
                             <div className="min-w-0">
-                              <div className="font-semibold text-sm truncate" style={{ color: '#E2E8F0', fontFamily: 'Inter, sans-serif' }}>
+                              <div className="font-semibold text-sm truncate" style={{ color: 'var(--ink)', fontFamily: 'Inter, sans-serif' }}>
                                 {city.name}
                               </div>
-                              <div className="text-xs truncate" style={{ color: '#94A3B8' }}>
+                              <div className="text-xs truncate" style={{ color: 'var(--muted)' }}>
                                 {city.country}
                               </div>
                             </div>
                           </div>
                           <div className="flex items-center gap-1.5 flex-shrink-0">
                             {/* Day/Night indicator */}
-                            <div style={{ color: isDaytime ? '#4F46E5' : '#06B6D4' }}>
+                            <div style={{ color: isDaytime ? 'var(--primary)' : 'var(--accent)' }}>
                               {isDaytime ? <Sun size={14} /> : <Moon size={14} />}
                             </div>
                           </div>
@@ -823,19 +823,19 @@ export default function WorldClockPage() {
                         <div className="flex items-center gap-2 mt-2">
                           <span
                             className="px-2 py-0.5 rounded text-xs font-semibold"
-                            style={{ background: 'rgba(79,70,229,0.12)', color: '#4F46E5', border: '1px solid rgba(79,70,229,0.2)' }}
+                            style={{ background: 'rgba(79,70,229,0.12)', color: 'var(--primary)', border: '1px solid rgba(79,70,229,0.2)' }}
                           >
                             {city.utcOffset}
                           </span>
                           {dateLabel && (
-                            <span className="text-xs font-medium" style={{ color: '#F59E0B' }}>
+                            <span className="text-xs font-medium" style={{ color: 'var(--accent)' }}>
                               {dateLabel}
                             </span>
                           )}
                         </div>
 
                         {/* Date line */}
-                        <div className="text-xs mt-1.5" style={{ color: '#64748B' }}>
+                        <div className="text-xs mt-1.5" style={{ color: 'var(--muted)' }}>
                           {t.dateStr}
                         </div>
 

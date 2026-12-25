@@ -245,7 +245,7 @@ export default function DayNightMapPage() {
             />
 
             {/* Night overlay */}
-            <path d={nightPath} fill="#030712" fillOpacity="0.6" />
+            <path d={nightPath} fill="var(--paper)" fillOpacity="0.6" />
 
             {/* Terminator line */}
             <polyline

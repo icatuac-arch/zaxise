@@ -139,37 +139,37 @@ export default function PasswordGenPage() {
   const strength = calculateStrength(password)
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-[#E8970A] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+          <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
             <Key size={28} /> Password Generator
           </h1>
           <p className="text-gray-400 mt-1 text-sm">Generate strong, secure passwords using cryptographic randomness.</p>
         </div>
 
         {/* Intro Section */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 mb-4">
             <div className="flex flex-col items-center gap-2">
-              <div className="px-4 py-2 rounded-lg bg-[#070510] border border-[#1A1726] font-mono text-sm text-white tracking-wider">
-                k9#Mx<span className="text-[#E8970A]">$</span>vR2<span className="text-green-400">!</span>qL8
+              <div className="px-4 py-2 rounded-lg bg-[var(--paper)] border border-[var(--line)] font-mono text-sm text-white tracking-wider">
+                k9#Mx<span className="text-[var(--primary)]">$</span>vR2<span className="text-green-400">!</span>qL8
               </div>
-              <div className="w-full h-2 rounded-full bg-[#1A1726] overflow-hidden">
+              <div className="w-full h-2 rounded-full bg-[var(--line)] overflow-hidden">
                 <div className="h-full rounded-full bg-gradient-to-r from-green-500 to-green-400" style={{ width: '90%' }} />
               </div>
               <span className="text-[10px] text-green-400 font-medium">Very Strong</span>
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Set length & options</span>
             <span className="text-gray-600">→</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Generate strong password</span>
             <span className="text-gray-600">→</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Copy</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -178,35 +178,35 @@ export default function PasswordGenPage() {
         </div>
 
         {/* Mode Selector */}
-        <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-3 mb-4">
-          <div className="flex bg-[#070510] rounded-lg p-1 border border-[#1A1726]">
-            <button onClick={() => setMode('random')} className={`flex-1 px-4 py-2 rounded-lg text-sm transition-colors ${mode === 'random' ? 'bg-[#E8970A] text-black font-medium' : 'text-gray-400 hover:text-white'}`}>
+        <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-3 mb-4">
+          <div className="flex bg-[var(--paper)] rounded-lg p-1 border border-[var(--line)]">
+            <button onClick={() => setMode('random')} className={`flex-1 px-4 py-2 rounded-lg text-sm transition-colors ${mode === 'random' ? 'bg-[var(--primary)] text-black font-medium' : 'text-gray-400 hover:text-white'}`}>
               Random Password
             </button>
-            <button onClick={() => setMode('passphrase')} className={`flex-1 px-4 py-2 rounded-lg text-sm transition-colors ${mode === 'passphrase' ? 'bg-[#E8970A] text-black font-medium' : 'text-gray-400 hover:text-white'}`}>
+            <button onClick={() => setMode('passphrase')} className={`flex-1 px-4 py-2 rounded-lg text-sm transition-colors ${mode === 'passphrase' ? 'bg-[var(--primary)] text-black font-medium' : 'text-gray-400 hover:text-white'}`}>
               Passphrase (Memorable)
             </button>
           </div>
         </div>
 
         {/* Main Password Display */}
-        <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-5 mb-4">
+        <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-5 mb-4">
           <div className="flex items-center gap-2 mb-3">
-            <input type="text" value={password} readOnly className="flex-1 px-4 py-3 rounded-lg bg-[#070510] border border-[#1A1726] text-white text-lg font-mono" />
-            <button onClick={copy} className="p-3 rounded-lg bg-[#E8970A]/15 text-[#E8970A] border border-[#E8970A]/30" title="Copy">
+            <input type="text" value={password} readOnly className="flex-1 px-4 py-3 rounded-lg bg-[var(--paper)] border border-[var(--line)] text-white text-lg font-mono" />
+            <button onClick={copy} className="p-3 rounded-lg bg-[var(--primary)]/15 text-[var(--primary)] border border-[var(--primary)]/30" title="Copy">
               {copied ? <Check size={18} className="text-green-400" /> : <Copy size={18} />}
             </button>
-            <button onClick={() => setShowQR(!showQR)} className={`p-3 rounded-lg border ${showQR ? 'bg-[#E8970A]/20 text-[#E8970A] border-[#E8970A]/40' : 'bg-[#070510] text-gray-400 border-[#1A1726]'}`} title="QR Code">
+            <button onClick={() => setShowQR(!showQR)} className={`p-3 rounded-lg border ${showQR ? 'bg-[var(--primary)]/20 text-[var(--primary)] border-[var(--primary)]/40' : 'bg-[var(--paper)] text-gray-400 border-[var(--line)]'}`} title="QR Code">
               <QrCode size={18} />
             </button>
-            <button onClick={generate} className="p-3 rounded-lg bg-[#E8970A] text-black" title="Regenerate"><RefreshCw size={18} /></button>
+            <button onClick={generate} className="p-3 rounded-lg bg-[var(--primary)] text-black" title="Regenerate"><RefreshCw size={18} /></button>
           </div>
           <div>
             <div className="flex items-center justify-between text-xs mb-1">
               <span className="text-gray-400">Strength</span>
               <span style={{ color: strength.color }}>{strength.label}</span>
             </div>
-            <div className="h-2 bg-[#1A1726] rounded-full overflow-hidden">
+            <div className="h-2 bg-[var(--line)] rounded-full overflow-hidden">
               <div className="h-full transition-all" style={{ width: `${strength.score}%`, backgroundColor: strength.color }} />
             </div>
           </div>
@@ -222,32 +222,32 @@ export default function PasswordGenPage() {
         </div>
 
         {/* Settings */}
-        <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-5 space-y-4 mb-4">
+        <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-5 space-y-4 mb-4">
           {mode === 'random' ? (
             <>
               <div>
                 <label className="block text-sm text-gray-400 mb-2">Length: {length}</label>
-                <input type="range" min="6" max="64" value={length} onChange={(e) => setLength(parseInt(e.target.value))} className="w-full accent-[#E8970A]" />
+                <input type="range" min="6" max="64" value={length} onChange={(e) => setLength(parseInt(e.target.value))} className="w-full accent-[var(--primary)]" />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <label className="flex items-center gap-2 text-sm text-gray-300"><input type="checkbox" checked={lower} onChange={(e) => setLower(e.target.checked)} className="accent-[#E8970A]" />Lowercase (a-z)</label>
-                <label className="flex items-center gap-2 text-sm text-gray-300"><input type="checkbox" checked={upper} onChange={(e) => setUpper(e.target.checked)} className="accent-[#E8970A]" />Uppercase (A-Z)</label>
-                <label className="flex items-center gap-2 text-sm text-gray-300"><input type="checkbox" checked={digits} onChange={(e) => setDigits(e.target.checked)} className="accent-[#E8970A]" />Digits (0-9)</label>
-                <label className="flex items-center gap-2 text-sm text-gray-300"><input type="checkbox" checked={symbols} onChange={(e) => setSymbols(e.target.checked)} className="accent-[#E8970A]" />Symbols (!@#$...)</label>
-                <label className="flex items-center gap-2 text-sm text-gray-300 col-span-full"><input type="checkbox" checked={excludeAmbiguous} onChange={(e) => setExcludeAmbiguous(e.target.checked)} className="accent-[#E8970A]" />Exclude ambiguous (0, O, 1, l, I)</label>
+                <label className="flex items-center gap-2 text-sm text-gray-300"><input type="checkbox" checked={lower} onChange={(e) => setLower(e.target.checked)} className="accent-[var(--primary)]" />Lowercase (a-z)</label>
+                <label className="flex items-center gap-2 text-sm text-gray-300"><input type="checkbox" checked={upper} onChange={(e) => setUpper(e.target.checked)} className="accent-[var(--primary)]" />Uppercase (A-Z)</label>
+                <label className="flex items-center gap-2 text-sm text-gray-300"><input type="checkbox" checked={digits} onChange={(e) => setDigits(e.target.checked)} className="accent-[var(--primary)]" />Digits (0-9)</label>
+                <label className="flex items-center gap-2 text-sm text-gray-300"><input type="checkbox" checked={symbols} onChange={(e) => setSymbols(e.target.checked)} className="accent-[var(--primary)]" />Symbols (!@#$...)</label>
+                <label className="flex items-center gap-2 text-sm text-gray-300 col-span-full"><input type="checkbox" checked={excludeAmbiguous} onChange={(e) => setExcludeAmbiguous(e.target.checked)} className="accent-[var(--primary)]" />Exclude ambiguous (0, O, 1, l, I)</label>
               </div>
             </>
           ) : (
             <>
               <div>
                 <label className="block text-sm text-gray-400 mb-2">Number of words: {passphraseWords}</label>
-                <input type="range" min="3" max="8" value={passphraseWords} onChange={(e) => setPassphraseWords(parseInt(e.target.value))} className="w-full accent-[#E8970A]" />
+                <input type="range" min="3" max="8" value={passphraseWords} onChange={(e) => setPassphraseWords(parseInt(e.target.value))} className="w-full accent-[var(--primary)]" />
               </div>
               <div>
                 <label className="block text-sm text-gray-400 mb-2">Separator</label>
                 <div className="flex gap-2">
                   {['-', '.', '_', ' ', '#'].map(sep => (
-                    <button key={sep} onClick={() => setPassphraseSeparator(sep)} className={`px-4 py-2 rounded-lg text-sm font-mono ${passphraseSeparator === sep ? 'bg-[#E8970A] text-black' : 'bg-[#070510] border border-[#1A1726] text-gray-300'}`}>
+                    <button key={sep} onClick={() => setPassphraseSeparator(sep)} className={`px-4 py-2 rounded-lg text-sm font-mono ${passphraseSeparator === sep ? 'bg-[var(--primary)] text-black' : 'bg-[var(--paper)] border border-[var(--line)] text-gray-300'}`}>
                       {sep === ' ' ? 'space' : sep}
                     </button>
                   ))}
@@ -259,27 +259,27 @@ export default function PasswordGenPage() {
         </div>
 
         {/* Bulk Generation */}
-        <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-5 space-y-4">
+        <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-5 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-semibold text-white">Bulk Generate</h3>
             {bulkPasswords.length > 1 && (
-              <button onClick={copyAll} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs text-gray-300 border border-[#1A1726] hover:bg-white/5">
+              <button onClick={copyAll} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs text-gray-300 border border-[var(--line)] hover:bg-white/5">
                 {copiedAll ? <><Check size={12} className="text-green-400" />Copied All</> : <><Copy size={12} />Copy All</>}
               </button>
             )}
           </div>
           <div className="flex items-center gap-3">
             <label className="text-sm text-gray-400">Count:</label>
-            <select value={bulkCount} onChange={(e) => setBulkCount(parseInt(e.target.value))} className="px-3 py-1.5 rounded-lg bg-[#070510] border border-[#1A1726] text-white text-sm">
+            <select value={bulkCount} onChange={(e) => setBulkCount(parseInt(e.target.value))} className="px-3 py-1.5 rounded-lg bg-[var(--paper)] border border-[var(--line)] text-white text-sm">
               {[1, 3, 5, 10, 20].map(n => <option key={n} value={n}>{n}</option>)}
             </select>
-            <button onClick={generate} className="px-4 py-1.5 rounded-lg bg-[#E8970A] text-black text-sm font-medium">Generate {bulkCount}</button>
+            <button onClick={generate} className="px-4 py-1.5 rounded-lg bg-[var(--primary)] text-black text-sm font-medium">Generate {bulkCount}</button>
           </div>
 
           {bulkPasswords.length > 1 && (
             <div className="space-y-1.5 max-h-64 overflow-y-auto">
               {bulkPasswords.map((pw, i) => (
-                <div key={i} className="flex items-center gap-2 bg-[#070510] rounded-lg px-3 py-2 border border-[#1A1726]">
+                <div key={i} className="flex items-center gap-2 bg-[var(--paper)] rounded-lg px-3 py-2 border border-[var(--line)]">
                   <span className="text-xs text-gray-500 w-5">{i + 1}</span>
                   <code className="flex-1 text-sm font-mono text-gray-300 truncate">{pw}</code>
                   <button onClick={() => copyAtIndex(i)} className="text-gray-400 hover:text-white shrink-0">

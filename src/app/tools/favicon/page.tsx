@@ -12,7 +12,7 @@ export default function FaviconPage() {
   const [mode, setMode] = useState<'image' | 'text'>('image')
   const [imageSrc, setImageSrc] = useState('')
   const [text, setText] = useState('IP')
-  const [bgColor, setBgColor] = useState('#E8970A')
+  const [bgColor, setBgColor] = useState('var(--primary)')
   const [textColor, setTextColor] = useState('#FFFFFF')
   const [shape, setShape] = useState<'square' | 'rounded' | 'circle'>('rounded')
   const [generated, setGenerated] = useState<{ size: number; dataUrl: string }[]>([])
@@ -104,25 +104,25 @@ export default function FaviconPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-[#E8970A] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+          <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
             <Star size={28} /> Favicon Generator
           </h1>
           <p className="text-gray-400 mt-1 text-sm">Create favicons in all standard sizes from an image or text. Useful for event microsites and landing pages.</p>
         </div>
 
         {/* Intro Section */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
             <div className="flex flex-col items-center gap-1">
               <div className="w-14 h-14 rounded-lg border-2 border-blue-500/60 bg-blue-500/10 flex items-center justify-center text-blue-400 text-lg">&#128444;</div>
               <span className="text-[10px] text-gray-500">Image</span>
             </div>
             <div className="flex flex-col items-center">
-              <span className="text-[#E8970A] text-2xl">&rarr;</span>
+              <span className="text-[var(--primary)] text-2xl">&rarr;</span>
             </div>
             <div className="flex flex-col items-center gap-1">
               <div className="w-8 h-8 rounded border-2 border-green-500/60 bg-green-500/10 flex items-center justify-center text-green-400 text-[8px] font-bold">32</div>
@@ -130,13 +130,13 @@ export default function FaviconPage() {
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Upload image</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Preview favicon</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Download .ico</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -148,32 +148,32 @@ export default function FaviconPage() {
           {/* Settings */}
           <div className="space-y-4">
             <div className="flex gap-2">
-              <button onClick={() => setMode('image')} className={`flex-1 px-4 py-2 rounded-lg text-sm ${mode === 'image' ? 'bg-[#E8970A] text-black' : 'bg-[#070510] border border-[#1A1726] text-gray-300'}`}>
+              <button onClick={() => setMode('image')} className={`flex-1 px-4 py-2 rounded-lg text-sm ${mode === 'image' ? 'bg-[var(--primary)] text-black' : 'bg-[var(--paper)] border border-[var(--line)] text-gray-300'}`}>
                 <Upload size={14} className="inline mr-1" />From Image
               </button>
-              <button onClick={() => setMode('text')} className={`flex-1 px-4 py-2 rounded-lg text-sm ${mode === 'text' ? 'bg-[#E8970A] text-black' : 'bg-[#070510] border border-[#1A1726] text-gray-300'}`}>
+              <button onClick={() => setMode('text')} className={`flex-1 px-4 py-2 rounded-lg text-sm ${mode === 'text' ? 'bg-[var(--primary)] text-black' : 'bg-[var(--paper)] border border-[var(--line)] text-gray-300'}`}>
                 <Type size={14} className="inline mr-1" />From Text
               </button>
             </div>
 
             {mode === 'image' ? (
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-5">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-5">
                 <label className="block">
                   <input type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f) }} />
-                  <div className="border-2 border-dashed border-[#1A1726] hover:border-[#E8970A]/50 rounded-lg p-6 text-center cursor-pointer">
+                  <div className="border-2 border-dashed border-[var(--line)] hover:border-[var(--primary)]/50 rounded-lg p-6 text-center cursor-pointer">
                     <Upload size={32} className="mx-auto text-gray-500 mb-2" />
                     <div className="text-sm text-gray-400">{imageSrc ? 'Change image' : 'Upload an image (square recommended)'}</div>
                   </div>
                 </label>
               </div>
             ) : (
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-5">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-5">
                 <label className="block text-xs text-gray-400 mb-2">Letters (max 4)</label>
-                <input type="text" value={text} maxLength={4} onChange={(e) => setText(e.target.value.toUpperCase())} className="w-full px-3 py-2 rounded-lg bg-[#070510] border border-[#1A1726] text-white text-2xl text-center font-bold" />
+                <input type="text" value={text} maxLength={4} onChange={(e) => setText(e.target.value.toUpperCase())} className="w-full px-3 py-2 rounded-lg bg-[var(--paper)] border border-[var(--line)] text-white text-2xl text-center font-bold" />
               </div>
             )}
 
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-5 space-y-3">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-5 space-y-3">
               <div>
                 <label className="block text-xs text-gray-400 mb-1">Background color</label>
                 <div className="flex items-center gap-2">
@@ -194,25 +194,25 @@ export default function FaviconPage() {
                 <label className="block text-xs text-gray-400 mb-1">Shape</label>
                 <div className="flex gap-2">
                   {(['square', 'rounded', 'circle'] as const).map(s => (
-                    <button key={s} onClick={() => setShape(s)} className={`flex-1 px-3 py-1.5 rounded text-xs ${shape === s ? 'bg-[#E8970A] text-black' : 'bg-[#070510] border border-[#1A1726] text-gray-300'}`}>{s}</button>
+                    <button key={s} onClick={() => setShape(s)} className={`flex-1 px-3 py-1.5 rounded text-xs ${shape === s ? 'bg-[var(--primary)] text-black' : 'bg-[var(--paper)] border border-[var(--line)] text-gray-300'}`}>{s}</button>
                   ))}
                 </div>
               </div>
             </div>
 
-            <button onClick={generateAll} className="w-full py-3 rounded-lg bg-[#E8970A] text-black font-medium hover:opacity-90">
+            <button onClick={generateAll} className="w-full py-3 rounded-lg bg-[var(--primary)] text-black font-medium hover:opacity-90">
               Generate All Sizes ({SIZES.length})
             </button>
           </div>
 
           {/* Preview */}
           <div className="space-y-4">
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-5 flex items-center justify-center">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-5 flex items-center justify-center">
               <canvas ref={canvasRef} className="rounded-lg" style={{ width: '256px', height: '256px' }} />
             </div>
 
             {/* Browser tab preview */}
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4">
               <div className="text-xs text-gray-500 mb-3">Browser tab preview:</div>
               <div className="bg-[#1a1a2e] rounded-t-xl p-2">
                 <div className="flex items-center gap-1.5 mb-2">
@@ -220,18 +220,18 @@ export default function FaviconPage() {
                   <div className="w-2.5 h-2.5 rounded-full bg-yellow-400/60"></div>
                   <div className="w-2.5 h-2.5 rounded-full bg-green-400/60"></div>
                 </div>
-                <div className="flex items-center gap-2 px-3 py-1.5 rounded-t-lg bg-[#070510] border-b border-[#1A1726] max-w-[200px]">
+                <div className="flex items-center gap-2 px-3 py-1.5 rounded-t-lg bg-[var(--paper)] border-b border-[var(--line)] max-w-[200px]">
                   <canvas ref={(c) => { if (c) drawCanvas(c, 16) }} className="flex-shrink-0" style={{ width: '16px', height: '16px' }} />
                   <span className="text-xs text-gray-300 truncate">yoursite.com</span>
                 </div>
-                <div className="flex items-center gap-2 px-3 py-1 rounded bg-[#070510]/50 mt-1">
+                <div className="flex items-center gap-2 px-3 py-1 rounded bg-[var(--paper)]/50 mt-1">
                   <span className="text-[10px] text-gray-500">https://yoursite.com</span>
                 </div>
               </div>
             </div>
 
             {/* Multi-size preview */}
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4">
               <div className="text-xs text-gray-500 mb-3">Preview at different sizes:</div>
               <div className="flex items-end gap-4 flex-wrap">
                 {[16, 32, 48, 64, 128].map(size => (
@@ -248,10 +248,10 @@ export default function FaviconPage() {
             </div>
 
             {generated.length > 0 && (
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-5">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-5">
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="text-sm font-semibold text-white">Generated Sizes</h3>
-                  <button onClick={downloadAll} className="text-xs text-[#E8970A] hover:underline">
+                  <button onClick={downloadAll} className="text-xs text-[var(--primary)] hover:underline">
                     <Download size={11} className="inline mr-1" />Download All
                   </button>
                 </div>

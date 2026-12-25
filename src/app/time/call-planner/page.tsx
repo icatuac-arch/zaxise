@@ -99,24 +99,24 @@ function CityDropdown({
 
   return (
     <div className="flex-1 min-w-[200px]">
-      <label className="block text-sm text-[#94A3B8] mb-1.5">{label}</label>
+      <label className="block text-sm text-[var(--muted)] mb-1.5">{label}</label>
       <div className="relative">
         <button
           onClick={() => { setOpen(!open); setSearch(''); }}
-          className="w-full flex items-center justify-between bg-[#0F172A] border border-[#1E293B] rounded-lg px-4 py-3 text-[#E2E8F0] hover:border-primary/50 transition-colors"
+          className="w-full flex items-center justify-between bg-[var(--dark)] border border-[var(--dark)] rounded-lg px-4 py-3 text-[var(--ink)] hover:border-primary/50 transition-colors"
         >
           <span>{CITIES[value].name}</span>
-          <ChevronDown className={`w-4 h-4 text-[#94A3B8] transition-transform ${open ? 'rotate-180' : ''}`} />
+          <ChevronDown className={`w-4 h-4 text-[var(--muted)] transition-transform ${open ? 'rotate-180' : ''}`} />
         </button>
         {open && (
-          <div className="absolute z-50 top-full mt-1 w-full bg-[#0F172A] border border-[#1E293B] rounded-lg shadow-2xl max-h-64 overflow-hidden">
-            <div className="p-2 border-b border-[#1E293B]">
+          <div className="absolute z-50 top-full mt-1 w-full bg-[var(--dark)] border border-[var(--dark)] rounded-lg shadow-2xl max-h-64 overflow-hidden">
+            <div className="p-2 border-b border-[var(--dark)]">
               <input
                 type="text"
                 placeholder="Search cities..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full bg-dark-bg border border-[#1E293B] rounded px-3 py-1.5 text-sm text-[#E2E8F0] outline-none focus:border-primary/50"
+                className="w-full bg-dark-bg border border-[var(--dark)] rounded px-3 py-1.5 text-sm text-[var(--ink)] outline-none focus:border-primary/50"
                 autoFocus
               />
             </div>
@@ -126,7 +126,7 @@ function CityDropdown({
                   key={c.idx}
                   onClick={() => { onChange(c.idx); setOpen(false); }}
                   className={`w-full text-left px-4 py-2 text-sm hover:bg-primary/10 transition-colors ${
-                    c.idx === value ? 'text-primary bg-primary/5' : 'text-[#E2E8F0]'
+                    c.idx === value ? 'text-primary bg-primary/5' : 'text-[var(--ink)]'
                   }`}
                 >
                   {c.name}
@@ -210,10 +210,10 @@ export default function CallPlannerPage() {
             <Phone className="w-4 h-4" />
             Cross-timezone Calls
           </div>
-          <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-[#E2E8F0] mb-3">
+          <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-[var(--ink)] mb-3">
             Call Planner
           </h1>
-          <p className="text-[#94A3B8] max-w-2xl mx-auto text-base sm:text-lg">
+          <p className="text-[var(--muted)] max-w-2xl mx-auto text-base sm:text-lg">
             Find the best time to call friends and family across time zones.
           </p>
         </div>
@@ -226,13 +226,13 @@ export default function CallPlannerPage() {
 
         {/* Live clocks */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-          <div className="bg-[#0F172A] border border-[#1E293B] rounded-xl p-5 text-center">
-            <p className="text-sm text-[#94A3B8] mb-1">Your time &mdash; {CITIES[myCity].name}</p>
-            <p className="font-heading text-3xl font-bold text-[#E2E8F0] font-mono">{myTime}</p>
+          <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-xl p-5 text-center">
+            <p className="text-sm text-[var(--muted)] mb-1">Your time &mdash; {CITIES[myCity].name}</p>
+            <p className="font-heading text-3xl font-bold text-[var(--ink)] font-mono">{myTime}</p>
           </div>
-          <div className="bg-[#0F172A] border border-[#1E293B] rounded-xl p-5 text-center">
-            <p className="text-sm text-[#94A3B8] mb-1">Their time &mdash; {CITIES[theirCity].name}</p>
-            <p className="font-heading text-3xl font-bold text-[#E2E8F0] font-mono">{theirTime}</p>
+          <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-xl p-5 text-center">
+            <p className="text-sm text-[var(--muted)] mb-1">Their time &mdash; {CITIES[theirCity].name}</p>
+            <p className="font-heading text-3xl font-bold text-[var(--ink)] font-mono">{theirTime}</p>
           </div>
         </div>
 
@@ -249,7 +249,7 @@ export default function CallPlannerPage() {
               <CheckCircle2 className="w-6 h-6 text-emerald-400 flex-shrink-0" />
               <div>
                 <p className="text-emerald-400 font-semibold">Good time to call!</p>
-                <p className="text-sm text-[#94A3B8]">
+                <p className="text-sm text-[var(--muted)]">
                   It&apos;s {theirTime} in {CITIES[theirCity].name} &mdash; they&apos;re likely awake.
                 </p>
               </div>
@@ -260,7 +260,7 @@ export default function CallPlannerPage() {
               <XCircle className="w-6 h-6 text-red-400 flex-shrink-0" />
               <div>
                 <p className="text-red-400 font-semibold">Not the best time</p>
-                <p className="text-sm text-[#94A3B8]">
+                <p className="text-sm text-[var(--muted)]">
                   It&apos;s {theirTime} in {CITIES[theirCity].name} &mdash; they may be sleeping.
                 </p>
               </div>
@@ -273,8 +273,8 @@ export default function CallPlannerPage() {
 
         {/* Best windows suggestion */}
         {bestWindows.length > 0 && (
-          <div className="bg-[#0F172A] border border-[#1E293B] rounded-xl p-5 mb-8">
-            <h3 className="font-heading font-semibold text-[#E2E8F0] mb-3 flex items-center gap-2">
+          <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-xl p-5 mb-8">
+            <h3 className="font-heading font-semibold text-[var(--ink)] mb-3 flex items-center gap-2">
               <Clock className="w-4 h-4 text-secondary" />
               Best Calling Windows (your time)
             </h3>
@@ -287,7 +287,7 @@ export default function CallPlannerPage() {
                   <p className="text-emerald-400 font-semibold text-lg">
                     {formatH(w.start)} &mdash; {formatH(w.end)}
                   </p>
-                  <p className="text-sm text-[#94A3B8] mt-1">
+                  <p className="text-sm text-[var(--muted)] mt-1">
                     That&apos;s {formatH(hourSlots[w.start]?.theirH ?? 0)} &mdash;{' '}
                     {formatH(hourSlots[(w.end - 1 + 24) % 24]?.theirH !== undefined ? (hourSlots[(w.end - 1 + 24) % 24].theirH + 1) % 24 : 0)}{' '}
                     in {CITIES[theirCity].name}
@@ -299,13 +299,13 @@ export default function CallPlannerPage() {
         )}
 
         {/* 24-hour visual grid */}
-        <div className="bg-[#0F172A] border border-[#1E293B] rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-[#1E293B]">
-            <h3 className="font-heading font-semibold text-[#E2E8F0] flex items-center gap-2">
+        <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-xl overflow-hidden">
+          <div className="px-4 py-3 border-b border-[var(--dark)]">
+            <h3 className="font-heading font-semibold text-[var(--ink)] flex items-center gap-2">
               <Sun className="w-4 h-4 text-yellow-400" />
               24-Hour Comparison
             </h3>
-            <div className="flex gap-4 mt-2 text-xs text-[#94A3B8]">
+            <div className="flex gap-4 mt-2 text-xs text-[var(--muted)]">
               <span className="flex items-center gap-1">
                 <span className="w-3 h-3 rounded bg-emerald-500/40" /> Both awake
               </span>
@@ -320,7 +320,7 @@ export default function CallPlannerPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-[#1E293B] text-[#94A3B8]">
+                <tr className="border-b border-[var(--dark)] text-[var(--muted)]">
                   <th className="px-3 py-2 text-left">Your Time</th>
                   <th className="px-3 py-2 text-left">Their Time</th>
                   <th className="px-3 py-2 text-left">Status</th>
@@ -333,19 +333,19 @@ export default function CallPlannerPage() {
                   return (
                     <tr
                       key={slot.myH}
-                      className={`border-b border-[#1E293B]/50 transition-colors ${
+                      className={`border-b border-[var(--dark)]/50 transition-colors ${
                         isCurrent ? 'bg-primary/10' : 'hover:bg-white/[0.02]'
                       }`}
                     >
                       <td className="px-3 py-2">
-                        <span className="font-mono text-[#E2E8F0]">{formatH(slot.myH)}</span>
+                        <span className="font-mono text-[var(--ink)]">{formatH(slot.myH)}</span>
                         {isCurrent && (
                           <span className="ml-2 text-[10px] bg-primary/20 text-primary px-1.5 py-0.5 rounded-full font-semibold">
                             NOW
                           </span>
                         )}
                       </td>
-                      <td className="px-3 py-2 font-mono text-[#E2E8F0]">{formatH(slot.theirH)}</td>
+                      <td className="px-3 py-2 font-mono text-[var(--ink)]">{formatH(slot.theirH)}</td>
                       <td className="px-3 py-2">
                         {slot.type === 'optimal' ? (
                           <span className="inline-flex items-center gap-1 text-emerald-400 text-xs font-medium">

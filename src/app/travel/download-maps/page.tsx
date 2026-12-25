@@ -110,9 +110,9 @@ export default function DownloadMapsPage() {
   }, [country])
 
   return (
-    <div className="min-h-screen bg-[#FAFBFC] text-[#0F172A]">
+    <div className="min-h-screen bg-[var(--paper)] text-[var(--dark)]">
       {/* ── Hero ── */}
-      <section className="bg-gradient-to-br from-[#0EA5E9] to-[#0284C7] text-white py-16 px-4">
+      <section className="bg-gradient-to-br from-[var(--primary)] to-[var(--primary-hover)] text-white py-16 px-4">
         <div className="max-w-5xl mx-auto text-center">
           <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">
             Download Maps Before You Go
@@ -133,33 +133,33 @@ export default function DownloadMapsPage() {
         {/* ────────────────────────────────────────────────────────── */}
         <section>
           <h2 className="font-serif text-3xl font-bold mb-2">Google Maps Offline — Step by Step</h2>
-          <p className="text-[#0F172A]/70 mb-6">
+          <p className="text-[var(--dark)]/70 mb-6">
             Google Maps is the easiest offline map option for most travelers. Follow these eight steps exactly.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {GOOGLE_STEPS.map((s) => (
-              <div key={s.step} className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm flex gap-4">
-                <span className="flex-shrink-0 w-10 h-10 rounded-full bg-[#0EA5E9] text-white flex items-center justify-center text-lg font-bold">
+              <div key={s.step} className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm flex gap-4">
+                <span className="flex-shrink-0 w-10 h-10 rounded-full bg-[var(--primary)] text-white flex items-center justify-center text-lg font-bold">
                   {s.step}
                 </span>
                 <div>
                   <h3 className="font-semibold text-base mb-1">{s.title}</h3>
-                  <p className="text-sm text-[#0F172A]/75 leading-relaxed">{s.desc}</p>
+                  <p className="text-sm text-[var(--dark)]/75 leading-relaxed">{s.desc}</p>
                 </div>
               </div>
             ))}
           </div>
 
           {/* Pro Tips */}
-          <div className="mt-6 bg-[#FEF9C3] border border-[#F59E0B]/30 rounded-xl p-5">
+          <div className="mt-6 bg-[#FEF9C3] border border-[var(--accent)]/30 rounded-xl p-5">
             <h3 className="font-semibold text-[#92400E] mb-3 flex items-center gap-2">
               <span className="text-lg">*</span> Pro Tips
             </h3>
             <ul className="space-y-2">
               {GOOGLE_TIPS.map((tip, i) => (
                 <li key={i} className="flex gap-2 text-sm text-[#78350F]">
-                  <span className="flex-shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-[#F59E0B]" />
+                  <span className="flex-shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
                   <span>{tip}</span>
                 </li>
               ))}
@@ -172,16 +172,16 @@ export default function DownloadMapsPage() {
         {/* ────────────────────────────────────────────────────────── */}
         <section>
           <h2 className="font-serif text-3xl font-bold mb-2">Apple Maps Offline (iOS 17+)</h2>
-          <p className="text-[#0F172A]/70 mb-6">
+          <p className="text-[var(--dark)]/70 mb-6">
             If you use an iPhone running iOS 17 or later, Apple Maps now supports offline downloads.
           </p>
 
-          <div className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm mb-4">
+          <div className="bg-white rounded-xl border border-[var(--ink)] p-6 shadow-sm mb-4">
             <h3 className="font-semibold mb-4">How to Download</h3>
             <ol className="space-y-3">
               {APPLE_STEPS.map((step, i) => (
                 <li key={i} className="flex gap-3">
-                  <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[#334155] text-white flex items-center justify-center text-sm font-bold">
+                  <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--muted)] text-white flex items-center justify-center text-sm font-bold">
                     {i + 1}
                   </span>
                   <span className="pt-0.5 text-sm">{step}</span>
@@ -190,12 +190,12 @@ export default function DownloadMapsPage() {
             </ol>
           </div>
 
-          <div className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm">
+          <div className="bg-white rounded-xl border border-[var(--ink)] p-6 shadow-sm">
             <h3 className="font-semibold mb-3">Key Benefits</h3>
             <ul className="space-y-2">
               {APPLE_BENEFITS.map((b, i) => (
-                <li key={i} className="flex gap-2 text-sm text-[#0F172A]/80">
-                  <span className="flex-shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-[#334155]" />
+                <li key={i} className="flex gap-2 text-sm text-[var(--dark)]/80">
+                  <span className="flex-shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--muted)]" />
                   <span>{b}</span>
                 </li>
               ))}
@@ -208,13 +208,13 @@ export default function DownloadMapsPage() {
         {/* ────────────────────────────────────────────────────────── */}
         <section>
           <h2 className="font-serif text-3xl font-bold mb-2">Maps.me (Alternative)</h2>
-          <p className="text-[#0F172A]/70 mb-6">
+          <p className="text-[var(--dark)]/70 mb-6">
             A free, fully offline map app that many long-term travelers swear by.
           </p>
-          <div className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm">
+          <div className="bg-white rounded-xl border border-[var(--ink)] p-6 shadow-sm">
             <ul className="space-y-2">
               {MAPSME_FEATURES.map((f, i) => (
-                <li key={i} className="flex gap-3 text-sm text-[#0F172A]/80">
+                <li key={i} className="flex gap-3 text-sm text-[var(--dark)]/80">
                   <span className="flex-shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500" />
                   <span>{f}</span>
                 </li>
@@ -228,13 +228,13 @@ export default function DownloadMapsPage() {
         {/* ────────────────────────────────────────────────────────── */}
         <section>
           <h2 className="font-serif text-3xl font-bold mb-2">OsmAnd (For Hikers)</h2>
-          <p className="text-[#0F172A]/70 mb-6">
+          <p className="text-[var(--dark)]/70 mb-6">
             The go-to choice for hikers, cyclists, and anyone heading into nature.
           </p>
-          <div className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm">
+          <div className="bg-white rounded-xl border border-[var(--ink)] p-6 shadow-sm">
             <ul className="space-y-2">
               {OSMAND_FEATURES.map((f, i) => (
-                <li key={i} className="flex gap-3 text-sm text-[#0F172A]/80">
+                <li key={i} className="flex gap-3 text-sm text-[var(--dark)]/80">
                   <span className="flex-shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
                   <span>{f}</span>
                 </li>
@@ -248,7 +248,7 @@ export default function DownloadMapsPage() {
         {/* ────────────────────────────────────────────────────────── */}
         <section>
           <h2 className="font-serif text-3xl font-bold mb-2">City-by-City Download Planner</h2>
-          <p className="text-[#0F172A]/70 mb-6">
+          <p className="text-[var(--dark)]/70 mb-6">
             Select your destination country to see every city and what you need to download.
           </p>
 
@@ -261,7 +261,7 @@ export default function DownloadMapsPage() {
               id="country-select"
               value={selectedCountry}
               onChange={(e) => setSelectedCountry(e.target.value)}
-              className="w-full max-w-md bg-white border border-[#E2E8F0] rounded-lg px-4 py-2.5 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]"
+              className="w-full max-w-md bg-white border border-[var(--ink)] rounded-lg px-4 py-2.5 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
             >
               <option value="">-- Select a country --</option>
               {COUNTRIES.map((c) => (
@@ -275,16 +275,16 @@ export default function DownloadMapsPage() {
           {country && (
             <div className="space-y-4">
               {/* Country summary */}
-              <div className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm">
+              <div className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm">
                 <h3 className="font-serif text-xl font-semibold mb-1 flex items-center gap-2">
                   <span className="text-2xl">{country.flag}</span>
                   {country.name}
                 </h3>
-                <p className="text-sm text-[#0F172A]/70 mb-2">
+                <p className="text-sm text-[var(--dark)]/70 mb-2">
                   {allCities.length} {allCities.length === 1 ? 'city' : 'cities'} in our database
                   &mdash; estimated total map storage: <span className="font-semibold">{estimateSize(allCities.length)}</span>
                 </p>
-                <p className="text-sm text-[#0F172A]/60">
+                <p className="text-sm text-[var(--dark)]/60">
                   Language: {country.language.join(', ')} &bull; Currency: {country.currency.code} ({country.currency.symbol})
                 </p>
               </div>
@@ -292,29 +292,29 @@ export default function DownloadMapsPage() {
               {/* City cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {allCities.map((city) => (
-                  <div key={city.id} className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm">
+                  <div key={city.id} className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm">
                     <h4 className="font-semibold text-lg mb-2">{city.name}</h4>
 
-                    <div className="space-y-2 text-sm text-[#0F172A]/80">
+                    <div className="space-y-2 text-sm text-[var(--dark)]/80">
                       <div className="flex justify-between">
                         <span>Estimated map download</span>
-                        <span className="font-medium text-[#0EA5E9]">~100 - 300 MB</span>
+                        <span className="font-medium text-[var(--primary)]">~100 - 300 MB</span>
                       </div>
 
-                      <div className="bg-[#FAFBFC] border border-[#E2E8F0] rounded-lg p-3">
-                        <p className="font-medium text-xs text-[#0F172A]/60 uppercase tracking-wide mb-1">Download area tip</p>
+                      <div className="bg-[var(--paper)] border border-[var(--ink)] rounded-lg p-3">
+                        <p className="font-medium text-xs text-[var(--dark)]/60 uppercase tracking-wide mb-1">Download area tip</p>
                         <p className="text-sm leading-relaxed">{keyAreasTip(city.name)}</p>
                       </div>
 
-                      <div className="bg-[#FAFBFC] border border-[#E2E8F0] rounded-lg p-3">
-                        <p className="font-medium text-xs text-[#0F172A]/60 uppercase tracking-wide mb-1">Key areas to include</p>
+                      <div className="bg-[var(--paper)] border border-[var(--ink)] rounded-lg p-3">
+                        <p className="font-medium text-xs text-[var(--dark)]/60 uppercase tracking-wide mb-1">Key areas to include</p>
                         <ul className="space-y-1">
-                          <li className="flex gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0EA5E9] flex-shrink-0" />{city.name} city center</li>
-                          <li className="flex gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0EA5E9] flex-shrink-0" />Nearest airport / train station</li>
-                          <li className="flex gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0EA5E9] flex-shrink-0" />Hotel / accommodation neighborhood</li>
+                          <li className="flex gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--primary)] flex-shrink-0" />{city.name} city center</li>
+                          <li className="flex gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--primary)] flex-shrink-0" />Nearest airport / train station</li>
+                          <li className="flex gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--primary)] flex-shrink-0" />Hotel / accommodation neighborhood</li>
                           {city.attractions.length > 0 && (
                             <li className="flex gap-2">
-                              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0EA5E9] flex-shrink-0" />
+                              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--primary)] flex-shrink-0" />
                               Top attraction area ({city.attractions[0].name})
                             </li>
                           )}
@@ -326,7 +326,7 @@ export default function DownloadMapsPage() {
               </div>
 
               {allCities.length === 0 && (
-                <p className="text-sm text-[#0F172A]/60 italic">No cities found for this country in our database yet.</p>
+                <p className="text-sm text-[var(--dark)]/60 italic">No cities found for this country in our database yet.</p>
               )}
             </div>
           )}
@@ -337,17 +337,17 @@ export default function DownloadMapsPage() {
         {/* ────────────────────────────────────────────────────────── */}
         <section>
           <h2 className="font-serif text-3xl font-bold mb-2">Other Downloads Before You Go</h2>
-          <p className="text-[#0F172A]/70 mb-6">
+          <p className="text-[var(--dark)]/70 mb-6">
             Maps are just the beginning. Make sure you have all of these on your phone before you leave home.
           </p>
-          <div className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm">
+          <div className="bg-white rounded-xl border border-[var(--ink)] p-6 shadow-sm">
             <ul className="space-y-4">
               {OTHER_DOWNLOADS.map((d, i) => (
                 <li key={i} className="flex gap-3">
-                  <span className="flex-shrink-0 w-6 h-6 rounded border-2 border-[#E2E8F0] mt-0.5 print:border-black" />
+                  <span className="flex-shrink-0 w-6 h-6 rounded border-2 border-[var(--ink)] mt-0.5 print:border-black" />
                   <div>
                     <span className="font-medium">{d.name}</span>
-                    <p className="text-sm text-[#0F172A]/65 mt-0.5">{d.desc}</p>
+                    <p className="text-sm text-[var(--dark)]/65 mt-0.5">{d.desc}</p>
                   </div>
                 </li>
               ))}
@@ -360,10 +360,10 @@ export default function DownloadMapsPage() {
         {/* ────────────────────────────────────────────────────────── */}
         <section>
           <h2 className="font-serif text-3xl font-bold mb-2">How Much Storage Do I Need?</h2>
-          <p className="text-[#0F172A]/70 mb-6">
+          <p className="text-[var(--dark)]/70 mb-6">
             Quick reference so you know whether to clear some photos before your trip.
           </p>
-          <div className="bg-white rounded-xl border border-[#E2E8F0] shadow-sm overflow-hidden">
+          <div className="bg-white rounded-xl border border-[var(--ink)] shadow-sm overflow-hidden">
             <table className="w-full text-sm">
               <thead>
                 <tr className="bg-[#F1F5F9]">
@@ -373,9 +373,9 @@ export default function DownloadMapsPage() {
               </thead>
               <tbody>
                 {STORAGE_ITEMS.map((s, i) => (
-                  <tr key={i} className="border-t border-[#E2E8F0]">
+                  <tr key={i} className="border-t border-[var(--ink)]">
                     <td className="px-5 py-3">{s.item}</td>
-                    <td className="px-5 py-3 text-right font-medium text-[#0EA5E9]">{s.size}</td>
+                    <td className="px-5 py-3 text-right font-medium text-[var(--primary)]">{s.size}</td>
                   </tr>
                 ))}
               </tbody>
@@ -393,8 +393,8 @@ export default function DownloadMapsPage() {
         {/* ────────────────────────────────────────────────────────── */}
         <section>
           <h2 className="font-serif text-3xl font-bold mb-2">Print These</h2>
-          <p className="text-[#0F172A]/70 mb-6">
-            Printable emergency cards you can keep in your wallet. Press <kbd className="px-1.5 py-0.5 bg-[#F1F5F9] border border-[#E2E8F0] rounded text-xs font-mono">Ctrl + P</kbd> (or <kbd className="px-1.5 py-0.5 bg-[#F1F5F9] border border-[#E2E8F0] rounded text-xs font-mono">Cmd + P</kbd> on Mac) to print this page. Only the cards below will appear on the printout.
+          <p className="text-[var(--dark)]/70 mb-6">
+            Printable emergency cards you can keep in your wallet. Press <kbd className="px-1.5 py-0.5 bg-[#F1F5F9] border border-[var(--ink)] rounded text-xs font-mono">Ctrl + P</kbd> (or <kbd className="px-1.5 py-0.5 bg-[#F1F5F9] border border-[var(--ink)] rounded text-xs font-mono">Cmd + P</kbd> on Mac) to print this page. Only the cards below will appear on the printout.
           </p>
 
           {/* Print-only styles */}
@@ -409,31 +409,31 @@ export default function DownloadMapsPage() {
 
           <div id="print-cards" className="space-y-6">
             {/* Hotel Address Card */}
-            <div className="bg-white rounded-xl border-2 border-[#E2E8F0] p-6 shadow-sm print:border-black print:rounded-none print:shadow-none print:break-inside-avoid">
-              <h3 className="font-serif text-xl font-bold mb-3 border-b border-[#E2E8F0] pb-2 print:border-black">
+            <div className="bg-white rounded-xl border-2 border-[var(--ink)] p-6 shadow-sm print:border-black print:rounded-none print:shadow-none print:break-inside-avoid">
+              <h3 className="font-serif text-xl font-bold mb-3 border-b border-[var(--ink)] pb-2 print:border-black">
                 Hotel Address Card
               </h3>
-              <p className="text-sm text-[#0F172A]/70 mb-3">
+              <p className="text-sm text-[var(--dark)]/70 mb-3">
                 Write your hotel name and address below — in both English and the local language. Show this to taxi drivers.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="border-2 border-dashed border-[#E2E8F0] rounded-lg p-4 min-h-[100px] print:border-black">
-                  <p className="text-xs text-[#0F172A]/50 uppercase tracking-wide mb-2">Hotel name and address (English)</p>
+                <div className="border-2 border-dashed border-[var(--ink)] rounded-lg p-4 min-h-[100px] print:border-black">
+                  <p className="text-xs text-[var(--dark)]/50 uppercase tracking-wide mb-2">Hotel name and address (English)</p>
                   <div className="h-16" />
                 </div>
-                <div className="border-2 border-dashed border-[#E2E8F0] rounded-lg p-4 min-h-[100px] print:border-black">
-                  <p className="text-xs text-[#0F172A]/50 uppercase tracking-wide mb-2">Hotel name and address (Local language)</p>
+                <div className="border-2 border-dashed border-[var(--ink)] rounded-lg p-4 min-h-[100px] print:border-black">
+                  <p className="text-xs text-[var(--dark)]/50 uppercase tracking-wide mb-2">Hotel name and address (Local language)</p>
                   <div className="h-16" />
                 </div>
               </div>
             </div>
 
             {/* Emergency Numbers Card */}
-            <div className="bg-white rounded-xl border-2 border-[#E2E8F0] p-6 shadow-sm print:border-black print:rounded-none print:shadow-none print:break-inside-avoid">
-              <h3 className="font-serif text-xl font-bold mb-3 border-b border-[#E2E8F0] pb-2 print:border-black">
+            <div className="bg-white rounded-xl border-2 border-[var(--ink)] p-6 shadow-sm print:border-black print:rounded-none print:shadow-none print:break-inside-avoid">
+              <h3 className="font-serif text-xl font-bold mb-3 border-b border-[var(--ink)] pb-2 print:border-black">
                 Emergency Numbers
               </h3>
-              <p className="text-sm text-[#0F172A]/70 mb-3 no-print">
+              <p className="text-sm text-[var(--dark)]/70 mb-3 no-print">
                 Select a country above in the planner to auto-fill, or write the numbers by hand.
               </p>
               {country ? (
@@ -443,17 +443,17 @@ export default function DownloadMapsPage() {
                   </p>
                   {country.emergencyNumbers.map((num, i) => (
                     <div key={i} className="flex justify-between items-center text-sm">
-                      <span className="text-[#0F172A]/80">{num.service}</span>
-                      <span className="font-mono font-bold text-lg text-[#0EA5E9] print:text-black">{num.number}</span>
+                      <span className="text-[var(--dark)]/80">{num.service}</span>
+                      <span className="font-mono font-bold text-lg text-[var(--primary)] print:text-black">{num.number}</span>
                     </div>
                   ))}
                 </div>
               ) : (
                 <div className="grid grid-cols-2 gap-3">
                   {['Police', 'Ambulance', 'Fire', 'Embassy'].map((svc) => (
-                    <div key={svc} className="flex justify-between border-b border-dashed border-[#E2E8F0] pb-2 print:border-black">
+                    <div key={svc} className="flex justify-between border-b border-dashed border-[var(--ink)] pb-2 print:border-black">
                       <span className="text-sm">{svc}</span>
-                      <span className="w-24 border-b border-dashed border-[#E2E8F0] print:border-black" />
+                      <span className="w-24 border-b border-dashed border-[var(--ink)] print:border-black" />
                     </div>
                   ))}
                 </div>
@@ -461,63 +461,63 @@ export default function DownloadMapsPage() {
             </div>
 
             {/* "Please take me to this address" Card */}
-            <div className="bg-white rounded-xl border-2 border-[#E2E8F0] p-6 shadow-sm print:border-black print:rounded-none print:shadow-none print:break-inside-avoid">
-              <h3 className="font-serif text-xl font-bold mb-3 border-b border-[#E2E8F0] pb-2 print:border-black">
+            <div className="bg-white rounded-xl border-2 border-[var(--ink)] p-6 shadow-sm print:border-black print:rounded-none print:shadow-none print:break-inside-avoid">
+              <h3 className="font-serif text-xl font-bold mb-3 border-b border-[var(--ink)] pb-2 print:border-black">
                 &ldquo;Please take me to this address&rdquo;
               </h3>
-              <p className="text-sm text-[#0F172A]/70 mb-3">
+              <p className="text-sm text-[var(--dark)]/70 mb-3">
                 Write this phrase in the local language below. Show it to taxi or ride-share drivers.
               </p>
-              <div className="border-2 border-dashed border-[#E2E8F0] rounded-lg p-4 min-h-[80px] print:border-black">
-                <p className="text-xs text-[#0F172A]/50 uppercase tracking-wide mb-2">Local language phrase</p>
+              <div className="border-2 border-dashed border-[var(--ink)] rounded-lg p-4 min-h-[80px] print:border-black">
+                <p className="text-xs text-[var(--dark)]/50 uppercase tracking-wide mb-2">Local language phrase</p>
                 <div className="h-12" />
               </div>
-              <div className="border-2 border-dashed border-[#E2E8F0] rounded-lg p-4 min-h-[80px] mt-3 print:border-black">
-                <p className="text-xs text-[#0F172A]/50 uppercase tracking-wide mb-2">Destination address (local language)</p>
+              <div className="border-2 border-dashed border-[var(--ink)] rounded-lg p-4 min-h-[80px] mt-3 print:border-black">
+                <p className="text-xs text-[var(--dark)]/50 uppercase tracking-wide mb-2">Destination address (local language)</p>
                 <div className="h-12" />
               </div>
             </div>
 
             {/* Allergies / Dietary Restrictions Card */}
-            <div className="bg-white rounded-xl border-2 border-[#E2E8F0] p-6 shadow-sm print:border-black print:rounded-none print:shadow-none print:break-inside-avoid">
-              <h3 className="font-serif text-xl font-bold mb-3 border-b border-[#E2E8F0] pb-2 print:border-black">
+            <div className="bg-white rounded-xl border-2 border-[var(--ink)] p-6 shadow-sm print:border-black print:rounded-none print:shadow-none print:break-inside-avoid">
+              <h3 className="font-serif text-xl font-bold mb-3 border-b border-[var(--ink)] pb-2 print:border-black">
                 Allergies and Dietary Restrictions
               </h3>
-              <p className="text-sm text-[#0F172A]/70 mb-3">
+              <p className="text-sm text-[var(--dark)]/70 mb-3">
                 Write your allergies or dietary needs in the local language. Show this at restaurants.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="border-2 border-dashed border-[#E2E8F0] rounded-lg p-4 min-h-[100px] print:border-black">
-                  <p className="text-xs text-[#0F172A]/50 uppercase tracking-wide mb-2">Allergies (English)</p>
+                <div className="border-2 border-dashed border-[var(--ink)] rounded-lg p-4 min-h-[100px] print:border-black">
+                  <p className="text-xs text-[var(--dark)]/50 uppercase tracking-wide mb-2">Allergies (English)</p>
                   <div className="h-16" />
                 </div>
-                <div className="border-2 border-dashed border-[#E2E8F0] rounded-lg p-4 min-h-[100px] print:border-black">
-                  <p className="text-xs text-[#0F172A]/50 uppercase tracking-wide mb-2">Allergies (Local language)</p>
+                <div className="border-2 border-dashed border-[var(--ink)] rounded-lg p-4 min-h-[100px] print:border-black">
+                  <p className="text-xs text-[var(--dark)]/50 uppercase tracking-wide mb-2">Allergies (Local language)</p>
                   <div className="h-16" />
                 </div>
               </div>
             </div>
 
             {/* Blood Type / Medical Info Card */}
-            <div className="bg-white rounded-xl border-2 border-[#E2E8F0] p-6 shadow-sm print:border-black print:rounded-none print:shadow-none print:break-inside-avoid">
-              <h3 className="font-serif text-xl font-bold mb-3 border-b border-[#E2E8F0] pb-2 print:border-black">
+            <div className="bg-white rounded-xl border-2 border-[var(--ink)] p-6 shadow-sm print:border-black print:rounded-none print:shadow-none print:break-inside-avoid">
+              <h3 className="font-serif text-xl font-bold mb-3 border-b border-[var(--ink)] pb-2 print:border-black">
                 Blood Type and Medical Information
               </h3>
-              <p className="text-sm text-[#0F172A]/70 mb-3">
+              <p className="text-sm text-[var(--dark)]/70 mb-3">
                 Keep this card in your wallet at all times.
               </p>
               <div className="grid grid-cols-2 gap-4">
-                <div className="border-2 border-dashed border-[#E2E8F0] rounded-lg p-4 print:border-black">
-                  <p className="text-xs text-[#0F172A]/50 uppercase tracking-wide mb-2">Blood type</p>
+                <div className="border-2 border-dashed border-[var(--ink)] rounded-lg p-4 print:border-black">
+                  <p className="text-xs text-[var(--dark)]/50 uppercase tracking-wide mb-2">Blood type</p>
                   <div className="h-8" />
                 </div>
-                <div className="border-2 border-dashed border-[#E2E8F0] rounded-lg p-4 print:border-black">
-                  <p className="text-xs text-[#0F172A]/50 uppercase tracking-wide mb-2">Emergency contact</p>
+                <div className="border-2 border-dashed border-[var(--ink)] rounded-lg p-4 print:border-black">
+                  <p className="text-xs text-[var(--dark)]/50 uppercase tracking-wide mb-2">Emergency contact</p>
                   <div className="h-8" />
                 </div>
               </div>
-              <div className="border-2 border-dashed border-[#E2E8F0] rounded-lg p-4 mt-3 min-h-[80px] print:border-black">
-                <p className="text-xs text-[#0F172A]/50 uppercase tracking-wide mb-2">Current medications and medical conditions</p>
+              <div className="border-2 border-dashed border-[var(--ink)] rounded-lg p-4 mt-3 min-h-[80px] print:border-black">
+                <p className="text-xs text-[var(--dark)]/50 uppercase tracking-wide mb-2">Current medications and medical conditions</p>
                 <div className="h-12" />
               </div>
             </div>

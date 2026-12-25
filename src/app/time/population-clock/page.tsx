@@ -28,20 +28,20 @@ const BIRTHS_PER_SECOND = BIRTHS_PER_DAY / 86400;
 const DEATHS_PER_SECOND = DEATHS_PER_DAY / 86400;
 
 const CONTINENTS = [
-  { name: "Asia", population: 4_800_000_000, percent: 59, color: "#4F46E5" },
-  { name: "Africa", population: 1_500_000_000, percent: 18, color: "#06B6D4" },
+  { name: "Asia", population: 4_800_000_000, percent: 59, color: "var(--primary)" },
+  { name: "Africa", population: 1_500_000_000, percent: 18, color: "var(--accent)" },
   { name: "Europe", population: 750_000_000, percent: 9, color: "#8B5CF6" },
   {
     name: "North America",
     population: 580_000_000,
     percent: 7,
-    color: "#F59E0B",
+    color: "var(--accent)",
   },
   {
     name: "South America",
     population: 440_000_000,
     percent: 5,
-    color: "#10B981",
+    color: "var(--green)",
   },
   { name: "Oceania", population: 46_000_000, percent: 0.6, color: "#EF4444" },
 ];
@@ -106,7 +106,7 @@ export default function PopulationClockPage() {
   const degreesRotated = (secondsOnPage / 86400) * 360;
 
   return (
-    <main className="min-h-screen bg-dark-bg text-[#E2E8F0]">
+    <main className="min-h-screen bg-dark-bg text-[var(--ink)]">
       <div className="mx-auto max-w-6xl px-4 pt-10 sm:pt-12 pb-8">
         {/* Header */}
         <div className="mb-12 text-center">

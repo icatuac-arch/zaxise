@@ -198,9 +198,9 @@ export default function BucketListPage() {
   }, [stats]);
 
   return (
-    <main className="min-h-screen bg-[#FAFBFC]">
+    <main className="min-h-screen bg-[var(--paper)]">
       {/* Hero */}
-      <section className="relative bg-gradient-to-br from-[#0EA5E9] via-[#0284C7] to-[#0369A1] text-white">
+      <section className="relative bg-gradient-to-br from-[var(--primary)] via-[var(--primary-hover)] to-[var(--primary-hover)] text-white">
         <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-10" />
         <div className="relative max-w-6xl mx-auto px-4 py-16 sm:py-20">
           <nav className="flex items-center gap-2 text-white/70 text-sm mb-6">
@@ -209,7 +209,7 @@ export default function BucketListPage() {
             <span className="text-white">Bucket List</span>
           </nav>
           <div className="flex items-center gap-3 mb-3">
-            <div className="p-2.5 bg-[#F59E0B] rounded-xl">
+            <div className="p-2.5 bg-[var(--accent)] rounded-xl">
               <Target className="w-7 h-7 text-white" />
             </div>
             <h1 className="font-serif text-4xl sm:text-5xl font-bold tracking-tight">
@@ -229,31 +229,31 @@ export default function BucketListPage() {
             <div className="inline-flex items-center justify-center w-10 h-10 bg-green-50 rounded-lg mb-2">
               <CheckCircle2 className="w-5 h-5 text-green-600" />
             </div>
-            <p className="text-2xl font-bold text-[#0F172A]">{stats.visitedCount}</p>
+            <p className="text-2xl font-bold text-[var(--dark)]">{stats.visitedCount}</p>
             <p className="text-sm text-slate-500">Visited</p>
           </div>
           <div className="bg-white rounded-xl border border-slate-200 p-5 text-center">
             <div className="inline-flex items-center justify-center w-10 h-10 bg-pink-50 rounded-lg mb-2">
               <Heart className="w-5 h-5 text-pink-500" />
             </div>
-            <p className="text-2xl font-bold text-[#0F172A]">{stats.wantCount}</p>
+            <p className="text-2xl font-bold text-[var(--dark)]">{stats.wantCount}</p>
             <p className="text-sm text-slate-500">Want to Visit</p>
           </div>
           <div className="bg-white rounded-xl border border-slate-200 p-5 text-center">
-            <div className="inline-flex items-center justify-center w-10 h-10 bg-[#0EA5E9]/10 rounded-lg mb-2">
-              <Globe className="w-5 h-5 text-[#0EA5E9]" />
+            <div className="inline-flex items-center justify-center w-10 h-10 bg-[var(--primary)]/10 rounded-lg mb-2">
+              <Globe className="w-5 h-5 text-[var(--primary)]" />
             </div>
-            <p className="text-2xl font-bold text-[#0F172A]">
+            <p className="text-2xl font-bold text-[var(--dark)]">
               {stats.countriesVisited}
               <span className="text-base font-normal text-slate-400">/{stats.totalCountries}</span>
             </p>
             <p className="text-sm text-slate-500">Countries</p>
           </div>
           <div className="bg-white rounded-xl border border-slate-200 p-5 text-center">
-            <div className="inline-flex items-center justify-center w-10 h-10 bg-[#F59E0B]/10 rounded-lg mb-2">
-              <Trophy className="w-5 h-5 text-[#F59E0B]" />
+            <div className="inline-flex items-center justify-center w-10 h-10 bg-[var(--accent)]/10 rounded-lg mb-2">
+              <Trophy className="w-5 h-5 text-[var(--accent)]" />
             </div>
-            <p className="text-2xl font-bold text-[#0F172A]">
+            <p className="text-2xl font-bold text-[var(--dark)]">
               {stats.totalItems > 0 ? Math.round((stats.visitedCount / stats.totalItems) * 100) : 0}%
             </p>
             <p className="text-sm text-slate-500">World Explored</p>
@@ -273,8 +273,8 @@ export default function BucketListPage() {
                   onClick={() => setFilterMode(mode)}
                   className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium transition-all ${
                     filterMode === mode
-                      ? 'bg-[#0EA5E9] text-white shadow-sm'
-                      : 'bg-white text-slate-600 border border-slate-200 hover:border-[#0EA5E9] hover:text-[#0EA5E9]'
+                      ? 'bg-[var(--primary)] text-white shadow-sm'
+                      : 'bg-white text-slate-600 border border-slate-200 hover:border-[var(--primary)] hover:text-[var(--primary)]'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -290,11 +290,11 @@ export default function BucketListPage() {
               placeholder="Search places..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="px-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0EA5E9] w-48"
+              className="px-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/30 focus:border-[var(--primary)] w-48"
             />
             <button
               onClick={shareList}
-              className="flex items-center gap-1.5 bg-[#F59E0B] hover:bg-[#D97706] text-white font-semibold px-4 py-2 rounded-xl text-sm transition-colors"
+              className="flex items-center gap-1.5 bg-[var(--accent)] hover:bg-[#D97706] text-white font-semibold px-4 py-2 rounded-xl text-sm transition-colors"
             >
               {copied ? <Check className="w-4 h-4" /> : <Share2 className="w-4 h-4" />}
               {copied ? 'Copied!' : 'Share'}
@@ -315,14 +315,14 @@ export default function BucketListPage() {
               {/* Continent Header */}
               <button
                 onClick={() => toggleContinent(continent)}
-                className="w-full flex items-center gap-3 bg-white rounded-xl border border-slate-200 p-4 hover:border-[#0EA5E9]/30 transition-colors mb-3"
+                className="w-full flex items-center gap-3 bg-white rounded-xl border border-slate-200 p-4 hover:border-[var(--primary)]/30 transition-colors mb-3"
               >
                 <div className={`p-2 rounded-lg ${colors.bg}`}>
                   <Globe className={`w-5 h-5 ${colors.text}`} />
                 </div>
                 <div className="flex-1 text-left">
                   <div className="flex items-center gap-2">
-                    <h2 className="text-lg font-serif font-bold text-[#0F172A]">{continent}</h2>
+                    <h2 className="text-lg font-serif font-bold text-[var(--dark)]">{continent}</h2>
                     <span className="text-xs text-slate-400">({items.length} places)</span>
                   </div>
                   {/* Progress bar */}
@@ -369,7 +369,7 @@ export default function BucketListPage() {
                           <div className="flex-1 min-w-0">
                             <Link
                               href={`/travel/country/${item.countrySlug}`}
-                              className="text-[#0F172A] font-semibold hover:text-[#0EA5E9] transition-colors line-clamp-1"
+                              className="text-[var(--dark)] font-semibold hover:text-[var(--primary)] transition-colors line-clamp-1"
                             >
                               {item.name}
                             </Link>
@@ -415,7 +415,7 @@ export default function BucketListPage() {
             <div className="inline-flex items-center justify-center w-16 h-16 bg-slate-100 rounded-full mb-4">
               <MapPin className="w-8 h-8 text-slate-400" />
             </div>
-            <h3 className="text-lg font-semibold text-[#0F172A] mb-1">No places found</h3>
+            <h3 className="text-lg font-semibold text-[var(--dark)] mb-1">No places found</h3>
             <p className="text-slate-500">
               {filterMode !== 'all'
                 ? 'No destinations in this category yet. Start adding some!'

@@ -4,12 +4,12 @@ import { useState } from 'react'
 
 /* ───────── colour tokens ───────── */
 const C = {
-  primary: '#0EA5E9',
-  secondary: '#F59E0B',
-  dark: '#0F172A',
-  bg: '#FAFBFC',
+  primary: 'var(--primary)',
+  secondary: 'var(--accent)',
+  dark: 'var(--dark)',
+  bg: 'var(--paper)',
   card: '#FFFFFF',
-  border: '#E2E8F0',
+  border: 'var(--ink)',
 } as const
 
 /* ───────── countries ───────── */
@@ -381,7 +381,7 @@ export default function DontMissPage() {
           >
             {country.name} — 5 Experiences You Can&apos;t Miss
           </h2>
-          <p style={{ color: '#64748B', fontSize: '0.95rem', margin: 0, maxWidth: 500, marginInline: 'auto' }}>
+          <p style={{ color: 'var(--muted)', fontSize: '0.95rem', margin: 0, maxWidth: 500, marginInline: 'auto' }}>
             Things that are unique to {country.name} — you literally cannot do these anywhere else.
           </p>
         </div>
@@ -451,7 +451,7 @@ export default function DontMissPage() {
                       <p
                         style={{
                           margin: '6px 0 0',
-                          color: '#94A3B8',
+                          color: 'var(--muted)',
                           fontSize: '0.88rem',
                           lineHeight: 1.5,
                         }}
@@ -463,7 +463,7 @@ export default function DontMissPage() {
                   <span
                     style={{
                       fontSize: '1.3rem',
-                      color: '#94A3B8',
+                      color: 'var(--muted)',
                       transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
                       transition: 'transform .2s',
                       flexShrink: 0,
@@ -482,7 +482,7 @@ export default function DontMissPage() {
                       <p
                         style={{
                           margin: 0,
-                          color: '#334155',
+                          color: 'var(--muted)',
                           fontSize: '1rem',
                           lineHeight: 1.75,
                           fontStyle: 'italic',
@@ -527,7 +527,7 @@ export default function DontMissPage() {
                           >
                             {info.label}
                           </h4>
-                          <p style={{ margin: 0, color: '#475569', fontSize: '0.9rem', lineHeight: 1.6 }}>
+                          <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.9rem', lineHeight: 1.6 }}>
                             {info.value}
                           </p>
                         </div>
@@ -556,7 +556,7 @@ export default function DontMissPage() {
                       >
                         Insider Trick
                       </h4>
-                      <p style={{ margin: 0, color: '#334155', fontSize: '0.93rem', lineHeight: 1.7 }}>
+                      <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.93rem', lineHeight: 1.7 }}>
                         {exp.insiderTrick}
                       </p>
                     </div>

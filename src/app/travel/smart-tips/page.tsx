@@ -68,9 +68,9 @@ export default function SmartTipsPage() {
       : SEASONAL_ADVICE.filter((s) => s.country === selectedCountry)
 
   return (
-    <main className="min-h-screen bg-[#FAFBFC]">
+    <main className="min-h-screen bg-[var(--paper)]">
       {/* Hero */}
-      <section className="relative bg-gradient-to-br from-[#0EA5E9] via-[#0284C7] to-[#0369A1] text-white">
+      <section className="relative bg-gradient-to-br from-[var(--primary)] via-[var(--primary-hover)] to-[var(--primary-hover)] text-white">
         <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-10" />
         <div className="relative max-w-6xl mx-auto px-4 py-20 sm:py-28">
           <nav className="flex items-center gap-2 text-white/70 text-sm mb-6">
@@ -100,8 +100,8 @@ export default function SmartTipsPage() {
             onClick={() => setSelectedCountry('all')}
             className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all ${
               selectedCountry === 'all'
-                ? 'bg-[#0EA5E9] text-white shadow-md'
-                : 'bg-white text-slate-600 border border-[#E2E8F0] hover:border-[#0EA5E9] hover:text-[#0EA5E9]'
+                ? 'bg-[var(--primary)] text-white shadow-md'
+                : 'bg-white text-slate-600 border border-[var(--ink)] hover:border-[var(--primary)] hover:text-[var(--primary)]'
             }`}
           >
             All Countries
@@ -112,8 +112,8 @@ export default function SmartTipsPage() {
               onClick={() => setSelectedCountry(slug)}
               className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all flex items-center gap-2 ${
                 selectedCountry === slug
-                  ? 'bg-[#0EA5E9] text-white shadow-md'
-                  : 'bg-white text-slate-600 border border-[#E2E8F0] hover:border-[#0EA5E9] hover:text-[#0EA5E9]'
+                  ? 'bg-[var(--primary)] text-white shadow-md'
+                  : 'bg-white text-slate-600 border border-[var(--ink)] hover:border-[var(--primary)] hover:text-[var(--primary)]'
               }`}
             >
               <span>{COUNTRY_LABELS[slug].flag}</span>
@@ -124,7 +124,7 @@ export default function SmartTipsPage() {
 
         {/* When to Really Go */}
         <section>
-          <h2 className="font-serif text-3xl font-bold text-[#0F172A] mb-2">When to Really Go</h2>
+          <h2 className="font-serif text-3xl font-bold text-[var(--dark)] mb-2">When to Really Go</h2>
           <p className="text-slate-500 mb-8">
             Peak season isn&apos;t always the best season. Here&apos;s when to actually visit.
           </p>
@@ -134,10 +134,10 @@ export default function SmartTipsPage() {
               return (
                 <div
                   key={advice.country}
-                  className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden"
+                  className="bg-white rounded-2xl border border-[var(--ink)] shadow-sm overflow-hidden"
                 >
-                  <div className="bg-gradient-to-r from-[#0EA5E9]/5 to-transparent px-6 py-4 border-b border-[#E2E8F0]">
-                    <h3 className="font-serif text-2xl font-bold text-[#0F172A] flex items-center gap-3">
+                  <div className="bg-gradient-to-r from-[var(--primary)]/5 to-transparent px-6 py-4 border-b border-[var(--ink)]">
+                    <h3 className="font-serif text-2xl font-bold text-[var(--dark)] flex items-center gap-3">
                       <span className="text-3xl">{label?.flag}</span>
                       {label?.name}
                     </h3>
@@ -204,16 +204,16 @@ export default function SmartTipsPage() {
 
         {/* The 1-2 Weeks Early Rule */}
         <section>
-          <div className="bg-gradient-to-br from-[#0EA5E9]/5 via-white to-amber-50 rounded-2xl border border-[#E2E8F0] p-8 shadow-sm">
+          <div className="bg-gradient-to-br from-[var(--primary)]/5 via-white to-amber-50 rounded-2xl border border-[var(--ink)] p-8 shadow-sm">
             <div className="flex items-center gap-3 mb-4">
               <span className="text-4xl">🎯</span>
               <div>
-                <h2 className="font-serif text-3xl font-bold text-[#0F172A]">The 1-2 Weeks Early Rule</h2>
+                <h2 className="font-serif text-3xl font-bold text-[var(--dark)]">The 1-2 Weeks Early Rule</h2>
                 <p className="text-slate-500 mt-1">The single best travel hack we know</p>
               </div>
             </div>
-            <div className="bg-white rounded-xl border border-[#E2E8F0] p-6 mb-8">
-              <p className="text-lg text-[#0F172A] leading-relaxed">
+            <div className="bg-white rounded-xl border border-[var(--ink)] p-6 mb-8">
+              <p className="text-lg text-[var(--dark)] leading-relaxed">
                 Arriving <strong>1-2 weeks before peak season</strong> gives you <strong>80% of the experience at 60% of the cost</strong>.
                 You get lower hotel prices, shorter queues, fewer crowds, and nearly the same weather. The attractions are all open,
                 the locals aren&apos;t yet overwhelmed, and you travel like an insider rather than a tourist.
@@ -245,17 +245,17 @@ export default function SmartTipsPage() {
               </div>
             </div>
 
-            <h3 className="font-serif text-xl font-bold text-[#0F172A] mb-4">Country-by-Country Examples</h3>
+            <h3 className="font-serif text-xl font-bold text-[var(--dark)] mb-4">Country-by-Country Examples</h3>
             <div className="space-y-3">
               {EARLY_BIRD_EXAMPLES.map((ex) => (
-                <div key={ex.country} className="bg-white rounded-xl border border-[#E2E8F0] p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+                <div key={ex.country} className="bg-white rounded-xl border border-[var(--ink)] p-4 flex flex-col sm:flex-row sm:items-center gap-3">
                   <span className="text-2xl">{ex.flag}</span>
                   <div className="flex-1 min-w-0">
-                    <h4 className="font-bold text-[#0F172A] text-sm">{ex.country}</h4>
+                    <h4 className="font-bold text-[var(--dark)] text-sm">{ex.country}</h4>
                     <p className="text-xs text-slate-500">Peak: {ex.peak}</p>
                   </div>
                   <div className="sm:text-right flex-shrink-0">
-                    <p className="text-sm font-semibold text-[#0EA5E9]">{ex.earlyWindow}</p>
+                    <p className="text-sm font-semibold text-[var(--primary)]">{ex.earlyWindow}</p>
                     <p className="text-xs text-slate-500">{ex.benefit}</p>
                   </div>
                 </div>
@@ -266,23 +266,23 @@ export default function SmartTipsPage() {
 
         {/* First-Timer Essentials */}
         <section>
-          <h2 className="font-serif text-3xl font-bold text-[#0F172A] mb-2">First-Timer Essentials</h2>
+          <h2 className="font-serif text-3xl font-bold text-[var(--dark)] mb-2">First-Timer Essentials</h2>
           <p className="text-slate-500 mb-8">
             Things you wish someone had told you before your first trip
           </p>
 
           {/* General tips */}
-          <div className="bg-gradient-to-r from-sky-50 to-[#FAFBFC] rounded-2xl border border-sky-100 p-6 mb-8">
-            <h3 className="font-serif text-xl font-bold text-[#0F172A] mb-4 flex items-center gap-2">
+          <div className="bg-gradient-to-r from-sky-50 to-[var(--paper)] rounded-2xl border border-sky-100 p-6 mb-8">
+            <h3 className="font-serif text-xl font-bold text-[var(--dark)] mb-4 flex items-center gap-2">
               <span>🌍</span> For Any International Trip
             </h3>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {GENERAL_FIRST_TIMER_TIPS.map((tip, i) => (
-                <div key={i} className="bg-white rounded-xl border border-[#E2E8F0] p-4 shadow-sm">
+                <div key={i} className="bg-white rounded-xl border border-[var(--ink)] p-4 shadow-sm">
                   <div className="flex items-start gap-3">
                     <span className="text-xl flex-shrink-0">{tip.icon}</span>
                     <div>
-                      <h4 className="font-bold text-sm text-[#0F172A]">{tip.title}</h4>
+                      <h4 className="font-bold text-sm text-[var(--dark)]">{tip.title}</h4>
                       <p className="text-xs text-slate-600 leading-relaxed mt-1">{tip.tip}</p>
                     </div>
                   </div>
@@ -299,8 +299,8 @@ export default function SmartTipsPage() {
                 onClick={() => setFirstTimerCountry(slug)}
                 className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all flex items-center gap-2 ${
                   firstTimerCountry === slug
-                    ? 'bg-[#0EA5E9] text-white shadow-md'
-                    : 'bg-white text-slate-600 border border-[#E2E8F0] hover:border-[#0EA5E9] hover:text-[#0EA5E9]'
+                    ? 'bg-[var(--primary)] text-white shadow-md'
+                    : 'bg-white text-slate-600 border border-[var(--ink)] hover:border-[var(--primary)] hover:text-[var(--primary)]'
                 }`}
               >
                 <span>{COUNTRY_LABELS[slug].flag}</span>
@@ -311,11 +311,11 @@ export default function SmartTipsPage() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {(FIRST_TIMER_TIPS[firstTimerCountry] || []).map((tip, i) => (
-              <div key={i} className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm hover:shadow-md transition-shadow">
+              <div key={i} className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm hover:shadow-md transition-shadow">
                 <div className="flex items-start gap-3">
                   <span className="text-2xl flex-shrink-0">{tip.icon}</span>
                   <div>
-                    <h4 className="font-bold text-[#0F172A]">{tip.title}</h4>
+                    <h4 className="font-bold text-[var(--dark)]">{tip.title}</h4>
                     <p className="text-sm text-slate-600 leading-relaxed mt-1">{tip.tip}</p>
                   </div>
                 </div>
@@ -326,7 +326,7 @@ export default function SmartTipsPage() {
 
         {/* Budget Hacks */}
         <section>
-          <h2 className="font-serif text-3xl font-bold text-[#0F172A] mb-2">Budget Hacks</h2>
+          <h2 className="font-serif text-3xl font-bold text-[var(--dark)] mb-2">Budget Hacks</h2>
           <p className="text-slate-500 mb-8">
             Travel better without spending more. These tips save real money.
           </p>
@@ -334,12 +334,12 @@ export default function SmartTipsPage() {
             {BUDGET_HACKS.map((tip, i) => (
               <div
                 key={i}
-                className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm hover:shadow-md transition-shadow group"
+                className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm hover:shadow-md transition-shadow group"
               >
                 <div className="flex items-start gap-3">
                   <span className="text-2xl flex-shrink-0 group-hover:scale-110 transition-transform">{tip.icon}</span>
                   <div>
-                    <h4 className="font-bold text-[#0F172A]">{tip.title}</h4>
+                    <h4 className="font-bold text-[var(--dark)]">{tip.title}</h4>
                     <p className="text-sm text-slate-600 leading-relaxed mt-1">{tip.tip}</p>
                   </div>
                 </div>
@@ -350,7 +350,7 @@ export default function SmartTipsPage() {
 
         {/* Safety Smarts */}
         <section>
-          <h2 className="font-serif text-3xl font-bold text-[#0F172A] mb-2">Safety Smarts</h2>
+          <h2 className="font-serif text-3xl font-bold text-[var(--dark)] mb-2">Safety Smarts</h2>
           <p className="text-slate-500 mb-8">
             Quick safety tips to keep you protected on the road
           </p>
@@ -358,12 +358,12 @@ export default function SmartTipsPage() {
             {SAFETY_SMART_TIPS.map((tip, i) => (
               <div
                 key={i}
-                className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm hover:shadow-md transition-shadow"
+                className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm hover:shadow-md transition-shadow"
               >
                 <div className="flex items-start gap-3">
                   <span className="text-2xl flex-shrink-0">{tip.icon}</span>
                   <div>
-                    <h4 className="font-bold text-[#0F172A]">{tip.title}</h4>
+                    <h4 className="font-bold text-[var(--dark)]">{tip.title}</h4>
                     <p className="text-sm text-slate-600 leading-relaxed mt-1">{tip.tip}</p>
                   </div>
                 </div>
@@ -373,7 +373,7 @@ export default function SmartTipsPage() {
           <div className="text-center">
             <Link
               href="/travel/safety"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#0EA5E9] text-white font-medium rounded-full hover:bg-[#0284C7] transition-colors shadow-md"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--primary)] text-white font-medium rounded-full hover:bg-[var(--primary-hover)] transition-colors shadow-md"
             >
               View Full Safety Guide
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>

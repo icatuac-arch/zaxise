@@ -66,7 +66,7 @@ function MarsAnalogClock({ timezone, colors, size = 95 }: { timezone: string; co
       <path d={arcPath(0, 120, ringR)} fill="none" stroke={colors[0]} strokeWidth={5} strokeLinecap="butt" />
       <path d={arcPath(120, 240, ringR)} fill="none" stroke={colors[1]} strokeWidth={5} strokeLinecap="butt" />
       <path d={arcPath(240, 360, ringR)} fill="none" stroke={colors[2]} strokeWidth={5} strokeLinecap="butt" />
-      <circle cx={r} cy={r} r={faceR} fill="#0F172A" />
+      <circle cx={r} cy={r} r={faceR} fill="var(--dark)" />
       <circle cx={r} cy={r} r={faceR} fill={`url(#${uid})`} opacity={0.3} />
       <defs><radialGradient id={uid}><stop offset="0%" stopColor={colors[0]} /><stop offset="100%" stopColor="transparent" /></radialGradient></defs>
       {Array.from({ length: 12 }).map((_, i) => {
@@ -74,18 +74,18 @@ function MarsAnalogClock({ timezone, colors, size = 95 }: { timezone: string; co
         const isMain = i % 3 === 0;
         const inner = faceR - (isMain ? 12 : 7);
         const outer = faceR - 3;
-        return <line key={i} x1={r + inner * Math.cos(angle)} y1={r + inner * Math.sin(angle)} x2={r + outer * Math.cos(angle)} y2={r + outer * Math.sin(angle)} stroke={isMain ? '#E2E8F0' : '#475569'} strokeWidth={isMain ? 2.5 : 1} strokeLinecap="round" />;
+        return <line key={i} x1={r + inner * Math.cos(angle)} y1={r + inner * Math.sin(angle)} x2={r + outer * Math.cos(angle)} y2={r + outer * Math.sin(angle)} stroke={isMain ? 'var(--ink)' : '#475569'} strokeWidth={isMain ? 2.5 : 1} strokeLinecap="round" />;
       })}
       {Array.from({ length: 60 }).map((_, i) => {
         if (i % 5 === 0) return null;
         const angle = (i * 6 - 90) * (Math.PI / 180);
-        return <line key={`m${i}`} x1={r + (faceR - 3) * Math.cos(angle)} y1={r + (faceR - 3) * Math.sin(angle)} x2={r + (faceR - 1) * Math.cos(angle)} y2={r + (faceR - 1) * Math.sin(angle)} stroke="#334155" strokeWidth={0.5} />;
+        return <line key={`m${i}`} x1={r + (faceR - 3) * Math.cos(angle)} y1={r + (faceR - 3) * Math.sin(angle)} x2={r + (faceR - 1) * Math.cos(angle)} y2={r + (faceR - 1) * Math.sin(angle)} stroke="var(--muted)" strokeWidth={0.5} />;
       })}
       <polygon points={`${r},${r - 3} ${r + (faceR * 0.5) * Math.sin((angles.h * Math.PI) / 180)},${r - (faceR * 0.5) * Math.cos((angles.h * Math.PI) / 180)} ${r},${r + 3}`} fill="#F1F5F9" />
-      <polygon points={`${r},${r - 2} ${r + (faceR * 0.72) * Math.sin((angles.m * Math.PI) / 180)},${r - (faceR * 0.72) * Math.cos((angles.m * Math.PI) / 180)} ${r},${r + 2}`} fill="#CBD5E1" />
+      <polygon points={`${r},${r - 2} ${r + (faceR * 0.72) * Math.sin((angles.m * Math.PI) / 180)},${r - (faceR * 0.72) * Math.cos((angles.m * Math.PI) / 180)} ${r},${r + 2}`} fill="var(--line)" />
       <line x1={r - (faceR * 0.2) * Math.sin((angles.s * Math.PI) / 180)} y1={r + (faceR * 0.2) * Math.cos((angles.s * Math.PI) / 180)} x2={r + (faceR * 0.78) * Math.sin((angles.s * Math.PI) / 180)} y2={r - (faceR * 0.78) * Math.cos((angles.s * Math.PI) / 180)} stroke={colors[0]} strokeWidth={1.5} strokeLinecap="round" />
       <circle cx={r} cy={r} r={4} fill={colors[0]} />
-      <circle cx={r} cy={r} r={2} fill="#0F172A" />
+      <circle cx={r} cy={r} r={2} fill="var(--dark)" />
     </svg>
   );
 }
@@ -945,7 +945,7 @@ export default function MarsHome() {
                 <ChevronDown className={`w-3 h-3 transition-transform ${locationOpen ? 'rotate-180' : ''}`} />
               </button>
               {locationOpen && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-48 rounded-xl border border-gray-700 bg-[#0F172A] shadow-2xl py-2 z-[100]">
+                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-48 rounded-xl border border-gray-700 bg-[var(--dark)] shadow-2xl py-2 z-[100]">
                   {LOCATION_PRESETS.map(loc => (
                     <button
                       key={loc.tz}
@@ -1014,7 +1014,7 @@ export default function MarsHome() {
               {/* Home clock */}
               <div className="flex flex-col items-center w-[11%] sm:w-auto">
                 {clockStyle === 'circle' ? (
-                  <MarsAnalogClock timezone={userTz} colors={['#0EA5E9', '#F59E0B', '#FFFFFF']} size={95} />
+                  <MarsAnalogClock timezone={userTz} colors={['var(--primary)', 'var(--accent)', '#FFFFFF']} size={95} />
                 ) : (
                   <div className="w-[95px] h-[95px] rounded-xl bg-white/10 border border-cyan-500/30 flex flex-col items-center justify-center">
                     <span className="text-2xl">📍</span>
@@ -1085,14 +1085,14 @@ export default function MarsHome() {
             {editMode && (
               <div className="mt-4 rounded-xl border border-gray-700 p-4" style={{ backgroundColor: 'rgba(255,255,255,0.05)' }}>
                 <div className="relative mb-3">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: '#94A3B8' }} />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: 'var(--muted)' }} />
                   <input
                     type="text"
                     placeholder="Search cities..."
                     value={citySearch}
                     onChange={(e) => setCitySearch(e.target.value)}
                     className="w-full rounded-lg pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/50"
-                    style={{ backgroundColor: '#0F172A', color: '#F1F5F9', borderColor: '#334155', border: '1px solid #334155' }}
+                    style={{ backgroundColor: 'var(--dark)', color: '#F1F5F9', borderColor: 'var(--muted)', border: '1px solid var(--muted)' }}
                   />
                 </div>
                 <div className="flex flex-wrap gap-2">

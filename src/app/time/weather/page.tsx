@@ -72,7 +72,7 @@ export default function WeatherPage() {
   }
 
   return (
-    <div className="min-h-screen bg-dark-bg text-[#E2E8F0]">
+    <div className="min-h-screen bg-dark-bg text-[var(--ink)]">
       <div className="max-w-4xl mx-auto px-4 py-10 sm:px-6">
         <h1 className="font-heading text-3xl font-bold text-white mb-2">Weather</h1>
         <p className="text-muted mb-8">Current conditions for any city worldwide</p>

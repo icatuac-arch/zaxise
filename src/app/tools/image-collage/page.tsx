@@ -135,7 +135,7 @@ export default function ImageCollagePage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-10">
         <h1 className="text-3xl md:text-4xl font-bold text-white mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>
@@ -144,35 +144,35 @@ export default function ImageCollagePage() {
         <p className="text-gray-400 mb-4">Combine up to 9 images into a collage. All processing happens in your browser.</p>
 
         {/* Intro Section */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
             <div className="grid grid-cols-2 gap-1">
               <div className="w-6 h-6 rounded border border-blue-500/60 bg-blue-500/10"></div>
               <div className="w-6 h-6 rounded border border-purple-500/60 bg-purple-500/10"></div>
               <div className="w-6 h-6 rounded border border-green-500/60 bg-green-500/10"></div>
-              <div className="w-6 h-6 rounded border border-[#E8970A]/60 bg-[#E8970A]/10"></div>
+              <div className="w-6 h-6 rounded border border-[var(--primary)]/60 bg-[var(--primary)]/10"></div>
             </div>
             <div className="flex flex-col items-center">
-              <span className="text-[#E8970A] text-2xl">&rarr;</span>
+              <span className="text-[var(--primary)] text-2xl">&rarr;</span>
             </div>
             <div className="flex flex-col items-center gap-1">
               <div className="w-14 h-14 rounded-lg border-2 border-green-500/60 bg-green-500/10 grid grid-cols-2 gap-0.5 p-1">
                 <div className="bg-blue-500/30 rounded-sm"></div>
                 <div className="bg-purple-500/30 rounded-sm"></div>
                 <div className="bg-green-500/30 rounded-sm"></div>
-                <div className="bg-[#E8970A]/30 rounded-sm"></div>
+                <div className="bg-[var(--primary)]/30 rounded-sm"></div>
               </div>
               <span className="text-[10px] text-green-400">Collage</span>
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Upload images</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Choose layout</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Download collage</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -182,20 +182,20 @@ export default function ImageCollagePage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Controls */}
-          <div className="space-y-5 rounded-2xl p-6 border border-[#1A1726]" style={{ background: '#0F0D1A' }}>
+          <div className="space-y-5 rounded-2xl p-6 border border-[var(--line)]" style={{ background: 'var(--paper)' }}>
             <h2 className="text-white text-lg font-semibold flex items-center gap-2">
-              <Grid size={18} className="text-[#E8970A]" /> Collage Settings
+              <Grid size={18} className="text-[var(--primary)]" /> Collage Settings
             </h2>
 
             {/* Upload area */}
             <div
-              className={`border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-colors ${isDragging ? 'border-[#E8970A] bg-[#E8970A]/10' : 'border-[#1A1726] hover:border-[#E8970A]/50'}`}
+              className={`border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-colors ${isDragging ? 'border-[var(--primary)] bg-[var(--primary)]/10' : 'border-[var(--line)] hover:border-[var(--primary)]/50'}`}
               onDragOver={(e) => { e.preventDefault(); setIsDragging(true) }}
               onDragLeave={() => setIsDragging(false)}
               onDrop={handleDrop}
               onClick={() => fileInputRef.current?.click()}
             >
-              <Plus className="mx-auto mb-2 text-[#E8970A]" size={28} />
+              <Plus className="mx-auto mb-2 text-[var(--primary)]" size={28} />
               <p className="text-gray-400 text-sm">Add images ({images.length}/9)</p>
               <input ref={fileInputRef} type="file" accept="image/*" multiple className="hidden" onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = '' }} />
             </div>
@@ -204,7 +204,7 @@ export default function ImageCollagePage() {
             {images.length > 0 && (
               <div className="flex flex-wrap gap-2">
                 {images.map((item) => (
-                  <div key={item.id} className="relative w-14 h-14 rounded-lg overflow-hidden border border-[#1A1726]">
+                  <div key={item.id} className="relative w-14 h-14 rounded-lg overflow-hidden border border-[var(--line)]">
                     <img src={item.url} alt="" className="w-full h-full object-cover" />
                     <button
                       onClick={() => removeImage(item.id)}
@@ -224,7 +224,7 @@ export default function ImageCollagePage() {
                   <button
                     key={l.value}
                     onClick={() => setLayout(l.value)}
-                    className={`py-1.5 rounded text-xs font-medium transition-colors ${layout === l.value ? 'bg-[#E8970A] text-black' : 'bg-[#070510] text-gray-400 hover:text-white border border-[#1A1726]'}`}
+                    className={`py-1.5 rounded text-xs font-medium transition-colors ${layout === l.value ? 'bg-[var(--primary)] text-black' : 'bg-[var(--paper)] text-gray-400 hover:text-white border border-[var(--line)]'}`}
                   >
                     {l.label}
                   </button>
@@ -237,7 +237,7 @@ export default function ImageCollagePage() {
               <input
                 type="range" min={0} max={20} value={gap}
                 onChange={(e) => setGap(Number(e.target.value))}
-                className="w-full accent-[#E8970A]"
+                className="w-full accent-[var(--primary)]"
               />
             </div>
 
@@ -246,14 +246,14 @@ export default function ImageCollagePage() {
               <input
                 type="range" min={0} max={50} value={borderRadius}
                 onChange={(e) => setBorderRadius(Number(e.target.value))}
-                className="w-full accent-[#E8970A]"
+                className="w-full accent-[var(--primary)]"
               />
               <div className="flex gap-1.5 mt-1">
                 {[0, 8, 16, 24, 40].map(r => (
                   <button
                     key={r}
                     onClick={() => setBorderRadius(r)}
-                    className={`flex-1 py-1 rounded text-[10px] ${borderRadius === r ? 'bg-[#E8970A] text-black' : 'bg-[#070510] border border-[#1A1726] text-gray-400'}`}
+                    className={`flex-1 py-1 rounded text-[10px] ${borderRadius === r ? 'bg-[var(--primary)] text-black' : 'bg-[var(--paper)] border border-[var(--line)] text-gray-400'}`}
                   >
                     {r === 0 ? 'None' : `${r}px`}
                   </button>
@@ -267,16 +267,16 @@ export default function ImageCollagePage() {
                 <input
                   type="color" value={bgColor}
                   onChange={(e) => setBgColor(e.target.value)}
-                  className="w-12 h-8 rounded cursor-pointer border border-[#1A1726] bg-transparent"
+                  className="w-12 h-8 rounded cursor-pointer border border-[var(--line)] bg-transparent"
                 />
                 <code className="text-xs text-gray-400 font-mono">{bgColor}</code>
               </div>
               <div className="flex gap-1 mt-2">
-                {['#000000', '#FFFFFF', '#1a1a2e', '#2d3436', '#E8970A'].map(c => (
+                {['#000000', '#FFFFFF', '#1a1a2e', '#2d3436', 'var(--primary)'].map(c => (
                   <button
                     key={c}
                     onClick={() => setBgColor(c)}
-                    className={`w-8 h-6 rounded border ${bgColor === c ? 'border-[#E8970A]' : 'border-[#1A1726]'}`}
+                    className={`w-8 h-6 rounded border ${bgColor === c ? 'border-[var(--primary)]' : 'border-[var(--line)]'}`}
                     style={{ backgroundColor: c }}
                   />
                 ))}
@@ -285,9 +285,9 @@ export default function ImageCollagePage() {
 
             {/* Output dimensions */}
             {images.length > 0 && (
-              <div className="bg-[#070510] border border-[#1A1726] rounded-lg p-3">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-lg p-3">
                 <div className="text-xs text-gray-400 mb-1">Output Dimensions</div>
-                <div className="text-sm font-mono text-[#E8970A]">
+                <div className="text-sm font-mono text-[var(--primary)]">
                   {currentLayout.cols * 400 + (currentLayout.cols + 1) * gap} x {currentLayout.rows * 400 + (currentLayout.rows + 1) * gap} px
                 </div>
                 <div className="text-xs text-gray-500 mt-1">
@@ -303,7 +303,7 @@ export default function ImageCollagePage() {
                   <button
                     key={f}
                     onClick={() => setFormat(f)}
-                    className={`flex-1 py-1.5 rounded text-sm font-medium transition-colors ${format === f ? 'bg-[#E8970A] text-black' : 'bg-[#070510] text-gray-400 hover:text-white border border-[#1A1726]'}`}
+                    className={`flex-1 py-1.5 rounded text-sm font-medium transition-colors ${format === f ? 'bg-[var(--primary)] text-black' : 'bg-[var(--paper)] text-gray-400 hover:text-white border border-[var(--line)]'}`}
                   >
                     {f.toUpperCase()}
                   </button>
@@ -314,14 +314,14 @@ export default function ImageCollagePage() {
             <button
               onClick={handleDownload}
               disabled={images.length === 0}
-              className="w-full flex items-center justify-center gap-2 bg-[#E8970A] hover:bg-[#d68a09] disabled:opacity-40 disabled:cursor-not-allowed text-black font-semibold py-2.5 rounded-lg transition-colors"
+              className="w-full flex items-center justify-center gap-2 bg-[var(--primary)] hover:bg-[var(--primary-hover)] disabled:opacity-40 disabled:cursor-not-allowed text-black font-semibold py-2.5 rounded-lg transition-colors"
             >
               <Download size={16} /> Download Collage
             </button>
           </div>
 
           {/* Preview */}
-          <div className="lg:col-span-2 rounded-2xl p-4 border border-[#1A1726] flex items-center justify-center min-h-[400px]" style={{ background: '#0F0D1A' }}>
+          <div className="lg:col-span-2 rounded-2xl p-4 border border-[var(--line)] flex items-center justify-center min-h-[400px]" style={{ background: 'var(--paper)' }}>
             {images.length === 0 ? (
               <div className="text-center text-gray-500">
                 <Upload size={48} className="mx-auto mb-3 opacity-40" />

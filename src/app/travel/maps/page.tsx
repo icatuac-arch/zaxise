@@ -15,9 +15,9 @@ const Popup = dynamic(() => import('react-leaflet').then(m => ({ default: m.Popu
 // Color-coded marker icons
 const CATEGORY_COLORS: Record<string, { color: string; label: string; hex: string }> = {
   sightseeing: { color: 'blue', label: 'Sightseeing', hex: '#3B82F6' },
-  food: { color: 'orange', label: 'Food & Markets', hex: '#F59E0B' },
+  food: { color: 'orange', label: 'Food & Markets', hex: 'var(--accent)' },
   nature: { color: 'green', label: 'Nature', hex: '#22C55E' },
-  temples: { color: 'violet', label: 'Temples & Shrines', hex: '#8B5CF6' },
+  temples: { color: 'violet', label: 'Temples & Shrines', hex: 'var(--primary-light)' },
 }
 
 function getMarkerCategory(attraction: Attraction): string {
@@ -50,7 +50,7 @@ function createColoredIcon(hex: string): any {
 function getRankBadge(rank: number | null, label: string) {
   if (!rank) return null
   const colors: Record<number, string> = { 1: 'bg-yellow-400 text-yellow-900', 2: 'bg-gray-300 text-gray-800', 3: 'bg-amber-600 text-white' }
-  const style = colors[rank] || 'bg-[#0EA5E9]/10 text-[#0EA5E9]'
+  const style = colors[rank] || 'bg-[var(--primary)]/10 text-[var(--primary)]'
   return (
     <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-xs font-semibold ${style}`}>
       #{rank} {label}
@@ -235,9 +235,9 @@ export default function MapsPage() {
   }, [allMarkers, selectedCountry, selectedCity])
 
   return (
-    <div className="min-h-screen bg-[#FAFBFC]">
+    <div className="min-h-screen bg-[var(--paper)]">
       {/* Hero */}
-      <section className="bg-gradient-to-br from-[#0EA5E9] to-[#0284C7] text-white py-12 px-4">
+      <section className="bg-gradient-to-br from-[var(--primary)] to-[var(--primary-hover)] text-white py-12 px-4">
         <div className="max-w-6xl mx-auto text-center">
           <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">Interactive Maps</h1>
           <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto">
@@ -248,16 +248,16 @@ export default function MapsPage() {
 
       <div className="max-w-6xl mx-auto px-4 py-8">
         {/* Controls */}
-        <div className="bg-white rounded-xl border border-[#E2E8F0] p-4 shadow-sm mb-6">
+        <div className="bg-white rounded-xl border border-[var(--ink)] p-4 shadow-sm mb-6">
           <div className="flex flex-col md:flex-row gap-4 mb-4">
             {/* Country Selector */}
             <div className="flex-1">
-              <label htmlFor="country-select" className="block text-sm font-semibold text-[#0F172A] mb-1">Country</label>
+              <label htmlFor="country-select" className="block text-sm font-semibold text-[var(--dark)] mb-1">Country</label>
               <select
                 id="country-select"
                 value={selectedCountry}
                 onChange={(e) => handleCountryChange(e.target.value)}
-                className="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-[#0F172A] bg-white focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] focus:border-transparent"
+                className="w-full rounded-lg border border-[var(--ink)] px-3 py-2 text-[var(--dark)] bg-white focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent"
               >
                 <option value="">All Countries</option>
                 {COUNTRIES.map(c => (
@@ -268,12 +268,12 @@ export default function MapsPage() {
 
             {/* City Selector */}
             <div className="flex-1">
-              <label htmlFor="city-select" className="block text-sm font-semibold text-[#0F172A] mb-1">City</label>
+              <label htmlFor="city-select" className="block text-sm font-semibold text-[var(--dark)] mb-1">City</label>
               <select
                 id="city-select"
                 value={selectedCity}
                 onChange={(e) => handleCityChange(e.target.value)}
-                className="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-[#0F172A] bg-white focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] focus:border-transparent"
+                className="w-full rounded-lg border border-[var(--ink)] px-3 py-2 text-[var(--dark)] bg-white focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent"
               >
                 <option value="">All Cities</option>
                 {filteredCities.map(c => (
@@ -292,7 +292,7 @@ export default function MapsPage() {
                 className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium border transition-all ${
                   activeCategories[key]
                     ? 'border-transparent text-white shadow-sm'
-                    : 'border-[#E2E8F0] text-[#0F172A]/50 bg-white'
+                    : 'border-[var(--ink)] text-[var(--dark)]/50 bg-white'
                 }`}
                 style={activeCategories[key] ? { backgroundColor: hex } : {}}
               >
@@ -309,7 +309,7 @@ export default function MapsPage() {
         {/* Leaflet CSS */}
         {mounted && <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />}
         {/* Map */}
-        <div className="rounded-xl overflow-hidden border border-[#E2E8F0] shadow-sm" style={{ height: '600px' }}>
+        <div className="rounded-xl overflow-hidden border border-[var(--ink)] shadow-sm" style={{ height: '600px' }}>
           {mounted && (
             <MapContainer
               center={DEFAULT_CENTER}
@@ -333,9 +333,9 @@ export default function MapsPage() {
                   >
                     <Popup>
                       <div className="min-w-[200px] max-w-[280px]">
-                        <h3 className="font-bold text-[#0F172A] text-base mb-1">{m.attraction.name}</h3>
-                        <p className="text-xs text-[#0F172A]/60 mb-2">{m.city.name}, {m.country.name}</p>
-                        <p className="text-sm text-[#0F172A]/80 mb-2">{m.attraction.description.slice(0, 150)}{m.attraction.description.length > 150 ? '...' : ''}</p>
+                        <h3 className="font-bold text-[var(--dark)] text-base mb-1">{m.attraction.name}</h3>
+                        <p className="text-xs text-[var(--dark)]/60 mb-2">{m.city.name}, {m.country.name}</p>
+                        <p className="text-sm text-[var(--dark)]/80 mb-2">{m.attraction.description.slice(0, 150)}{m.attraction.description.length > 150 ? '...' : ''}</p>
                         <div className="flex flex-wrap gap-1 mb-2">
                           <span
                             className="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium text-white"
@@ -347,7 +347,7 @@ export default function MapsPage() {
                           {getRankBadge(m.attraction.stateRank, 'State')}
                           {getRankBadge(m.attraction.countryRank, 'Country')}
                         </div>
-                        <div className="text-xs text-[#0F172A]/60 space-y-0.5">
+                        <div className="text-xs text-[var(--dark)]/60 space-y-0.5">
                           <p><span className="font-semibold">Entry:</span> {m.attraction.entryFee}</p>
                           <p><span className="font-semibold">Duration:</span> {m.attraction.visitDuration.noRush}</p>
                           <p><span className="font-semibold">Best time:</span> {m.attraction.bestTimeToVisit}</p>
@@ -362,8 +362,8 @@ export default function MapsPage() {
         </div>
 
         {/* Legend */}
-        <div className="mt-6 bg-white rounded-xl border border-[#E2E8F0] p-4 shadow-sm">
-          <h3 className="font-serif text-lg font-semibold text-[#0F172A] mb-3">Map Legend</h3>
+        <div className="mt-6 bg-white rounded-xl border border-[var(--ink)] p-4 shadow-sm">
+          <h3 className="font-serif text-lg font-semibold text-[var(--dark)] mb-3">Map Legend</h3>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {Object.entries(CATEGORY_COLORS).map(([key, { label, hex }]) => (
               <div key={key} className="flex items-center gap-2">
@@ -371,11 +371,11 @@ export default function MapsPage() {
                   className="w-4 h-4 rounded-full border-2 border-white shadow-sm flex-shrink-0"
                   style={{ backgroundColor: hex }}
                 />
-                <span className="text-sm text-[#0F172A]">{label}</span>
+                <span className="text-sm text-[var(--dark)]">{label}</span>
               </div>
             ))}
           </div>
-          <p className="text-xs text-[#0F172A]/50 mt-3">
+          <p className="text-xs text-[var(--dark)]/50 mt-3">
             Showing {filteredMarkers.length} attraction{filteredMarkers.length !== 1 ? 's' : ''} on the map.
             Click any marker to see details, rank badges, and visitor info.
           </p>

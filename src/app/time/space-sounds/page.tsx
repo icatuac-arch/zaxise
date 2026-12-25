@@ -28,7 +28,7 @@ const SPACE_SOUNDS: SpaceSound[] = [
     description: 'Eerie whistling sounds from Jupiter\'s magnetosphere, created by charged particles interacting with its immense magnetic field.',
     howCaptured: 'Recorded by the Juno spacecraft\'s Waves instrument as it flew through Jupiter\'s magnetosphere.',
     icon: Radio,
-    color: '#F59E0B',
+    color: 'var(--accent)',
     waveformType: 'sine',
     frequency: 2.5,
     nasaUrl: 'https://www.nasa.gov/audio-and-ringtones/',
@@ -307,7 +307,7 @@ function SoundCard({
         <div className="flex items-center justify-between">
           <button
             onClick={() => setExpanded(!expanded)}
-            className="text-muted hover:text-[#E2E8F0] text-sm flex items-center gap-1 transition-colors"
+            className="text-muted hover:text-[var(--ink)] text-sm flex items-center gap-1 transition-colors"
           >
             <Info className="w-3.5 h-3.5" />
             {expanded ? 'Less info' : 'How was this captured?'}
@@ -451,7 +451,7 @@ export default function SpaceSoundsPage() {
   }, [audio])
 
   return (
-    <div className="min-h-screen bg-dark-bg text-[#E2E8F0]">
+    <div className="min-h-screen bg-dark-bg text-[var(--ink)]">
       {/* Hero */}
       <section className="relative overflow-hidden">
         {/* Animated Stars Background */}
@@ -536,7 +536,7 @@ export default function SpaceSoundsPage() {
                 <Volume2 className="w-4 h-4 text-primary" />
               </div>
               <div>
-                <h3 className="font-heading font-semibold text-[#E2E8F0] mb-1">Sound Needs a Medium</h3>
+                <h3 className="font-heading font-semibold text-[var(--ink)] mb-1">Sound Needs a Medium</h3>
                 <p className="text-sm leading-relaxed">
                   Sound waves require molecules to travel through — air, water, or solid material. In the vacuum of space, there are virtually no molecules, so traditional sound cannot propagate. If you screamed in space (without a helmet, which we do not recommend), no one would hear you.
                 </p>
@@ -548,7 +548,7 @@ export default function SpaceSoundsPage() {
                 <Radio className="w-4 h-4 text-secondary" />
               </div>
               <div>
-                <h3 className="font-heading font-semibold text-[#E2E8F0] mb-1">How We &ldquo;Hear&rdquo; Space</h3>
+                <h3 className="font-heading font-semibold text-[var(--ink)] mb-1">How We &ldquo;Hear&rdquo; Space</h3>
                 <p className="text-sm leading-relaxed">
                   Spacecraft carry instruments that detect electromagnetic radiation (radio waves, X-rays) and plasma waves. Scientists then shift these signals into the audible range (20 Hz to 20 kHz) through a process called sonification. The frequencies and patterns are preserved — only the pitch is changed so human ears can perceive them.
                 </p>
@@ -560,7 +560,7 @@ export default function SpaceSoundsPage() {
                 <Waves className="w-4 h-4 text-yellow-400" />
               </div>
               <div>
-                <h3 className="font-heading font-semibold text-[#E2E8F0] mb-1">The One Exception</h3>
+                <h3 className="font-heading font-semibold text-[var(--ink)] mb-1">The One Exception</h3>
                 <p className="text-sm leading-relaxed">
                   Inside galaxy clusters, hot gas fills the space between galaxies. Pressure waves can travel through this gas — like the famous &ldquo;sound&rdquo; from the Perseus cluster black hole, vibrating at a frequency 57 octaves below middle C. It is real sound, just impossibly deep for human ears without amplification.
                 </p>

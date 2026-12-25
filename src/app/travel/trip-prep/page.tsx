@@ -5,21 +5,21 @@ import { COUNTRIES } from '@/data/travel/destinations'
 
 /* ─── colour tokens ─── */
 const C = {
-  primary: '#0EA5E9',
-  secondary: '#F59E0B',
-  dark: '#0F172A',
-  bg: '#FAFBFC',
+  primary: 'var(--primary)',
+  secondary: 'var(--accent)',
+  dark: 'var(--dark)',
+  bg: 'var(--paper)',
   card: '#FFFFFF',
-  muted: '#64748B',
-  border: '#E2E8F0',
+  muted: 'var(--muted)',
+  border: 'var(--ink)',
   lightBlue: '#F0F9FF',
   lightAmber: '#FFFBEB',
   lightGreen: '#F0FDF4',
   lightRose: '#FFF1F2',
   lightPurple: '#F5F3FF',
-  green: '#10B981',
+  green: 'var(--green)',
   rose: '#F43F5E',
-  purple: '#8B5CF6',
+  purple: 'var(--primary-light)',
 }
 
 /* ─── per-country data maps ─── */
@@ -346,7 +346,7 @@ export default function TripPrepPage() {
       {/* ─── HERO ─── */}
       <header
         style={{
-          background: `linear-gradient(135deg, ${C.dark} 0%, #1E293B 100%)`,
+          background: `linear-gradient(135deg, ${C.dark} 0%, var(--dark) 100%)`,
           padding: '72px 24px 60px',
           textAlign: 'center',
         }}
@@ -370,7 +370,7 @@ export default function TripPrepPage() {
         <p style={{ color: '#CBD5E1', fontSize: 'clamp(16px, 2.5vw, 22px)', maxWidth: 680, margin: '0 auto 36px', lineHeight: 1.5 }}>
           Everything to Do Before You Fly
         </p>
-        <p style={{ color: '#94A3B8', fontSize: 15, maxWidth: 600, margin: '0 auto', lineHeight: 1.7 }}>
+        <p style={{ color: 'var(--muted)', fontSize: 15, maxWidth: 600, margin: '0 auto', lineHeight: 1.7 }}>
           The stuff people wish someone told them BEFORE they left. Seven sections of hard-won travel wisdom, customized for your destination.
         </p>
       </header>
@@ -1193,7 +1193,7 @@ export default function TripPrepPage() {
         <section style={{ marginBottom: 40 }}>
           <div
             style={{
-              background: `linear-gradient(135deg, ${C.dark} 0%, #1E293B 100%)`,
+              background: `linear-gradient(135deg, ${C.dark} 0%, var(--dark) 100%)`,
               borderRadius: 16,
               padding: '40px 32px',
               textAlign: 'center',
@@ -1202,7 +1202,7 @@ export default function TripPrepPage() {
             <h2 style={{ fontFamily: 'serif', fontSize: 28, fontWeight: 700, color: '#fff', margin: '0 0 12px' }}>
               Your Pre-Flight Checklist
             </h2>
-            <p style={{ color: '#94A3B8', fontSize: 15, margin: '0 0 28px', lineHeight: 1.7 }}>
+            <p style={{ color: 'var(--muted)', fontSize: 15, margin: '0 0 28px', lineHeight: 1.7 }}>
               Do every single one of these before you leave for the airport.
             </p>
             <div
@@ -1254,7 +1254,7 @@ export default function TripPrepPage() {
                       border: '2px solid rgba(255,255,255,0.3)',
                     }}
                   />
-                  <span style={{ color: '#E2E8F0', fontSize: 14, lineHeight: 1.5 }}>{item.label}</span>
+                  <span style={{ color: 'var(--ink)', fontSize: 14, lineHeight: 1.5 }}>{item.label}</span>
                 </a>
               ))}
             </div>

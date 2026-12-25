@@ -36,7 +36,7 @@ const bortleScale: BortleLevel[] = [
   { class: 1, name: "Excellent Dark Sky", color: "bg-gray-900", colorHex: "#0c0c0c", canSee: "Zodiacal light, gegenschein, zodiacal band all visible. M33 (Triangulum Galaxy) visible to naked eye. Scorpius and Sagittarius regions cast shadows. Milky Way is stunning.", details: "The darkest skies on Earth. Found only in the most remote locations far from any human settlement.", starCount: 9 },
   { class: 2, name: "Typical Dark Site", color: "bg-gray-800", colorHex: "#1a1a2e", canSee: "Airglow may be visible near horizon. M33 easily spotted. Milky Way highly structured with dark lanes. Zodiacal light bright enough to cast faint shadows.", details: "Excellent dark sites, typically found in rural areas more than 100 miles from large cities.", starCount: 8 },
   { class: 3, name: "Rural Sky", color: "bg-slate-800", colorHex: "#1e293b", canSee: "Some light pollution on horizon. M33 visible with averted vision. Milky Way still appears complex. Globular clusters and faint nebulae visible in telescope.", details: "Light pollution glow visible low on the horizon. Still excellent for most observing.", starCount: 7 },
-  { class: 4, name: "Rural/Suburban Transition", color: "bg-slate-700", colorHex: "#334155", canSee: "Light pollution domes visible over cities. Milky Way visible but losing detail. M31 (Andromeda) obvious to naked eye. Zodiacal light still visible on clear nights.", details: "Typical of areas between rural and suburban zones. Good for general observing.", starCount: 6 },
+  { class: 4, name: "Rural/Suburban Transition", color: "bg-slate-700", colorHex: "var(--muted)", canSee: "Light pollution domes visible over cities. Milky Way visible but losing detail. M31 (Andromeda) obvious to naked eye. Zodiacal light still visible on clear nights.", details: "Typical of areas between rural and suburban zones. Good for general observing.", starCount: 6 },
   { class: 5, name: "Suburban Sky", color: "bg-slate-600", colorHex: "#475569", canSee: "Milky Way is faint or washed out near horizon. M31 still faintly visible. Only bright Messier objects in telescope. Clouds are noticeably brighter than sky.", details: "The Milky Way is only visible overhead on the best nights. Many deep-sky objects lost.", starCount: 5 },
   { class: 6, name: "Bright Suburban", color: "bg-slate-500", colorHex: "#64748b", canSee: "Milky Way only visible at zenith on best nights. M31 difficult. Naked-eye limiting magnitude about 5.5. Bright planets and major constellations clear.", details: "Sky glow makes the sky appear grayish-white. Increasing difficulty for faint objects.", starCount: 4 },
   { class: 7, name: "Suburban/Urban Transition", color: "bg-amber-900", colorHex: "#78350f", canSee: "Milky Way invisible. Only major constellations recognizable. Limiting magnitude ~5.0. Moon-like glow covers entire sky.", details: "Entire sky has a vaguely grayish or yellowish cast. Most casual observers never notice stars.", starCount: 3 },
@@ -207,18 +207,18 @@ function MoonPhaseSVG({ phase }: { phase: string }) {
 
   return (
     <svg viewBox="0 0 60 60" className="w-14 h-14">
-      <circle cx="30" cy="30" r="25" fill="#E2E8F0" />
-      {shadowDir === "full" && <circle cx="30" cy="30" r="25" fill="#1E293B" />}
+      <circle cx="30" cy="30" r="25" fill="var(--ink)" />
+      {shadowDir === "full" && <circle cx="30" cy="30" r="25" fill="var(--dark)" />}
       {shadowDir === "left" && (
-        <path d={`M30,5 A25,25 0 0,1 30,55 A${25 - shadowX},25 0 0,0 30,5`} fill="#1E293B" />
+        <path d={`M30,5 A25,25 0 0,1 30,55 A${25 - shadowX},25 0 0,0 30,5`} fill="var(--dark)" />
       )}
       {shadowDir === "right" && (
-        <path d={`M30,5 A25,25 0 0,0 30,55 A${25 + shadowX},25 0 0,1 30,5`} fill="#1E293B" />
+        <path d={`M30,5 A25,25 0 0,0 30,55 A${25 + shadowX},25 0 0,1 30,5`} fill="var(--dark)" />
       )}
       {/* surface detail */}
-      <circle cx="22" cy="22" r="4" fill="#CBD5E1" opacity="0.3" />
-      <circle cx="35" cy="30" r="3" fill="#CBD5E1" opacity="0.2" />
-      <circle cx="25" cy="38" r="2.5" fill="#CBD5E1" opacity="0.25" />
+      <circle cx="22" cy="22" r="4" fill="var(--line)" opacity="0.3" />
+      <circle cx="35" cy="30" r="3" fill="var(--line)" opacity="0.2" />
+      <circle cx="25" cy="38" r="2.5" fill="var(--line)" opacity="0.25" />
     </svg>
   );
 }

@@ -148,7 +148,7 @@ function CityPicker({
         )}
       </div>
       {isOpen && (
-        <div className="absolute z-50 mt-1 w-full rounded-lg bg-[#0F172A] border border-card-border shadow-2xl max-h-60 overflow-hidden">
+        <div className="absolute z-50 mt-1 w-full rounded-lg bg-[var(--dark)] border border-card-border shadow-2xl max-h-60 overflow-hidden">
           <div className="p-2 border-b border-card-border">
             <input
               type="text"

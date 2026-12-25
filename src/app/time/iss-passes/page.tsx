@@ -196,7 +196,7 @@ export default function ISSPassesPage() {
       : null;
 
   return (
-    <main className="min-h-screen bg-dark-bg text-[#E2E8F0]">
+    <main className="min-h-screen bg-dark-bg text-[var(--ink)]">
       {/* Hero */}
       <section className="pt-10 sm:pt-12 pb-8 px-4">
         <div className="max-w-4xl mx-auto text-center">
@@ -243,7 +243,7 @@ export default function ISSPassesPage() {
                   setLat(e.target.value);
                   setLocationName("");
                 }}
-                className="w-full bg-dark-bg border border-card-border rounded-lg px-3 py-2 text-[#E2E8F0] placeholder-muted-dark focus:outline-none focus:border-primary transition-colors"
+                className="w-full bg-dark-bg border border-card-border rounded-lg px-3 py-2 text-[var(--ink)] placeholder-muted-dark focus:outline-none focus:border-primary transition-colors"
               />
             </div>
             {/* Longitude */}
@@ -260,7 +260,7 @@ export default function ISSPassesPage() {
                   setLng(e.target.value);
                   setLocationName("");
                 }}
-                className="w-full bg-dark-bg border border-card-border rounded-lg px-3 py-2 text-[#E2E8F0] placeholder-muted-dark focus:outline-none focus:border-primary transition-colors"
+                className="w-full bg-dark-bg border border-card-border rounded-lg px-3 py-2 text-[var(--ink)] placeholder-muted-dark focus:outline-none focus:border-primary transition-colors"
               />
             </div>
             {/* Use My Location */}
@@ -278,7 +278,7 @@ export default function ISSPassesPage() {
             <div className="relative flex items-end">
               <button
                 onClick={() => setCityOpen(!cityOpen)}
-                className="w-full flex items-center justify-between gap-2 bg-card-bg border border-card-border hover:border-primary/50 text-[#E2E8F0] rounded-lg px-4 py-2 font-medium transition-colors"
+                className="w-full flex items-center justify-between gap-2 bg-card-bg border border-card-border hover:border-primary/50 text-[var(--ink)] rounded-lg px-4 py-2 font-medium transition-colors"
               >
                 <span className="truncate text-sm">
                   {locationName && locationName !== "Your Location"
@@ -297,7 +297,7 @@ export default function ISSPassesPage() {
                     <button
                       key={city.name}
                       onClick={() => selectCity(city)}
-                      className="w-full text-left px-4 py-2 text-sm hover:bg-primary/10 text-[#E2E8F0] transition-colors"
+                      className="w-full text-left px-4 py-2 text-sm hover:bg-primary/10 text-[var(--ink)] transition-colors"
                     >
                       {city.name}
                     </button>

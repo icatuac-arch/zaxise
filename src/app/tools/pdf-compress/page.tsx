@@ -196,25 +196,25 @@ export default function PdfCompressPage() {
   }, [file, processing, compressionLevel, quality, scale, usePreset])
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-[#E8970A] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+          <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
             <FileText size={28} /> PDF Compress
           </h1>
           <p className="text-gray-400 mt-1 text-sm">Reduce PDF file size by re-rendering pages as compressed images. Great for sharing event programs and brochures.</p>
         </div>
 
         {/* Intro Section */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
             <div className="flex flex-col items-center gap-1">
               <div className="w-14 h-16 rounded-lg border-2 border-red-500/60 bg-red-500/10 flex items-center justify-center text-red-400 text-xs font-bold">PDF<br/><span className="text-[8px]">5 MB</span></div>
               <span className="text-[10px] text-gray-500">Large</span>
             </div>
             <div className="flex flex-col items-center">
-              <span className="text-[#E8970A] text-2xl">&rarr;</span>
+              <span className="text-[var(--primary)] text-2xl">&rarr;</span>
             </div>
             <div className="flex flex-col items-center gap-1">
               <div className="w-11 h-13 rounded-lg border-2 border-green-500/60 bg-green-500/10 flex items-center justify-center text-green-400 text-xs font-bold">PDF<br/><span className="text-[8px]">1 MB</span></div>
@@ -222,13 +222,13 @@ export default function PdfCompressPage() {
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Upload PDF</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Compress</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Download smaller file</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -237,7 +237,7 @@ export default function PdfCompressPage() {
         </div>
 
         {!file ? (
-          <div className="bg-[#0F0D1A] border-2 border-dashed border-[#1A1726] rounded-xl p-8">
+          <div className="bg-[var(--paper)] border-2 border-dashed border-[var(--line)] rounded-xl p-8">
             <label className="block text-center cursor-pointer">
               <input type="file" accept="application/pdf" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f) }} />
               <Upload size={40} className="mx-auto text-gray-500 mb-3" />
@@ -247,7 +247,7 @@ export default function PdfCompressPage() {
         ) : (
           <div className="space-y-4">
             {/* File info */}
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 flex items-center justify-between">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 flex items-center justify-between">
               <div>
                 <div className="text-white font-medium">{file.name}</div>
                 <div className="text-xs text-gray-500 flex items-center gap-2">
@@ -264,12 +264,12 @@ export default function PdfCompressPage() {
             </div>
 
             {/* Compression Level Presets */}
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-5">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-5">
               <div className="flex items-center justify-between mb-3">
                 <label className="text-sm text-gray-300 font-medium">Compression Level</label>
                 <button
                   onClick={() => setUsePreset(!usePreset)}
-                  className="text-xs text-gray-500 hover:text-[#E8970A]"
+                  className="text-xs text-gray-500 hover:text-[var(--primary)]"
                 >
                   {usePreset ? 'Show advanced settings' : 'Use presets'}
                 </button>
@@ -283,8 +283,8 @@ export default function PdfCompressPage() {
                       onClick={() => applyPreset(key)}
                       className={`p-3 rounded-lg border text-center transition-colors ${
                         compressionLevel === key
-                          ? 'bg-[#E8970A]/15 border-[#E8970A] text-[#E8970A]'
-                          : 'border-[#1A1726] text-gray-400 hover:border-[#E8970A]/50 hover:text-gray-300'
+                          ? 'bg-[var(--primary)]/15 border-[var(--primary)] text-[var(--primary)]'
+                          : 'border-[var(--line)] text-gray-400 hover:border-[var(--primary)]/50 hover:text-gray-300'
                       }`}
                     >
                       <div className="text-sm font-medium">{preset.label}</div>
@@ -296,7 +296,7 @@ export default function PdfCompressPage() {
                 <div className="space-y-4">
                   <div>
                     <label className="block text-sm text-gray-400 mb-2">JPEG quality: {Math.round(quality * 100)}%</label>
-                    <input type="range" min="0.3" max="1" step="0.05" value={quality} onChange={(e) => setQuality(parseFloat(e.target.value))} className="w-full accent-[#E8970A]" />
+                    <input type="range" min="0.3" max="1" step="0.05" value={quality} onChange={(e) => setQuality(parseFloat(e.target.value))} className="w-full accent-[var(--primary)]" />
                     <div className="flex justify-between text-xs text-gray-600 mt-1">
                       <span>30% (smallest)</span>
                       <span>70% (recommended)</span>
@@ -305,7 +305,7 @@ export default function PdfCompressPage() {
                   </div>
                   <div>
                     <label className="block text-sm text-gray-400 mb-2">Render scale: {scale}x</label>
-                    <input type="range" min="1" max="3" step="0.25" value={scale} onChange={(e) => setScale(parseFloat(e.target.value))} className="w-full accent-[#E8970A]" />
+                    <input type="range" min="1" max="3" step="0.25" value={scale} onChange={(e) => setScale(parseFloat(e.target.value))} className="w-full accent-[var(--primary)]" />
                     <div className="text-xs text-gray-600 mt-1">Higher = sharper but larger</div>
                   </div>
                 </div>
@@ -314,14 +314,14 @@ export default function PdfCompressPage() {
 
             {/* Compression progress */}
             {processing && (
-              <div className="bg-[#0F0D1A] border border-[#E8970A]/30 rounded-xl p-4">
+              <div className="bg-[var(--paper)] border border-[var(--primary)]/30 rounded-xl p-4">
                 <div className="flex items-center gap-3 mb-2">
-                  <Loader2 size={16} className="animate-spin text-[#E8970A]" />
-                  <span className="text-sm text-[#E8970A]">{progress}</span>
+                  <Loader2 size={16} className="animate-spin text-[var(--primary)]" />
+                  <span className="text-sm text-[var(--primary)]">{progress}</span>
                 </div>
-                <div className="w-full bg-[#070510] rounded-full h-2">
+                <div className="w-full bg-[var(--paper)] rounded-full h-2">
                   <div
-                    className="bg-[#E8970A] h-2 rounded-full transition-all duration-300"
+                    className="bg-[var(--primary)] h-2 rounded-full transition-all duration-300"
                     style={{ width: `${progressPercent}%` }}
                   />
                 </div>
@@ -358,13 +358,13 @@ export default function PdfCompressPage() {
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-2">
                       <span className="text-xs text-gray-500 w-20">Original</span>
-                      <div className="flex-1 bg-[#070510] rounded-full h-3">
+                      <div className="flex-1 bg-[var(--paper)] rounded-full h-3">
                         <div className="bg-red-500/40 h-3 rounded-full" style={{ width: '100%' }} />
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="text-xs text-gray-500 w-20">Compressed</span>
-                      <div className="flex-1 bg-[#070510] rounded-full h-3">
+                      <div className="flex-1 bg-[var(--paper)] rounded-full h-3">
                         <div
                           className="bg-green-500/60 h-3 rounded-full transition-all duration-700"
                           style={{ width: `${Math.min(100, Math.round((compressed.size / file.size) * 100))}%` }}
@@ -383,7 +383,7 @@ export default function PdfCompressPage() {
             )}
 
             <div className="flex flex-wrap gap-2 items-center">
-              <button onClick={compress} disabled={processing || !libReady} className="px-5 py-2.5 rounded-lg bg-[#E8970A] text-black font-medium hover:opacity-90 disabled:opacity-50">
+              <button onClick={compress} disabled={processing || !libReady} className="px-5 py-2.5 rounded-lg bg-[var(--primary)] text-black font-medium hover:opacity-90 disabled:opacity-50">
                 {processing ? <><Loader2 size={14} className="inline mr-1 animate-spin" />{progress}</> : 'Compress PDF'}
               </button>
               {compressed && (
@@ -391,17 +391,17 @@ export default function PdfCompressPage() {
                   <Download size={14} className="inline mr-1" />Download
                 </button>
               )}
-              <button onClick={() => setShowShortcuts(!showShortcuts)} className="ml-auto px-3 py-2 rounded-lg text-gray-500 border border-[#1A1726] hover:text-gray-300" title="Keyboard shortcuts">
+              <button onClick={() => setShowShortcuts(!showShortcuts)} className="ml-auto px-3 py-2 rounded-lg text-gray-500 border border-[var(--line)] hover:text-gray-300" title="Keyboard shortcuts">
                 <Keyboard size={14} />
               </button>
             </div>
 
             {showShortcuts && (
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 text-sm space-y-1">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 text-sm space-y-1">
                 <p className="text-gray-400 font-medium mb-2">Keyboard Shortcuts</p>
                 <div className="flex justify-between text-gray-500">
                   <span>Compress PDF</span>
-                  <kbd className="bg-[#070510] px-2 py-0.5 rounded text-xs border border-[#1A1726]">Ctrl/Cmd + Enter</kbd>
+                  <kbd className="bg-[var(--paper)] px-2 py-0.5 rounded text-xs border border-[var(--line)]">Ctrl/Cmd + Enter</kbd>
                 </div>
               </div>
             )}
@@ -420,7 +420,7 @@ export default function PdfCompressPage() {
               <span className="text-xs">{showHistory ? '(hide)' : '(show)'}</span>
             </button>
             {showHistory && (
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl divide-y divide-[#1A1726]">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl divide-y divide-[var(--line)]">
                 {history.map((entry, i) => (
                   <div key={i} className="px-4 py-3 flex items-center justify-between text-sm">
                     <div className="flex items-center gap-2 flex-wrap">

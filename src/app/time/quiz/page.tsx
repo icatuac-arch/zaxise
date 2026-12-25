@@ -107,7 +107,7 @@ export default function QuizHubPage() {
   const totalBestScore = Object.values(bestScores).reduce((a, b) => a + b, 0)
 
   return (
-    <div className="min-h-screen bg-dark-bg text-[#E2E8F0]">
+    <div className="min-h-screen bg-dark-bg text-[var(--ink)]">
       <div className="max-w-4xl mx-auto px-4 pt-10 sm:pt-14 pb-16">
         {/* Hero */}
         <div className="text-center mb-14">

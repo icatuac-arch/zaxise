@@ -29,7 +29,7 @@ interface CategoryCounts {
 /* -------------------------------------------------------------------------- */
 
 const CARD_GRADIENTS: string[] = [
-  'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+  'linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%)',
   'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
   'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
   'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
@@ -38,7 +38,7 @@ const CARD_GRADIENTS: string[] = [
   'linear-gradient(135deg, #fccb90 0%, #d57eeb 100%)',
   'linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%)',
   'linear-gradient(135deg, #f5576c 0%, #ff6a88 100%)',
-  'linear-gradient(135deg, #667eea 0%, #4facfe 100%)',
+  'linear-gradient(135deg, var(--primary) 0%, #4facfe 100%)',
   'linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)',
   'linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%)',
   'linear-gradient(135deg, #fddb92 0%, #d1fdff 100%)',
@@ -357,7 +357,7 @@ export default function DidYouKnowHome() {
           onClick={fetchSurprise}
           className="relative inline-flex items-center gap-3 px-8 py-5 rounded-full font-display font-bold text-xl text-white shadow-xl transition-all hover:scale-105 active:scale-95"
           style={{
-            background: 'linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)',
+            background: 'linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 50%, #f093fb 100%)',
             backgroundSize: '200% 200%',
             animation: 'gradientShift 3s ease infinite',
             minHeight: '64px',
@@ -376,7 +376,7 @@ export default function DidYouKnowHome() {
             <div
               className="rounded-3xl p-6 sm:p-8 text-left shadow-2xl relative overflow-hidden"
               style={{
-                background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)',
+                background: 'linear-gradient(135deg, var(--dark) 0%, #16213e 100%)',
                 color: '#fff',
               }}
             >
@@ -406,7 +406,7 @@ export default function DidYouKnowHome() {
                 <button
                   onClick={fetchSurprise}
                   className="px-5 py-3 rounded-full font-bold text-sm transition-all hover:scale-105"
-                  style={{ background: 'linear-gradient(135deg, #43e97b, #38f9d7)', color: '#1a1a2e' }}
+                  style={{ background: 'linear-gradient(135deg, #43e97b, #38f9d7)', color: 'var(--dark)' }}
                 >
                   🎲 Another one!
                 </button>
@@ -435,7 +435,7 @@ export default function DidYouKnowHome() {
             <div
               className="rounded-3xl p-12 text-center"
               style={{
-                background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                background: 'linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%)',
                 animation: 'flipCard 0.6s ease-out',
               }}
             >
@@ -619,7 +619,7 @@ export default function DidYouKnowHome() {
         <div
           className="max-w-3xl mx-auto rounded-3xl p-6 sm:p-10 relative overflow-hidden"
           style={{
-            background: 'linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%)',
+            background: 'linear-gradient(135deg, var(--dark) 0%, #0f3460 100%)',
             color: '#fff',
           }}
         >
@@ -656,7 +656,7 @@ export default function DidYouKnowHome() {
                       className="px-4 py-4 rounded-xl font-display font-bold text-base sm:text-lg transition-all hover:scale-105 active:scale-95"
                       style={{
                         background: bg,
-                        color: (quizPicked && (isCorrect || isPicked)) ? '#1a1a2e' : '#fff',
+                        color: (quizPicked && (isCorrect || isPicked)) ? 'var(--dark)' : '#fff',
                         cursor: quizPicked ? 'default' : 'pointer',
                         minHeight: '56px',
                       }}
@@ -679,7 +679,7 @@ export default function DidYouKnowHome() {
                   <button
                     onClick={loadQuizChallenge}
                     className="px-5 py-3 rounded-full font-bold text-sm transition-all hover:scale-105"
-                    style={{ background: 'linear-gradient(135deg, #667eea, #764ba2)', color: '#fff' }}
+                    style={{ background: 'linear-gradient(135deg, var(--primary), var(--primary-light))', color: '#fff' }}
                   >
                     Next Question →
                   </button>
@@ -691,7 +691,7 @@ export default function DidYouKnowHome() {
               <button
                 onClick={loadQuizChallenge}
                 className="px-6 py-3 rounded-full font-bold transition-all hover:scale-105"
-                style={{ background: 'linear-gradient(135deg, #4ECDC4, #43e97b)', color: '#1a1a2e' }}
+                style={{ background: 'linear-gradient(135deg, #4ECDC4, #43e97b)', color: 'var(--dark)' }}
               >
                 Load Challenge
               </button>
@@ -713,7 +713,7 @@ export default function DidYouKnowHome() {
         <div
           className="py-8 sm:py-10"
           style={{
-            background: 'linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)',
+            background: 'linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 50%, #f093fb 100%)',
             color: '#fff',
           }}
         >
@@ -789,7 +789,7 @@ export default function DidYouKnowHome() {
 
           <div className="flex flex-wrap justify-center gap-4">
             {[
-              { emoji: '🎮', label: 'Play Quiz', href: '/quiz', gradient: 'linear-gradient(135deg, #667eea, #764ba2)' },
+              { emoji: '🎮', label: 'Play Quiz', href: '/quiz', gradient: 'linear-gradient(135deg, var(--primary), var(--primary-light))' },
               { emoji: '🗺️', label: 'Explore Map', href: '/map', gradient: 'linear-gradient(135deg, #43e97b, #38f9d7)' },
               { emoji: '🏆', label: 'Challenge Mode', href: '/challenge', gradient: 'linear-gradient(135deg, #f093fb, #f5576c)' },
               { emoji: '📚', label: 'Browse All', href: '/browse', gradient: 'linear-gradient(135deg, #4facfe, #00f2fe)' },

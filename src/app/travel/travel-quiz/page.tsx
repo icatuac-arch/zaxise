@@ -318,9 +318,9 @@ export default function TravelQuizPage() {
   const timerBg = timeLeft > 10 ? 'bg-green-500' : timeLeft > 5 ? 'bg-amber-500' : 'bg-red-500';
 
   return (
-    <main className="min-h-screen bg-[#FAFBFC]">
+    <main className="min-h-screen bg-[var(--paper)]">
       {/* Hero */}
-      <section className="relative bg-gradient-to-br from-[#0EA5E9] via-[#0284C7] to-[#0369A1] text-white">
+      <section className="relative bg-gradient-to-br from-[var(--primary)] via-[var(--primary-hover)] to-[var(--primary-hover)] text-white">
         <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-10" />
         <div className="relative max-w-6xl mx-auto px-4 py-16 sm:py-20">
           <nav className="flex items-center gap-2 text-white/70 text-sm mb-6">
@@ -329,7 +329,7 @@ export default function TravelQuizPage() {
             <span className="text-white">Travel Quiz</span>
           </nav>
           <div className="flex items-center gap-3 mb-3">
-            <div className="p-2.5 bg-[#F59E0B] rounded-xl">
+            <div className="p-2.5 bg-[var(--accent)] rounded-xl">
               <Brain className="w-7 h-7 text-white" />
             </div>
             <h1 className="font-serif text-4xl sm:text-5xl font-bold tracking-tight">
@@ -341,7 +341,7 @@ export default function TravelQuizPage() {
           </p>
           {bestScore !== null && (
             <div className="flex items-center gap-2 mt-5 bg-white/15 backdrop-blur-sm rounded-lg px-4 py-2 w-fit text-sm">
-              <Trophy className="w-4 h-4 text-[#F59E0B]" />
+              <Trophy className="w-4 h-4 text-[var(--accent)]" />
               <span>Your best score: {bestScore}/{QUESTIONS.length}</span>
             </div>
           )}
@@ -352,10 +352,10 @@ export default function TravelQuizPage() {
         {/* Start Screen */}
         {quizState === 'start' && (
           <div className="text-center py-12">
-            <div className="inline-flex items-center justify-center w-20 h-20 bg-[#0EA5E9]/10 rounded-full mb-6">
-              <Brain className="w-10 h-10 text-[#0EA5E9]" />
+            <div className="inline-flex items-center justify-center w-20 h-20 bg-[var(--primary)]/10 rounded-full mb-6">
+              <Brain className="w-10 h-10 text-[var(--primary)]" />
             </div>
-            <h2 className="text-3xl font-serif font-bold text-[#0F172A] mb-3">
+            <h2 className="text-3xl font-serif font-bold text-[var(--dark)] mb-3">
               How Well Do You Know the World?
             </h2>
             <p className="text-slate-600 max-w-md mx-auto mb-8">
@@ -382,7 +382,7 @@ export default function TravelQuizPage() {
 
             <button
               onClick={startQuiz}
-              className="inline-flex items-center gap-2 bg-[#0EA5E9] hover:bg-[#0284C7] text-white font-bold px-8 py-3.5 rounded-xl transition-colors shadow-lg shadow-[#0EA5E9]/25 text-lg"
+              className="inline-flex items-center gap-2 bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white font-bold px-8 py-3.5 rounded-xl transition-colors shadow-lg shadow-[var(--primary)]/25 text-lg"
             >
               Start Quiz
               <ArrowRight className="w-5 h-5" />
@@ -395,18 +395,18 @@ export default function TravelQuizPage() {
           <div>
             {/* Progress bar */}
             <div className="flex items-center gap-3 mb-6">
-              <span className="text-sm font-semibold text-[#0F172A]">
+              <span className="text-sm font-semibold text-[var(--dark)]">
                 {currentIndex + 1}/{shuffledQuestions.length}
               </span>
               <div className="flex-1 bg-slate-200 rounded-full h-2.5 overflow-hidden">
                 <div
-                  className="h-full bg-[#0EA5E9] rounded-full transition-all duration-300"
+                  className="h-full bg-[var(--primary)] rounded-full transition-all duration-300"
                   style={{ width: `${((currentIndex + (quizState === 'answered' ? 1 : 0)) / shuffledQuestions.length) * 100}%` }}
                 />
               </div>
               <div className="flex items-center gap-1.5">
-                <Trophy className="w-4 h-4 text-[#F59E0B]" />
-                <span className="text-sm font-semibold text-[#0F172A]">{score}</span>
+                <Trophy className="w-4 h-4 text-[var(--accent)]" />
+                <span className="text-sm font-semibold text-[var(--dark)]">{score}</span>
               </div>
             </div>
 
@@ -434,13 +434,13 @@ export default function TravelQuizPage() {
                   <span className="text-xs text-slate-400">Question {currentIndex + 1}</span>
                 </div>
 
-                <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#0F172A] mb-6">
+                <h3 className="text-xl sm:text-2xl font-serif font-bold text-[var(--dark)] mb-6">
                   {currentQuestion.question}
                 </h3>
 
                 <div className="grid gap-3">
                   {currentQuestion.options.map((option, idx) => {
-                    let style = 'bg-white border-slate-200 hover:border-[#0EA5E9] hover:bg-[#0EA5E9]/5 text-[#0F172A]';
+                    let style = 'bg-white border-slate-200 hover:border-[var(--primary)] hover:bg-[var(--primary)]/5 text-[var(--dark)]';
                     if (quizState === 'answered') {
                       if (idx === currentQuestion.correctIndex) {
                         style = 'bg-green-50 border-green-400 text-green-800';
@@ -476,17 +476,17 @@ export default function TravelQuizPage() {
 
               {/* Fun fact after answering */}
               {quizState === 'answered' && (
-                <div className="border-t border-slate-200 bg-[#0EA5E9]/5 p-6 sm:p-8">
+                <div className="border-t border-slate-200 bg-[var(--primary)]/5 p-6 sm:p-8">
                   <div className="flex items-start gap-3">
-                    <Sparkles className="w-5 h-5 text-[#F59E0B] flex-shrink-0 mt-0.5" />
+                    <Sparkles className="w-5 h-5 text-[var(--accent)] flex-shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-sm font-semibold text-[#0EA5E9] mb-1">Fun Fact</p>
-                      <p className="text-sm text-[#0F172A] leading-relaxed">{currentQuestion.funFact}</p>
+                      <p className="text-sm font-semibold text-[var(--primary)] mb-1">Fun Fact</p>
+                      <p className="text-sm text-[var(--dark)] leading-relaxed">{currentQuestion.funFact}</p>
                     </div>
                   </div>
                   <button
                     onClick={nextQuestion}
-                    className="mt-5 flex items-center gap-2 bg-[#0EA5E9] hover:bg-[#0284C7] text-white font-semibold px-6 py-2.5 rounded-xl transition-colors"
+                    className="mt-5 flex items-center gap-2 bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white font-semibold px-6 py-2.5 rounded-xl transition-colors"
                   >
                     {currentIndex + 1 >= shuffledQuestions.length ? 'See Results' : 'Next Question'}
                     <ArrowRight className="w-4 h-4" />
@@ -501,7 +501,7 @@ export default function TravelQuizPage() {
         {quizState === 'results' && (
           <div className="text-center py-8">
             <div className="text-6xl mb-4">{getScoreMessage().emoji}</div>
-            <h2 className="text-3xl font-serif font-bold text-[#0F172A] mb-2">
+            <h2 className="text-3xl font-serif font-bold text-[var(--dark)] mb-2">
               {getScoreMessage().title}
             </h2>
             <p className="text-lg text-slate-600 mb-6">{getScoreMessage().subtitle}</p>
@@ -509,12 +509,12 @@ export default function TravelQuizPage() {
             {/* Score display */}
             <div className="inline-flex items-center gap-4 bg-white border border-slate-200 rounded-2xl px-8 py-5 mb-8 shadow-sm">
               <div className="text-center">
-                <p className="text-5xl font-bold text-[#0EA5E9]">{score}</p>
+                <p className="text-5xl font-bold text-[var(--primary)]">{score}</p>
                 <p className="text-sm text-slate-500 mt-1">out of {shuffledQuestions.length}</p>
               </div>
               <div className="w-px h-12 bg-slate-200" />
               <div className="text-center">
-                <p className="text-5xl font-bold text-[#F59E0B]">{Math.round((score / shuffledQuestions.length) * 100)}%</p>
+                <p className="text-5xl font-bold text-[var(--accent)]">{Math.round((score / shuffledQuestions.length) * 100)}%</p>
                 <p className="text-sm text-slate-500 mt-1">accuracy</p>
               </div>
               {bestScore !== null && (
@@ -532,14 +532,14 @@ export default function TravelQuizPage() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-10">
               <button
                 onClick={shareScore}
-                className="flex items-center gap-2 bg-[#0EA5E9] hover:bg-[#0284C7] text-white font-semibold px-6 py-3 rounded-xl transition-colors shadow-lg shadow-[#0EA5E9]/25"
+                className="flex items-center gap-2 bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white font-semibold px-6 py-3 rounded-xl transition-colors shadow-lg shadow-[var(--primary)]/25"
               >
                 {copied ? <Check className="w-4 h-4" /> : <Share2 className="w-4 h-4" />}
                 {copied ? 'Score Copied!' : 'Share Your Score'}
               </button>
               <button
                 onClick={startQuiz}
-                className="flex items-center gap-2 bg-white border border-slate-200 text-[#0F172A] font-semibold px-6 py-3 rounded-xl hover:border-[#0EA5E9] hover:text-[#0EA5E9] transition-colors"
+                className="flex items-center gap-2 bg-white border border-slate-200 text-[var(--dark)] font-semibold px-6 py-3 rounded-xl hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors"
               >
                 <RotateCcw className="w-4 h-4" />
                 Play Again
@@ -548,7 +548,7 @@ export default function TravelQuizPage() {
 
             {/* Answer Review */}
             <div className="text-left">
-              <h3 className="text-lg font-serif font-bold text-[#0F172A] mb-4">Answer Review</h3>
+              <h3 className="text-lg font-serif font-bold text-[var(--dark)] mb-4">Answer Review</h3>
               <div className="space-y-3">
                 {shuffledQuestions.map((q, idx) => {
                   const userAnswer = answers[idx];
@@ -571,7 +571,7 @@ export default function TravelQuizPage() {
                         )}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-semibold text-[#0F172A]">
+                        <p className="text-sm font-semibold text-[var(--dark)]">
                           {idx + 1}. {q.question}
                         </p>
                         <p className="text-sm text-green-700 mt-1">

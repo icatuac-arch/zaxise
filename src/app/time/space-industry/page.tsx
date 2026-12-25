@@ -408,7 +408,7 @@ export default function SpaceIndustryPage() {
   return (
     <div
       className="min-h-screen"
-      style={{ background: "#030712", fontFamily: "Inter, sans-serif" }}
+      style={{ background: "var(--paper)", fontFamily: "Inter, sans-serif" }}
     >
       {/* ============================================================ */}
       {/*  HERO                                                        */}
@@ -418,37 +418,37 @@ export default function SpaceIndustryPage() {
         <div className="absolute inset-0 pointer-events-none">
           <div
             className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-20 blur-[120px]"
-            style={{ background: "radial-gradient(circle, #4F46E5 0%, transparent 70%)" }}
+            style={{ background: "radial-gradient(circle, var(--primary) 0%, transparent 70%)" }}
           />
           <div
             className="absolute bottom-0 right-1/4 w-[400px] h-[400px] rounded-full opacity-15 blur-[100px]"
-            style={{ background: "radial-gradient(circle, #06B6D4 0%, transparent 70%)" }}
+            style={{ background: "radial-gradient(circle, var(--accent) 0%, transparent 70%)" }}
           />
         </div>
 
         <div className="relative max-w-6xl mx-auto px-4 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border mb-6" style={{ borderColor: "#1E293B", background: "#0F172A" }}>
-            <Rocket className="w-4 h-4" style={{ color: "#06B6D4" }} />
-            <span className="text-sm font-medium" style={{ color: "#94A3B8" }}>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border mb-6" style={{ borderColor: "var(--dark)", background: "var(--dark)" }}>
+            <Rocket className="w-4 h-4" style={{ color: "var(--accent)" }} />
+            <span className="text-sm font-medium" style={{ color: "var(--muted)" }}>
               Explore the Space Economy
             </span>
           </div>
           <h1
             className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6 tracking-tight"
-            style={{ fontFamily: "Outfit, sans-serif", color: "#E2E8F0" }}
+            style={{ fontFamily: "Outfit, sans-serif", color: "var(--ink)" }}
           >
             Space Industry{" "}
-            <span style={{ color: "#4F46E5" }}>&amp;</span>{" "}
+            <span style={{ color: "var(--primary)" }}>&amp;</span>{" "}
             <span
               className="bg-clip-text text-transparent"
-              style={{ backgroundImage: "linear-gradient(135deg, #4F46E5, #06B6D4)" }}
+              style={{ backgroundImage: "linear-gradient(135deg, var(--primary), var(--accent))" }}
             >
               Careers
             </span>
           </h1>
           <p
             className="max-w-2xl mx-auto text-lg sm:text-xl leading-relaxed"
-            style={{ color: "#94A3B8" }}
+            style={{ color: "var(--muted)" }}
           >
             Your directory of space companies, agencies, career opportunities, and
             industry resources. From launch providers to satellite operators &mdash;
@@ -463,15 +463,15 @@ export default function SpaceIndustryPage() {
       <section className="max-w-6xl mx-auto px-4 pb-16">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { icon: <DollarSign className="w-6 h-6" />, value: "$546B", label: "Global Space Economy (2024)", accent: "#4F46E5" },
-            { icon: <Factory className="w-6 h-6" />, value: "10,000+", label: "Space Companies Worldwide", accent: "#06B6D4" },
-            { icon: <UserCheck className="w-6 h-6" />, value: "1M+", label: "Jobs in the Space Sector", accent: "#4F46E5" },
-            { icon: <TrendingUp className="w-6 h-6" />, value: "$1T", label: "Projected by 2040", accent: "#06B6D4" },
+            { icon: <DollarSign className="w-6 h-6" />, value: "$546B", label: "Global Space Economy (2024)", accent: "var(--primary)" },
+            { icon: <Factory className="w-6 h-6" />, value: "10,000+", label: "Space Companies Worldwide", accent: "var(--accent)" },
+            { icon: <UserCheck className="w-6 h-6" />, value: "1M+", label: "Jobs in the Space Sector", accent: "var(--primary)" },
+            { icon: <TrendingUp className="w-6 h-6" />, value: "$1T", label: "Projected by 2040", accent: "var(--accent)" },
           ].map((stat) => (
             <div
               key={stat.label}
               className="rounded-xl p-6 text-center border transition-colors hover:border-opacity-60"
-              style={{ background: "#0F172A", borderColor: "#1E293B" }}
+              style={{ background: "var(--dark)", borderColor: "var(--dark)" }}
             >
               <div className="flex justify-center mb-3">
                 <div className="p-2 rounded-lg" style={{ background: `${stat.accent}20`, color: stat.accent }}>
@@ -480,11 +480,11 @@ export default function SpaceIndustryPage() {
               </div>
               <p
                 className="text-2xl sm:text-3xl font-bold mb-1"
-                style={{ fontFamily: "Outfit, sans-serif", color: "#E2E8F0" }}
+                style={{ fontFamily: "Outfit, sans-serif", color: "var(--ink)" }}
               >
                 {stat.value}
               </p>
-              <p className="text-sm" style={{ color: "#94A3B8" }}>
+              <p className="text-sm" style={{ color: "var(--muted)" }}>
                 {stat.label}
               </p>
             </div>
@@ -499,11 +499,11 @@ export default function SpaceIndustryPage() {
         <div className="text-center mb-10">
           <h2
             className="text-3xl sm:text-4xl font-bold mb-3"
-            style={{ fontFamily: "Outfit, sans-serif", color: "#E2E8F0" }}
+            style={{ fontFamily: "Outfit, sans-serif", color: "var(--ink)" }}
           >
             Space Companies Directory
           </h2>
-          <p style={{ color: "#94A3B8" }}>
+          <p style={{ color: "var(--muted)" }}>
             Browse top companies and agencies shaping the space industry
           </p>
         </div>
@@ -512,7 +512,7 @@ export default function SpaceIndustryPage() {
         <div className="mb-8 space-y-4">
           {/* search bar */}
           <div className="relative max-w-md mx-auto">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5" style={{ color: "#94A3B8" }} />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5" style={{ color: "var(--muted)" }} />
             <input
               type="text"
               placeholder="Search companies..."
@@ -520,11 +520,11 @@ export default function SpaceIndustryPage() {
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-10 pr-4 py-3 rounded-lg border focus:outline-none focus:ring-2 text-sm"
               style={{
-                background: "#0F172A",
-                borderColor: "#1E293B",
-                color: "#E2E8F0",
+                background: "var(--dark)",
+                borderColor: "var(--dark)",
+                color: "var(--ink)",
                 // @ts-expect-error -- CSS custom property for ring color
-                "--tw-ring-color": "#4F46E5",
+                "--tw-ring-color": "var(--primary)",
               }}
             />
           </div>
@@ -537,9 +537,9 @@ export default function SpaceIndustryPage() {
                 onClick={() => setActiveCategory(cat.key)}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium transition-all"
                 style={{
-                  background: activeCategory === cat.key ? "#4F46E5" : "#0F172A",
-                  color: activeCategory === cat.key ? "#fff" : "#94A3B8",
-                  border: `1px solid ${activeCategory === cat.key ? "#4F46E5" : "#1E293B"}`,
+                  background: activeCategory === cat.key ? "var(--primary)" : "var(--dark)",
+                  color: activeCategory === cat.key ? "#fff" : "var(--muted)",
+                  border: `1px solid ${activeCategory === cat.key ? "var(--primary)" : "var(--dark)"}`,
                 }}
               >
                 {cat.icon}
@@ -554,8 +554,8 @@ export default function SpaceIndustryPage() {
           {filtered.map((company) => (
             <div
               key={company.name}
-              className="rounded-xl border p-5 flex flex-col transition-all hover:border-[#4F46E5]/40"
-              style={{ background: "#0F172A", borderColor: "#1E293B" }}
+              className="rounded-xl border p-5 flex flex-col transition-all hover:border-[var(--primary)]/40"
+              style={{ background: "var(--dark)", borderColor: "var(--dark)" }}
             >
               {/* header */}
               <div className="flex items-start gap-3 mb-3">
@@ -563,11 +563,11 @@ export default function SpaceIndustryPage() {
                 <div className="flex-1 min-w-0">
                   <h3
                     className="font-semibold text-lg truncate"
-                    style={{ fontFamily: "Outfit, sans-serif", color: "#E2E8F0" }}
+                    style={{ fontFamily: "Outfit, sans-serif", color: "var(--ink)" }}
                   >
                     {company.name}
                   </h3>
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-xs" style={{ color: "#94A3B8" }}>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-xs" style={{ color: "var(--muted)" }}>
                     <span className="inline-flex items-center gap-1">
                       <MapPin className="w-3 h-3" />
                       {company.location}
@@ -587,7 +587,7 @@ export default function SpaceIndustryPage() {
               </div>
 
               {/* description */}
-              <p className="text-sm leading-relaxed flex-1 mb-4" style={{ color: "#94A3B8" }}>
+              <p className="text-sm leading-relaxed flex-1 mb-4" style={{ color: "var(--muted)" }}>
                 {company.description}
               </p>
 
@@ -598,8 +598,8 @@ export default function SpaceIndustryPage() {
                     href={company.website}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-md border transition-colors hover:bg-[#1E293B]"
-                    style={{ color: "#06B6D4", borderColor: "#1E293B" }}
+                    className="inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-md border transition-colors hover:bg-[var(--dark)]"
+                    style={{ color: "var(--accent)", borderColor: "var(--dark)" }}
                   >
                     <Globe className="w-3 h-3" />
                     Website
@@ -611,7 +611,7 @@ export default function SpaceIndustryPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-md transition-colors"
-                    style={{ background: "#4F46E520", color: "#4F46E5", border: "1px solid #4F46E540" }}
+                    style={{ background: "var(--primary)20", color: "var(--primary)", border: "1px solid var(--primary)40" }}
                   >
                     <Briefcase className="w-3 h-3" />
                     Careers
@@ -624,8 +624,8 @@ export default function SpaceIndustryPage() {
 
         {filtered.length === 0 && (
           <div className="text-center py-16">
-            <Search className="w-10 h-10 mx-auto mb-4" style={{ color: "#94A3B8" }} />
-            <p style={{ color: "#94A3B8" }}>No companies match your search.</p>
+            <Search className="w-10 h-10 mx-auto mb-4" style={{ color: "var(--muted)" }} />
+            <p style={{ color: "var(--muted)" }}>No companies match your search.</p>
           </div>
         )}
       </section>
@@ -639,11 +639,11 @@ export default function SpaceIndustryPage() {
         <div className="text-center mb-10">
           <h2
             className="text-3xl sm:text-4xl font-bold mb-3"
-            style={{ fontFamily: "Outfit, sans-serif", color: "#E2E8F0" }}
+            style={{ fontFamily: "Outfit, sans-serif", color: "var(--ink)" }}
           >
             Find Space Careers
           </h2>
-          <p style={{ color: "#94A3B8" }}>
+          <p style={{ color: "var(--muted)" }}>
             Direct links to career pages and job boards for the aerospace industry
           </p>
         </div>
@@ -655,28 +655,28 @@ export default function SpaceIndustryPage() {
               href={job.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group rounded-xl border p-5 flex items-start gap-4 transition-all hover:border-[#4F46E5]/40 hover:scale-[1.01]"
-              style={{ background: "#0F172A", borderColor: "#1E293B" }}
+              className="group rounded-xl border p-5 flex items-start gap-4 transition-all hover:border-[var(--primary)]/40 hover:scale-[1.01]"
+              style={{ background: "var(--dark)", borderColor: "var(--dark)" }}
             >
               <div
                 className="shrink-0 p-3 rounded-lg"
-                style={{ background: "#4F46E520", color: "#4F46E5" }}
+                style={{ background: "var(--primary)20", color: "var(--primary)" }}
               >
                 {jobIcon(job.icon)}
               </div>
               <div className="flex-1 min-w-0">
                 <h3
                   className="font-semibold mb-1 flex items-center gap-1.5"
-                  style={{ fontFamily: "Outfit, sans-serif", color: "#E2E8F0" }}
+                  style={{ fontFamily: "Outfit, sans-serif", color: "var(--ink)" }}
                 >
                   {job.name}
-                  <ExternalLink className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: "#06B6D4" }} />
+                  <ExternalLink className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: "var(--accent)" }} />
                 </h3>
-                <p className="text-sm" style={{ color: "#94A3B8" }}>
+                <p className="text-sm" style={{ color: "var(--muted)" }}>
                   {job.description}
                 </p>
               </div>
-              <ChevronRight className="w-5 h-5 shrink-0 mt-1 opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: "#4F46E5" }} />
+              <ChevronRight className="w-5 h-5 shrink-0 mt-1 opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: "var(--primary)" }} />
             </a>
           ))}
         </div>
@@ -689,11 +689,11 @@ export default function SpaceIndustryPage() {
         <div className="text-center mb-10">
           <h2
             className="text-3xl sm:text-4xl font-bold mb-3"
-            style={{ fontFamily: "Outfit, sans-serif", color: "#E2E8F0" }}
+            style={{ fontFamily: "Outfit, sans-serif", color: "var(--ink)" }}
           >
             Related Websites &amp; Resources
           </h2>
-          <p style={{ color: "#94A3B8" }}>
+          <p style={{ color: "var(--muted)" }}>
             Useful links for staying up-to-date with space news, data, and education
           </p>
         </div>
@@ -705,22 +705,22 @@ export default function SpaceIndustryPage() {
               href={r.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group rounded-xl border p-5 transition-all hover:border-[#06B6D4]/40 hover:scale-[1.01]"
-              style={{ background: "#0F172A", borderColor: "#1E293B" }}
+              className="group rounded-xl border p-5 transition-all hover:border-[var(--accent)]/40 hover:scale-[1.01]"
+              style={{ background: "var(--dark)", borderColor: "var(--dark)" }}
             >
               <div className="flex items-center justify-between mb-2">
                 <h3
                   className="font-semibold flex items-center gap-1.5"
-                  style={{ fontFamily: "Outfit, sans-serif", color: "#E2E8F0" }}
+                  style={{ fontFamily: "Outfit, sans-serif", color: "var(--ink)" }}
                 >
                   {r.name}
-                  <ExternalLink className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: "#06B6D4" }} />
+                  <ExternalLink className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: "var(--accent)" }} />
                 </h3>
                 <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${tagColor(r.tag)}`}>
                   {r.tag}
                 </span>
               </div>
-              <p className="text-sm" style={{ color: "#94A3B8" }}>
+              <p className="text-sm" style={{ color: "var(--muted)" }}>
                 {r.description}
               </p>
             </a>

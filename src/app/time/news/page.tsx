@@ -273,7 +273,7 @@ export default function SpaceNewsPage() {
   /* ---------------------------------------------------------------- */
 
   return (
-    <div className="min-h-screen bg-dark-bg text-[#E2E8F0]">
+    <div className="min-h-screen bg-dark-bg text-[var(--ink)]">
       {/* ── HERO ── */}
       <section className="relative overflow-hidden border-b border-card-border">
         {/* Background glow */}
@@ -308,7 +308,7 @@ export default function SpaceNewsPage() {
                 Latest
               </span>
               <div className="overflow-hidden whitespace-nowrap">
-                <p className="animate-marquee inline-block text-sm text-[#E2E8F0]">
+                <p className="animate-marquee inline-block text-sm text-[var(--ink)]">
                   {tickerHeadline}
                 </p>
               </div>
@@ -327,7 +327,7 @@ export default function SpaceNewsPage() {
               value={searchInput}
               onChange={(e) => handleSearch(e.target.value)}
               placeholder="Search space news..."
-              className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-card-border bg-card-bg text-[#E2E8F0] placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all"
+              className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-card-border bg-card-bg text-[var(--ink)] placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all"
             />
             {searchInput && (
               <button
@@ -353,7 +353,7 @@ export default function SpaceNewsPage() {
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 border ${
                 category === cat.value
                   ? "bg-primary text-white border-primary shadow-lg shadow-primary/20"
-                  : "bg-card-bg text-muted border-card-border hover:border-muted-dark hover:text-[#E2E8F0]"
+                  : "bg-card-bg text-muted border-card-border hover:border-muted-dark hover:text-[var(--ink)]"
               }`}
             >
               {cat.label}
@@ -529,7 +529,7 @@ export default function SpaceNewsPage() {
             <button
               onClick={() => fetchArticles(offset, true)}
               disabled={loadingMore}
-              className="inline-flex items-center gap-2 px-8 py-3 rounded-xl bg-card-bg border border-card-border text-[#E2E8F0] font-medium hover:border-primary/40 hover:text-white transition-all disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-8 py-3 rounded-xl bg-card-bg border border-card-border text-[var(--ink)] font-medium hover:border-primary/40 hover:text-white transition-all disabled:opacity-50"
             >
               {loadingMore ? (
                 <>
@@ -647,7 +647,7 @@ export default function SpaceNewsPage() {
                 className="group flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-card-border bg-card-bg hover:border-primary/30 hover:bg-card-bg/80 transition-all text-center"
               >
                 <Globe className="w-4 h-4 text-muted group-hover:text-primary transition-colors shrink-0" />
-                <span className="text-sm text-muted group-hover:text-[#E2E8F0] transition-colors">
+                <span className="text-sm text-muted group-hover:text-[var(--ink)] transition-colors">
                   {source.name}
                 </span>
                 <ExternalLink className="w-3 h-3 text-muted/40 group-hover:text-primary transition-colors shrink-0" />

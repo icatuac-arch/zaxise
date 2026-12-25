@@ -249,7 +249,7 @@ export default function ScreenshotMockupPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-10">
         <h1 className="text-3xl md:text-4xl font-bold text-white mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>
@@ -258,14 +258,14 @@ export default function ScreenshotMockupPage() {
         <p className="text-gray-400 mb-4">Place your screenshot in a device frame. All processing happens in your browser.</p>
 
         {/* Intro Section */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
             <div className="flex flex-col items-center gap-1">
               <div className="w-12 h-14 rounded-lg border-2 border-blue-500/60 bg-blue-500/10 flex items-center justify-center text-blue-400 text-lg">&#128247;</div>
               <span className="text-[10px] text-gray-500">Screenshot</span>
             </div>
             <div className="flex flex-col items-center">
-              <span className="text-[#E8970A] text-2xl">&rarr;</span>
+              <span className="text-[var(--primary)] text-2xl">&rarr;</span>
             </div>
             <div className="flex flex-col items-center gap-1">
               <div className="w-14 h-16 rounded-lg border-2 border-green-500/60 bg-green-500/10 flex items-center justify-center">
@@ -275,13 +275,13 @@ export default function ScreenshotMockupPage() {
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Upload screenshot</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Choose device</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Download mockup</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -291,14 +291,14 @@ export default function ScreenshotMockupPage() {
 
         {!screenshot ? (
           <div
-            className={`border-2 border-dashed rounded-2xl p-16 text-center cursor-pointer transition-colors ${isDragging ? 'border-[#E8970A] bg-[#E8970A]/10' : 'border-[#1A1726] hover:border-[#E8970A]/50'}`}
-            style={{ background: '#0F0D1A' }}
+            className={`border-2 border-dashed rounded-2xl p-16 text-center cursor-pointer transition-colors ${isDragging ? 'border-[var(--primary)] bg-[var(--primary)]/10' : 'border-[var(--line)] hover:border-[var(--primary)]/50'}`}
+            style={{ background: 'var(--paper)' }}
             onDragOver={(e) => { e.preventDefault(); setIsDragging(true) }}
             onDragLeave={() => setIsDragging(false)}
             onDrop={handleDrop}
             onClick={() => fileInputRef.current?.click()}
           >
-            <Upload className="mx-auto mb-4 text-[#E8970A]" size={48} />
+            <Upload className="mx-auto mb-4 text-[var(--primary)]" size={48} />
             <p className="text-white text-lg mb-1">Drop a screenshot here or click to upload</p>
             <p className="text-gray-500 text-sm">Supports JPG, PNG, WebP</p>
             <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) loadImage(f) }} />
@@ -306,9 +306,9 @@ export default function ScreenshotMockupPage() {
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Controls */}
-            <div className="space-y-5 rounded-2xl p-6 border border-[#1A1726]" style={{ background: '#0F0D1A' }}>
+            <div className="space-y-5 rounded-2xl p-6 border border-[var(--line)]" style={{ background: 'var(--paper)' }}>
               <h2 className="text-white text-lg font-semibold flex items-center gap-2">
-                <Monitor size={18} className="text-[#E8970A]" /> Device Frame
+                <Monitor size={18} className="text-[var(--primary)]" /> Device Frame
               </h2>
 
               <div>
@@ -320,7 +320,7 @@ export default function ScreenshotMockupPage() {
                       <button
                         key={d.value}
                         onClick={() => setDevice(d.value)}
-                        className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${device === d.value ? 'bg-[#E8970A] text-black' : 'bg-[#070510] text-gray-400 hover:text-white border border-[#1A1726]'}`}
+                        className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${device === d.value ? 'bg-[var(--primary)] text-black' : 'bg-[var(--paper)] text-gray-400 hover:text-white border border-[var(--line)]'}`}
                       >
                         <Icon size={16} /> {d.label}
                       </button>
@@ -336,7 +336,7 @@ export default function ScreenshotMockupPage() {
                     <button
                       key={opt.value}
                       onClick={() => setBg(opt.value)}
-                      className={`h-10 rounded-lg border-2 transition-colors ${bg === opt.value ? 'border-[#E8970A]' : 'border-[#1A1726]'}`}
+                      className={`h-10 rounded-lg border-2 transition-colors ${bg === opt.value ? 'border-[var(--primary)]' : 'border-[var(--line)]'}`}
                       style={{ background: opt.value === 'transparent' ? 'repeating-conic-gradient(#808080 0% 25%, transparent 0% 50%) 50% / 16px 16px' : opt.value }}
                       title={opt.label}
                     />
@@ -348,11 +348,11 @@ export default function ScreenshotMockupPage() {
                     type="color"
                     value={customBgColor}
                     onChange={(e) => { setCustomBgColor(e.target.value); setBg(e.target.value) }}
-                    className="w-8 h-8 rounded cursor-pointer border border-[#1A1726] bg-transparent"
+                    className="w-8 h-8 rounded cursor-pointer border border-[var(--line)] bg-transparent"
                   />
                   <button
                     onClick={() => setBg(customBgColor)}
-                    className="text-xs text-[#E8970A] hover:underline"
+                    className="text-xs text-[var(--primary)] hover:underline"
                   >
                     Apply
                   </button>
@@ -363,7 +363,7 @@ export default function ScreenshotMockupPage() {
                 <input
                   type="checkbox" checked={showShadow}
                   onChange={(e) => setShowShadow(e.target.checked)}
-                  className="accent-[#E8970A] w-4 h-4"
+                  className="accent-[var(--primary)] w-4 h-4"
                 />
                 <span className="text-gray-300 text-sm">Drop shadow on device frame</span>
               </label>
@@ -371,13 +371,13 @@ export default function ScreenshotMockupPage() {
               <div className="flex gap-3 pt-2">
                 <button
                   onClick={handleDownload}
-                  className="flex-1 flex items-center justify-center gap-2 bg-[#E8970A] hover:bg-[#d68a09] text-black font-semibold py-2.5 rounded-lg transition-colors"
+                  className="flex-1 flex items-center justify-center gap-2 bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-black font-semibold py-2.5 rounded-lg transition-colors"
                 >
                   <Download size={16} /> Download
                 </button>
                 <button
                   onClick={() => setScreenshot(null)}
-                  className="px-4 py-2.5 rounded-lg border border-[#1A1726] text-gray-400 hover:text-white transition-colors"
+                  className="px-4 py-2.5 rounded-lg border border-[var(--line)] text-gray-400 hover:text-white transition-colors"
                 >
                   Reset
                 </button>
@@ -385,7 +385,7 @@ export default function ScreenshotMockupPage() {
             </div>
 
             {/* Preview */}
-            <div className="lg:col-span-2 rounded-2xl p-4 border border-[#1A1726] flex items-center justify-center" style={{ background: '#0F0D1A' }}>
+            <div className="lg:col-span-2 rounded-2xl p-4 border border-[var(--line)] flex items-center justify-center" style={{ background: 'var(--paper)' }}>
               <canvas ref={canvasRef} className="max-w-full max-h-[650px] rounded-lg" />
             </div>
           </div>

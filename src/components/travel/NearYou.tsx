@@ -260,7 +260,7 @@ function SectionHeader({ icon, title, subtitle }: { icon: React.ReactNode; title
     <div className="mb-6">
       <div className="flex items-center gap-2.5 mb-1">
         {icon}
-        <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#1E293B]">{title}</h3>
+        <h3 className="font-serif text-xl sm:text-2xl font-bold text-[var(--dark)]">{title}</h3>
       </div>
       <p className="text-sm text-slate-500 ml-[30px]">{subtitle}</p>
     </div>
@@ -325,7 +325,7 @@ function CityCard({
         <div className="flex items-center gap-2.5">
           <span className="text-2xl">{country.flag}</span>
           <div>
-            <span className="font-serif text-lg font-bold text-[#1E293B] group-hover:text-sky-600 transition-colors">
+            <span className="font-serif text-lg font-bold text-[var(--dark)] group-hover:text-sky-600 transition-colors">
               {city.name}
             </span>
             <p className="text-xs text-slate-500">{country.name}</p>
@@ -350,7 +350,7 @@ function CityCard({
           {getWeatherIcon(weather.description)}
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2">
-              <span className="text-sm font-semibold text-[#1E293B]">
+              <span className="text-sm font-semibold text-[var(--dark)]">
                 {weather.tempHigh}° / {weather.tempLow}°C
               </span>
               <span className="text-xs text-slate-400">·</span>
@@ -612,7 +612,7 @@ export default function NearYou() {
               <TrendingUp className="w-5 h-5 text-amber-600" />
             </div>
             <div>
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1E293B]">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--dark)]">
                 Popular Right Now
               </h2>
               <p className="text-sm text-slate-500">
@@ -670,7 +670,7 @@ export default function NearYou() {
             <Compass className="w-5 h-5 text-sky-600" />
           </div>
           <div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1E293B]">
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--dark)]">
               Your Travel Dashboard
             </h2>
             <p className="text-sm text-slate-500">
@@ -717,7 +717,7 @@ export default function NearYou() {
                       <div className="flex items-center gap-3 mb-4">
                         <span className="text-3xl">{inCity.country.flag}</span>
                         <div>
-                          <h4 className="font-serif text-2xl font-bold text-[#1E293B] group-hover:text-sky-600 transition-colors">
+                          <h4 className="font-serif text-2xl font-bold text-[var(--dark)] group-hover:text-sky-600 transition-colors">
                             {inCity.city.name}
                           </h4>
                           <p className="text-sm text-slate-500">{inCity.country.name} &middot; {distanceLabel(inCity.distance)}</p>
@@ -728,7 +728,7 @@ export default function NearYou() {
                       <div className="bg-white/70 backdrop-blur-sm rounded-xl p-4 mb-4 inline-flex items-center gap-4">
                         {getWeatherIcon(w.description, 'w-6 h-6')}
                         <div>
-                          <div className="text-lg font-bold text-[#1E293B]">
+                          <div className="text-lg font-bold text-[var(--dark)]">
                             {w.tempHigh}° / {w.tempLow}°C
                           </div>
                           <div className="text-xs text-slate-500">{w.description} &middot; {w.rainfall}mm rainfall</div>
@@ -756,7 +756,7 @@ export default function NearYou() {
                               <Star className="w-4 h-4 text-amber-400" />
                             </div>
                             <div className="min-w-0">
-                              <p className="text-sm font-semibold text-[#1E293B] truncate">{a.name}</p>
+                              <p className="text-sm font-semibold text-[var(--dark)] truncate">{a.name}</p>
                               <p className="text-xs text-slate-500 truncate">{a.bestTimeToVisit}</p>
                               {a.seasonalNote && (
                                 <p className="text-xs text-amber-600 mt-0.5 truncate">{a.seasonalNote}</p>

@@ -122,25 +122,25 @@ export default function ImageToPdfPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-[#E8970A] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+          <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
             <FileText size={28} /> Image to PDF
           </h1>
           <p className="text-gray-400 mt-1 text-sm">Combine multiple images into a single PDF document. Perfect for event flyers, programs, and brochures.</p>
         </div>
 
         {/* Intro Section */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
             <div className="flex flex-col items-center gap-1">
               <div className="w-12 h-14 rounded-lg border-2 border-blue-500/60 bg-blue-500/10 flex items-center justify-center text-blue-400 text-lg">&#128444;</div>
               <span className="text-[10px] text-gray-500">Image</span>
             </div>
             <div className="flex flex-col items-center">
-              <span className="text-[#E8970A] text-2xl">&rarr;</span>
+              <span className="text-[var(--primary)] text-2xl">&rarr;</span>
             </div>
             <div className="flex flex-col items-center gap-1">
               <div className="w-14 h-16 rounded-lg border-2 border-red-500/60 bg-red-500/10 flex items-center justify-center text-red-400 text-xs font-bold">PDF</div>
@@ -148,13 +148,13 @@ export default function ImageToPdfPage() {
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Upload images</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Arrange order</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Download PDF</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -162,7 +162,7 @@ export default function ImageToPdfPage() {
           </p>
         </div>
 
-        <div className="bg-[#0F0D1A] border-2 border-dashed border-[#1A1726] rounded-xl p-8 mb-4">
+        <div className="bg-[var(--paper)] border-2 border-dashed border-[var(--line)] rounded-xl p-8 mb-4">
           <label className="block text-center cursor-pointer">
             <input type="file" accept="image/*" multiple className="hidden" onChange={(e) => { if (e.target.files) addFiles(e.target.files) }} />
             <Upload size={40} className="mx-auto text-gray-500 mb-3" />
@@ -173,29 +173,29 @@ export default function ImageToPdfPage() {
 
         {items.length > 0 && (
           <>
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-5 mb-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-5 mb-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <label className="block text-xs text-gray-400 mb-1">Page size</label>
-                <select value={pageSize} onChange={(e) => setPageSize(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-[#070510] border border-[#1A1726] text-white text-sm">
+                <select value={pageSize} onChange={(e) => setPageSize(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-[var(--paper)] border border-[var(--line)] text-white text-sm">
                   {Object.entries(PAGE_SIZES).map(([key, val]) => <option key={key} value={key}>{val.label}</option>)}
                 </select>
               </div>
               <div>
                 <label className="block text-xs text-gray-400 mb-1">Orientation</label>
-                <select value={orientation} onChange={(e) => setOrientation(e.target.value as any)} disabled={pageSize === 'Auto'} className="w-full px-3 py-2 rounded-lg bg-[#070510] border border-[#1A1726] text-white text-sm disabled:opacity-50">
+                <select value={orientation} onChange={(e) => setOrientation(e.target.value as any)} disabled={pageSize === 'Auto'} className="w-full px-3 py-2 rounded-lg bg-[var(--paper)] border border-[var(--line)] text-white text-sm disabled:opacity-50">
                   <option value="portrait">Portrait</option>
                   <option value="landscape">Landscape</option>
                 </select>
               </div>
               <div>
                 <label className="block text-xs text-gray-400 mb-1">Margin: {margin}px</label>
-                <input type="range" min="0" max="100" value={margin} onChange={(e) => setMargin(parseInt(e.target.value))} className="w-full accent-[#E8970A]" />
+                <input type="range" min="0" max="100" value={margin} onChange={(e) => setMargin(parseInt(e.target.value))} className="w-full accent-[var(--primary)]" />
                 <div className="flex gap-1.5 mt-2">
                   {MARGIN_PRESETS.map(m => (
                     <button
                       key={m.label}
                       onClick={() => setMargin(m.value)}
-                      className={`flex-1 py-1 rounded text-xs ${margin === m.value ? 'bg-[#E8970A] text-black' : 'bg-[#070510] border border-[#1A1726] text-gray-400'}`}
+                      className={`flex-1 py-1 rounded text-xs ${margin === m.value ? 'bg-[var(--primary)] text-black' : 'bg-[var(--paper)] border border-[var(--line)] text-gray-400'}`}
                     >
                       {m.label}
                     </button>
@@ -206,7 +206,7 @@ export default function ImageToPdfPage() {
 
             <div className="space-y-2 mb-4">
               {items.map((item, i) => (
-                <div key={item.id} className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-3 flex items-center gap-3">
+                <div key={item.id} className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-3 flex items-center gap-3">
                   <div className="flex flex-col">
                     <button onClick={() => move(item.id, 'up')} disabled={i === 0} className="text-gray-500 hover:text-white disabled:opacity-30">▲</button>
                     <button onClick={() => move(item.id, 'down')} disabled={i === items.length - 1} className="text-gray-500 hover:text-white disabled:opacity-30">▼</button>
@@ -223,7 +223,7 @@ export default function ImageToPdfPage() {
             </div>
 
             {/* Page Preview */}
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 mb-4">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 mb-4">
               <h3 className="text-sm font-semibold text-white mb-3">Page Preview</h3>
               <div className="flex items-center gap-4">
                 <div
@@ -271,14 +271,14 @@ export default function ImageToPdfPage() {
                       <button
                         onClick={() => setPreviewIdx(Math.max(0, previewIdx - 1))}
                         disabled={previewIdx === 0}
-                        className="px-2 py-1 rounded bg-[#070510] border border-[#1A1726] text-gray-400 disabled:opacity-30"
+                        className="px-2 py-1 rounded bg-[var(--paper)] border border-[var(--line)] text-gray-400 disabled:opacity-30"
                       >
                         Prev
                       </button>
                       <button
                         onClick={() => setPreviewIdx(Math.min(items.length - 1, previewIdx + 1))}
                         disabled={previewIdx >= items.length - 1}
-                        className="px-2 py-1 rounded bg-[#070510] border border-[#1A1726] text-gray-400 disabled:opacity-30"
+                        className="px-2 py-1 rounded bg-[var(--paper)] border border-[var(--line)] text-gray-400 disabled:opacity-30"
                       >
                         Next
                       </button>
@@ -289,11 +289,11 @@ export default function ImageToPdfPage() {
             </div>
 
             <div className="flex gap-2">
-              <button onClick={generate} disabled={processing} className="px-5 py-2.5 rounded-lg bg-[#E8970A] text-black font-medium hover:opacity-90 disabled:opacity-50">
+              <button onClick={generate} disabled={processing} className="px-5 py-2.5 rounded-lg bg-[var(--primary)] text-black font-medium hover:opacity-90 disabled:opacity-50">
                 <Download size={16} className="inline mr-1" />
                 {processing ? 'Generating PDF...' : `Create PDF (${items.length} page${items.length === 1 ? '' : 's'})`}
               </button>
-              <button onClick={() => setItems([])} className="ml-auto px-5 py-2.5 rounded-lg text-gray-400 border border-[#1A1726]">Clear</button>
+              <button onClick={() => setItems([])} className="ml-auto px-5 py-2.5 rounded-lg text-gray-400 border border-[var(--line)]">Clear</button>
             </div>
           </>
         )}

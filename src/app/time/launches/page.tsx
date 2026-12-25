@@ -207,7 +207,7 @@ function HeroSkeleton() {
 
 function BannerSkeleton() {
   return (
-    <div className="animate-pulse rounded-2xl border border-[#1E293B] bg-[#0F172A] p-8 mb-10">
+    <div className="animate-pulse rounded-2xl border border-[var(--dark)] bg-[var(--dark)] p-8 mb-10">
       <div className="flex flex-col md:flex-row gap-8">
         <div className="flex-1 space-y-4">
           <div className="h-4 w-32 bg-slate-700/50 rounded" />
@@ -227,7 +227,7 @@ function BannerSkeleton() {
 
 function CardSkeleton() {
   return (
-    <div className="animate-pulse rounded-xl border border-[#1E293B] bg-[#0F172A] p-5">
+    <div className="animate-pulse rounded-xl border border-[var(--dark)] bg-[var(--dark)] p-5">
       <div className="flex gap-4">
         <div className="w-28 h-28 rounded-lg bg-slate-700/30 shrink-0" />
         <div className="flex-1 space-y-3">
@@ -248,18 +248,18 @@ function CardSkeleton() {
 function CountdownUnit({ value, label, large }: { value: number; label: string; large?: boolean }) {
   return (
     <div
-      className={`flex flex-col items-center justify-center rounded-xl border border-[#1E293B] bg-[#030712] ${
+      className={`flex flex-col items-center justify-center rounded-xl border border-[var(--dark)] bg-[var(--paper)] ${
         large ? "min-w-[5rem] p-4" : "min-w-[3.5rem] p-2"
       }`}
     >
       <span
         className={`font-[family-name:var(--font-outfit)] font-bold tabular-nums ${
           large ? "text-3xl" : "text-lg"
-        } text-[#E2E8F0]`}
+        } text-[var(--ink)]`}
       >
         {String(value).padStart(2, "0")}
       </span>
-      <span className={`text-[#94A3B8] uppercase tracking-wider ${large ? "text-xs" : "text-[10px]"}`}>{label}</span>
+      <span className={`text-[var(--muted)] uppercase tracking-wider ${large ? "text-xs" : "text-[10px]"}`}>{label}</span>
     </div>
   );
 }
@@ -273,7 +273,7 @@ function NextLaunchBanner({ launch }: { launch: Launch }) {
   const statusColors = getStatusColor(launch.status.name);
 
   return (
-    <section className="relative rounded-2xl border border-indigo-500/30 bg-gradient-to-br from-[#0F172A] via-[#0F172A] to-indigo-950/30 p-6 md:p-8 mb-10 overflow-hidden">
+    <section className="relative rounded-2xl border border-indigo-500/30 bg-gradient-to-br from-[var(--dark)] via-[var(--dark)] to-indigo-950/30 p-6 md:p-8 mb-10 overflow-hidden">
       {/* glow accent */}
       <div className="absolute -top-20 -right-20 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-16 -left-16 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -286,11 +286,11 @@ function NextLaunchBanner({ launch }: { launch: Launch }) {
             <span className="text-xs font-semibold uppercase tracking-widest text-amber-400">Next Launch</span>
           </div>
 
-          <h2 className="font-[family-name:var(--font-outfit)] text-2xl md:text-3xl font-bold text-[#E2E8F0] mb-2 leading-tight">
+          <h2 className="font-[family-name:var(--font-outfit)] text-2xl md:text-3xl font-bold text-[var(--ink)] mb-2 leading-tight">
             {launch.name}
           </h2>
 
-          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#94A3B8] mb-4">
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-[var(--muted)] mb-4">
             <span className="flex items-center gap-1.5">
               <Building2 size={14} className="text-indigo-400" />
               {launch.launch_service_provider.name}
@@ -306,8 +306,8 @@ function NextLaunchBanner({ launch }: { launch: Launch }) {
           </div>
 
           <div className="flex items-center gap-2 text-sm mb-1">
-            <Calendar size={14} className="text-[#94A3B8]" />
-            <span className="text-[#E2E8F0]">{formatLaunchDate(launch.net)}</span>
+            <Calendar size={14} className="text-[var(--muted)]" />
+            <span className="text-[var(--ink)]">{formatLaunchDate(launch.net)}</span>
           </div>
 
           <div className="flex items-center gap-2 mt-2">
@@ -344,7 +344,7 @@ function NextLaunchBanner({ launch }: { launch: Launch }) {
             <img
               src={launch.image}
               alt={launch.name}
-              className="w-full h-48 lg:h-full object-cover rounded-xl border border-[#1E293B]"
+              className="w-full h-48 lg:h-full object-cover rounded-xl border border-[var(--dark)]"
             />
           </div>
         )}
@@ -363,7 +363,7 @@ function LaunchCard({ launch }: { launch: Launch }) {
   const statusColors = getStatusColor(launch.status.name);
 
   return (
-    <div className="group rounded-xl border border-[#1E293B] bg-[#0F172A] hover:border-indigo-500/30 transition-colors duration-300 overflow-hidden">
+    <div className="group rounded-xl border border-[var(--dark)] bg-[var(--dark)] hover:border-indigo-500/30 transition-colors duration-300 overflow-hidden">
       <div className="flex flex-col sm:flex-row">
         {/* Image */}
         {launch.image && (
@@ -379,7 +379,7 @@ function LaunchCard({ launch }: { launch: Launch }) {
         {/* Content */}
         <div className="flex-1 min-w-0 p-4 md:p-5">
           <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
-            <h3 className="font-[family-name:var(--font-outfit)] text-lg font-semibold text-[#E2E8F0] leading-snug">
+            <h3 className="font-[family-name:var(--font-outfit)] text-lg font-semibold text-[var(--ink)] leading-snug">
               {launch.name}
             </h3>
             <div className="flex items-center gap-2 shrink-0">
@@ -396,7 +396,7 @@ function LaunchCard({ launch }: { launch: Launch }) {
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-[#94A3B8] mb-3">
+          <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-[var(--muted)] mb-3">
             <span className="flex items-center gap-1">
               <Building2 size={12} className="text-indigo-400" />
               {launch.launch_service_provider.name}
@@ -413,8 +413,8 @@ function LaunchCard({ launch }: { launch: Launch }) {
 
           {/* Date & countdown */}
           <div className="flex flex-wrap items-center gap-3 mb-3">
-            <span className="flex items-center gap-1 text-xs text-[#E2E8F0]">
-              <Calendar size={12} className="text-[#94A3B8]" />
+            <span className="flex items-center gap-1 text-xs text-[var(--ink)]">
+              <Calendar size={12} className="text-[var(--muted)]" />
               {formatLaunchDate(launch.net)}
             </span>
             <div className="flex items-center gap-1.5">
@@ -422,7 +422,7 @@ function LaunchCard({ launch }: { launch: Launch }) {
               {countdown.past ? (
                 <span className="text-xs text-amber-400">Launched</span>
               ) : (
-                <span className="text-xs text-[#E2E8F0] tabular-nums font-medium">
+                <span className="text-xs text-[var(--ink)] tabular-nums font-medium">
                   T-{countdown.days}d {countdown.hours}h {countdown.minutes}m
                 </span>
               )}
@@ -432,7 +432,7 @@ function LaunchCard({ launch }: { launch: Launch }) {
           {/* Description */}
           {launch.mission?.description && (
             <div>
-              <p className="text-xs text-[#94A3B8] leading-relaxed">
+              <p className="text-xs text-[var(--muted)] leading-relaxed">
                 {expanded
                   ? launch.mission.description
                   : truncate(launch.mission.description, 160)}
@@ -513,11 +513,11 @@ export default function LaunchesPage() {
     Object.entries(siteCounts).sort((a, b) => b[1] - a[1])[0]?.[0] ?? "N/A";
 
   return (
-    <main className="min-h-screen bg-[#030712]">
+    <main className="min-h-screen bg-[var(--paper)]">
       {/* ============================================================ */}
       {/*  HERO                                                        */}
       {/* ============================================================ */}
-      <section className="relative overflow-hidden border-b border-[#1E293B]">
+      <section className="relative overflow-hidden border-b border-[var(--dark)]">
         {/* bg accents */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-indigo-500/5 rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute -bottom-20 right-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-[100px] pointer-events-none" />
@@ -528,12 +528,12 @@ export default function LaunchesPage() {
             Mission Control Dashboard
           </div>
 
-          <h1 className="font-[family-name:var(--font-outfit)] text-4xl md:text-5xl lg:text-6xl font-bold text-[#E2E8F0] mb-4">
+          <h1 className="font-[family-name:var(--font-outfit)] text-4xl md:text-5xl lg:text-6xl font-bold text-[var(--ink)] mb-4">
             Upcoming Space Launches{" "}
             <span className="inline-block animate-bounce">🚀</span>
           </h1>
 
-          <p className="text-[#94A3B8] text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
+          <p className="text-[var(--muted)] text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
             Track every rocket launch worldwide in real time. Countdown timers, mission details, and live webcast links
             — all in one place.
           </p>
@@ -566,20 +566,20 @@ export default function LaunchesPage() {
             ].map((stat, i) => (
               <div
                 key={i}
-                className="flex items-center gap-4 rounded-xl border border-[#1E293B] bg-[#0F172A] p-5"
+                className="flex items-center gap-4 rounded-xl border border-[var(--dark)] bg-[var(--dark)] p-5"
               >
-                <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-[#030712] border border-[#1E293B]">
+                <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-[var(--paper)] border border-[var(--dark)]">
                   {stat.icon}
                 </div>
                 <div>
                   <p
-                    className={`font-[family-name:var(--font-outfit)] font-bold text-[#E2E8F0] ${
+                    className={`font-[family-name:var(--font-outfit)] font-bold text-[var(--ink)] ${
                       stat.small ? "text-sm" : "text-2xl"
                     }`}
                   >
                     {stat.value}
                   </p>
-                  <p className="text-xs text-[#94A3B8]">{stat.label}</p>
+                  <p className="text-xs text-[var(--muted)]">{stat.label}</p>
                 </div>
               </div>
             ))}
@@ -596,7 +596,7 @@ export default function LaunchesPage() {
         {/*  FILTER TABS                                                 */}
         {/* ============================================================ */}
         <div className="flex items-center gap-2 mb-6 overflow-x-auto pb-1">
-          <Filter size={16} className="text-[#94A3B8] shrink-0" />
+          <Filter size={16} className="text-[var(--muted)] shrink-0" />
           {FILTER_TABS.map((tab) => (
             <button
               key={tab.key}
@@ -604,7 +604,7 @@ export default function LaunchesPage() {
               className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all whitespace-nowrap ${
                 filter === tab.key
                   ? "bg-indigo-500/20 text-indigo-400 border border-indigo-500/40"
-                  : "text-[#94A3B8] border border-transparent hover:text-[#E2E8F0] hover:bg-[#0F172A]"
+                  : "text-[var(--muted)] border border-transparent hover:text-[var(--ink)] hover:bg-[var(--dark)]"
               }`}
             >
               {tab.label}
@@ -645,9 +645,9 @@ export default function LaunchesPage() {
         )}
 
         {!loading && !error && filtered.length === 0 && (
-          <div className="rounded-xl border border-[#1E293B] bg-[#0F172A] p-12 text-center">
-            <Rocket size={40} className="text-[#94A3B8] mx-auto mb-3 opacity-40" />
-            <p className="text-[#94A3B8]">No launches found for this filter.</p>
+          <div className="rounded-xl border border-[var(--dark)] bg-[var(--dark)] p-12 text-center">
+            <Rocket size={40} className="text-[var(--muted)] mx-auto mb-3 opacity-40" />
+            <p className="text-[var(--muted)]">No launches found for this filter.</p>
           </div>
         )}
 
@@ -668,10 +668,10 @@ export default function LaunchesPage() {
               <Globe size={18} className="text-cyan-400" />
             </div>
             <div>
-              <h2 className="font-[family-name:var(--font-outfit)] text-2xl font-bold text-[#E2E8F0]">
+              <h2 className="font-[family-name:var(--font-outfit)] text-2xl font-bold text-[var(--ink)]">
                 Major Launch Sites
               </h2>
-              <p className="text-sm text-[#94A3B8]">Spaceports powering humanity&apos;s reach into orbit</p>
+              <p className="text-sm text-[var(--muted)]">Spaceports powering humanity&apos;s reach into orbit</p>
             </div>
           </div>
 
@@ -679,15 +679,15 @@ export default function LaunchesPage() {
             {LAUNCH_SITES.map((site) => (
               <div
                 key={site.name}
-                className="rounded-xl border border-[#1E293B] bg-[#0F172A] p-4 hover:border-cyan-500/30 transition-colors duration-300"
+                className="rounded-xl border border-[var(--dark)] bg-[var(--dark)] p-4 hover:border-cyan-500/30 transition-colors duration-300"
               >
                 <div className="flex items-start gap-3 mb-2">
                   <span className="text-2xl leading-none">{site.flag}</span>
-                  <h3 className="font-[family-name:var(--font-outfit)] text-sm font-semibold text-[#E2E8F0] leading-snug">
+                  <h3 className="font-[family-name:var(--font-outfit)] text-sm font-semibold text-[var(--ink)] leading-snug">
                     {site.name}
                   </h3>
                 </div>
-                <p className="text-xs text-[#94A3B8] mb-1.5 flex items-center gap-1">
+                <p className="text-xs text-[var(--muted)] mb-1.5 flex items-center gap-1">
                   <MapPin size={11} className="shrink-0" />
                   {site.location}
                 </p>
@@ -701,7 +701,7 @@ export default function LaunchesPage() {
         {/*  DATA ATTRIBUTION                                            */}
         {/* ============================================================ */}
         <div className="text-center pb-10">
-          <p className="text-xs text-[#94A3B8]">
+          <p className="text-xs text-[var(--muted)]">
             Launch data provided by{" "}
             <a
               href="https://thespacedevs.com"

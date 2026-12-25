@@ -103,38 +103,38 @@ export default function TextCounterPage() {
   ]
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         <div className="mb-6 flex items-start justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-[#E8970A] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+            <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
               <Hash size={28} /> Text Counter
             </h1>
             <p className="text-gray-400 mt-1 text-sm">Count characters, words, sentences, paragraphs and reading time.</p>
           </div>
           {text && (
-            <button onClick={() => setText('')} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-gray-400 border border-[#1A1726] hover:bg-white/5 text-sm">
+            <button onClick={() => setText('')} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-gray-400 border border-[var(--line)] hover:bg-white/5 text-sm">
               <Trash2 size={14} /> Clear
             </button>
           )}
         </div>
 
         {/* Intro Section */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
             <div className="flex flex-col items-center gap-1">
-              <div className="w-auto px-3 h-10 rounded-lg border-2 border-[#E8970A]/60 bg-[#E8970A]/10 flex items-center justify-center text-[#E8970A] text-xs font-bold">142 words &middot; 823 chars</div>
+              <div className="w-auto px-3 h-10 rounded-lg border-2 border-[var(--primary)]/60 bg-[var(--primary)]/10 flex items-center justify-center text-[var(--primary)] text-xs font-bold">142 words &middot; 823 chars</div>
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Paste or type text</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>See live counts</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Copy stats</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -154,15 +154,15 @@ export default function TextCounterPage() {
             { label: 'Reading time', value: `${stats.readingMinutes} min` },
             { label: 'Avg word length', value: stats.avgWordLength },
           ].map(s => (
-            <div key={s.label} className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4">
+            <div key={s.label} className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4">
               <div className="text-xs text-gray-500 uppercase tracking-wider">{s.label}</div>
-              <div className="text-2xl font-bold text-[#E8970A] mt-1">{s.value}</div>
+              <div className="text-2xl font-bold text-[var(--primary)] mt-1">{s.value}</div>
             </div>
           ))}
         </div>
 
         {/* Social Media Limits */}
-        <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 mb-4">
+        <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 mb-4">
           <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Social Media Limits</h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {socialLimits.map(s => (
@@ -177,32 +177,32 @@ export default function TextCounterPage() {
         {/* Readability + Top Words */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
           {/* Readability */}
-          <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4">
+          <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4">
             <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Readability</h3>
             <div className="space-y-3">
               <div>
                 <div className="flex items-center justify-between text-sm mb-1">
                   <span className="text-gray-300">Flesch Reading Ease</span>
-                  <span className="text-[#E8970A] font-mono">{stats.readability.readingEase}</span>
+                  <span className="text-[var(--primary)] font-mono">{stats.readability.readingEase}</span>
                 </div>
-                <div className="h-2 bg-[#1A1726] rounded-full overflow-hidden">
-                  <div className="h-full bg-[#E8970A] transition-all" style={{ width: `${stats.readability.readingEase}%` }} />
+                <div className="h-2 bg-[var(--line)] rounded-full overflow-hidden">
+                  <div className="h-full bg-[var(--primary)] transition-all" style={{ width: `${stats.readability.readingEase}%` }} />
                 </div>
                 <div className="text-xs text-gray-500 mt-1">{getReadingEaseLabel(stats.readability.readingEase)}</div>
               </div>
               <div className="flex items-center justify-between text-sm">
                 <span className="text-gray-300">Flesch-Kincaid Grade Level</span>
-                <span className="text-[#E8970A] font-mono">{stats.readability.gradeLevel}</span>
+                <span className="text-[var(--primary)] font-mono">{stats.readability.gradeLevel}</span>
               </div>
               <div className="flex items-center justify-between text-sm">
                 <span className="text-gray-300">Speaking time</span>
-                <span className="text-[#E8970A] font-mono">{stats.speakingMinutes} min</span>
+                <span className="text-[var(--primary)] font-mono">{stats.speakingMinutes} min</span>
               </div>
             </div>
           </div>
 
           {/* Top Words */}
-          <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4">
+          <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4">
             <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Top 10 Words</h3>
             {stats.topWords.length === 0 ? (
               <p className="text-xs text-gray-500">Start typing to see word frequency...</p>
@@ -214,11 +214,11 @@ export default function TextCounterPage() {
                   return (
                     <div key={word} className="flex items-center gap-2">
                       <span className="text-xs text-gray-500 w-4 text-right">{i + 1}</span>
-                      <div className="flex-1 relative h-6 bg-[#070510] rounded overflow-hidden">
-                        <div className="absolute inset-y-0 left-0 bg-[#E8970A]/15 rounded" style={{ width: `${pct}%` }} />
+                      <div className="flex-1 relative h-6 bg-[var(--paper)] rounded overflow-hidden">
+                        <div className="absolute inset-y-0 left-0 bg-[var(--primary)]/15 rounded" style={{ width: `${pct}%` }} />
                         <div className="relative flex items-center justify-between px-2 h-full">
                           <span className="text-xs text-gray-300 font-mono">{word}</span>
-                          <span className="text-xs text-[#E8970A]">{count}</span>
+                          <span className="text-xs text-[var(--primary)]">{count}</span>
                         </div>
                       </div>
                     </div>
@@ -234,7 +234,7 @@ export default function TextCounterPage() {
           onChange={(e) => setText(e.target.value)}
           placeholder="Paste or type your text here..."
           rows={15}
-          className="w-full px-4 py-3 rounded-xl bg-[#0F0D1A] border border-[#1A1726] text-white text-sm"
+          className="w-full px-4 py-3 rounded-xl bg-[var(--paper)] border border-[var(--line)] text-white text-sm"
         />
       </main>
       

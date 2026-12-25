@@ -47,9 +47,9 @@ export default function DestinationsPage() {
   );
 
   return (
-    <main className="min-h-screen bg-[#FAFBFC]">
+    <main className="min-h-screen bg-[var(--paper)]">
       {/* Hero */}
-      <section className="relative bg-gradient-to-br from-[#0EA5E9] via-[#0284C7] to-[#0369A1] text-white">
+      <section className="relative bg-gradient-to-br from-[var(--primary)] via-[var(--primary-hover)] to-[var(--primary-hover)] text-white">
         <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-10" />
         <div className="relative max-w-6xl mx-auto px-4 py-16 sm:py-24">
           <nav className="flex items-center gap-2 text-white/70 text-sm mb-6">
@@ -90,8 +90,8 @@ export default function DestinationsPage() {
               onClick={() => setSelectedContinent(continent)}
               className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-all ${
                 selectedContinent === continent
-                  ? 'bg-[#0EA5E9] text-white shadow-md'
-                  : 'bg-white text-slate-600 border border-[#E2E8F0] hover:border-[#0EA5E9]/30 hover:text-[#0EA5E9]'
+                  ? 'bg-[var(--primary)] text-white shadow-md'
+                  : 'bg-white text-slate-600 border border-[var(--ink)] hover:border-[var(--primary)]/30 hover:text-[var(--primary)]'
               }`}
             >
               {continent}
@@ -110,8 +110,8 @@ export default function DestinationsPage() {
             {sortedContinents.map((continent) => (
               <section key={continent}>
                 <div className="flex items-center gap-3 mb-6">
-                  <Globe className="w-5 h-5 text-[#0EA5E9]" />
-                  <h2 className="font-serif text-2xl font-bold text-[#0F172A]">{continent}</h2>
+                  <Globe className="w-5 h-5 text-[var(--primary)]" />
+                  <h2 className="font-serif text-2xl font-bold text-[var(--dark)]">{continent}</h2>
                   <span className="text-sm text-slate-400">
                     {grouped[continent].length} {grouped[continent].length === 1 ? 'country' : 'countries'}
                   </span>
@@ -166,11 +166,11 @@ export default function DestinationsPage() {
                           </>
                         ) : (
                           /* Fallback: no image, plain card */
-                          <div className="bg-white border border-[#E2E8F0] p-5 hover:border-[#0EA5E9]/30 transition-all h-full">
+                          <div className="bg-white border border-[var(--ink)] p-5 hover:border-[var(--primary)]/30 transition-all h-full">
                             <div className="flex items-start gap-3">
                               <span className="text-4xl flex-shrink-0">{country.flag}</span>
                               <div className="flex-1 min-w-0">
-                                <h3 className="font-serif text-lg font-bold text-[#0F172A] group-hover:text-[#0EA5E9] transition-colors">
+                                <h3 className="font-serif text-lg font-bold text-[var(--dark)] group-hover:text-[var(--primary)] transition-colors">
                                   {country.name}
                                 </h3>
                                 {country.tagline && (
@@ -178,18 +178,18 @@ export default function DestinationsPage() {
                                 )}
                                 <div className="flex items-center gap-3 mt-3 text-sm text-slate-500">
                                   <span className="flex items-center gap-1">
-                                    <MapPin className="w-3.5 h-3.5 text-[#0EA5E9]" />
+                                    <MapPin className="w-3.5 h-3.5 text-[var(--primary)]" />
                                     {cityCount} {cityCount === 1 ? 'city' : 'cities'}
                                   </span>
                                   <span className="flex items-center gap-1">
-                                    <Star className="w-3.5 h-3.5 text-[#F59E0B]" />
+                                    <Star className="w-3.5 h-3.5 text-[var(--accent)]" />
                                     {country.states.length} {country.states.length === 1 ? 'region' : 'regions'}
                                   </span>
                                 </div>
                               </div>
                             </div>
                             <div className="mt-4 flex items-center justify-end">
-                              <span className="text-sm font-medium text-[#0EA5E9] flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                              <span className="text-sm font-medium text-[var(--primary)] flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                                 Explore <ChevronRight className="w-4 h-4" />
                               </span>
                             </div>

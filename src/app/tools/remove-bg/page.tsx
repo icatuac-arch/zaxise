@@ -286,12 +286,12 @@ export default function RemoveBgPage() {
   }, [])
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
 
       <main className="flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-[#E8970A] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+          <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
             <Eraser size={28} />
             Background Remover & Replacer
           </h1>
@@ -299,17 +299,17 @@ export default function RemoveBgPage() {
         </div>
 
         {/* Intro Section */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-2 sm:gap-4 mb-4">
-            <div className="relative w-24 h-20 rounded-lg overflow-hidden border border-[#1A1726]">
+            <div className="relative w-24 h-20 rounded-lg overflow-hidden border border-[var(--line)]">
               <div className="absolute inset-0 bg-gradient-to-br from-blue-400/30 to-purple-400/30" />
               <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-10 h-12 rounded-t-full bg-gray-300/80" />
               <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-gray-300/80" />
               <span className="absolute top-1 left-1 text-[8px] text-gray-400 font-medium">Before</span>
             </div>
-            <span className="text-[#E8970A] text-2xl">&rarr;</span>
-            <div className="relative w-24 h-20 rounded-lg overflow-hidden border border-[#1A1726]" style={{
-              backgroundImage: 'linear-gradient(45deg, #1A1726 25%, transparent 25%), linear-gradient(-45deg, #1A1726 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #1A1726 75%), linear-gradient(-45deg, transparent 75%, #1A1726 75%)',
+            <span className="text-[var(--primary)] text-2xl">&rarr;</span>
+            <div className="relative w-24 h-20 rounded-lg overflow-hidden border border-[var(--line)]" style={{
+              backgroundImage: 'linear-gradient(45deg, var(--line) 25%, transparent 25%), linear-gradient(-45deg, var(--line) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, var(--line) 75%), linear-gradient(-45deg, transparent 75%, var(--line) 75%)',
               backgroundSize: '10px 10px',
               backgroundPosition: '0 0, 0 5px, 5px -5px, -5px 0px',
             }}>
@@ -319,13 +319,13 @@ export default function RemoveBgPage() {
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Upload any image</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>AI removes background</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Download transparent</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -334,18 +334,18 @@ export default function RemoveBgPage() {
         </div>
 
         {!originalFile ? (
-          <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-8">
+          <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-8">
             <label className="block">
               <input type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f) }} />
-              <div className="border-2 border-dashed border-[#1A1726] hover:border-[#E8970A]/50 rounded-xl p-16 text-center cursor-pointer transition-colors">
+              <div className="border-2 border-dashed border-[var(--line)] hover:border-[var(--primary)]/50 rounded-xl p-16 text-center cursor-pointer transition-colors">
                 <Upload size={48} className="mx-auto text-gray-500 mb-3" />
                 <p className="text-white font-medium mb-1">Upload an image</p>
                 <p className="text-xs text-gray-500">JPG, PNG, WebP — any image format</p>
               </div>
             </label>
-            <div className="mt-6 p-4 bg-[#070510] rounded-lg text-xs text-gray-400">
+            <div className="mt-6 p-4 bg-[var(--paper)] rounded-lg text-xs text-gray-400">
               <strong className="text-yellow-400">First-time use:</strong> The AI model is ~30MB and downloads on first use.
-              {!scriptLoaded && !loadError && <div className="mt-2 text-[#E8970A]">Loading AI library... (this may take a moment)</div>}
+              {!scriptLoaded && !loadError && <div className="mt-2 text-[var(--primary)]">Loading AI library... (this may take a moment)</div>}
               {scriptLoaded && <div className="mt-2 text-green-400">AI model ready</div>}
               {loadError && <div className="mt-2 text-red-400">{loadError}</div>}
             </div>
@@ -354,9 +354,9 @@ export default function RemoveBgPage() {
           <div className="space-y-6">
             {/* Before/After Comparison Slider */}
             {showSlider && resultUrl && bgMode === 'transparent' && (
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4">
                 <h3 className="text-sm font-medium text-white mb-3 flex items-center gap-2">
-                  <SlidersHorizontal size={14} className="text-[#E8970A]" />
+                  <SlidersHorizontal size={14} className="text-[var(--primary)]" />
                   Before / After Comparison — Drag the slider
                 </h3>
                 <div
@@ -373,7 +373,7 @@ export default function RemoveBgPage() {
                     className="absolute inset-0 overflow-hidden"
                     style={{
                       clipPath: `inset(0 ${100 - sliderPos}% 0 0)`,
-                      backgroundImage: 'linear-gradient(45deg, #1A1726 25%, transparent 25%), linear-gradient(-45deg, #1A1726 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #1A1726 75%), linear-gradient(-45deg, transparent 75%, #1A1726 75%)',
+                      backgroundImage: 'linear-gradient(45deg, var(--line) 25%, transparent 25%), linear-gradient(-45deg, var(--line) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, var(--line) 75%), linear-gradient(-45deg, transparent 75%, var(--line) 75%)',
                       backgroundSize: '20px 20px',
                       backgroundPosition: '0 0, 0 10px, 10px -10px, -10px 0px',
                     }}
@@ -382,10 +382,10 @@ export default function RemoveBgPage() {
                   </div>
                   {/* Slider line */}
                   <div
-                    className="absolute top-0 bottom-0 w-0.5 bg-[#E8970A] z-10 pointer-events-none"
+                    className="absolute top-0 bottom-0 w-0.5 bg-[var(--primary)] z-10 pointer-events-none"
                     style={{ left: `${sliderPos}%` }}
                   >
-                    <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[#E8970A] flex items-center justify-center shadow-lg">
+                    <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[var(--primary)] flex items-center justify-center shadow-lg">
                       <SlidersHorizontal size={14} className="text-black" />
                     </div>
                   </div>
@@ -397,18 +397,18 @@ export default function RemoveBgPage() {
             )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4">
                 <h3 className="text-sm font-medium text-white mb-2">Original</h3>
                 <img src={originalUrl} alt="Original" className="w-full h-auto rounded-lg max-h-[450px] object-contain" />
               </div>
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4">
                 <h3 className="text-sm font-medium text-white mb-2">
                   {bgMode === 'transparent' ? 'Background Removed' : bgMode === 'color' ? 'With New Background' : 'With Background Image'}
                 </h3>
                 {resultUrl ? (
                   bgMode === 'transparent' ? (
                     <div style={{
-                      backgroundImage: 'linear-gradient(45deg, #1A1726 25%, transparent 25%), linear-gradient(-45deg, #1A1726 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #1A1726 75%), linear-gradient(-45deg, transparent 75%, #1A1726 75%)',
+                      backgroundImage: 'linear-gradient(45deg, var(--line) 25%, transparent 25%), linear-gradient(-45deg, var(--line) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, var(--line) 75%), linear-gradient(-45deg, transparent 75%, var(--line) 75%)',
                       backgroundSize: '20px 20px',
                       backgroundPosition: '0 0, 0 10px, 10px -10px, -10px 0px',
                       borderRadius: '8px',
@@ -419,10 +419,10 @@ export default function RemoveBgPage() {
                     <canvas ref={compositeCanvasRef} className="w-full h-auto rounded-lg max-h-[450px] object-contain" style={{ maxHeight: '450px' }} />
                   )
                 ) : (
-                  <div className="border-2 border-dashed border-[#1A1726] rounded-lg p-12 text-center text-gray-600 min-h-[300px] flex items-center justify-center">
+                  <div className="border-2 border-dashed border-[var(--line)] rounded-lg p-12 text-center text-gray-600 min-h-[300px] flex items-center justify-center">
                     {processing ? (
                       <div className="space-y-2">
-                        <Loader2 size={32} className="mx-auto text-[#E8970A] animate-spin" />
+                        <Loader2 size={32} className="mx-auto text-[var(--primary)] animate-spin" />
                         <div className="text-xs text-gray-400">{progress}</div>
                       </div>
                     ) : (
@@ -435,9 +435,9 @@ export default function RemoveBgPage() {
 
             {/* Edge Refinement */}
             {!resultUrl && (
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4">
                 <h3 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
-                  <SlidersHorizontal size={14} className="text-[#E8970A]" />
+                  <SlidersHorizontal size={14} className="text-[var(--primary)]" />
                   Edge Refinement
                 </h3>
                 <div>
@@ -445,7 +445,7 @@ export default function RemoveBgPage() {
                   <input
                     type="range" min={0} max={100} value={edgeRefinement}
                     onChange={(e) => setEdgeRefinement(Number(e.target.value))}
-                    className="w-full accent-[#E8970A]"
+                    className="w-full accent-[var(--primary)]"
                   />
                   <div className="flex justify-between text-xs text-gray-600 mt-1">
                     <span>Soft edges</span>
@@ -457,7 +457,7 @@ export default function RemoveBgPage() {
 
             {/* Background replacement controls */}
             {resultUrl && (
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-5">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-5">
                 <h3 className="text-sm font-semibold text-white mb-3">Background Options</h3>
                 <div className="flex gap-2 mb-4">
                   {[
@@ -468,7 +468,7 @@ export default function RemoveBgPage() {
                     <button
                       key={b.key}
                       onClick={() => setBgMode(b.key as any)}
-                      className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs ${bgMode === b.key ? 'bg-[#E8970A]/15 text-[#E8970A] border border-[#E8970A]/30' : 'bg-[#070510] text-gray-300 border border-[#1A1726]'}`}
+                      className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs ${bgMode === b.key ? 'bg-[var(--primary)]/15 text-[var(--primary)] border border-[var(--primary)]/30' : 'bg-[var(--paper)] text-gray-300 border border-[var(--line)]'}`}
                     >
                       <b.icon size={14} />
                       {b.label}
@@ -484,7 +484,7 @@ export default function RemoveBgPage() {
                     </div>
                     <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
                       {PRESET_BG_COLORS.filter(p => p.color !== 'transparent').map(p => (
-                        <button key={p.name} onClick={() => setBgColor(p.color)} className="h-10 rounded border border-[#1A1726]" style={{ backgroundColor: p.color }} title={p.name} />
+                        <button key={p.name} onClick={() => setBgColor(p.color)} className="h-10 rounded border border-[var(--line)]" style={{ backgroundColor: p.color }} title={p.name} />
                       ))}
                     </div>
                   </div>
@@ -494,7 +494,7 @@ export default function RemoveBgPage() {
                   <div>
                     <label className="block">
                       <input type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) handleBgImage(f) }} />
-                      <div className="border-2 border-dashed border-[#1A1726] hover:border-[#E8970A]/50 rounded-lg p-6 text-center cursor-pointer">
+                      <div className="border-2 border-dashed border-[var(--line)] hover:border-[var(--primary)]/50 rounded-lg p-6 text-center cursor-pointer">
                         <Upload size={24} className="mx-auto text-gray-500 mb-2" />
                         <span className="text-sm text-gray-400">Click to upload background image</span>
                       </div>
@@ -508,18 +508,18 @@ export default function RemoveBgPage() {
 
             {/* Download format selector */}
             {resultUrl && (
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4">
                 <h3 className="text-sm font-semibold text-white mb-3">Download Format</h3>
                 <div className="flex gap-2">
                   <button
                     onClick={() => setDownloadFormat('png')}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium ${downloadFormat === 'png' ? 'bg-[#E8970A] text-black' : 'bg-[#070510] border border-[#1A1726] text-gray-300'}`}
+                    className={`px-4 py-2 rounded-lg text-sm font-medium ${downloadFormat === 'png' ? 'bg-[var(--primary)] text-black' : 'bg-[var(--paper)] border border-[var(--line)] text-gray-300'}`}
                   >
                     PNG (transparent)
                   </button>
                   <button
                     onClick={() => setDownloadFormat('jpg')}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium ${downloadFormat === 'jpg' ? 'bg-[#E8970A] text-black' : 'bg-[#070510] border border-[#1A1726] text-gray-300'}`}
+                    className={`px-4 py-2 rounded-lg text-sm font-medium ${downloadFormat === 'jpg' ? 'bg-[var(--primary)] text-black' : 'bg-[var(--paper)] border border-[var(--line)] text-gray-300'}`}
                   >
                     JPG (smaller file)
                   </button>
@@ -532,13 +532,13 @@ export default function RemoveBgPage() {
 
             <div className="flex flex-wrap gap-2">
               {!resultUrl && (
-                <button onClick={removeBg} disabled={processing || !scriptLoaded} className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#E8970A] text-black font-medium hover:opacity-90 disabled:opacity-50">
+                <button onClick={removeBg} disabled={processing || !scriptLoaded} className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--primary)] text-black font-medium hover:opacity-90 disabled:opacity-50">
                   {processing ? <><Loader2 size={16} className="animate-spin" /> Processing...</> : <><Eraser size={16} /> Remove Background</>}
                 </button>
               )}
               {resultUrl && (
                 <>
-                  <button onClick={downloadTransparent} className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#E8970A] text-black font-medium hover:opacity-90">
+                  <button onClick={downloadTransparent} className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--primary)] text-black font-medium hover:opacity-90">
                     <Download size={16} />
                     Download {downloadFormat.toUpperCase()}
                   </button>
@@ -550,7 +550,7 @@ export default function RemoveBgPage() {
                   )}
                 </>
               )}
-              <button onClick={reset} className="ml-auto flex items-center gap-2 px-5 py-2.5 rounded-lg text-gray-400 border border-[#1A1726] hover:bg-white/5">
+              <button onClick={reset} className="ml-auto flex items-center gap-2 px-5 py-2.5 rounded-lg text-gray-400 border border-[var(--line)] hover:bg-white/5">
                 <RefreshCw size={16} />
                 New Image
               </button>

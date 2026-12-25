@@ -143,29 +143,29 @@ export default function PdfMergePage() {
   const totalPages = items.reduce((sum, i) => sum + (i.pageCount || 0), 0)
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-[#E8970A] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+          <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
             <FilePlus size={28} /> PDF Merge
           </h1>
           <p className="text-gray-400 mt-1 text-sm">Combine multiple PDFs into one file. Drag to reorder. Runs entirely in your browser.</p>
         </div>
 
         {/* Intro Section */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
             <div className="flex flex-col items-center gap-1">
-              <div className="w-12 h-14 rounded-lg border-2 border-[#E8970A]/60 bg-[#E8970A]/10 flex items-center justify-center text-[#E8970A] text-xs font-bold">PDF</div>
+              <div className="w-12 h-14 rounded-lg border-2 border-[var(--primary)]/60 bg-[var(--primary)]/10 flex items-center justify-center text-[var(--primary)] text-xs font-bold">PDF</div>
               <span className="text-[10px] text-gray-500">File 1</span>
             </div>
             <div className="flex flex-col items-center gap-1">
-              <div className="w-12 h-14 rounded-lg border-2 border-[#E8970A]/60 bg-[#E8970A]/10 flex items-center justify-center text-[#E8970A] text-xs font-bold">PDF</div>
+              <div className="w-12 h-14 rounded-lg border-2 border-[var(--primary)]/60 bg-[var(--primary)]/10 flex items-center justify-center text-[var(--primary)] text-xs font-bold">PDF</div>
               <span className="text-[10px] text-gray-500">File 2</span>
             </div>
             <div className="flex flex-col items-center">
-              <span className="text-[#E8970A] text-2xl">&rarr;</span>
+              <span className="text-[var(--primary)] text-2xl">&rarr;</span>
             </div>
             <div className="flex flex-col items-center gap-1">
               <div className="w-14 h-16 rounded-lg border-2 border-green-500/60 bg-green-500/10 flex items-center justify-center text-green-400 text-xs font-bold">PDF</div>
@@ -173,13 +173,13 @@ export default function PdfMergePage() {
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Upload PDFs</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Drag to reorder</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Download merged file</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -187,7 +187,7 @@ export default function PdfMergePage() {
           </p>
         </div>
 
-        <div className="bg-[#0F0D1A] border-2 border-dashed border-[#1A1726] rounded-xl p-8 mb-4">
+        <div className="bg-[var(--paper)] border-2 border-dashed border-[var(--line)] rounded-xl p-8 mb-4">
           <label className="block text-center cursor-pointer">
             <input type="file" accept="application/pdf" multiple className="hidden" onChange={(e) => { if (e.target.files) addFiles(e.target.files) }} />
             <Upload size={40} className="mx-auto text-gray-500 mb-3" />
@@ -199,7 +199,7 @@ export default function PdfMergePage() {
         {items.length > 0 && (
           <>
             {/* Summary bar */}
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-3 mb-4 flex flex-wrap items-center gap-4 text-sm">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-3 mb-4 flex flex-wrap items-center gap-4 text-sm">
               <div className="flex items-center gap-1.5">
                 <FileText size={14} className="text-gray-500" />
                 <span className="text-gray-400">{items.length} file{items.length !== 1 ? 's' : ''}</span>
@@ -220,7 +220,7 @@ export default function PdfMergePage() {
 
             <div className="space-y-2 mb-4">
               {items.map((item, i) => (
-                <div key={item.id} className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-3 flex items-center gap-3">
+                <div key={item.id} className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-3 flex items-center gap-3">
                   <div className="flex flex-col gap-1">
                     <button onClick={() => move(item.id, 'up')} disabled={i === 0} className="text-gray-500 hover:text-white disabled:opacity-30">&#9650;</button>
                     <button onClick={() => move(item.id, 'down')} disabled={i === items.length - 1} className="text-gray-500 hover:text-white disabled:opacity-30">&#9660;</button>
@@ -245,36 +245,36 @@ export default function PdfMergePage() {
 
             {/* Merge progress */}
             {merging && mergeProgress && (
-              <div className="mb-4 bg-[#0F0D1A] border border-[#E8970A]/30 rounded-xl p-4">
+              <div className="mb-4 bg-[var(--paper)] border border-[var(--primary)]/30 rounded-xl p-4">
                 <div className="flex items-center gap-3">
-                  <div className="h-5 w-5 animate-spin rounded-full border-2 border-[#E8970A] border-r-transparent flex-shrink-0" />
-                  <span className="text-sm text-[#E8970A]">{mergeProgress}</span>
+                  <div className="h-5 w-5 animate-spin rounded-full border-2 border-[var(--primary)] border-r-transparent flex-shrink-0" />
+                  <span className="text-sm text-[var(--primary)]">{mergeProgress}</span>
                 </div>
               </div>
             )}
 
             <div className="flex flex-wrap gap-2">
-              <button onClick={merge} disabled={items.length < 2 || merging} className="px-5 py-2 rounded-lg bg-[#E8970A] text-black font-medium hover:opacity-90 disabled:opacity-50">
+              <button onClick={merge} disabled={items.length < 2 || merging} className="px-5 py-2 rounded-lg bg-[var(--primary)] text-black font-medium hover:opacity-90 disabled:opacity-50">
                 {merging ? 'Merging...' : `Merge ${items.length} PDFs`}
               </button>
-              <button onClick={() => { setItems([]); setTotalMergedPages(null) }} className="px-5 py-2 rounded-lg text-gray-400 border border-[#1A1726] hover:border-red-500/50 hover:text-red-400 flex items-center gap-1.5">
+              <button onClick={() => { setItems([]); setTotalMergedPages(null) }} className="px-5 py-2 rounded-lg text-gray-400 border border-[var(--line)] hover:border-red-500/50 hover:text-red-400 flex items-center gap-1.5">
                 <Trash2 size={14} /> Clear All
               </button>
-              <button onClick={() => setShowShortcuts(!showShortcuts)} className="ml-auto px-3 py-2 rounded-lg text-gray-500 border border-[#1A1726] hover:text-gray-300" title="Keyboard shortcuts">
+              <button onClick={() => setShowShortcuts(!showShortcuts)} className="ml-auto px-3 py-2 rounded-lg text-gray-500 border border-[var(--line)] hover:text-gray-300" title="Keyboard shortcuts">
                 <Keyboard size={14} />
               </button>
             </div>
 
             {showShortcuts && (
-              <div className="mt-3 bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 text-sm space-y-1">
+              <div className="mt-3 bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 text-sm space-y-1">
                 <p className="text-gray-400 font-medium mb-2">Keyboard Shortcuts</p>
                 <div className="flex justify-between text-gray-500">
                   <span>Merge files</span>
-                  <kbd className="bg-[#070510] px-2 py-0.5 rounded text-xs border border-[#1A1726]">Ctrl/Cmd + Enter</kbd>
+                  <kbd className="bg-[var(--paper)] px-2 py-0.5 rounded text-xs border border-[var(--line)]">Ctrl/Cmd + Enter</kbd>
                 </div>
                 <div className="flex justify-between text-gray-500">
                   <span>Clear all files</span>
-                  <kbd className="bg-[#070510] px-2 py-0.5 rounded text-xs border border-[#1A1726]">Shift + Delete</kbd>
+                  <kbd className="bg-[var(--paper)] px-2 py-0.5 rounded text-xs border border-[var(--line)]">Shift + Delete</kbd>
                 </div>
               </div>
             )}
@@ -293,7 +293,7 @@ export default function PdfMergePage() {
               <span className="text-xs">{showHistory ? '(hide)' : '(show)'}</span>
             </button>
             {showHistory && (
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl divide-y divide-[#1A1726]">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl divide-y divide-[var(--line)]">
                 {history.map((entry, i) => (
                   <div key={i} className="px-4 py-3 flex items-center justify-between text-sm">
                     <div>

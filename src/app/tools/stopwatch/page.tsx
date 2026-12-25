@@ -85,31 +85,31 @@ export default function StopwatchPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full flex flex-col items-center">
         <div className="mb-6 w-full">
-          <h1 className="text-3xl font-bold text-[#E8970A] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+          <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
             <Clock size={28} /> Stopwatch
           </h1>
           <p className="text-gray-400 mt-1 text-sm">Precise stopwatch with lap timing.</p>
         </div>
 
         {/* Intro Section */}
-        <div className="mb-8 w-full rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 w-full rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
             <div className="flex flex-col items-center gap-1">
-              <div className="px-4 h-12 rounded-lg border-2 border-[#E8970A]/60 bg-[#E8970A]/10 flex items-center justify-center text-[#E8970A] text-lg font-mono font-bold">00:00:00</div>
+              <div className="px-4 h-12 rounded-lg border-2 border-[var(--primary)]/60 bg-[var(--primary)]/10 flex items-center justify-center text-[var(--primary)] text-lg font-mono font-bold">00:00:00</div>
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Click start</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Record laps</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Review times</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -118,16 +118,16 @@ export default function StopwatchPage() {
         </div>
 
         {/* Mode toggle */}
-        <div className="flex bg-[#070510] rounded-lg p-1 border border-[#1A1726] mb-6">
-          <button onClick={() => { setMode('stopwatch'); reset() }} className={`px-4 py-2 rounded-lg text-sm ${mode === 'stopwatch' ? 'bg-[#E8970A] text-black font-medium' : 'text-gray-400'}`}>Stopwatch</button>
-          <button onClick={() => { setMode('countdown'); reset(); setCountdownMs(countdownMinutes * 60000) }} className={`px-4 py-2 rounded-lg text-sm ${mode === 'countdown' ? 'bg-[#E8970A] text-black font-medium' : 'text-gray-400'}`}>Countdown</button>
+        <div className="flex bg-[var(--paper)] rounded-lg p-1 border border-[var(--line)] mb-6">
+          <button onClick={() => { setMode('stopwatch'); reset() }} className={`px-4 py-2 rounded-lg text-sm ${mode === 'stopwatch' ? 'bg-[var(--primary)] text-black font-medium' : 'text-gray-400'}`}>Stopwatch</button>
+          <button onClick={() => { setMode('countdown'); reset(); setCountdownMs(countdownMinutes * 60000) }} className={`px-4 py-2 rounded-lg text-sm ${mode === 'countdown' ? 'bg-[var(--primary)] text-black font-medium' : 'text-gray-400'}`}>Countdown</button>
         </div>
 
         {/* Countdown settings */}
         {mode === 'countdown' && !running && elapsed === 0 && (
           <div className="flex items-center gap-3 mb-4">
             <span className="text-sm text-gray-400">Minutes:</span>
-            <input type="number" min={1} max={999} value={countdownMinutes} onChange={e => { const v = parseInt(e.target.value) || 1; setCountdownMinutes(v); setCountdownMs(v * 60000) }} className="w-20 px-3 py-2 rounded-lg bg-[#0F0D1A] border border-[#1A1726] text-white text-sm text-center" />
+            <input type="number" min={1} max={999} value={countdownMinutes} onChange={e => { const v = parseInt(e.target.value) || 1; setCountdownMinutes(v); setCountdownMs(v * 60000) }} className="w-20 px-3 py-2 rounded-lg bg-[var(--paper)] border border-[var(--line)] text-white text-sm text-center" />
           </div>
         )}
 
@@ -139,21 +139,21 @@ export default function StopwatchPage() {
         {/* Controls */}
         <div className="flex gap-3 mb-8">
           {!running ? (
-            <button onClick={start} className="flex items-center gap-2 px-6 py-3 rounded-xl text-black font-medium bg-[#E8970A] hover:bg-[#E8970A]/90">
+            <button onClick={start} className="flex items-center gap-2 px-6 py-3 rounded-xl text-black font-medium bg-[var(--primary)] hover:bg-[var(--primary)]/90">
               <Play size={18} /> {elapsed > 0 ? 'Resume' : 'Start'}
             </button>
           ) : (
-            <button onClick={stop} className="flex items-center gap-2 px-6 py-3 rounded-xl text-black font-medium bg-[#E8970A] hover:bg-[#E8970A]/90">
+            <button onClick={stop} className="flex items-center gap-2 px-6 py-3 rounded-xl text-black font-medium bg-[var(--primary)] hover:bg-[var(--primary)]/90">
               <Pause size={18} /> Stop
             </button>
           )}
           {running && (
-            <button onClick={lap} className="flex items-center gap-2 px-4 py-3 rounded-xl border border-[#1A1726] text-gray-300 hover:bg-white/5">
+            <button onClick={lap} className="flex items-center gap-2 px-4 py-3 rounded-xl border border-[var(--line)] text-gray-300 hover:bg-white/5">
               <Flag size={18} /> Lap
             </button>
           )}
           {!running && elapsed > 0 && (
-            <button onClick={reset} className="flex items-center gap-2 px-4 py-3 rounded-xl border border-[#1A1726] text-gray-300 hover:bg-white/5">
+            <button onClick={reset} className="flex items-center gap-2 px-4 py-3 rounded-xl border border-[var(--line)] text-gray-300 hover:bg-white/5">
               <RotateCcw size={18} /> Reset
             </button>
           )}
@@ -164,13 +164,13 @@ export default function StopwatchPage() {
           <div className="w-full">
             <div className="flex items-center justify-between mb-2">
               <h2 className="text-lg font-semibold text-gray-300">Laps</h2>
-              <button onClick={handleCopyLaps} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm border border-[#1A1726] hover:bg-white/10 text-gray-300">
+              <button onClick={handleCopyLaps} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm border border-[var(--line)] hover:bg-white/10 text-gray-300">
                 {copied ? <Check size={14} className="text-green-400" /> : <Copy size={14} />}
                 {copied ? 'Copied' : 'Copy'}
               </button>
             </div>
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl overflow-hidden">
-              <div className="grid grid-cols-3 text-xs text-gray-500 px-4 py-2 border-b border-[#1A1726]">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl overflow-hidden">
+              <div className="grid grid-cols-3 text-xs text-gray-500 px-4 py-2 border-b border-[var(--line)]">
                 <span>Lap</span>
                 <span className="text-center">Lap Time</span>
                 <span className="text-right">Total</span>
@@ -179,7 +179,7 @@ export default function StopwatchPage() {
                 {laps.map((l, i) => (
                   <div
                     key={l.number}
-                    className={`grid grid-cols-3 px-4 py-2 text-sm border-b border-[#1A1726] last:border-0 ${
+                    className={`grid grid-cols-3 px-4 py-2 text-sm border-b border-[var(--line)] last:border-0 ${
                       i === bestLapIdx ? 'text-green-400' : i === worstLapIdx ? 'text-red-400' : 'text-gray-300'
                     }`}
                   >

@@ -134,7 +134,7 @@ function Confetti() {
         left: Math.random() * 100,
         delay: Math.random() * 2,
         duration: 2 + Math.random() * 2,
-        color: ["#4F46E5", "#06B6D4", "#10B981", "#F59E0B", "#F43F5E", "#8B5CF6"][
+        color: ["var(--primary)", "var(--accent)", "var(--green)", "var(--accent)", "#F43F5E", "#8B5CF6"][
           Math.floor(Math.random() * 6)
         ],
         size: 6 + Math.random() * 8,
@@ -295,7 +295,7 @@ export default function CountdownPage() {
   const activeColor = activeCountdown ? COLOR_MAP[activeCountdown.color] : null;
 
   return (
-    <main className="min-h-screen bg-dark-bg text-[#E2E8F0]">
+    <main className="min-h-screen bg-dark-bg text-[var(--ink)]">
       {showConfetti && <Confetti />}
 
       {/* Hero */}
@@ -328,7 +328,7 @@ export default function CountdownPage() {
           >
             <button
               onClick={() => setActiveCountdown(null)}
-              className="absolute top-4 right-4 p-2 rounded-lg bg-card-bg/50 hover:bg-card-bg text-muted hover:text-[#E2E8F0] transition-colors"
+              className="absolute top-4 right-4 p-2 rounded-lg bg-card-bg/50 hover:bg-card-bg text-muted hover:text-[var(--ink)] transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -409,7 +409,7 @@ export default function CountdownPage() {
                 value={formName}
                 onChange={(e) => setFormName(e.target.value)}
                 maxLength={60}
-                className="w-full bg-dark-bg border border-card-border rounded-lg px-3 py-2 text-[#E2E8F0] placeholder-muted-dark focus:outline-none focus:border-primary transition-colors"
+                className="w-full bg-dark-bg border border-card-border rounded-lg px-3 py-2 text-[var(--ink)] placeholder-muted-dark focus:outline-none focus:border-primary transition-colors"
               />
             </div>
             {/* Date */}
@@ -421,7 +421,7 @@ export default function CountdownPage() {
                 type="datetime-local"
                 value={formDate}
                 onChange={(e) => setFormDate(e.target.value)}
-                className="w-full bg-dark-bg border border-card-border rounded-lg px-3 py-2 text-[#E2E8F0] focus:outline-none focus:border-primary transition-colors [color-scheme:dark]"
+                className="w-full bg-dark-bg border border-card-border rounded-lg px-3 py-2 text-[var(--ink)] focus:outline-none focus:border-primary transition-colors [color-scheme:dark]"
               />
             </div>
           </div>
@@ -456,7 +456,7 @@ export default function CountdownPage() {
               value={formDesc}
               onChange={(e) => setFormDesc(e.target.value)}
               maxLength={120}
-              className="w-full bg-dark-bg border border-card-border rounded-lg px-3 py-2 text-[#E2E8F0] placeholder-muted-dark focus:outline-none focus:border-primary transition-colors"
+              className="w-full bg-dark-bg border border-card-border rounded-lg px-3 py-2 text-[var(--ink)] placeholder-muted-dark focus:outline-none focus:border-primary transition-colors"
             />
           </div>
 
@@ -554,7 +554,7 @@ export default function CountdownPage() {
                     </button>
                     <button
                       onClick={() => copyLink(c)}
-                      className="p-2 rounded-lg hover:bg-card-bg text-muted hover:text-[#E2E8F0] transition-colors"
+                      className="p-2 rounded-lg hover:bg-card-bg text-muted hover:text-[var(--ink)] transition-colors"
                       title="Copy share link"
                     >
                       <Copy className="w-4 h-4" />

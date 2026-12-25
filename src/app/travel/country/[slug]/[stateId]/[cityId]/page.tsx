@@ -182,7 +182,7 @@ function getContinentHeroGradient(continent: string) {
   if (c.includes('america')) return 'from-emerald-600 via-green-600 to-emerald-800';
   if (c.includes('africa')) return 'from-amber-600 via-orange-600 to-amber-800';
   if (c.includes('oceania') || c.includes('australia')) return 'from-teal-600 via-cyan-600 to-teal-800';
-  return 'from-[#0EA5E9] via-[#0284C7] to-[#0369A1]';
+  return 'from-[var(--primary)] via-[var(--primary-hover)] to-[var(--primary-hover)]';
 }
 
 function getRankBadge(rank: number) {
@@ -268,7 +268,7 @@ export default async function CityPage({
   const heroGradient = getContinentHeroGradient(country.continent);
 
   return (
-    <main className="min-h-screen bg-[#FAFBFC]">
+    <main className="min-h-screen bg-[var(--paper)]">
       {/* Hero */}
       <section className={`relative bg-gradient-to-br ${heroGradient} text-white overflow-hidden`}>
         <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-10" />
@@ -330,7 +330,7 @@ export default async function CityPage({
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-200/50">
               <Trophy className="w-5 h-5 text-white" />
             </div>
-            <h2 className="font-serif text-3xl font-bold text-[#0F172A]">
+            <h2 className="font-serif text-3xl font-bold text-[var(--dark)]">
               Top 10 Attractions in {city.name}
             </h2>
           </div>
@@ -345,7 +345,7 @@ export default async function CityPage({
               return (
                 <div
                   key={attraction.name}
-                  className="bg-white rounded-2xl border border-[#E2E8F0] shadow-md hover:shadow-2xl hover:scale-[1.02] transition-all duration-300 overflow-hidden group col-span-1"
+                  className="bg-white rounded-2xl border border-[var(--ink)] shadow-md hover:shadow-2xl hover:scale-[1.02] transition-all duration-300 overflow-hidden group col-span-1"
                 >
                   {getUnsplashImage(attraction, city.name) ? (
                     <div className="relative w-full h-48 overflow-hidden">
@@ -375,7 +375,7 @@ export default async function CityPage({
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <h3 className="font-serif text-lg font-bold text-[#0F172A] group-hover:text-[#0EA5E9] transition-colors">
+                          <h3 className="font-serif text-lg font-bold text-[var(--dark)] group-hover:text-[var(--primary)] transition-colors">
                             {attraction.name}
                           </h3>
                         </div>
@@ -426,7 +426,7 @@ export default async function CityPage({
                         </span>
                       )}
                       {attraction.entryFee !== undefined && (
-                        <span className="text-xs font-medium bg-[#FAFBFC] border border-[#E2E8F0] rounded-full px-3 py-1">
+                        <span className="text-xs font-medium bg-[var(--paper)] border border-[var(--ink)] rounded-full px-3 py-1">
                           {attraction.entryFee === 0 || attraction.entryFee === 'Free'
                             ? '🆓 Free'
                             : `💰 ${attraction.entryFee}`}
@@ -453,7 +453,7 @@ export default async function CityPage({
               return (
                 <div
                   key={attraction.name}
-                  className="bg-white rounded-xl border border-[#E2E8F0] shadow-sm hover:shadow-lg hover:scale-[1.005] transition-all duration-200 overflow-hidden group"
+                  className="bg-white rounded-xl border border-[var(--ink)] shadow-sm hover:shadow-lg hover:scale-[1.005] transition-all duration-200 overflow-hidden group"
                 >
                   <div className="flex">
                     {getUnsplashImage(attraction, city.name) ? (
@@ -473,7 +473,7 @@ export default async function CityPage({
                         <div className="flex items-start justify-between gap-3 flex-wrap">
                           <div>
                             <div className="flex items-center gap-2 flex-wrap">
-                              <h3 className="font-serif text-lg font-bold text-[#0F172A] group-hover:text-[#0EA5E9] transition-colors">
+                              <h3 className="font-serif text-lg font-bold text-[var(--dark)] group-hover:text-[var(--primary)] transition-colors">
                                 {attraction.name}
                               </h3>
                               {attraction.countryRank && attraction.countryRank <= 10 && (
@@ -516,7 +516,7 @@ export default async function CityPage({
                             </div>
                           </div>
                           {attraction.entryFee !== undefined && (
-                            <span className="flex-shrink-0 text-sm font-medium bg-[#FAFBFC] border border-[#E2E8F0] rounded-lg px-3 py-1">
+                            <span className="flex-shrink-0 text-sm font-medium bg-[var(--paper)] border border-[var(--ink)] rounded-lg px-3 py-1">
                               {attraction.entryFee === 0 || attraction.entryFee === 'Free'
                                 ? '🆓 Free'
                                 : `💰 ${attraction.entryFee}`}
@@ -557,25 +557,25 @@ export default async function CityPage({
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center shadow-lg shadow-orange-200/50">
                 <Utensils className="w-5 h-5 text-white" />
               </div>
-              <h2 className="font-serif text-3xl font-bold text-[#0F172A]">Where to Eat</h2>
+              <h2 className="font-serif text-3xl font-bold text-[var(--dark)]">Where to Eat</h2>
             </div>
             <p className="text-slate-500 mb-6 ml-[52px]">Top dining spots in {city.name}</p>
             <div className="grid sm:grid-cols-2 gap-4">
               {city.restaurants.map((restaurant: any, i: number) => (
                 <div
                   key={restaurant.name || i}
-                  className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm hover:shadow-lg transition-all duration-200 group"
+                  className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm hover:shadow-lg transition-all duration-200 group"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <h3 className="font-serif text-lg font-bold text-[#0F172A] group-hover:text-orange-600 transition-colors">{restaurant.name}</h3>
+                      <h3 className="font-serif text-lg font-bold text-[var(--dark)] group-hover:text-orange-600 transition-colors">{restaurant.name}</h3>
                       <p className="text-sm text-slate-500 mt-0.5 flex items-center gap-2">
-                        <Utensils className="w-3 h-3 text-[#F59E0B]" />
+                        <Utensils className="w-3 h-3 text-[var(--accent)]" />
                         {restaurant.cuisine}
                       </p>
                     </div>
                     {restaurant.priceRange && (
-                      <span className="flex-shrink-0 text-sm font-medium text-[#F59E0B] bg-amber-50 rounded-lg px-2.5 py-1 border border-amber-100">
+                      <span className="flex-shrink-0 text-sm font-medium text-[var(--accent)] bg-amber-50 rounded-lg px-2.5 py-1 border border-amber-100">
                         {restaurant.priceRange}
                       </span>
                     )}
@@ -618,7 +618,7 @@ export default async function CityPage({
         {/* Where to Stay */}
         {Object.keys(accommodationsByTier).length > 0 && (
           <section>
-            <h2 className="font-serif text-3xl font-bold text-[#0F172A] mb-2">Where to Stay</h2>
+            <h2 className="font-serif text-3xl font-bold text-[var(--dark)] mb-2">Where to Stay</h2>
             <p className="text-slate-500 mb-6">Accommodation options for every budget</p>
             <div className="grid sm:grid-cols-2 gap-4">
               {['backpacker', 'budget', 'mid-range', 'midRange', 'luxury'].map((tier) => {
@@ -663,19 +663,19 @@ export default async function CityPage({
         {/* Getting Around */}
         {city.transport && city.transport.length > 0 && (
           <section className="bg-gradient-to-b from-slate-50/80 to-transparent -mx-4 px-4 py-10 rounded-3xl">
-            <h2 className="font-serif text-3xl font-bold text-[#0F172A] mb-2">Getting Around</h2>
+            <h2 className="font-serif text-3xl font-bold text-[var(--dark)] mb-2">Getting Around</h2>
             <p className="text-slate-500 mb-6">Transport options in {city.name}</p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {city.transport.map((t: any, i: number) => (
                 <div
                   key={t.type || i}
-                  className="bg-white rounded-xl border border-[#E2E8F0] p-4 shadow-sm hover:shadow-md transition-all flex items-start gap-3"
+                  className="bg-white rounded-xl border border-[var(--ink)] p-4 shadow-sm hover:shadow-md transition-all flex items-start gap-3"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-sky-50 flex items-center justify-center text-[#0EA5E9] flex-shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-sky-50 flex items-center justify-center text-[var(--primary)] flex-shrink-0">
                     {getTransportIcon(t.type || t.name || '')}
                   </div>
                   <div>
-                    <h3 className="font-medium text-[#0F172A] text-sm">{t.type || t.name}</h3>
+                    <h3 className="font-medium text-[var(--dark)] text-sm">{t.type || t.name}</h3>
                     {t.cost && (
                       <p className="text-xs text-slate-500 mt-0.5">{t.cost}</p>
                     )}
@@ -683,7 +683,7 @@ export default async function CityPage({
                       <p className="text-xs text-slate-500 mt-0.5">{t.description}</p>
                     )}
                     {t.tip && (
-                      <p className="text-xs text-[#0EA5E9] mt-1">{t.tip}</p>
+                      <p className="text-xs text-[var(--primary)] mt-1">{t.tip}</p>
                     )}
                   </div>
                 </div>
@@ -695,9 +695,9 @@ export default async function CityPage({
         {/* Weather */}
         {city.weather && city.weather.length > 0 && (
           <section>
-            <h2 className="font-serif text-3xl font-bold text-[#0F172A] mb-2">Weather</h2>
+            <h2 className="font-serif text-3xl font-bold text-[var(--dark)] mb-2">Weather</h2>
             <p className="text-slate-500 mb-6">Monthly climate overview for {city.name}</p>
-            <div className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm overflow-x-auto">
+            <div className="bg-white rounded-xl border border-[var(--ink)] p-6 shadow-sm overflow-x-auto">
               <div className="grid grid-cols-12 gap-2 min-w-[700px]">
                 {city.weather.map((month: any, i: number) => {
                   const maxTemp = Math.max(...city.weather.map((m: any) => m.tempHigh || m.highC || m.high || 0));
@@ -710,7 +710,7 @@ export default async function CityPage({
                       key={i}
                       className={`flex flex-col items-center gap-1 rounded-xl py-1.5 -my-1 transition-all ${isCurrentMonth ? 'bg-gradient-to-b from-amber-50 to-orange-50 ring-2 ring-amber-300 shadow-md' : 'hover:bg-slate-50'}`}
                     >
-                      <span className={`text-xs font-bold ${isCurrentMonth ? 'text-amber-700' : 'text-[#0F172A]'}`}>
+                      <span className={`text-xs font-bold ${isCurrentMonth ? 'text-amber-700' : 'text-[var(--dark)]'}`}>
                         {month.tempHigh ?? month.highC ?? '--'}°
                       </span>
                       <div className="w-full h-24 bg-slate-50 rounded-lg relative overflow-hidden mx-1">
@@ -735,13 +735,13 @@ export default async function CityPage({
               </div>
               <div className="flex items-center justify-center gap-6 mt-4 text-xs text-slate-500">
                 <span className="flex items-center gap-1">
-                  <Thermometer className="w-3 h-3 text-[#0EA5E9]" /> Temperature (°C)
+                  <Thermometer className="w-3 h-3 text-[var(--primary)]" /> Temperature (°C)
                 </span>
                 <span className="flex items-center gap-1">
                   <Droplets className="w-3 h-3 text-sky-500" /> Rainfall (mm)
                 </span>
                 <span className="flex items-center gap-1">
-                  <span className="w-2 h-2 rounded-full bg-[#F59E0B]" /> Current month
+                  <span className="w-2 h-2 rounded-full bg-[var(--accent)]" /> Current month
                 </span>
               </div>
             </div>
@@ -751,12 +751,12 @@ export default async function CityPage({
         {/* Suggested Itineraries */}
         {city.itineraries && city.itineraries.length > 0 && (
           <section className="bg-gradient-to-b from-slate-50/80 to-transparent -mx-4 px-4 py-10 rounded-3xl">
-            <h2 className="font-serif text-3xl font-bold text-[#0F172A] mb-2">Suggested Itineraries</h2>
+            <h2 className="font-serif text-3xl font-bold text-[var(--dark)] mb-2">Suggested Itineraries</h2>
             <p className="text-slate-500 mb-6">Make the most of your time in {city.name}</p>
             <div className="space-y-8">
               {city.itineraries.map((itinerary: any, itIdx: number) => (
-                <div key={itinerary.title || itIdx} className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden">
-                  <div className="bg-gradient-to-r from-[#0F172A] to-[#1E293B] px-6 py-4 flex items-center justify-between">
+                <div key={itinerary.title || itIdx} className="bg-white rounded-2xl border border-[var(--ink)] shadow-sm overflow-hidden">
+                  <div className="bg-gradient-to-r from-[var(--dark)] to-[var(--dark)] px-6 py-4 flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
                         <span className="text-white font-bold text-lg">{itinerary.days || itinerary.dayPlans?.length || '?'}</span>
@@ -775,8 +775,8 @@ export default async function CityPage({
                   <div className="p-6 space-y-6">
                     {(itinerary.dayPlans || []).map((dayPlan: any, dayIdx: number) => (
                       <div key={dayPlan.day || dayIdx} className="space-y-3">
-                        <h4 className="font-serif text-lg font-bold text-[#0F172A] flex items-center gap-2">
-                          <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#0EA5E9] to-[#0284C7] text-white flex items-center justify-center text-sm font-bold shadow">
+                        <h4 className="font-serif text-lg font-bold text-[var(--dark)] flex items-center gap-2">
+                          <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-[var(--primary)] to-[var(--primary-hover)] text-white flex items-center justify-center text-sm font-bold shadow">
                             {dayPlan.day || dayIdx + 1}
                           </span>
                           Day {dayPlan.day || dayIdx + 1}
@@ -819,7 +819,7 @@ export default async function CityPage({
 
         {/* Travel Tips */}
         <section>
-          <h2 className="font-serif text-3xl font-bold text-[#0F172A] mb-2">Travel Tips</h2>
+          <h2 className="font-serif text-3xl font-bold text-[var(--dark)] mb-2">Travel Tips</h2>
           <p className="text-slate-500 mb-6">Essential info for visiting {city.name}</p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {country.etiquette && country.etiquette.length > 0 && (
@@ -828,7 +828,7 @@ export default async function CityPage({
                   <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center shadow-md shadow-pink-200/50">
                     <Heart className="w-5 h-5 text-white" />
                   </div>
-                  <h3 className="font-serif font-bold text-[#0F172A]">Local Etiquette</h3>
+                  <h3 className="font-serif font-bold text-[var(--dark)]">Local Etiquette</h3>
                 </div>
                 <ul className="text-sm text-slate-600 leading-relaxed space-y-1">
                   {country.etiquette.slice(0, 4).map((tip: string, i: number) => (
@@ -843,7 +843,7 @@ export default async function CityPage({
                   <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${country.safetyRating.toLowerCase() === 'high' ? 'from-green-400 to-emerald-500 shadow-green-200/50' : country.safetyRating.toLowerCase() === 'low' ? 'from-red-400 to-orange-500 shadow-red-200/50' : 'from-amber-400 to-yellow-500 shadow-amber-200/50'} flex items-center justify-center shadow-md`}>
                     <Shield className="w-5 h-5 text-white" />
                   </div>
-                  <h3 className="font-serif font-bold text-[#0F172A]">Safety</h3>
+                  <h3 className="font-serif font-bold text-[var(--dark)]">Safety</h3>
                 </div>
                 <p className="text-sm text-slate-600 leading-relaxed">
                   Safety rating: <span className="font-semibold capitalize">{country.safetyRating}</span>. {country.safetyRating.toLowerCase() === 'high' ? 'Generally very safe for tourists.' : country.safetyRating.toLowerCase() === 'low' ? 'Exercise increased caution.' : 'Exercise normal precautions.'}
@@ -856,7 +856,7 @@ export default async function CityPage({
                   <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center shadow-md shadow-green-200/50">
                     <Ticket className="w-5 h-5 text-white" />
                   </div>
-                  <h3 className="font-serif font-bold text-[#0F172A]">Visa Info</h3>
+                  <h3 className="font-serif font-bold text-[var(--dark)]">Visa Info</h3>
                 </div>
                 <ul className="text-sm text-slate-600 leading-relaxed space-y-1">
                   {country.visaInfo.slice(0, 3).map((v: any, i: number) => (
@@ -871,7 +871,7 @@ export default async function CityPage({
                   <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-400 to-purple-500 flex items-center justify-center shadow-md shadow-violet-200/50">
                     <Languages className="w-5 h-5 text-white" />
                   </div>
-                  <h3 className="font-serif font-bold text-[#0F172A]">Language</h3>
+                  <h3 className="font-serif font-bold text-[var(--dark)]">Language</h3>
                 </div>
                 <p className="text-sm text-slate-600 leading-relaxed">{country.language.join(', ')}</p>
               </div>
@@ -882,7 +882,7 @@ export default async function CityPage({
                   <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-red-400 to-orange-500 flex items-center justify-center shadow-md shadow-red-200/50">
                     <AlertTriangle className="w-5 h-5 text-white" />
                   </div>
-                  <h3 className="font-serif font-bold text-[#0F172A]">Emergency Numbers</h3>
+                  <h3 className="font-serif font-bold text-[var(--dark)]">Emergency Numbers</h3>
                 </div>
                 <ul className="text-sm text-slate-600 leading-relaxed space-y-1">
                   {country.emergencyNumbers.map((e: any, i: number) => (
@@ -897,7 +897,7 @@ export default async function CityPage({
                   <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-400 to-sky-500 flex items-center justify-center shadow-md shadow-blue-200/50">
                     <DollarSign className="w-5 h-5 text-white" />
                   </div>
-                  <h3 className="font-serif font-bold text-[#0F172A]">Currency</h3>
+                  <h3 className="font-serif font-bold text-[var(--dark)]">Currency</h3>
                 </div>
                 <p className="text-sm text-slate-600 leading-relaxed">
                   {country.currency.name} ({country.currency.symbol}) — {country.currency.code}
@@ -914,7 +914,7 @@ export default async function CityPage({
           const avgBudget = (city as any).avgBudgetPerDay;
           return (
             <section className="bg-gradient-to-b from-amber-50/50 to-transparent -mx-4 px-4 py-10 rounded-3xl">
-              <h2 className="font-serif text-3xl font-bold text-[#0F172A] mb-2">Pro Tips</h2>
+              <h2 className="font-serif text-3xl font-bold text-[var(--dark)] mb-2">Pro Tips</h2>
               <p className="text-slate-500 mb-6">Smart travel advice for {city.name}</p>
               <div className="space-y-4">
                 {/* Shoulder Season Advice */}
@@ -949,31 +949,31 @@ export default async function CityPage({
                 </div>
 
                 {/* Budget Tips */}
-                <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-sm">
+                <div className="bg-white rounded-2xl border border-[var(--ink)] p-6 shadow-sm">
                   <div className="flex items-start gap-3">
                     <span className="text-2xl flex-shrink-0 mt-0.5">💰</span>
                     <div>
-                      <h3 className="font-bold text-[#0F172A] text-lg">Budget Tips for {city.name}</h3>
+                      <h3 className="font-bold text-[var(--dark)] text-lg">Budget Tips for {city.name}</h3>
                       {avgBudget && (
                         <p className="text-sm text-slate-600 mt-1">
-                          Average daily budget: <strong className="text-[#0EA5E9]">{typeof avgBudget === 'object' ? `${avgBudget.budget || avgBudget.min || '--'} - ${avgBudget.luxury || avgBudget.max || '--'}` : avgBudget}</strong>
+                          Average daily budget: <strong className="text-[var(--primary)]">{typeof avgBudget === 'object' ? `${avgBudget.budget || avgBudget.min || '--'} - ${avgBudget.luxury || avgBudget.max || '--'}` : avgBudget}</strong>
                         </p>
                       )}
                       <ul className="mt-3 space-y-2 text-sm text-slate-600">
                         <li className="flex items-start gap-2">
-                          <span className="text-[#F59E0B] mt-0.5 flex-shrink-0">&#8226;</span>
+                          <span className="text-[var(--accent)] mt-0.5 flex-shrink-0">&#8226;</span>
                           Have your main meal at lunch — restaurants offer set menus at 30-50% less than dinner prices
                         </li>
                         <li className="flex items-start gap-2">
-                          <span className="text-[#F59E0B] mt-0.5 flex-shrink-0">&#8226;</span>
+                          <span className="text-[var(--accent)] mt-0.5 flex-shrink-0">&#8226;</span>
                           Use local public transport instead of taxis — day passes often pay for themselves after 3 rides
                         </li>
                         <li className="flex items-start gap-2">
-                          <span className="text-[#F59E0B] mt-0.5 flex-shrink-0">&#8226;</span>
+                          <span className="text-[var(--accent)] mt-0.5 flex-shrink-0">&#8226;</span>
                           Book accommodation one or two transit stops from the center for significantly lower prices
                         </li>
                         <li className="flex items-start gap-2">
-                          <span className="text-[#F59E0B] mt-0.5 flex-shrink-0">&#8226;</span>
+                          <span className="text-[var(--accent)] mt-0.5 flex-shrink-0">&#8226;</span>
                           Visit free attractions — parks, markets, viewpoints, and museums on free-admission days
                         </li>
                       </ul>
@@ -984,7 +984,7 @@ export default async function CityPage({
                 <div className="text-center">
                   <Link
                     href="/travel/smart-tips"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-[#0EA5E9] hover:text-[#0284C7] transition-colors"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-[var(--primary)] hover:text-[var(--primary-hover)] transition-colors"
                   >
                     View all smart travel tips
                     <ChevronRight className="w-4 h-4" />

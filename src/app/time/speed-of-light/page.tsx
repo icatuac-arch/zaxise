@@ -153,45 +153,45 @@ export default function SpeedOfLightPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#030712] text-[#E2E8F0]">
+    <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-12 pb-8">
         {/* Hero */}
         <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#4F46E5]/10 border border-[#4F46E5]/20 text-[#4F46E5] text-sm font-medium mb-4">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--primary)]/10 border border-[var(--primary)]/20 text-[var(--primary)] text-sm font-medium mb-4">
             <Zap className="w-4 h-4" />
             Calculator
           </div>
-          <h1 className="font-heading text-4xl sm:text-5xl font-bold mb-3 bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] bg-clip-text text-transparent">
+          <h1 className="font-heading text-4xl sm:text-5xl font-bold mb-3 bg-gradient-to-r from-[var(--primary)] to-[var(--accent)] bg-clip-text text-transparent">
             Speed of Light Calculator
           </h1>
-          <p className="text-[#94A3B8] text-lg max-w-2xl mx-auto">
+          <p className="text-[var(--muted)] text-lg max-w-2xl mx-auto">
             How long does light take to travel any distance? Explore the cosmic speed limit at 299,792.458 km/s.
           </p>
         </div>
 
         {/* Live Ticker */}
-        <div className="bg-gradient-to-r from-[#4F46E5]/10 to-[#06B6D4]/10 border border-[#4F46E5]/20 rounded-2xl p-6 mb-8">
+        <div className="bg-gradient-to-r from-[var(--primary)]/10 to-[var(--accent)]/10 border border-[var(--primary)]/20 rounded-2xl p-6 mb-8">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
-              <p className="text-sm text-[#94A3B8] mb-1">Light has traveled since you opened this page:</p>
-              <p className="font-mono text-2xl sm:text-3xl font-bold text-[#06B6D4]">
+              <p className="text-sm text-[var(--muted)] mb-1">Light has traveled since you opened this page:</p>
+              <p className="font-mono text-2xl sm:text-3xl font-bold text-[var(--accent)]">
                 {formatLargeNumber(tickerKm)} km
               </p>
-              <p className="text-xs text-[#94A3B8] mt-1">
+              <p className="text-xs text-[var(--muted)] mt-1">
                 ({formatLargeNumber(tickerKm / KM_PER_MILE)} miles)
               </p>
             </div>
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setTickerRunning(!tickerRunning)}
-                className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[#1E293B] hover:border-[#4F46E5] text-sm transition-colors"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[var(--dark)] hover:border-[var(--primary)] text-sm transition-colors"
               >
-                <Play className={`w-4 h-4 ${tickerRunning ? 'text-green-400' : 'text-[#94A3B8]'}`} />
+                <Play className={`w-4 h-4 ${tickerRunning ? 'text-green-400' : 'text-[var(--muted)]'}`} />
                 {tickerRunning ? 'Running' : 'Paused'}
               </button>
               <button
                 onClick={resetTicker}
-                className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[#1E293B] hover:border-[#4F46E5] text-sm transition-colors"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[var(--dark)] hover:border-[var(--primary)] text-sm transition-colors"
               >
                 <RotateCcw className="w-4 h-4" />
                 Reset
@@ -204,29 +204,29 @@ export default function SpeedOfLightPage() {
           {/* Left: Calculator */}
           <div className="lg:col-span-2 space-y-8">
             {/* Input */}
-            <div className="bg-[#0F172A] border border-[#1E293B] rounded-2xl p-6">
+            <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-2xl p-6">
               <h2 className="font-heading text-xl font-bold mb-4 flex items-center gap-2">
-                <Ruler className="w-5 h-5 text-[#4F46E5]" />
+                <Ruler className="w-5 h-5 text-[var(--primary)]" />
                 Calculate Travel Time
               </h2>
 
               <div className="flex flex-col sm:flex-row gap-3 mb-4">
                 <div className="flex-1">
-                  <label className="text-xs text-[#94A3B8] mb-1 block">Distance</label>
+                  <label className="text-xs text-[var(--muted)] mb-1 block">Distance</label>
                   <input
                     type="number"
                     value={distance}
                     onChange={(e) => setDistance(e.target.value)}
                     placeholder="Enter distance..."
-                    className="w-full px-4 py-3 rounded-xl bg-[#030712] border border-[#1E293B] text-lg font-mono focus:outline-none focus:border-[#4F46E5] transition-colors placeholder:text-[#94A3B8]/50"
+                    className="w-full px-4 py-3 rounded-xl bg-[var(--paper)] border border-[var(--dark)] text-lg font-mono focus:outline-none focus:border-[var(--primary)] transition-colors placeholder:text-[var(--muted)]/50"
                   />
                 </div>
                 <div className="w-full sm:w-40">
-                  <label className="text-xs text-[#94A3B8] mb-1 block">Unit</label>
+                  <label className="text-xs text-[var(--muted)] mb-1 block">Unit</label>
                   <select
                     value={unit}
                     onChange={(e) => setUnit(e.target.value as DistanceUnit)}
-                    className="w-full px-4 py-3 rounded-xl bg-[#030712] border border-[#1E293B] text-lg focus:outline-none focus:border-[#4F46E5] appearance-none cursor-pointer"
+                    className="w-full px-4 py-3 rounded-xl bg-[var(--paper)] border border-[var(--dark)] text-lg focus:outline-none focus:border-[var(--primary)] appearance-none cursor-pointer"
                   >
                     <option value="km">Kilometers</option>
                     <option value="miles">Miles</option>
@@ -237,15 +237,15 @@ export default function SpeedOfLightPage() {
               </div>
 
               {result && (
-                <div className="bg-[#030712] border border-[#4F46E5]/20 rounded-xl p-5">
+                <div className="bg-[var(--paper)] border border-[var(--primary)]/20 rounded-xl p-5">
                   <div className="flex items-center gap-2 mb-2">
-                    <Clock className="w-5 h-5 text-[#06B6D4]" />
-                    <span className="text-sm text-[#94A3B8]">Light travel time:</span>
+                    <Clock className="w-5 h-5 text-[var(--accent)]" />
+                    <span className="text-sm text-[var(--muted)]">Light travel time:</span>
                   </div>
-                  <p className="font-heading text-3xl font-bold text-[#06B6D4] mb-2">
+                  <p className="font-heading text-3xl font-bold text-[var(--accent)] mb-2">
                     {result.formatted}
                   </p>
-                  <p className="text-sm text-[#94A3B8]">
+                  <p className="text-sm text-[var(--muted)]">
                     Distance: {formatLargeNumber(result.km)} km ({result.seconds.toExponential(4)} seconds)
                   </p>
                 </div>
@@ -253,9 +253,9 @@ export default function SpeedOfLightPage() {
             </div>
 
             {/* Preset Distances */}
-            <div className="bg-[#0F172A] border border-[#1E293B] rounded-2xl p-6">
+            <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-2xl p-6">
               <h2 className="font-heading text-xl font-bold mb-4 flex items-center gap-2">
-                <Orbit className="w-5 h-5 text-[#4F46E5]" />
+                <Orbit className="w-5 h-5 text-[var(--primary)]" />
                 Cosmic Distances
               </h2>
 
@@ -266,20 +266,20 @@ export default function SpeedOfLightPage() {
                     <button
                       key={i}
                       onClick={() => selectPreset(preset)}
-                      className="w-full text-left p-4 rounded-xl bg-[#030712] border border-[#1E293B] hover:border-[#4F46E5]/50 hover:bg-[#4F46E5]/5 transition-all group"
+                      className="w-full text-left p-4 rounded-xl bg-[var(--paper)] border border-[var(--dark)] hover:border-[var(--primary)]/50 hover:bg-[var(--primary)]/5 transition-all group"
                     >
                       <div className="flex items-center justify-between mb-1">
                         <span className="font-medium text-sm flex items-center gap-2">
                           {preset.label}
-                          <ChevronRight className="w-4 h-4 text-[#94A3B8] group-hover:text-[#4F46E5] transition-colors" />
+                          <ChevronRight className="w-4 h-4 text-[var(--muted)] group-hover:text-[var(--primary)] transition-colors" />
                         </span>
-                        <span className="font-mono text-sm text-[#06B6D4]">
+                        <span className="font-mono text-sm text-[var(--accent)]">
                           {formatDuration(seconds)}
                         </span>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="text-xs text-[#94A3B8]">{preset.description}</span>
-                        <span className="text-xs text-[#94A3B8]">
+                        <span className="text-xs text-[var(--muted)]">{preset.description}</span>
+                        <span className="text-xs text-[var(--muted)]">
                           {formatLargeNumber(preset.distanceKm)} km
                         </span>
                       </div>
@@ -295,53 +295,53 @@ export default function SpeedOfLightPage() {
           {/* Right: Facts */}
           <div className="space-y-8">
             {/* Speed of Light Facts */}
-            <div className="bg-[#0F172A] border border-[#1E293B] rounded-2xl p-6">
+            <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-2xl p-6">
               <h2 className="font-heading text-xl font-bold mb-4 flex items-center gap-2">
-                <Star className="w-5 h-5 text-[#4F46E5]" />
+                <Star className="w-5 h-5 text-[var(--primary)]" />
                 Speed of Light
               </h2>
 
-              <div className="bg-gradient-to-br from-[#4F46E5]/10 to-[#06B6D4]/10 border border-[#4F46E5]/20 rounded-xl p-5 mb-5">
-                <p className="font-mono text-3xl font-bold text-center text-[#E2E8F0] mb-1">
+              <div className="bg-gradient-to-br from-[var(--primary)]/10 to-[var(--accent)]/10 border border-[var(--primary)]/20 rounded-xl p-5 mb-5">
+                <p className="font-mono text-3xl font-bold text-center text-[var(--ink)] mb-1">
                   299,792.458
                 </p>
-                <p className="text-center text-sm text-[#94A3B8]">kilometers per second</p>
+                <p className="text-center text-sm text-[var(--muted)]">kilometers per second</p>
                 <div className="grid grid-cols-2 gap-3 mt-4">
                   <div className="text-center">
-                    <p className="font-mono text-lg font-bold text-[#06B6D4]">186,282</p>
-                    <p className="text-xs text-[#94A3B8]">miles/s</p>
+                    <p className="font-mono text-lg font-bold text-[var(--accent)]">186,282</p>
+                    <p className="text-xs text-[var(--muted)]">miles/s</p>
                   </div>
                   <div className="text-center">
-                    <p className="font-mono text-lg font-bold text-[#06B6D4]">670.6M</p>
-                    <p className="text-xs text-[#94A3B8]">mph</p>
+                    <p className="font-mono text-lg font-bold text-[var(--accent)]">670.6M</p>
+                    <p className="text-xs text-[var(--muted)]">mph</p>
                   </div>
                 </div>
               </div>
 
               <div className="space-y-3">
                 {LIGHT_FACTS.map((fact, i) => (
-                  <div key={i} className="flex gap-3 p-3 rounded-lg bg-[#030712] border border-[#1E293B]">
-                    <Info className="w-4 h-4 text-[#4F46E5] shrink-0 mt-0.5" />
-                    <p className="text-sm text-[#94A3B8] leading-relaxed">{fact}</p>
+                  <div key={i} className="flex gap-3 p-3 rounded-lg bg-[var(--paper)] border border-[var(--dark)]">
+                    <Info className="w-4 h-4 text-[var(--primary)] shrink-0 mt-0.5" />
+                    <p className="text-sm text-[var(--muted)] leading-relaxed">{fact}</p>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Einstein's Special Relativity */}
-            <div className="bg-[#0F172A] border border-[#1E293B] rounded-2xl p-6">
+            <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-2xl p-6">
               <h2 className="font-heading text-lg font-bold mb-3 flex items-center gap-2">
                 <Zap className="w-5 h-5 text-amber-400" />
                 Special Relativity
               </h2>
-              <div className="space-y-3 text-sm text-[#94A3B8] leading-relaxed">
+              <div className="space-y-3 text-sm text-[var(--muted)] leading-relaxed">
                 <p>
                   In 1905, Albert Einstein published his theory of special relativity, establishing
-                  that the speed of light in a vacuum (denoted <em className="text-[#E2E8F0] font-mono">c</em>) is
+                  that the speed of light in a vacuum (denoted <em className="text-[var(--ink)] font-mono">c</em>) is
                   the universal speed limit.
                 </p>
                 <p>
-                  The famous equation <span className="text-[#E2E8F0] font-mono font-bold">E = mc&sup2;</span> shows
+                  The famous equation <span className="text-[var(--ink)] font-mono font-bold">E = mc&sup2;</span> shows
                   that energy and mass are interchangeable, and that accelerating an object with mass
                   to the speed of light would require infinite energy.
                 </p>

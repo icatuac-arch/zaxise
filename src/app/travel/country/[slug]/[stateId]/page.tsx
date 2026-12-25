@@ -108,9 +108,9 @@ export default async function StatePage({ params }: { params: Promise<{ slug: st
   );
 
   return (
-    <main className="min-h-screen bg-[#FAFBFC]">
+    <main className="min-h-screen bg-[var(--paper)]">
       {/* Hero */}
-      <section className="relative bg-gradient-to-br from-[#0EA5E9] via-[#0284C7] to-[#0369A1] text-white">
+      <section className="relative bg-gradient-to-br from-[var(--primary)] via-[var(--primary-hover)] to-[var(--primary-hover)] text-white">
         <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-10" />
         <div className="relative max-w-6xl mx-auto px-4 py-16 sm:py-24">
           <nav className="flex items-center gap-2 text-white/70 text-sm mb-6">
@@ -139,7 +139,7 @@ export default async function StatePage({ params }: { params: Promise<{ slug: st
       <div className="max-w-6xl mx-auto px-4 py-12 space-y-16">
         {/* Top 10 Attractions */}
         <section>
-          <h2 className="font-serif text-3xl font-bold text-[#0F172A] mb-2">
+          <h2 className="font-serif text-3xl font-bold text-[var(--dark)] mb-2">
             Top 10 Attractions in {state.name}
           </h2>
           <p className="text-slate-500 mb-8">The best experiences across all cities in {state.name}</p>
@@ -147,17 +147,17 @@ export default async function StatePage({ params }: { params: Promise<{ slug: st
             {top10.map(({ attraction, city, stateRank, countryRank }) => (
               <div
                 key={`${city.id}-${attraction.name}`}
-                className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm hover:shadow-md transition-all group"
+                className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm hover:shadow-md transition-all group"
               >
                 <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-[#0EA5E9] to-[#0284C7] flex items-center justify-center text-white font-bold text-lg shadow-sm">
+                  <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-[var(--primary)] to-[var(--primary-hover)] flex items-center justify-center text-white font-bold text-lg shadow-sm">
                     #{stateRank}
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-3 flex-wrap">
                       <div>
                         <div className="flex items-center gap-2 flex-wrap">
-                          <h3 className="font-serif text-xl font-bold text-[#0F172A] group-hover:text-[#0EA5E9] transition-colors">
+                          <h3 className="font-serif text-xl font-bold text-[var(--dark)] group-hover:text-[var(--primary)] transition-colors">
                             {attraction.name}
                           </h3>
                           {countryRank && countryRank <= 10 && (
@@ -174,7 +174,7 @@ export default async function StatePage({ params }: { params: Promise<{ slug: st
                           <span>·</span>
                           <Link
                             href={`/travel/country/${country.slug}/${state.id}/${city.id}`}
-                            className="text-[#0EA5E9] hover:underline flex items-center gap-1"
+                            className="text-[var(--primary)] hover:underline flex items-center gap-1"
                           >
                             <MapPin className="w-3 h-3" />
                             {city.name}
@@ -182,7 +182,7 @@ export default async function StatePage({ params }: { params: Promise<{ slug: st
                         </div>
                       </div>
                       {attraction.entryFee !== undefined && (
-                        <span className="flex-shrink-0 text-sm font-medium bg-[#FAFBFC] border border-[#E2E8F0] rounded-lg px-3 py-1">
+                        <span className="flex-shrink-0 text-sm font-medium bg-[var(--paper)] border border-[var(--ink)] rounded-lg px-3 py-1">
                           {attraction.entryFee === 0 || attraction.entryFee === 'Free'
                             ? '🆓 Free'
                             : `💰 ${attraction.entryFee}`}
@@ -219,7 +219,7 @@ export default async function StatePage({ params }: { params: Promise<{ slug: st
 
         {/* Cities Grid */}
         <section>
-          <h2 className="font-serif text-3xl font-bold text-[#0F172A] mb-2">Cities in {state.name}</h2>
+          <h2 className="font-serif text-3xl font-bold text-[var(--dark)] mb-2">Cities in {state.name}</h2>
           <p className="text-slate-500 mb-8">Pick a city to dive deeper</p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {state.cities.map((city) => {
@@ -230,25 +230,25 @@ export default async function StatePage({ params }: { params: Promise<{ slug: st
                 <Link
                   key={city.id}
                   href={`/travel/country/${country.slug}/${state.id}/${city.id}`}
-                  className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm hover:shadow-md hover:border-[#0EA5E9]/30 transition-all group"
+                  className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm hover:shadow-md hover:border-[var(--primary)]/30 transition-all group"
                 >
-                  <h3 className="font-serif text-lg font-bold text-[#0F172A] group-hover:text-[#0EA5E9] transition-colors">
+                  <h3 className="font-serif text-lg font-bold text-[var(--dark)] group-hover:text-[var(--primary)] transition-colors">
                     {city.name}
                   </h3>
                   <div className="flex items-center gap-2 text-sm text-slate-500 mt-1">
-                    <MapPin className="w-3.5 h-3.5 text-[#0EA5E9]" />
+                    <MapPin className="w-3.5 h-3.5 text-[var(--primary)]" />
                     {city.attractions?.length || 0} attractions
                   </div>
                   {topAttraction && (
-                    <div className="mt-3 bg-[#FAFBFC] rounded-lg p-3 border border-[#E2E8F0]">
+                    <div className="mt-3 bg-[var(--paper)] rounded-lg p-3 border border-[var(--ink)]">
                       <span className="text-xs text-slate-400 uppercase tracking-wider">Top attraction</span>
-                      <p className="text-sm font-medium text-[#0F172A] mt-0.5 flex items-center gap-1">
-                        <Star className="w-3 h-3 text-[#F59E0B]" />
+                      <p className="text-sm font-medium text-[var(--dark)] mt-0.5 flex items-center gap-1">
+                        <Star className="w-3 h-3 text-[var(--accent)]" />
                         {topAttraction.name}
                       </p>
                     </div>
                   )}
-                  <div className="mt-3 text-sm text-[#0EA5E9] flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="mt-3 text-sm text-[var(--primary)] flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                     Explore city <ChevronRight className="w-4 h-4" />
                   </div>
                 </Link>
@@ -260,20 +260,20 @@ export default async function StatePage({ params }: { params: Promise<{ slug: st
         {/* Quick Stats */}
         {(bestRestaurant || bestViewpoint || bestFamily) && (
           <section>
-            <h2 className="font-serif text-3xl font-bold text-[#0F172A] mb-2">
+            <h2 className="font-serif text-3xl font-bold text-[var(--dark)] mb-2">
               Quick Picks in {state.name}
             </h2>
             <p className="text-slate-500 mb-8">Handpicked highlights across all cities</p>
             <div className="grid sm:grid-cols-3 gap-4">
               {bestRestaurant && (
-                <div className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm">
+                <div className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm">
                   <div className="flex items-center gap-2 mb-3">
                     <div className="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center">
-                      <Utensils className="w-5 h-5 text-[#F59E0B]" />
+                      <Utensils className="w-5 h-5 text-[var(--accent)]" />
                     </div>
                     <div>
                       <span className="text-xs text-slate-400 uppercase tracking-wider">Must-Try Restaurant</span>
-                      <h3 className="font-serif font-bold text-[#0F172A] text-sm">{bestRestaurant.name}</h3>
+                      <h3 className="font-serif font-bold text-[var(--dark)] text-sm">{bestRestaurant.name}</h3>
                     </div>
                   </div>
                   <p className="text-sm text-slate-600">
@@ -283,14 +283,14 @@ export default async function StatePage({ params }: { params: Promise<{ slug: st
                 </div>
               )}
               {bestViewpoint && (
-                <div className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm">
+                <div className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm">
                   <div className="flex items-center gap-2 mb-3">
                     <div className="w-10 h-10 rounded-xl bg-sky-50 flex items-center justify-center">
-                      <Eye className="w-5 h-5 text-[#0EA5E9]" />
+                      <Eye className="w-5 h-5 text-[var(--primary)]" />
                     </div>
                     <div>
                       <span className="text-xs text-slate-400 uppercase tracking-wider">Best Viewpoint</span>
-                      <h3 className="font-serif font-bold text-[#0F172A] text-sm">{bestViewpoint.name}</h3>
+                      <h3 className="font-serif font-bold text-[var(--dark)] text-sm">{bestViewpoint.name}</h3>
                     </div>
                   </div>
                   <p className="text-sm text-slate-600">
@@ -300,14 +300,14 @@ export default async function StatePage({ params }: { params: Promise<{ slug: st
                 </div>
               )}
               {bestFamily && (
-                <div className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm">
+                <div className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm">
                   <div className="flex items-center gap-2 mb-3">
                     <div className="w-10 h-10 rounded-xl bg-pink-50 flex items-center justify-center">
                       <Users className="w-5 h-5 text-pink-500" />
                     </div>
                     <div>
                       <span className="text-xs text-slate-400 uppercase tracking-wider">Best for Families</span>
-                      <h3 className="font-serif font-bold text-[#0F172A] text-sm">{bestFamily.name}</h3>
+                      <h3 className="font-serif font-bold text-[var(--dark)] text-sm">{bestFamily.name}</h3>
                     </div>
                   </div>
                   <p className="text-sm text-slate-600">

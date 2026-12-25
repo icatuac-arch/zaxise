@@ -28,7 +28,7 @@ const COLOR_PRESETS = [
   { label: 'Blue', value: '#2563EB' },
   { label: 'Gray', value: '#6B7280' },
   { label: 'Black', value: '#1F2937' },
-  { label: 'Gold', value: '#E8970A' },
+  { label: 'Gold', value: 'var(--primary)' },
 ]
 
 function formatBytes(bytes: number) {
@@ -43,7 +43,7 @@ export default function PdfWatermarkPage() {
   const [pageCount, setPageCount] = useState(0)
   const [text, setText] = useState('WATERMARK')
   const [fontSize, setFontSize] = useState(40)
-  const [color, setColor] = useState('#E8970A')
+  const [color, setColor] = useState('var(--primary)')
   const [opacity, setOpacity] = useState(0.3)
   const [rotation, setRotation] = useState(-45)
   const [position, setPosition] = useState<Position>('diagonal')
@@ -259,32 +259,32 @@ export default function PdfWatermarkPage() {
   }, [pdfBytes, text, processing])
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-[#E8970A] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+          <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
             <Droplets size={28} /> PDF Watermark
           </h1>
           <p className="text-gray-400 mt-1 text-sm">Add text watermarks to your PDF. Runs entirely in your browser.</p>
         </div>
 
         {/* Intro Section */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
             <div className="flex flex-col items-center gap-1">
-              <div className="w-12 h-14 rounded-lg border-2 border-[#E8970A]/60 bg-[#E8970A]/10 flex items-center justify-center text-[#E8970A] text-xs font-bold">PDF</div>
+              <div className="w-12 h-14 rounded-lg border-2 border-[var(--primary)]/60 bg-[var(--primary)]/10 flex items-center justify-center text-[var(--primary)] text-xs font-bold">PDF</div>
               <span className="text-[10px] text-gray-500">Input</span>
             </div>
             <div className="flex flex-col items-center">
-              <span className="text-[#E8970A] text-2xl">+</span>
+              <span className="text-[var(--primary)] text-2xl">+</span>
             </div>
             <div className="flex flex-col items-center gap-1">
-              <div className="w-14 h-14 rounded-lg border-2 border-[#E8970A]/40 bg-[#E8970A]/5 flex items-center justify-center text-[#E8970A]/50 text-[9px] font-bold -rotate-45">DRAFT</div>
+              <div className="w-14 h-14 rounded-lg border-2 border-[var(--primary)]/40 bg-[var(--primary)]/5 flex items-center justify-center text-[var(--primary)]/50 text-[9px] font-bold -rotate-45">DRAFT</div>
               <span className="text-[10px] text-gray-500">Stamp</span>
             </div>
             <div className="flex flex-col items-center">
-              <span className="text-[#E8970A] text-2xl">&rarr;</span>
+              <span className="text-[var(--primary)] text-2xl">&rarr;</span>
             </div>
             <div className="flex flex-col items-center gap-1">
               <div className="w-14 h-16 rounded-lg border-2 border-green-500/60 bg-green-500/10 flex items-center justify-center text-green-400 text-xs font-bold">PDF</div>
@@ -292,13 +292,13 @@ export default function PdfWatermarkPage() {
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Upload PDF</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Add watermark</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Download</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -309,7 +309,7 @@ export default function PdfWatermarkPage() {
         {/* Upload */}
         {!file && (
           <div
-            className="bg-[#0F0D1A] border-2 border-dashed border-[#1A1726] rounded-xl p-8 mb-4"
+            className="bg-[var(--paper)] border-2 border-dashed border-[var(--line)] rounded-xl p-8 mb-4"
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => { e.preventDefault(); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]) }}
           >
@@ -325,7 +325,7 @@ export default function PdfWatermarkPage() {
         {file && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Settings */}
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-6 space-y-4">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-6 space-y-4">
               <div className="flex items-center justify-between mb-2">
                 <h2 className="text-lg font-semibold" style={{ fontFamily: 'Playfair Display, serif' }}>Watermark Settings</h2>
                 <div className="flex items-center gap-2">
@@ -350,11 +350,11 @@ export default function PdfWatermarkPage() {
               </div>
 
               {showShortcuts && (
-                <div className="bg-[#070510] border border-[#1A1726] rounded-lg p-3 text-xs space-y-1">
+                <div className="bg-[var(--paper)] border border-[var(--line)] rounded-lg p-3 text-xs space-y-1">
                   <p className="text-gray-400 font-medium mb-1">Keyboard Shortcuts</p>
                   <div className="flex justify-between text-gray-500">
                     <span>Download watermarked PDF</span>
-                    <kbd className="bg-[#0F0D1A] px-1.5 py-0.5 rounded border border-[#1A1726]">Ctrl/Cmd + Enter</kbd>
+                    <kbd className="bg-[var(--paper)] px-1.5 py-0.5 rounded border border-[var(--line)]">Ctrl/Cmd + Enter</kbd>
                   </div>
                 </div>
               )}
@@ -369,8 +369,8 @@ export default function PdfWatermarkPage() {
                       onClick={() => setText(preset.value)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                         text === preset.value
-                          ? 'bg-[#E8970A]/15 border-[#E8970A] text-[#E8970A]'
-                          : 'border-[#1A1726] text-gray-400 hover:text-white hover:border-gray-500'
+                          ? 'bg-[var(--primary)]/15 border-[var(--primary)] text-[var(--primary)]'
+                          : 'border-[var(--line)] text-gray-400 hover:text-white hover:border-gray-500'
                       }`}
                     >
                       {preset.label}
@@ -381,17 +381,17 @@ export default function PdfWatermarkPage() {
 
               <div>
                 <label className="block text-sm text-gray-400 mb-1">Watermark Text</label>
-                <input type="text" value={text} onChange={(e) => setText(e.target.value)} className="w-full bg-[#070510] border border-[#1A1726] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-[#E8970A]" />
+                <input type="text" value={text} onChange={(e) => setText(e.target.value)} className="w-full bg-[var(--paper)] border border-[var(--line)] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-[var(--primary)]" />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm text-gray-400 mb-1">Font Size ({fontSize}px)</label>
-                  <input type="range" min={10} max={72} value={fontSize} onChange={(e) => setFontSize(Number(e.target.value))} className="w-full accent-[#E8970A]" />
+                  <input type="range" min={10} max={72} value={fontSize} onChange={(e) => setFontSize(Number(e.target.value))} className="w-full accent-[var(--primary)]" />
                 </div>
                 <div>
                   <label className="block text-sm text-gray-400 mb-1">Rotation ({rotation}&deg;)</label>
-                  <input type="range" min={-180} max={180} value={rotation} onChange={(e) => setRotation(Number(e.target.value))} className="w-full accent-[#E8970A]" />
+                  <input type="range" min={-180} max={180} value={rotation} onChange={(e) => setRotation(Number(e.target.value))} className="w-full accent-[var(--primary)]" />
                 </div>
               </div>
 
@@ -404,8 +404,8 @@ export default function PdfWatermarkPage() {
                       onClick={() => setColor(preset.value)}
                       className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs border transition-colors ${
                         color === preset.value
-                          ? 'border-[#E8970A] bg-[#E8970A]/10'
-                          : 'border-[#1A1726] hover:border-gray-500'
+                          ? 'border-[var(--primary)] bg-[var(--primary)]/10'
+                          : 'border-[var(--line)] hover:border-gray-500'
                       }`}
                       title={preset.label}
                     >
@@ -421,7 +421,7 @@ export default function PdfWatermarkPage() {
                   </div>
                   <div>
                     <label className="block text-xs text-gray-500 mb-1">Opacity ({Math.round(opacity * 100)}%)</label>
-                    <input type="range" min={0.05} max={1} step={0.05} value={opacity} onChange={(e) => setOpacity(Number(e.target.value))} className="w-full accent-[#E8970A]" />
+                    <input type="range" min={0.05} max={1} step={0.05} value={opacity} onChange={(e) => setOpacity(Number(e.target.value))} className="w-full accent-[var(--primary)]" />
                   </div>
                 </div>
               </div>
@@ -433,7 +433,7 @@ export default function PdfWatermarkPage() {
                     <button
                       key={p}
                       onClick={() => setPosition(p)}
-                      className={`flex-1 py-2 rounded-lg text-sm font-medium border transition-colors ${position === p ? 'bg-[#E8970A]/20 border-[#E8970A] text-[#E8970A]' : 'border-[#1A1726] text-gray-400 hover:text-white'}`}
+                      className={`flex-1 py-2 rounded-lg text-sm font-medium border transition-colors ${position === p ? 'bg-[var(--primary)]/20 border-[var(--primary)] text-[var(--primary)]' : 'border-[var(--line)] text-gray-400 hover:text-white'}`}
                     >
                       {p.charAt(0).toUpperCase() + p.slice(1)}
                     </button>
@@ -443,13 +443,13 @@ export default function PdfWatermarkPage() {
 
               <div>
                 <label className="flex items-center gap-2 text-sm text-gray-400 cursor-pointer">
-                  <input type="checkbox" checked={applyAll} onChange={(e) => setApplyAll(e.target.checked)} className="accent-[#E8970A]" />
+                  <input type="checkbox" checked={applyAll} onChange={(e) => setApplyAll(e.target.checked)} className="accent-[var(--primary)]" />
                   Apply to all pages
                 </label>
                 {!applyAll && (
                   <div className="mt-2">
                     <label className="block text-xs text-gray-500 mb-1">Page range (e.g. 1-3, 5)</label>
-                    <input type="text" value={pageRange} onChange={(e) => setPageRange(e.target.value)} className="w-full bg-[#070510] border border-[#1A1726] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-[#E8970A]" />
+                    <input type="text" value={pageRange} onChange={(e) => setPageRange(e.target.value)} className="w-full bg-[var(--paper)] border border-[var(--line)] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-[var(--primary)]" />
                   </div>
                 )}
               </div>
@@ -457,20 +457,20 @@ export default function PdfWatermarkPage() {
               <button
                 onClick={downloadWatermarked}
                 disabled={processing || !text.trim()}
-                className="w-full mt-2 py-3 rounded-xl font-semibold text-sm bg-[#E8970A] text-black hover:bg-[#d18a09] disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+                className="w-full mt-2 py-3 rounded-xl font-semibold text-sm bg-[var(--primary)] text-black hover:bg-[var(--primary-hover)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
               >
                 <Download size={18} /> {processing ? 'Processing...' : 'Download Watermarked PDF'}
               </button>
             </div>
 
             {/* Preview */}
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-6">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-6">
               <h2 className="text-lg font-semibold mb-4 flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
                 <Eye size={18} /> Preview (Page 1)
               </h2>
 
               {/* Mini preview of watermark settings */}
-              <div className="bg-[#070510] border border-[#1A1726] rounded-lg p-3 mb-4 text-xs space-y-1">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-lg p-3 mb-4 text-xs space-y-1">
                 <div className="flex items-center justify-between text-gray-500">
                   <span>Text</span>
                   <span className="text-gray-300 font-mono">{text || '(empty)'}</span>
@@ -488,12 +488,12 @@ export default function PdfWatermarkPage() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-center bg-[#070510] rounded-lg min-h-[400px] overflow-hidden relative">
+              <div className="flex items-center justify-center bg-[var(--paper)] rounded-lg min-h-[400px] overflow-hidden relative">
                 <canvas ref={canvasRef} className="max-w-full max-h-[500px] object-contain" style={{ display: previewUrl ? 'block' : 'none' }} />
                 {!previewUrl && !previewLoading && <p className="text-gray-500 text-sm">Generating preview...</p>}
                 {previewLoading && (
-                  <div className="absolute inset-0 flex items-center justify-center bg-[#070510]/80">
-                    <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#E8970A] border-r-transparent" />
+                  <div className="absolute inset-0 flex items-center justify-center bg-[var(--paper)]/80">
+                    <div className="h-6 w-6 animate-spin rounded-full border-2 border-[var(--primary)] border-r-transparent" />
                   </div>
                 )}
               </div>
@@ -514,7 +514,7 @@ export default function PdfWatermarkPage() {
               <span className="text-xs">{showHistory ? '(hide)' : '(show)'}</span>
             </button>
             {showHistory && (
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl divide-y divide-[#1A1726]">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl divide-y divide-[var(--line)]">
                 {history.map((entry, i) => (
                   <div key={i} className="px-4 py-3 flex items-center justify-between text-sm">
                     <div>

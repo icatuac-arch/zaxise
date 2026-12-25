@@ -144,24 +144,24 @@ export default function TextDiffPage() {
   const hasDiff = textA || textB
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         <div className="mb-6 flex items-start justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-[#E8970A] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+            <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
               <GitCompareArrows size={28} /> Text Diff
             </h1>
             <p className="text-gray-400 mt-1 text-sm">Compare two texts and see character-level differences.</p>
           </div>
           <div className="flex items-center gap-2">
             {hasDiff && (
-              <button onClick={swap} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-gray-400 border border-[#1A1726] hover:bg-white/5 text-sm">
+              <button onClick={swap} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-gray-400 border border-[var(--line)] hover:bg-white/5 text-sm">
                 <ArrowLeftRight size={14} /> Swap
               </button>
             )}
             {hasDiff && (
-              <button onClick={() => { setTextA(''); setTextB('') }} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-gray-400 border border-[#1A1726] hover:bg-white/5 text-sm">
+              <button onClick={() => { setTextA(''); setTextB('') }} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-gray-400 border border-[var(--line)] hover:bg-white/5 text-sm">
                 <Trash2 size={14} /> Clear
               </button>
             )}
@@ -169,35 +169,35 @@ export default function TextDiffPage() {
         </div>
 
         {/* Intro */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
             <div className="flex flex-col gap-1">
-              <div className="px-3 py-1 rounded border border-[#E8970A]/40 bg-[#E8970A]/10 text-[#E8970A] text-xs font-mono">The <span className="bg-red-500/30 text-red-400 px-0.5 rounded">cat</span> sat</div>
+              <div className="px-3 py-1 rounded border border-[var(--primary)]/40 bg-[var(--primary)]/10 text-[var(--primary)] text-xs font-mono">The <span className="bg-red-500/30 text-red-400 px-0.5 rounded">cat</span> sat</div>
             </div>
-            <span className="text-[#E8970A] text-2xl">&rarr;</span>
+            <span className="text-[var(--primary)] text-2xl">&rarr;</span>
             <div className="flex flex-col gap-1">
               <div className="px-3 py-1 rounded border border-green-500/40 bg-green-500/10 text-green-400 text-xs font-mono">The <span className="bg-green-500/30 px-0.5 rounded">dog</span> sat</div>
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Paste text A</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Paste text B</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>See character differences</span>
           </div>
-          <p className="text-center text-xs text-gray-500">&#128161; <strong>Tip:</strong> Character-level diff, not just line-level.</p>
+          <p className="text-center text-xs text-gray-500">&var(--green); <strong>Tip:</strong> Character-level diff, not just line-level.</p>
         </div>
 
         {/* Diff level toggle */}
         <div className="flex items-center gap-3 mb-4">
           <span className="text-xs text-gray-500">Diff level:</span>
-          <div className="flex bg-[#070510] rounded-lg p-0.5 border border-[#1A1726]">
-            <button onClick={() => setDiffLevel('char')} className={`px-3 py-1 rounded text-xs ${diffLevel === 'char' ? 'bg-[#E8970A] text-black' : 'text-gray-400'}`}>Character</button>
-            <button onClick={() => setDiffLevel('line')} className={`px-3 py-1 rounded text-xs ${diffLevel === 'line' ? 'bg-[#E8970A] text-black' : 'text-gray-400'}`}>Line</button>
+          <div className="flex bg-[var(--paper)] rounded-lg p-0.5 border border-[var(--line)]">
+            <button onClick={() => setDiffLevel('char')} className={`px-3 py-1 rounded text-xs ${diffLevel === 'char' ? 'bg-[var(--primary)] text-black' : 'text-gray-400'}`}>Character</button>
+            <button onClick={() => setDiffLevel('line')} className={`px-3 py-1 rounded text-xs ${diffLevel === 'line' ? 'bg-[var(--primary)] text-black' : 'text-gray-400'}`}>Line</button>
           </div>
         </div>
 
@@ -209,7 +209,7 @@ export default function TextDiffPage() {
               value={textA}
               onChange={e => setTextA(e.target.value)}
               placeholder="Paste original text..."
-              className="w-full h-48 bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#E8970A]/50 resize-none"
+              className="w-full h-48 bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/50 resize-none"
             />
           </div>
           <div>
@@ -218,7 +218,7 @@ export default function TextDiffPage() {
               value={textB}
               onChange={e => setTextB(e.target.value)}
               placeholder="Paste modified text..."
-              className="w-full h-48 bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#E8970A]/50 resize-none"
+              className="w-full h-48 bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/50 resize-none"
             />
           </div>
         </div>
@@ -226,15 +226,15 @@ export default function TextDiffPage() {
         {/* Stats */}
         {hasDiff && (
           <div className="flex flex-wrap gap-4 mb-6">
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl px-4 py-2 text-center">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl px-4 py-2 text-center">
               <div className="text-green-400 font-semibold text-lg">+{stats.added}</div>
               <div className="text-xs text-gray-400">Added</div>
             </div>
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl px-4 py-2 text-center">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl px-4 py-2 text-center">
               <div className="text-red-400 font-semibold text-lg">-{stats.removed}</div>
               <div className="text-xs text-gray-400">Removed</div>
             </div>
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl px-4 py-2 text-center">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl px-4 py-2 text-center">
               <div className="text-gray-300 font-semibold text-lg">{stats.unchanged}</div>
               <div className="text-xs text-gray-400">Unchanged</div>
             </div>
@@ -245,7 +245,7 @@ export default function TextDiffPage() {
         {hasDiff && (
           <div>
             <label className="block text-sm text-gray-400 mb-1">Inline Diff</label>
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 min-h-[120px] whitespace-pre-wrap break-words font-mono text-sm leading-relaxed">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 min-h-[120px] whitespace-pre-wrap break-words font-mono text-sm leading-relaxed">
               {diff.map((seg, i) => (
                 <span
                   key={i}

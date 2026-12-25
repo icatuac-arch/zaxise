@@ -244,12 +244,12 @@ function getNextShower(now: Date): MeteorShower | null {
 /* ------------------------------------------------------------------ */
 
 const SHOWER_COLORS: Record<string, string> = {
-  Quadrantids: "#4F46E5",
-  Lyrids: "#06B6D4",
+  Quadrantids: "var(--primary)",
+  Lyrids: "var(--accent)",
   "Eta Aquariids": "#8B5CF6",
   "Delta Aquariids": "#EC4899",
-  Perseids: "#F59E0B",
-  Draconids: "#10B981",
+  Perseids: "var(--accent)",
+  Draconids: "var(--green)",
   Orionids: "#EF4444",
   Taurids: "#F97316",
   Leonids: "#6366F1",
@@ -299,7 +299,7 @@ export default function MeteorShowersPage() {
     <main
       className="min-h-screen"
       style={{
-        background: "#030712",
+        background: "var(--paper)",
         fontFamily: "Inter, sans-serif",
       }}
     >
@@ -321,7 +321,7 @@ export default function MeteorShowersPage() {
               cx={`${((i * 37 + 13) % 100)}%`}
               cy={`${((i * 53 + 7) % 100)}%`}
               r={i % 5 === 0 ? 1.5 : 0.8}
-              fill="#E2E8F0"
+              fill="var(--ink)"
               opacity={0.15 + (i % 4) * 0.15}
             />
           ))}
@@ -360,18 +360,18 @@ export default function MeteorShowersPage() {
           />
           <defs>
             <linearGradient id="meteor1" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#4F46E5" stopOpacity="0" />
-              <stop offset="40%" stopColor="#06B6D4" stopOpacity="1" />
+              <stop offset="0%" stopColor="var(--primary)" stopOpacity="0" />
+              <stop offset="40%" stopColor="var(--accent)" stopOpacity="1" />
               <stop offset="100%" stopColor="#ffffff" stopOpacity="1" />
             </linearGradient>
             <linearGradient id="meteor2" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#4F46E5" stopOpacity="0" />
+              <stop offset="0%" stopColor="var(--primary)" stopOpacity="0" />
               <stop offset="50%" stopColor="#818CF8" stopOpacity="1" />
               <stop offset="100%" stopColor="#ffffff" stopOpacity="1" />
             </linearGradient>
             <linearGradient id="meteor3" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#06B6D4" stopOpacity="0" />
-              <stop offset="50%" stopColor="#06B6D4" stopOpacity="0.8" />
+              <stop offset="0%" stopColor="var(--accent)" stopOpacity="0" />
+              <stop offset="50%" stopColor="var(--accent)" stopOpacity="0.8" />
               <stop offset="100%" stopColor="#ffffff" stopOpacity="1" />
             </linearGradient>
           </defs>
@@ -382,14 +382,14 @@ export default function MeteorShowersPage() {
             className="text-4xl md:text-6xl font-bold mb-4"
             style={{
               fontFamily: "Outfit, sans-serif",
-              color: "#E2E8F0",
+              color: "var(--ink)",
             }}
           >
             Meteor Shower Calendar
           </h1>
           <p
             className="text-lg md:text-xl max-w-2xl mx-auto"
-            style={{ color: "#94A3B8" }}
+            style={{ color: "var(--muted)" }}
           >
             Track every major meteor shower in 2026. Plan your stargazing
             nights with peak dates, hourly rates, countdowns, and expert
@@ -481,21 +481,21 @@ export default function MeteorShowersPage() {
             style={{
               background:
                 "linear-gradient(135deg, rgba(79,70,229,0.15), rgba(6,182,212,0.10))",
-              borderColor: "#4F46E5",
+              borderColor: "var(--primary)",
             }}
           >
             <div className="flex items-center gap-2 mb-3">
-              <Star size={20} style={{ color: "#F59E0B" }} />
+              <Star size={20} style={{ color: "var(--accent)" }} />
               <span
                 className="text-sm font-semibold uppercase tracking-wider"
-                style={{ color: "#06B6D4" }}
+                style={{ color: "var(--accent)" }}
               >
                 Next Meteor Shower
               </span>
             </div>
             <h2
               className="text-2xl md:text-3xl font-bold mb-4"
-              style={{ fontFamily: "Outfit, sans-serif", color: "#E2E8F0" }}
+              style={{ fontFamily: "Outfit, sans-serif", color: "var(--ink)" }}
             >
               {nextShower.name}
             </h2>
@@ -504,13 +504,13 @@ export default function MeteorShowersPage() {
               <div>
                 <p
                   className="text-xs uppercase tracking-wider mb-1"
-                  style={{ color: "#94A3B8" }}
+                  style={{ color: "var(--muted)" }}
                 >
                   Peak
                 </p>
                 <p
                   className="text-lg font-semibold"
-                  style={{ color: "#E2E8F0" }}
+                  style={{ color: "var(--ink)" }}
                 >
                   {formatPeakRange(nextShower.peakStart, nextShower.peakEnd)}
                 </p>
@@ -518,13 +518,13 @@ export default function MeteorShowersPage() {
               <div>
                 <p
                   className="text-xs uppercase tracking-wider mb-1"
-                  style={{ color: "#94A3B8" }}
+                  style={{ color: "var(--muted)" }}
                 >
                   Expected Rate
                 </p>
                 <p
                   className="text-lg font-semibold"
-                  style={{ color: "#E2E8F0" }}
+                  style={{ color: "var(--ink)" }}
                 >
                   ~{nextShower.zhr}/hr
                 </p>
@@ -532,13 +532,13 @@ export default function MeteorShowersPage() {
               <div>
                 <p
                   className="text-xs uppercase tracking-wider mb-1"
-                  style={{ color: "#94A3B8" }}
+                  style={{ color: "var(--muted)" }}
                 >
                   Best Viewing
                 </p>
                 <p
                   className="text-lg font-semibold"
-                  style={{ color: "#E2E8F0" }}
+                  style={{ color: "var(--ink)" }}
                 >
                   {nextShower.bestViewing}
                 </p>
@@ -546,13 +546,13 @@ export default function MeteorShowersPage() {
               <div>
                 <p
                   className="text-xs uppercase tracking-wider mb-1"
-                  style={{ color: "#94A3B8" }}
+                  style={{ color: "var(--muted)" }}
                 >
                   Radiant
                 </p>
                 <p
                   className="text-lg font-semibold"
-                  style={{ color: "#E2E8F0" }}
+                  style={{ color: "var(--ink)" }}
                 >
                   {nextShower.radiant}
                 </p>
@@ -562,7 +562,7 @@ export default function MeteorShowersPage() {
             {/* Countdown */}
             {daysUntilPeak(nextShower.peakStart, now) > 0 && (
               <div className="flex items-center gap-4">
-                <Timer size={18} style={{ color: "#06B6D4" }} />
+                <Timer size={18} style={{ color: "var(--accent)" }} />
                 <div className="flex gap-3">
                   {[
                     { val: countdownTo.days, label: "days" },
@@ -572,30 +572,30 @@ export default function MeteorShowersPage() {
                     <div key={u.label} className="text-center">
                       <span
                         className="text-xl md:text-2xl font-bold"
-                        style={{ color: "#4F46E5" }}
+                        style={{ color: "var(--primary)" }}
                       >
                         {u.val}
                       </span>
                       <span
                         className="text-xs ml-1"
-                        style={{ color: "#94A3B8" }}
+                        style={{ color: "var(--muted)" }}
                       >
                         {u.label}
                       </span>
                     </div>
                   ))}
                 </div>
-                <span className="text-sm" style={{ color: "#94A3B8" }}>
+                <span className="text-sm" style={{ color: "var(--muted)" }}>
                   until peak
                 </span>
               </div>
             )}
             {daysUntilPeak(nextShower.peakStart, now) <= 0 && (
               <div className="flex items-center gap-2">
-                <Zap size={18} style={{ color: "#F59E0B" }} />
+                <Zap size={18} style={{ color: "var(--accent)" }} />
                 <span
                   className="text-sm font-semibold"
-                  style={{ color: "#F59E0B" }}
+                  style={{ color: "var(--accent)" }}
                 >
                   Peak is happening now! Go outside tonight!
                 </span>
@@ -612,11 +612,11 @@ export default function MeteorShowersPage() {
         <div className="text-center mb-10">
           <h2
             className="text-3xl md:text-4xl font-bold mb-3"
-            style={{ fontFamily: "Outfit, sans-serif", color: "#E2E8F0" }}
+            style={{ fontFamily: "Outfit, sans-serif", color: "var(--ink)" }}
           >
             2026 Meteor Showers
           </h2>
-          <p style={{ color: "#94A3B8" }}>
+          <p style={{ color: "var(--muted)" }}>
             All major meteor showers for the year with real-time status
           </p>
         </div>
@@ -629,9 +629,9 @@ export default function MeteorShowersPage() {
             const barWidth = Math.round((s.zhr / MAX_ZHR) * 100);
 
             const statusColors: Record<string, { bg: string; text: string; label: string }> = {
-              active: { bg: "rgba(16,185,129,0.15)", text: "#10B981", label: "Active Now" },
+              active: { bg: "rgba(16,185,129,0.15)", text: "var(--green)", label: "Active Now" },
               upcoming: { bg: "rgba(79,70,229,0.15)", text: "#818CF8", label: "Upcoming" },
-              passed: { bg: "rgba(148,163,184,0.1)", text: "#64748B", label: "Passed" },
+              passed: { bg: "rgba(148,163,184,0.1)", text: "var(--muted)", label: "Passed" },
             };
             const sc = statusColors[status];
 
@@ -640,9 +640,9 @@ export default function MeteorShowersPage() {
                 key={s.name}
                 className="rounded-xl border transition-all duration-200"
                 style={{
-                  background: "#0F172A",
+                  background: "var(--dark)",
                   borderColor:
-                    status === "active" ? "#10B981" : "#1E293B",
+                    status === "active" ? "var(--green)" : "var(--dark)",
                   opacity: status === "passed" ? 0.6 : 1,
                 }}
               >
@@ -660,7 +660,7 @@ export default function MeteorShowersPage() {
                         className="text-lg font-bold"
                         style={{
                           fontFamily: "Outfit, sans-serif",
-                          color: "#E2E8F0",
+                          color: "var(--ink)",
                         }}
                       >
                         {s.name}
@@ -677,12 +677,12 @@ export default function MeteorShowersPage() {
                     </div>
 
                     <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
-                      <span style={{ color: "#94A3B8" }}>
-                        <span style={{ color: "#06B6D4" }}>Peak:</span>{" "}
+                      <span style={{ color: "var(--muted)" }}>
+                        <span style={{ color: "var(--accent)" }}>Peak:</span>{" "}
                         {formatPeakRange(s.peakStart, s.peakEnd)}
                       </span>
-                      <span style={{ color: "#94A3B8" }}>
-                        <span style={{ color: "#06B6D4" }}>ZHR:</span>{" "}
+                      <span style={{ color: "var(--muted)" }}>
+                        <span style={{ color: "var(--accent)" }}>ZHR:</span>{" "}
                         {s.zhr}
                       </span>
                       {status === "upcoming" && dtp > 0 && (
@@ -695,25 +695,25 @@ export default function MeteorShowersPage() {
                     {/* ZHR bar */}
                     <div
                       className="mt-3 h-2 rounded-full overflow-hidden"
-                      style={{ background: "#1E293B" }}
+                      style={{ background: "var(--dark)" }}
                     >
                       <div
                         className="h-full rounded-full transition-all duration-500"
                         style={{
                           width: `${barWidth}%`,
-                          background: `linear-gradient(90deg, #4F46E5, #06B6D4)`,
+                          background: `linear-gradient(90deg, var(--primary), var(--accent))`,
                         }}
                       />
                     </div>
                     <p
                       className="text-xs mt-1"
-                      style={{ color: "#64748B" }}
+                      style={{ color: "var(--muted)" }}
                     >
                       {s.zhr} / {MAX_ZHR} ZHR
                     </p>
                   </div>
 
-                  <span style={{ color: "#94A3B8" }}>
+                  <span style={{ color: "var(--muted)" }}>
                     {isExpanded ? (
                       <ChevronUp size={20} />
                     ) : (
@@ -726,16 +726,16 @@ export default function MeteorShowersPage() {
                 {isExpanded && (
                   <div
                     className="px-5 pb-5 grid grid-cols-2 gap-x-5 gap-y-3 text-sm border-t pt-4"
-                    style={{ borderColor: "#1E293B" }}
+                    style={{ borderColor: "var(--dark)" }}
                   >
                     <div>
                       <p
                         className="text-xs uppercase tracking-wider mb-0.5"
-                        style={{ color: "#64748B" }}
+                        style={{ color: "var(--muted)" }}
                       >
                         Active Period
                       </p>
-                      <p style={{ color: "#E2E8F0" }}>
+                      <p style={{ color: "var(--ink)" }}>
                         {formatShortDate(s.activeStart)} &ndash;{" "}
                         {formatShortDate(s.activeEnd)}
                       </p>
@@ -743,24 +743,24 @@ export default function MeteorShowersPage() {
                     <div>
                       <p
                         className="text-xs uppercase tracking-wider mb-0.5"
-                        style={{ color: "#64748B" }}
+                        style={{ color: "var(--muted)" }}
                       >
                         Parent Body
                       </p>
-                      <p style={{ color: "#E2E8F0" }}>{s.parent}</p>
+                      <p style={{ color: "var(--ink)" }}>{s.parent}</p>
                     </div>
                     <div>
                       <p
                         className="text-xs uppercase tracking-wider mb-0.5"
-                        style={{ color: "#64748B" }}
+                        style={{ color: "var(--muted)" }}
                       >
                         Radiant
                       </p>
-                      <p style={{ color: "#E2E8F0" }}>
+                      <p style={{ color: "var(--ink)" }}>
                         <Compass
                           size={14}
                           className="inline mr-1"
-                          style={{ color: "#06B6D4" }}
+                          style={{ color: "var(--accent)" }}
                         />
                         {s.radiant}
                       </p>
@@ -768,15 +768,15 @@ export default function MeteorShowersPage() {
                     <div>
                       <p
                         className="text-xs uppercase tracking-wider mb-0.5"
-                        style={{ color: "#64748B" }}
+                        style={{ color: "var(--muted)" }}
                       >
                         Best Viewing
                       </p>
-                      <p style={{ color: "#E2E8F0" }}>
+                      <p style={{ color: "var(--ink)" }}>
                         <Clock
                           size={14}
                           className="inline mr-1"
-                          style={{ color: "#06B6D4" }}
+                          style={{ color: "var(--accent)" }}
                         />
                         {s.bestViewing}
                       </p>
@@ -785,11 +785,11 @@ export default function MeteorShowersPage() {
                       <div className="col-span-2">
                         <p
                           className="text-xs uppercase tracking-wider mb-0.5"
-                          style={{ color: "#64748B" }}
+                          style={{ color: "var(--muted)" }}
                         >
                           Notes
                         </p>
-                        <p style={{ color: "#94A3B8" }}>{s.notes}</p>
+                        <p style={{ color: "var(--muted)" }}>{s.notes}</p>
                       </div>
                     )}
                   </div>
@@ -809,18 +809,18 @@ export default function MeteorShowersPage() {
         <div className="text-center mb-10">
           <h2
             className="text-3xl md:text-4xl font-bold mb-3"
-            style={{ fontFamily: "Outfit, sans-serif", color: "#E2E8F0" }}
+            style={{ fontFamily: "Outfit, sans-serif", color: "var(--ink)" }}
           >
             Monthly Timeline
           </h2>
-          <p style={{ color: "#94A3B8" }}>
+          <p style={{ color: "var(--muted)" }}>
             See when each shower is active throughout the year
           </p>
         </div>
 
         <div
           className="rounded-xl border p-5 md:p-8 overflow-x-auto"
-          style={{ background: "#0F172A", borderColor: "#1E293B" }}
+          style={{ background: "var(--dark)", borderColor: "var(--dark)" }}
         >
           {/* Month headers */}
           <div className="flex mb-1 min-w-[700px]">
@@ -830,7 +830,7 @@ export default function MeteorShowersPage() {
                 className="text-xs font-medium text-center"
                 style={{
                   width: `${100 / 12}%`,
-                  color: "#94A3B8",
+                  color: "var(--muted)",
                 }}
               >
                 {m}
@@ -847,13 +847,13 @@ export default function MeteorShowersPage() {
                   className="border-l h-full"
                   style={{
                     width: `${100 / 12}%`,
-                    borderColor: "#1E293B",
+                    borderColor: "var(--dark)",
                   }}
                 />
               ))}
               <div
                 className="border-l h-full"
-                style={{ borderColor: "#1E293B" }}
+                style={{ borderColor: "var(--dark)" }}
               />
             </div>
 
@@ -865,7 +865,7 @@ export default function MeteorShowersPage() {
               const peakLeft = pct(s.peakStart);
               const peakRight = pct(s.peakEnd);
               const peakWidth = Math.max(peakRight - peakLeft, 0.5);
-              const color = SHOWER_COLORS[s.name] || "#4F46E5";
+              const color = SHOWER_COLORS[s.name] || "var(--primary)";
 
               return (
                 <div
@@ -897,7 +897,7 @@ export default function MeteorShowersPage() {
                     className="absolute text-[10px] font-medium whitespace-nowrap"
                     style={{
                       left: `${Math.min(left + width + 0.5, 85)}%`,
-                      color: "#94A3B8",
+                      color: "var(--muted)",
                     }}
                   >
                     {s.name}
@@ -910,19 +910,19 @@ export default function MeteorShowersPage() {
           {/* Legend */}
           <div
             className="flex items-center gap-5 mt-4 pt-4 border-t text-xs min-w-[700px]"
-            style={{ borderColor: "#1E293B", color: "#94A3B8" }}
+            style={{ borderColor: "var(--dark)", color: "var(--muted)" }}
           >
             <div className="flex items-center gap-2">
               <div
                 className="w-6 h-2 rounded-full"
-                style={{ background: "#4F46E5", opacity: 0.3 }}
+                style={{ background: "var(--primary)", opacity: 0.3 }}
               />
               <span>Active period</span>
             </div>
             <div className="flex items-center gap-2">
               <div
                 className="w-6 h-2 rounded-full"
-                style={{ background: "#4F46E5", opacity: 0.9 }}
+                style={{ background: "var(--primary)", opacity: 0.9 }}
               />
               <span>Peak dates</span>
             </div>
@@ -937,11 +937,11 @@ export default function MeteorShowersPage() {
         <div className="text-center mb-10">
           <h2
             className="text-3xl md:text-4xl font-bold mb-3"
-            style={{ fontFamily: "Outfit, sans-serif", color: "#E2E8F0" }}
+            style={{ fontFamily: "Outfit, sans-serif", color: "var(--ink)" }}
           >
             Viewing Tips
           </h2>
-          <p style={{ color: "#94A3B8" }}>
+          <p style={{ color: "var(--muted)" }}>
             Maximize your chances of seeing shooting stars
           </p>
         </div>
@@ -993,23 +993,23 @@ export default function MeteorShowersPage() {
               key={tip.title}
               className="rounded-xl border p-5"
               style={{
-                background: "#0F172A",
-                borderColor: "#1E293B",
+                background: "var(--dark)",
+                borderColor: "var(--dark)",
               }}
             >
-              <div className="mb-3" style={{ color: "#06B6D4" }}>
+              <div className="mb-3" style={{ color: "var(--accent)" }}>
                 {tip.icon}
               </div>
               <h3
                 className="font-semibold mb-2"
                 style={{
                   fontFamily: "Outfit, sans-serif",
-                  color: "#E2E8F0",
+                  color: "var(--ink)",
                 }}
               >
                 {tip.title}
               </h3>
-              <p className="text-sm" style={{ color: "#94A3B8" }}>
+              <p className="text-sm" style={{ color: "var(--muted)" }}>
                 {tip.text}
               </p>
             </div>
@@ -1024,18 +1024,18 @@ export default function MeteorShowersPage() {
         <div className="text-center mb-10">
           <h2
             className="text-3xl md:text-4xl font-bold mb-3"
-            style={{ fontFamily: "Outfit, sans-serif", color: "#E2E8F0" }}
+            style={{ fontFamily: "Outfit, sans-serif", color: "var(--ink)" }}
           >
             What Causes Meteor Showers?
           </h2>
-          <p style={{ color: "#94A3B8" }}>
+          <p style={{ color: "var(--muted)" }}>
             The science behind shooting stars
           </p>
         </div>
 
         <div
           className="rounded-xl border p-6 md:p-8 space-y-6"
-          style={{ background: "#0F172A", borderColor: "#1E293B" }}
+          style={{ background: "var(--dark)", borderColor: "var(--dark)" }}
         >
           {[
             {
@@ -1064,19 +1064,19 @@ export default function MeteorShowersPage() {
                 className="font-semibold text-lg mb-2 flex items-start gap-2"
                 style={{
                   fontFamily: "Outfit, sans-serif",
-                  color: "#E2E8F0",
+                  color: "var(--ink)",
                 }}
               >
                 <Info
                   size={18}
                   className="mt-1 flex-shrink-0"
-                  style={{ color: "#4F46E5" }}
+                  style={{ color: "var(--primary)" }}
                 />
                 {item.q}
               </h3>
               <p
                 className="text-sm leading-relaxed ml-6"
-                style={{ color: "#94A3B8" }}
+                style={{ color: "var(--muted)" }}
               >
                 {item.a}
               </p>

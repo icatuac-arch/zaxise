@@ -115,7 +115,7 @@ function StatCard({
         {icon}
         {label}
       </div>
-      <p className="text-xl sm:text-2xl font-heading font-bold text-[#E2E8F0]">
+      <p className="text-xl sm:text-2xl font-heading font-bold text-[var(--ink)]">
         {value}
       </p>
     </div>
@@ -259,7 +259,7 @@ export default function DateDifferencePage() {
             <CalendarDays className="w-4 h-4" />
             Date Tool
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-[#E2E8F0] mb-3">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-[var(--ink)] mb-3">
             Date Difference Calculator
           </h1>
           <p className="text-muted max-w-2xl mx-auto">
@@ -275,8 +275,8 @@ export default function DateDifferencePage() {
               onClick={() => setMode("difference")}
               className={`flex items-center gap-2 px-5 py-3 text-sm font-medium transition-all ${
                 mode === "difference"
-                  ? "bg-primary text-[#030712]"
-                  : "text-muted hover:text-[#E2E8F0]"
+                  ? "bg-primary text-[var(--paper)]"
+                  : "text-muted hover:text-[var(--ink)]"
               }`}
             >
               <ArrowRightLeft className="w-4 h-4" />
@@ -286,8 +286,8 @@ export default function DateDifferencePage() {
               onClick={() => setMode("add-subtract")}
               className={`flex items-center gap-2 px-5 py-3 text-sm font-medium transition-all ${
                 mode === "add-subtract"
-                  ? "bg-primary text-[#030712]"
-                  : "text-muted hover:text-[#E2E8F0]"
+                  ? "bg-primary text-[var(--paper)]"
+                  : "text-muted hover:text-[var(--ink)]"
               }`}
             >
               <Plus className="w-4 h-4" />
@@ -313,7 +313,7 @@ export default function DateDifferencePage() {
                     type="date"
                     value={startStr}
                     onChange={(e) => setStartStr(e.target.value)}
-                    className="w-full bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-primary/50"
+                    className="w-full bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-primary/50"
                   />
                 </div>
 
@@ -335,7 +335,7 @@ export default function DateDifferencePage() {
                     type="date"
                     value={endStr}
                     onChange={(e) => setEndStr(e.target.value)}
-                    className="w-full bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-primary/50"
+                    className="w-full bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-primary/50"
                   />
                 </div>
               </div>
@@ -353,7 +353,7 @@ export default function DateDifferencePage() {
                 {/* Toggle */}
                 <button
                   onClick={() => setIncludeEnd(!includeEnd)}
-                  className="flex items-center gap-2 text-sm text-[#E2E8F0]"
+                  className="flex items-center gap-2 text-sm text-[var(--ink)]"
                 >
                   {includeEnd ? (
                     <ToggleRight className="w-6 h-6 text-primary" />
@@ -390,11 +390,11 @@ export default function DateDifferencePage() {
 
                 {/* Primary breakdown */}
                 <div className="bg-card-bg border border-card-border rounded-2xl p-6 sm:p-8 mb-6">
-                  <h2 className="font-heading text-lg font-semibold text-[#E2E8F0] mb-4 flex items-center gap-2">
+                  <h2 className="font-heading text-lg font-semibold text-[var(--ink)] mb-4 flex items-center gap-2">
                     <CalendarRange className="w-5 h-5 text-primary" />
                     Date Breakdown
                   </h2>
-                  <p className="text-2xl sm:text-3xl font-heading font-bold text-[#E2E8F0]">
+                  <p className="text-2xl sm:text-3xl font-heading font-bold text-[var(--ink)]">
                     {result.ymd.years > 0 && (
                       <span>
                         {result.ymd.years}{" "}
@@ -465,11 +465,11 @@ export default function DateDifferencePage() {
 
                 {/* Fun facts */}
                 <div className="bg-card-bg border border-card-border rounded-2xl p-6 sm:p-8">
-                  <h2 className="font-heading text-lg font-semibold text-[#E2E8F0] mb-4 flex items-center gap-2">
+                  <h2 className="font-heading text-lg font-semibold text-[var(--ink)] mb-4 flex items-center gap-2">
                     <Sparkles className="w-5 h-5 text-secondary" />
                     Fun Facts
                   </h2>
-                  <ul className="space-y-3 text-[#E2E8F0]">
+                  <ul className="space-y-3 text-[var(--ink)]">
                     <li className="flex items-start gap-2">
                       <span className="text-secondary mt-1">&#x2022;</span>
                       That&#39;s roughly{" "}
@@ -537,7 +537,7 @@ export default function DateDifferencePage() {
                   type="date"
                   value={asStartStr}
                   onChange={(e) => setAsStartStr(e.target.value)}
-                  className="w-full sm:w-64 bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-primary/50"
+                  className="w-full sm:w-64 bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-primary/50"
                 />
               </div>
 
@@ -551,8 +551,8 @@ export default function DateDifferencePage() {
                     onClick={() => setAsOperation("add")}
                     className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium transition-all ${
                       asOperation === "add"
-                        ? "bg-primary text-[#030712]"
-                        : "bg-dark-bg text-muted hover:text-[#E2E8F0]"
+                        ? "bg-primary text-[var(--paper)]"
+                        : "bg-dark-bg text-muted hover:text-[var(--ink)]"
                     }`}
                   >
                     <Plus className="w-4 h-4" />
@@ -562,8 +562,8 @@ export default function DateDifferencePage() {
                     onClick={() => setAsOperation("subtract")}
                     className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium transition-all ${
                       asOperation === "subtract"
-                        ? "bg-primary text-[#030712]"
-                        : "bg-dark-bg text-muted hover:text-[#E2E8F0]"
+                        ? "bg-primary text-[var(--paper)]"
+                        : "bg-dark-bg text-muted hover:text-[var(--ink)]"
                     }`}
                   >
                     <Minus className="w-4 h-4" />
@@ -585,7 +585,7 @@ export default function DateDifferencePage() {
                     onChange={(e) =>
                       setAsYears(Math.max(0, parseInt(e.target.value) || 0))
                     }
-                    className="w-full bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-primary/50"
+                    className="w-full bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-primary/50"
                   />
                 </div>
                 <div>
@@ -599,7 +599,7 @@ export default function DateDifferencePage() {
                     onChange={(e) =>
                       setAsMonths(Math.max(0, parseInt(e.target.value) || 0))
                     }
-                    className="w-full bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-primary/50"
+                    className="w-full bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-primary/50"
                   />
                 </div>
                 <div>
@@ -613,7 +613,7 @@ export default function DateDifferencePage() {
                     onChange={(e) =>
                       setAsDays(Math.max(0, parseInt(e.target.value) || 0))
                     }
-                    className="w-full bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-primary/50"
+                    className="w-full bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-primary/50"
                   />
                 </div>
               </div>
@@ -632,7 +632,7 @@ export default function DateDifferencePage() {
             {/* Result */}
             {asResult && (
               <div className="bg-card-bg border border-card-border rounded-2xl p-6 sm:p-8">
-                <h2 className="font-heading text-lg font-semibold text-[#E2E8F0] mb-4 flex items-center gap-2">
+                <h2 className="font-heading text-lg font-semibold text-[var(--ink)] mb-4 flex items-center gap-2">
                   <CalendarRange className="w-5 h-5 text-primary" />
                   Result
                 </h2>
@@ -665,7 +665,7 @@ export default function DateDifferencePage() {
                       year: "numeric",
                     })}
                   </p>
-                  <p className="text-2xl sm:text-3xl font-heading font-bold text-[#E2E8F0]">
+                  <p className="text-2xl sm:text-3xl font-heading font-bold text-[var(--ink)]">
                     {asResult.formattedDate}
                   </p>
                 </div>

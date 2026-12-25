@@ -231,9 +231,9 @@ export default function PomodoroPage() {
 
   const ringColor =
     sessionType === "work"
-      ? "#4F46E5"
+      ? "var(--primary)"
       : sessionType === "shortBreak"
-      ? "#06B6D4"
+      ? "var(--accent)"
       : "#34D399";
 
   const focusMinutes = Math.floor(stats.totalFocusSeconds / 60);
@@ -291,7 +291,7 @@ export default function PomodoroPage() {
                 cy={size / 2}
                 r={radius}
                 fill="none"
-                stroke="#1E293B"
+                stroke="var(--dark)"
                 strokeWidth={stroke}
               />
               {/* Progress ring */}

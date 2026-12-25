@@ -288,7 +288,7 @@ export default function JeopardyPage() {
   if (board.length === 0) return null
 
   const containerClass = hostMode
-    ? 'fixed inset-0 z-50 bg-[#060CE9] flex flex-col'
+    ? 'fixed inset-0 z-50 bg-[var(--primary)] flex flex-col'
     : 'max-w-6xl mx-auto px-4 py-8'
 
   return (
@@ -336,7 +336,7 @@ export default function JeopardyPage() {
               key={cat}
               className="text-center font-display font-bold text-white py-3 rounded-t"
               style={{
-                backgroundColor: '#060CE9',
+                backgroundColor: 'var(--primary)',
                 fontSize: hostMode ? '1.5rem' : '0.95rem',
                 textShadow: '1px 2px 4px rgba(0,0,0,0.5)',
                 borderBottom: '3px solid #0400A0',
@@ -358,7 +358,7 @@ export default function JeopardyPage() {
                   disabled={isRevealed}
                   className="relative flex items-center justify-center rounded transition-all duration-200"
                   style={{
-                    backgroundColor: isRevealed ? '#03006B' : '#060CE9',
+                    backgroundColor: isRevealed ? '#03006B' : 'var(--primary)',
                     minHeight: hostMode ? undefined : '70px',
                     cursor: isRevealed ? 'default' : 'pointer',
                     border: '1px solid #0400A0',
@@ -418,7 +418,7 @@ export default function JeopardyPage() {
               style={{
                 fontSize: hostMode ? '2rem' : '1.1rem',
                 width: hostMode ? '200px' : '140px',
-                borderColor: '#060CE9',
+                borderColor: 'var(--primary)',
               }}
               autoFocus
               placeholder="$0"
@@ -439,7 +439,7 @@ export default function JeopardyPage() {
       {phase === 'clue' && activeClue && (
         <div className={`flex flex-col items-center justify-center ${hostMode ? 'flex-1 px-8' : 'py-16'}`}>
           <div className={`w-full max-w-3xl rounded-lg p-8 text-center ${animateReveal ? 'animate-fadeIn' : ''}`}
-               style={{ backgroundColor: '#060CE9' }}>
+               style={{ backgroundColor: 'var(--primary)' }}>
             {isDailyDouble && (
               <div className="font-mono text-yellow-400 text-sm mb-2 uppercase tracking-wider">
                 Daily Double &mdash; ${parseInt(wager || '0').toLocaleString()} wagered
@@ -471,7 +471,7 @@ export default function JeopardyPage() {
       {phase === 'answer' && activeClue && (
         <div className={`flex flex-col items-center justify-center ${hostMode ? 'flex-1 px-8' : 'py-16'}`}>
           <div className="w-full max-w-3xl rounded-lg p-8 text-center"
-               style={{ backgroundColor: '#060CE9' }}>
+               style={{ backgroundColor: 'var(--primary)' }}>
             {isDailyDouble && (
               <div className="font-mono text-yellow-400 text-sm mb-2 uppercase tracking-wider">
                 Daily Double &mdash; ${parseInt(wager || '0').toLocaleString()} wagered
@@ -543,7 +543,7 @@ export default function JeopardyPage() {
               style={{
                 fontSize: hostMode ? '2rem' : '1.1rem',
                 width: hostMode ? '200px' : '140px',
-                borderColor: '#060CE9',
+                borderColor: 'var(--primary)',
               }}
               autoFocus
               placeholder="$0"
@@ -564,7 +564,7 @@ export default function JeopardyPage() {
       {phase === 'finalClue' && finalClue && (
         <div className={`flex flex-col items-center justify-center ${hostMode ? 'flex-1 px-8' : 'py-16'}`}>
           <div className={`w-full max-w-3xl rounded-lg p-10 text-center ${animateReveal ? 'animate-fadeIn' : ''}`}
-               style={{ backgroundColor: '#060CE9' }}>
+               style={{ backgroundColor: 'var(--primary)' }}>
             <div className="font-mono text-yellow-400 text-sm mb-2 uppercase tracking-wider">
               Final Jeopardy &mdash; ${parseInt(finalWager || '0').toLocaleString()} wagered
             </div>
@@ -591,7 +591,7 @@ export default function JeopardyPage() {
       {phase === 'finalAnswer' && finalClue && (
         <div className={`flex flex-col items-center justify-center ${hostMode ? 'flex-1 px-8' : 'py-16'}`}>
           <div className="w-full max-w-3xl rounded-lg p-10 text-center"
-               style={{ backgroundColor: '#060CE9' }}>
+               style={{ backgroundColor: 'var(--primary)' }}>
             <div className="font-mono text-yellow-400 text-sm mb-2 uppercase tracking-wider">
               Final Jeopardy &mdash; ${parseInt(finalWager || '0').toLocaleString()} wagered
             </div>

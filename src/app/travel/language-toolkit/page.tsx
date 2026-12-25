@@ -514,11 +514,11 @@ export default function LanguageToolkitPage() {
   )
 
   return (
-    <div style={{ background: '#FAFBFC', color: '#0F172A', minHeight: '100vh' }}>
+    <div style={{ background: 'var(--paper)', color: 'var(--dark)', minHeight: '100vh' }}>
       {/* ── HERO ── */}
       <section
         style={{
-          background: 'linear-gradient(135deg, #0EA5E9 0%, #0284C7 50%, #0369A1 100%)',
+          background: 'linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 50%, var(--primary-hover) 100%)',
           color: '#fff',
           padding: '80px 24px 64px',
           textAlign: 'center',
@@ -550,7 +550,7 @@ export default function LanguageToolkitPage() {
           communication, and restaurant survival for 15 languages.
         </p>
         <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-          <a href="#phrases" style={{ background: '#F59E0B', color: '#0F172A', padding: '14px 28px', borderRadius: '10px', fontWeight: 600, textDecoration: 'none', fontSize: '15px' }}>
+          <a href="#phrases" style={{ background: 'var(--accent)', color: 'var(--dark)', padding: '14px 28px', borderRadius: '10px', fontWeight: 600, textDecoration: 'none', fontSize: '15px' }}>
             Essential Phrases
           </a>
           <a href="#emergency" style={{ background: 'rgba(255,255,255,0.2)', color: '#fff', padding: '14px 28px', borderRadius: '10px', fontWeight: 600, textDecoration: 'none', fontSize: '15px', border: '1px solid rgba(255,255,255,0.3)' }}>
@@ -567,12 +567,12 @@ export default function LanguageToolkitPage() {
             fontSize: 'clamp(24px, 4vw, 36px)',
             fontWeight: 700,
             marginBottom: '8px',
-            color: '#0F172A',
+            color: 'var(--dark)',
           }}
         >
           Essential Phrases Per Country
         </h2>
-        <p style={{ color: '#64748B', fontSize: '16px', marginBottom: '32px', lineHeight: 1.6 }}>
+        <p style={{ color: 'var(--muted)', fontSize: '16px', marginBottom: '32px', lineHeight: 1.6 }}>
           Select a language below. Each phrase card is large enough to show to a local — just hold
           up your phone.
         </p>
@@ -585,10 +585,10 @@ export default function LanguageToolkitPage() {
             style={{
               padding: '12px 16px',
               borderRadius: '10px',
-              border: '2px solid #E2E8F0',
+              border: '2px solid var(--ink)',
               fontSize: '16px',
               fontWeight: 600,
-              color: '#0F172A',
+              color: 'var(--dark)',
               background: '#fff',
               cursor: 'pointer',
               minWidth: '260px',
@@ -609,9 +609,9 @@ export default function LanguageToolkitPage() {
             style={{
               padding: '12px 16px',
               borderRadius: '10px',
-              border: '2px solid #E2E8F0',
+              border: '2px solid var(--ink)',
               fontSize: '15px',
-              color: '#0F172A',
+              color: 'var(--dark)',
               background: '#fff',
               flex: 1,
               minWidth: '180px',
@@ -632,8 +632,8 @@ export default function LanguageToolkitPage() {
                 fontSize: '14px',
                 fontWeight: 600,
                 cursor: 'pointer',
-                background: selectedLanguage === i ? '#0EA5E9' : '#E2E8F0',
-                color: selectedLanguage === i ? '#fff' : '#475569',
+                background: selectedLanguage === i ? 'var(--primary)' : 'var(--ink)',
+                color: selectedLanguage === i ? '#fff' : 'var(--muted)',
                 transition: 'all 0.2s',
               }}
             >
@@ -646,7 +646,7 @@ export default function LanguageToolkitPage() {
         <div
           style={{
             background: '#fff',
-            border: '2px solid #0EA5E9',
+            border: '2px solid var(--primary)',
             borderRadius: '16px',
             padding: '20px 24px',
             marginBottom: '24px',
@@ -660,7 +660,7 @@ export default function LanguageToolkitPage() {
             <h3 style={{ fontFamily: 'var(--font-playfair), Georgia, serif', fontSize: '24px', fontWeight: 700, margin: 0 }}>
               {current.language}
             </h3>
-            <p style={{ color: '#64748B', margin: '4px 0 0', fontSize: '14px' }}>
+            <p style={{ color: 'var(--muted)', margin: '4px 0 0', fontSize: '14px' }}>
               Spoken in: {current.countries} — {current.phrases.length} essential phrases
             </p>
           </div>
@@ -674,16 +674,16 @@ export default function LanguageToolkitPage() {
               style={{
                 background: '#fff',
                 borderRadius: '14px',
-                border: '1px solid #E2E8F0',
+                border: '1px solid var(--ink)',
                 padding: '20px 24px',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
-                <span style={{ fontSize: '13px', fontWeight: 700, color: '#0EA5E9', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--primary)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                   {phrase.english}
                 </span>
-                <span style={{ fontSize: '11px', background: '#F1F5F9', color: '#64748B', padding: '2px 8px', borderRadius: '6px' }}>
+                <span style={{ fontSize: '11px', background: '#F1F5F9', color: 'var(--muted)', padding: '2px 8px', borderRadius: '6px' }}>
                   #{idx + 1}
                 </span>
               </div>
@@ -693,18 +693,18 @@ export default function LanguageToolkitPage() {
                   fontWeight: 700,
                   margin: '0 0 6px',
                   lineHeight: 1.3,
-                  color: '#0F172A',
+                  color: 'var(--dark)',
                 }}
               >
                 {phrase.local}
               </p>
-              <p style={{ fontSize: '16px', color: '#475569', margin: '0 0 4px', fontStyle: 'italic' }}>
+              <p style={{ fontSize: '16px', color: 'var(--muted)', margin: '0 0 4px', fontStyle: 'italic' }}>
                 {phrase.romanized}
               </p>
               <p
                 style={{
                   fontSize: '14px',
-                  color: '#0EA5E9',
+                  color: 'var(--primary)',
                   margin: 0,
                   background: '#F0F9FF',
                   display: 'inline-block',
@@ -720,7 +720,7 @@ export default function LanguageToolkitPage() {
         </div>
 
         {filteredPhrases.length === 0 && (
-          <p style={{ textAlign: 'center', color: '#94A3B8', padding: '40px', fontSize: '16px' }}>
+          <p style={{ textAlign: 'center', color: 'var(--muted)', padding: '40px', fontSize: '16px' }}>
             No phrases match your filter. Try a different search term.
           </p>
         )}
@@ -739,7 +739,7 @@ export default function LanguageToolkitPage() {
           >
             Translation Tools & Technology
           </h2>
-          <p style={{ color: '#64748B', fontSize: '16px', marginBottom: '40px', lineHeight: 1.6 }}>
+          <p style={{ color: 'var(--muted)', fontSize: '16px', marginBottom: '40px', lineHeight: 1.6 }}>
             Download these before you leave. They will save you dozens of times.
           </p>
 
@@ -750,7 +750,7 @@ export default function LanguageToolkitPage() {
               fontSize: '22px',
               fontWeight: 700,
               marginBottom: '20px',
-              color: '#0F172A',
+              color: 'var(--dark)',
             }}
           >
             Apps to Download Before You Go
@@ -810,9 +810,9 @@ export default function LanguageToolkitPage() {
               <div
                 key={app.name}
                 style={{
-                  background: '#FAFBFC',
+                  background: 'var(--paper)',
                   borderRadius: '14px',
-                  border: '1px solid #E2E8F0',
+                  border: '1px solid var(--ink)',
                   padding: '24px',
                 }}
               >
@@ -836,11 +836,11 @@ export default function LanguageToolkitPage() {
                     </div>
                     <div>
                       <h4 style={{ margin: 0, fontSize: '18px', fontWeight: 700 }}>{app.name}</h4>
-                      <span style={{ fontSize: '13px', color: '#64748B' }}>{app.price} | {app.platforms}</span>
+                      <span style={{ fontSize: '13px', color: 'var(--muted)' }}>{app.price} | {app.platforms}</span>
                     </div>
                   </div>
                 </div>
-                <p style={{ margin: '0 0 10px', fontSize: '15px', lineHeight: 1.6, color: '#334155' }}>
+                <p style={{ margin: '0 0 10px', fontSize: '15px', lineHeight: 1.6, color: 'var(--muted)' }}>
                   {app.description}
                 </p>
                 <div
@@ -867,7 +867,7 @@ export default function LanguageToolkitPage() {
               fontSize: '22px',
               fontWeight: 700,
               marginBottom: '20px',
-              color: '#0F172A',
+              color: 'var(--dark)',
             }}
           >
             Hardware & Wearables
@@ -903,9 +903,9 @@ export default function LanguageToolkitPage() {
               <div
                 key={hw.name}
                 style={{
-                  background: '#FAFBFC',
+                  background: 'var(--paper)',
                   borderRadius: '14px',
-                  border: '1px solid #E2E8F0',
+                  border: '1px solid var(--ink)',
                   padding: '24px',
                 }}
               >
@@ -913,10 +913,10 @@ export default function LanguageToolkitPage() {
                   <span style={{ fontSize: '28px' }}>{hw.icon}</span>
                   <div>
                     <h4 style={{ margin: 0, fontSize: '17px', fontWeight: 700 }}>{hw.name}</h4>
-                    <span style={{ fontSize: '14px', color: '#0EA5E9', fontWeight: 600 }}>{hw.price}</span>
+                    <span style={{ fontSize: '14px', color: 'var(--primary)', fontWeight: 600 }}>{hw.price}</span>
                   </div>
                 </div>
-                <p style={{ margin: 0, fontSize: '15px', lineHeight: 1.6, color: '#334155' }}>
+                <p style={{ margin: 0, fontSize: '15px', lineHeight: 1.6, color: 'var(--muted)' }}>
                   {hw.desc}
                 </p>
               </div>
@@ -937,20 +937,20 @@ export default function LanguageToolkitPage() {
         >
           Communication Without Words
         </h2>
-        <p style={{ color: '#64748B', fontSize: '16px', marginBottom: '40px', lineHeight: 1.6 }}>
+        <p style={{ color: 'var(--muted)', fontSize: '16px', marginBottom: '40px', lineHeight: 1.6 }}>
           When technology fails or is not available, these non-verbal techniques will get you through.
         </p>
 
         <div style={{ display: 'grid', gap: '20px' }}>
           {/* Point and speak */}
-          <div style={{ background: '#fff', borderRadius: '14px', border: '1px solid #E2E8F0', padding: '24px' }}>
+          <div style={{ background: '#fff', borderRadius: '14px', border: '1px solid var(--ink)', padding: '24px' }}>
             <h3 style={{ fontFamily: 'var(--font-playfair), Georgia, serif', fontSize: '20px', fontWeight: 700, margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: '10px' }}>
               <span style={{ fontSize: '24px' }}>👆</span> Point-and-Speak Cards
             </h3>
-            <p style={{ margin: '0 0 12px', fontSize: '15px', lineHeight: 1.6, color: '#334155' }}>
+            <p style={{ margin: '0 0 12px', fontSize: '15px', lineHeight: 1.6, color: 'var(--muted)' }}>
               Printable cards with pictures of common food items, directions, numbers, and essential needs. Point at what you want and show it to a local. Works surprisingly well in markets and street food stalls.
             </p>
-            <ul style={{ margin: 0, padding: '0 0 0 20px', fontSize: '15px', lineHeight: 1.8, color: '#475569' }}>
+            <ul style={{ margin: 0, padding: '0 0 0 20px', fontSize: '15px', lineHeight: 1.8, color: 'var(--muted)' }}>
               <li>Create cards with pictures of: chicken, fish, beef, rice, noodles, vegetables, eggs, water, beer, coffee, tea</li>
               <li>Include numbers 1-10 with large, clear digits</li>
               <li>Add directional arrows: left, right, straight, stop</li>
@@ -958,14 +958,14 @@ export default function LanguageToolkitPage() {
           </div>
 
           {/* Universal gestures */}
-          <div style={{ background: '#fff', borderRadius: '14px', border: '1px solid #E2E8F0', padding: '24px' }}>
+          <div style={{ background: '#fff', borderRadius: '14px', border: '1px solid var(--ink)', padding: '24px' }}>
             <h3 style={{ fontFamily: 'var(--font-playfair), Georgia, serif', fontSize: '20px', fontWeight: 700, margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: '10px' }}>
               <span style={{ fontSize: '24px' }}>🤝</span> Universal Gestures
             </h3>
-            <p style={{ margin: '0 0 12px', fontSize: '15px', lineHeight: 1.6, color: '#334155' }}>
+            <p style={{ margin: '0 0 12px', fontSize: '15px', lineHeight: 1.6, color: 'var(--muted)' }}>
               Some gestures work almost everywhere. Others can get you in trouble. Know the difference.
             </p>
-            <ul style={{ margin: 0, padding: '0 0 0 20px', fontSize: '15px', lineHeight: 1.8, color: '#475569' }}>
+            <ul style={{ margin: 0, padding: '0 0 0 20px', fontSize: '15px', lineHeight: 1.8, color: 'var(--muted)' }}>
               <li><strong>Thumbs up</strong> — Positive in most places, but considered rude in parts of the Middle East, West Africa, and Greece</li>
               <li><strong>Pointing at items</strong> — Generally safe. Use an open hand (palm up) instead of a finger in Southeast Asia</li>
               <li><strong>Using fingers for numbers</strong> — Works, but note that Germans start counting on the thumb (1 = thumb), not the index finger</li>
@@ -974,11 +974,11 @@ export default function LanguageToolkitPage() {
           </div>
 
           {/* Show your phone */}
-          <div style={{ background: '#fff', borderRadius: '14px', border: '1px solid #E2E8F0', padding: '24px' }}>
+          <div style={{ background: '#fff', borderRadius: '14px', border: '1px solid var(--ink)', padding: '24px' }}>
             <h3 style={{ fontFamily: 'var(--font-playfair), Georgia, serif', fontSize: '20px', fontWeight: 700, margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: '10px' }}>
               <span style={{ fontSize: '24px' }}>📱</span> Show Your Phone
             </h3>
-            <ul style={{ margin: 0, padding: '0 0 0 20px', fontSize: '15px', lineHeight: 1.8, color: '#475569' }}>
+            <ul style={{ margin: 0, padding: '0 0 0 20px', fontSize: '15px', lineHeight: 1.8, color: 'var(--muted)' }}>
               <li><strong>Google Maps</strong> — Show the map pin of where you want to go to a taxi driver. More effective than any phrase.</li>
               <li><strong>Hotel photo</strong> — Screenshot your hotel entrance, lobby, and sign. Show it to taxi drivers.</li>
               <li><strong>Food photos</strong> — Take a photo of a dish you loved and show it at the next restaurant. &ldquo;I want this.&rdquo;</li>
@@ -987,11 +987,11 @@ export default function LanguageToolkitPage() {
           </div>
 
           {/* Body language differences */}
-          <div style={{ background: '#fff', borderRadius: '14px', border: '2px solid #F59E0B', padding: '24px' }}>
+          <div style={{ background: '#fff', borderRadius: '14px', border: '2px solid var(--accent)', padding: '24px' }}>
             <h3 style={{ fontFamily: 'var(--font-playfair), Georgia, serif', fontSize: '20px', fontWeight: 700, margin: '0 0 16px', display: 'flex', alignItems: 'center', gap: '10px' }}>
               <span style={{ fontSize: '24px' }}>⚠️</span> Body Language Differences by Culture
             </h3>
-            <p style={{ margin: '0 0 16px', fontSize: '15px', lineHeight: 1.6, color: '#334155' }}>
+            <p style={{ margin: '0 0 16px', fontSize: '15px', lineHeight: 1.6, color: 'var(--muted)' }}>
               These cultural differences catch travelers off guard constantly. Memorize the ones for your destination.
             </p>
             <div style={{ display: 'grid', gap: '12px' }}>
@@ -1010,7 +1010,7 @@ export default function LanguageToolkitPage() {
                     padding: '14px 18px',
                     fontSize: '15px',
                     lineHeight: 1.6,
-                    color: '#334155',
+                    color: 'var(--muted)',
                   }}
                 >
                   <strong style={{ color: '#92400E' }}>{item.region}:</strong> {item.note}
@@ -1034,7 +1034,7 @@ export default function LanguageToolkitPage() {
           >
             Restaurant Survival Guide
           </h2>
-          <p style={{ color: '#64748B', fontSize: '16px', marginBottom: '40px', lineHeight: 1.6 }}>
+          <p style={{ color: 'var(--muted)', fontSize: '16px', marginBottom: '40px', lineHeight: 1.6 }}>
             How to order food when you cannot read the menu. These techniques work everywhere.
           </p>
 
@@ -1064,16 +1064,16 @@ export default function LanguageToolkitPage() {
               <div
                 key={tip.title}
                 style={{
-                  background: '#FAFBFC',
+                  background: 'var(--paper)',
                   borderRadius: '14px',
-                  border: '1px solid #E2E8F0',
+                  border: '1px solid var(--ink)',
                   padding: '24px',
                 }}
               >
                 <h4 style={{ margin: '0 0 8px', fontSize: '17px', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <span style={{ fontSize: '22px' }}>{tip.icon}</span> {tip.title}
                 </h4>
-                <p style={{ margin: 0, fontSize: '15px', lineHeight: 1.6, color: '#334155' }}>
+                <p style={{ margin: 0, fontSize: '15px', lineHeight: 1.6, color: 'var(--muted)' }}>
                   {tip.desc}
                 </p>
               </div>
@@ -1146,11 +1146,11 @@ export default function LanguageToolkitPage() {
                     <span style={{ fontSize: '13px', fontWeight: 700, color: '#16A34A', textTransform: 'uppercase' }}>
                       {card.language}
                     </span>
-                    <p style={{ margin: '6px 0 0', fontSize: '20px', fontWeight: 700, lineHeight: 1.4, color: '#0F172A' }}>
+                    <p style={{ margin: '6px 0 0', fontSize: '20px', fontWeight: 700, lineHeight: 1.4, color: 'var(--dark)' }}>
                       {card.text}
                     </p>
                     {card.romanized && (
-                      <p style={{ margin: '4px 0 0', fontSize: '14px', fontStyle: 'italic', color: '#64748B' }}>
+                      <p style={{ margin: '4px 0 0', fontSize: '14px', fontStyle: 'italic', color: 'var(--muted)' }}>
                         {card.romanized}
                       </p>
                     )}
@@ -1179,7 +1179,7 @@ export default function LanguageToolkitPage() {
                   padding: '8px 16px',
                   borderRadius: '8px',
                   border: 'none',
-                  background: '#F59E0B',
+                  background: 'var(--accent)',
                   color: '#fff',
                   fontWeight: 600,
                   fontSize: '14px',
@@ -1204,11 +1204,11 @@ export default function LanguageToolkitPage() {
                     <span style={{ fontSize: '13px', fontWeight: 700, color: '#EA580C', textTransform: 'uppercase' }}>
                       {card.language}
                     </span>
-                    <p style={{ margin: '6px 0 0', fontSize: '22px', fontWeight: 700, lineHeight: 1.4, color: '#0F172A' }}>
+                    <p style={{ margin: '6px 0 0', fontSize: '22px', fontWeight: 700, lineHeight: 1.4, color: 'var(--dark)' }}>
                       {card.text}
                     </p>
                     {card.romanized && (
-                      <p style={{ margin: '4px 0 0', fontSize: '14px', fontStyle: 'italic', color: '#64748B' }}>
+                      <p style={{ margin: '4px 0 0', fontSize: '14px', fontStyle: 'italic', color: 'var(--muted)' }}>
                         {card.romanized}
                       </p>
                     )}
@@ -1232,7 +1232,7 @@ export default function LanguageToolkitPage() {
         >
           Emergency Communication
         </h2>
-        <p style={{ color: '#64748B', fontSize: '16px', marginBottom: '32px', lineHeight: 1.6 }}>
+        <p style={{ color: 'var(--muted)', fontSize: '16px', marginBottom: '32px', lineHeight: 1.6 }}>
           When you NEED to communicate and cannot afford mistakes. Save this section to your phone.
         </p>
 
@@ -1338,15 +1338,15 @@ export default function LanguageToolkitPage() {
                   <div style={{ display: 'grid', gap: '8px' }}>
                     <div style={{ background: '#fff', borderRadius: '8px', padding: '12px 16px' }}>
                       <span style={{ fontSize: '12px', fontWeight: 700, color: '#DC2626', textTransform: 'uppercase' }}>I need a doctor</span>
-                      <p style={{ margin: '4px 0 0', fontSize: '20px', fontWeight: 700, color: '#0F172A' }}>{e.doctor}</p>
+                      <p style={{ margin: '4px 0 0', fontSize: '20px', fontWeight: 700, color: 'var(--dark)' }}>{e.doctor}</p>
                     </div>
                     <div style={{ background: '#fff', borderRadius: '8px', padding: '12px 16px' }}>
                       <span style={{ fontSize: '12px', fontWeight: 700, color: '#DC2626', textTransform: 'uppercase' }}>Call the police</span>
-                      <p style={{ margin: '4px 0 0', fontSize: '20px', fontWeight: 700, color: '#0F172A' }}>{e.police}</p>
+                      <p style={{ margin: '4px 0 0', fontSize: '20px', fontWeight: 700, color: 'var(--dark)' }}>{e.police}</p>
                     </div>
                     <div style={{ background: '#fff', borderRadius: '8px', padding: '12px 16px' }}>
                       <span style={{ fontSize: '12px', fontWeight: 700, color: '#DC2626', textTransform: 'uppercase' }}>I&apos;m having an allergic reaction</span>
-                      <p style={{ margin: '4px 0 0', fontSize: '20px', fontWeight: 700, color: '#0F172A' }}>{e.allergic}</p>
+                      <p style={{ margin: '4px 0 0', fontSize: '20px', fontWeight: 700, color: 'var(--dark)' }}>{e.allergic}</p>
                     </div>
                   </div>
                 </div>
@@ -1379,14 +1379,14 @@ export default function LanguageToolkitPage() {
               style={{
                 background: '#fff',
                 borderRadius: '14px',
-                border: '1px solid #E2E8F0',
+                border: '1px solid var(--ink)',
                 padding: '24px',
               }}
             >
               <h4 style={{ margin: '0 0 8px', fontSize: '17px', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <span style={{ fontSize: '22px' }}>{tip.icon}</span> {tip.title}
               </h4>
-              <p style={{ margin: 0, fontSize: '15px', lineHeight: 1.6, color: '#334155' }}>
+              <p style={{ margin: 0, fontSize: '15px', lineHeight: 1.6, color: 'var(--muted)' }}>
                 {tip.desc}
               </p>
             </div>
@@ -1407,32 +1407,32 @@ export default function LanguageToolkitPage() {
           >
             SIM Card & Internet Setup
           </h2>
-          <p style={{ color: '#64748B', fontSize: '16px', marginBottom: '32px', lineHeight: 1.6 }}>
+          <p style={{ color: 'var(--muted)', fontSize: '16px', marginBottom: '32px', lineHeight: 1.6 }}>
             Internet access is the foundation of every other communication tool. A quick primer to get you connected.
           </p>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '16px', marginBottom: '32px' }}>
             <div style={{ background: '#F0F9FF', borderRadius: '14px', padding: '24px', border: '1px solid #BAE6FD' }}>
-              <h4 style={{ margin: '0 0 10px', fontSize: '17px', fontWeight: 700, color: '#0369A1' }}>
+              <h4 style={{ margin: '0 0 10px', fontSize: '17px', fontWeight: 700, color: 'var(--primary-hover)' }}>
                 Wi-Fi Calling
               </h4>
-              <p style={{ margin: 0, fontSize: '15px', lineHeight: 1.6, color: '#334155' }}>
+              <p style={{ margin: 0, fontSize: '15px', lineHeight: 1.6, color: 'var(--muted)' }}>
                 WhatsApp, FaceTime, and Telegram calls work everywhere there is Wi-Fi. No SIM card needed. Most hotels, cafes, and airports have free Wi-Fi for basic translation needs.
               </p>
             </div>
             <div style={{ background: '#F0F9FF', borderRadius: '14px', padding: '24px', border: '1px solid #BAE6FD' }}>
-              <h4 style={{ margin: '0 0 10px', fontSize: '17px', fontWeight: 700, color: '#0369A1' }}>
+              <h4 style={{ margin: '0 0 10px', fontSize: '17px', fontWeight: 700, color: 'var(--primary-hover)' }}>
                 eSIM Setup
               </h4>
-              <p style={{ margin: 0, fontSize: '15px', lineHeight: 1.6, color: '#334155' }}>
+              <p style={{ margin: 0, fontSize: '15px', lineHeight: 1.6, color: 'var(--muted)' }}>
                 Takes 5 minutes. Services like Airalo, Holafly, and Nomad let you buy a data plan before you land. Install the eSIM, activate on arrival, and you have instant data. No physical SIM swapping.
               </p>
             </div>
             <div style={{ background: '#F0F9FF', borderRadius: '14px', padding: '24px', border: '1px solid #BAE6FD' }}>
-              <h4 style={{ margin: '0 0 10px', fontSize: '17px', fontWeight: 700, color: '#0369A1' }}>
+              <h4 style={{ margin: '0 0 10px', fontSize: '17px', fontWeight: 700, color: 'var(--primary-hover)' }}>
                 Airport Wi-Fi
               </h4>
-              <p style={{ margin: 0, fontSize: '15px', lineHeight: 1.6, color: '#334155' }}>
+              <p style={{ margin: 0, fontSize: '15px', lineHeight: 1.6, color: 'var(--muted)' }}>
                 Most international airports offer 30-60 minutes of free Wi-Fi. Use it to download offline translation packs, message your hotel, and set up your eSIM before stepping outside.
               </p>
             </div>
@@ -1457,7 +1457,7 @@ export default function LanguageToolkitPage() {
       {/* ── FOOTER CTA ── */}
       <section
         style={{
-          background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
+          background: 'linear-gradient(135deg, var(--dark) 0%, var(--dark) 100%)',
           color: '#fff',
           padding: '64px 24px',
           textAlign: 'center',

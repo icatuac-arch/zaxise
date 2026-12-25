@@ -195,7 +195,7 @@ export default function JulianDatePage() {
             <Star className="w-4 h-4" />
             Astronomy Tool
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-[#E2E8F0] mb-3">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-[var(--ink)] mb-3">
             Julian Date Converter
           </h1>
           <p className="text-muted max-w-2xl mx-auto">
@@ -210,7 +210,7 @@ export default function JulianDatePage() {
           <p className="text-muted text-sm mb-2 uppercase tracking-wider">
             Current Julian Date (UTC)
           </p>
-          <p className="text-4xl sm:text-5xl font-heading font-extrabold text-[#E2E8F0] font-mono tracking-wider">
+          <p className="text-4xl sm:text-5xl font-heading font-extrabold text-[var(--ink)] font-mono tracking-wider">
             {currentJD.toFixed(5)}
           </p>
           <div className="flex justify-center gap-6 mt-4 text-sm">
@@ -222,7 +222,7 @@ export default function JulianDatePage() {
             </div>
             <div>
               <span className="text-muted">UTC: </span>
-              <span className="text-[#E2E8F0] font-mono">
+              <span className="text-[var(--ink)] font-mono">
                 {now.toISOString().replace("T", " ").slice(0, 19)}
               </span>
             </div>
@@ -233,7 +233,7 @@ export default function JulianDatePage() {
         <div className="grid md:grid-cols-2 gap-6 mb-8">
           {/* Calendar -> JD */}
           <div className="bg-card-bg border border-card-border rounded-2xl p-6">
-            <h2 className="font-heading text-lg font-semibold text-[#E2E8F0] mb-4 flex items-center gap-2">
+            <h2 className="font-heading text-lg font-semibold text-[var(--ink)] mb-4 flex items-center gap-2">
               <ArrowRight className="w-5 h-5 text-primary" />
               Calendar Date to Julian Date
             </h2>
@@ -246,7 +246,7 @@ export default function JulianDatePage() {
                   type="date"
                   value={calDate}
                   onChange={(e) => setCalDate(e.target.value)}
-                  className="w-full bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-primary/50"
+                  className="w-full bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-primary/50"
                 />
               </div>
               <div>
@@ -258,18 +258,18 @@ export default function JulianDatePage() {
                   step="1"
                   value={calTime}
                   onChange={(e) => setCalTime(e.target.value)}
-                  className="w-full bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-primary/50"
+                  className="w-full bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-primary/50"
                 />
               </div>
               {calToJDResult && (
                 <div className="bg-dark-bg rounded-lg p-4 border border-card-border space-y-1">
-                  <p className="text-[#E2E8F0]">
+                  <p className="text-[var(--ink)]">
                     <span className="text-muted text-sm">JD: </span>
                     <span className="font-mono font-bold text-xl text-primary">
                       {calToJDResult.jd.toFixed(5)}
                     </span>
                   </p>
-                  <p className="text-[#E2E8F0]">
+                  <p className="text-[var(--ink)]">
                     <span className="text-muted text-sm">MJD: </span>
                     <span className="font-mono text-secondary">
                       {calToJDResult.mjd.toFixed(5)}
@@ -282,7 +282,7 @@ export default function JulianDatePage() {
 
           {/* JD -> Calendar */}
           <div className="bg-card-bg border border-card-border rounded-2xl p-6">
-            <h2 className="font-heading text-lg font-semibold text-[#E2E8F0] mb-4 flex items-center gap-2">
+            <h2 className="font-heading text-lg font-semibold text-[var(--ink)] mb-4 flex items-center gap-2">
               <ArrowLeft className="w-5 h-5 text-secondary" />
               Julian Date to Calendar Date
             </h2>
@@ -296,12 +296,12 @@ export default function JulianDatePage() {
                   value={jdInput}
                   onChange={(e) => setJdInput(e.target.value)}
                   placeholder="e.g. 2460408.5"
-                  className="w-full bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[#E2E8F0] font-mono focus:outline-none focus:ring-2 focus:ring-primary/50"
+                  className="w-full bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[var(--ink)] font-mono focus:outline-none focus:ring-2 focus:ring-primary/50"
                 />
               </div>
               {jdToCalResult && (
                 <div className="bg-dark-bg rounded-lg p-4 border border-card-border">
-                  <p className="text-[#E2E8F0] font-mono font-bold text-lg">
+                  <p className="text-[var(--ink)] font-mono font-bold text-lg">
                     {jdToCalResult.year}-{pad2(jdToCalResult.month)}-
                     {pad2(jdToCalResult.day)}{" "}
                     <span className="text-muted text-base">
@@ -321,12 +321,12 @@ export default function JulianDatePage() {
                   value={mjdInput}
                   onChange={(e) => setMjdInput(e.target.value)}
                   placeholder="e.g. 60408.0"
-                  className="w-full bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[#E2E8F0] font-mono focus:outline-none focus:ring-2 focus:ring-primary/50"
+                  className="w-full bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[var(--ink)] font-mono focus:outline-none focus:ring-2 focus:ring-primary/50"
                 />
               </div>
               {mjdToCalResult && (
                 <div className="bg-dark-bg rounded-lg p-4 border border-card-border space-y-1">
-                  <p className="text-[#E2E8F0] font-mono font-bold">
+                  <p className="text-[var(--ink)] font-mono font-bold">
                     {mjdToCalResult.year}-{pad2(mjdToCalResult.month)}-
                     {pad2(mjdToCalResult.day)}{" "}
                     <span className="text-muted text-sm">
@@ -349,7 +349,7 @@ export default function JulianDatePage() {
         <div className="grid sm:grid-cols-3 gap-4 mb-8">
           <div className="bg-card-bg border border-card-border rounded-xl p-5">
             <Telescope className="w-6 h-6 text-primary mb-3" />
-            <h3 className="font-heading font-semibold text-[#E2E8F0] mb-1">
+            <h3 className="font-heading font-semibold text-[var(--ink)] mb-1">
               Astronomy
             </h3>
             <p className="text-sm text-muted">
@@ -360,7 +360,7 @@ export default function JulianDatePage() {
           </div>
           <div className="bg-card-bg border border-card-border rounded-xl p-5">
             <Shield className="w-6 h-6 text-secondary mb-3" />
-            <h3 className="font-heading font-semibold text-[#E2E8F0] mb-1">
+            <h3 className="font-heading font-semibold text-[var(--ink)] mb-1">
               Military
             </h3>
             <p className="text-sm text-muted">
@@ -371,7 +371,7 @@ export default function JulianDatePage() {
           </div>
           <div className="bg-card-bg border border-card-border rounded-xl p-5">
             <Satellite className="w-6 h-6 text-primary mb-3" />
-            <h3 className="font-heading font-semibold text-[#E2E8F0] mb-1">
+            <h3 className="font-heading font-semibold text-[var(--ink)] mb-1">
               Satellite Tracking
             </h3>
             <p className="text-sm text-muted">
@@ -383,7 +383,7 @@ export default function JulianDatePage() {
 
         {/* MJD explanation */}
         <div className="bg-card-bg border border-card-border rounded-2xl p-6 sm:p-8 mb-8">
-          <h2 className="font-heading text-lg font-semibold text-[#E2E8F0] mb-4 flex items-center gap-2">
+          <h2 className="font-heading text-lg font-semibold text-[var(--ink)] mb-4 flex items-center gap-2">
             <Clock className="w-5 h-5 text-secondary" />
             Modified Julian Date (MJD)
           </h2>
@@ -393,13 +393,13 @@ export default function JulianDatePage() {
               number. It is defined as:
             </p>
             <div className="bg-dark-bg rounded-lg p-4 border border-card-border text-center">
-              <code className="text-[#E2E8F0] text-lg">
+              <code className="text-[var(--ink)] text-lg">
                 MJD = JD &minus; 2,400,000.5
               </code>
             </div>
             <p>
               The MJD epoch is{" "}
-              <span className="text-[#E2E8F0] font-medium">
+              <span className="text-[var(--ink)] font-medium">
                 November 17, 1858, at 00:00 UTC
               </span>
               . Unlike the Julian Date (which starts at noon), MJD starts at
@@ -410,26 +410,26 @@ export default function JulianDatePage() {
 
         {/* Formula & explanation */}
         <div className="bg-card-bg border border-card-border rounded-2xl p-6 sm:p-8">
-          <h2 className="font-heading text-lg font-semibold text-[#E2E8F0] mb-4 flex items-center gap-2">
+          <h2 className="font-heading text-lg font-semibold text-[var(--ink)] mb-4 flex items-center gap-2">
             <Info className="w-5 h-5 text-primary" />
             How Julian Day Numbers Work
           </h2>
           <div className="text-sm text-muted leading-relaxed space-y-3">
             <p>
-              The <span className="text-[#E2E8F0] font-medium">Julian Day Number</span>{" "}
+              The <span className="text-[var(--ink)] font-medium">Julian Day Number</span>{" "}
               is a continuous count of days since the beginning of the Julian
               Period on{" "}
-              <span className="text-[#E2E8F0] font-medium">
+              <span className="text-[var(--ink)] font-medium">
                 January 1, 4713 BC
               </span>{" "}
               (proleptic Julian calendar), or November 24, 4714 BC in the
               proleptic Gregorian calendar. The Julian Day starts at{" "}
-              <span className="text-[#E2E8F0]">Greenwich noon</span> (12:00 UT).
+              <span className="text-[var(--ink)]">Greenwich noon</span> (12:00 UT).
             </p>
-            <p className="font-medium text-[#E2E8F0]">
+            <p className="font-medium text-[var(--ink)]">
               Conversion Formula (Gregorian to JD):
             </p>
-            <div className="bg-dark-bg rounded-lg p-4 border border-card-border font-mono text-xs sm:text-sm text-[#E2E8F0] space-y-1">
+            <div className="bg-dark-bg rounded-lg p-4 border border-card-border font-mono text-xs sm:text-sm text-[var(--ink)] space-y-1">
               <p>
                 <span className="text-muted">{"// If month <= 2:"}</span> Y = year
                 - 1, M = month + 12

@@ -211,9 +211,9 @@ export default function DidYouKnowPage() {
   }, [filteredFacts]);
 
   return (
-    <main className="min-h-screen bg-[#FAFBFC]">
+    <main className="min-h-screen bg-[var(--paper)]">
       {/* Hero */}
-      <section className="relative bg-gradient-to-br from-[#0EA5E9] via-[#0284C7] to-[#0369A1] text-white">
+      <section className="relative bg-gradient-to-br from-[var(--primary)] via-[var(--primary-hover)] to-[var(--primary-hover)] text-white">
         <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-10" />
         <div className="relative max-w-6xl mx-auto px-4 py-16 sm:py-20">
           <nav className="flex items-center gap-2 text-white/70 text-sm mb-6">
@@ -222,7 +222,7 @@ export default function DidYouKnowPage() {
             <span className="text-white">Did You Know?</span>
           </nav>
           <div className="flex items-center gap-3 mb-3">
-            <div className="p-2.5 bg-[#F59E0B] rounded-xl">
+            <div className="p-2.5 bg-[var(--accent)] rounded-xl">
               <Lightbulb className="w-7 h-7 text-white" />
             </div>
             <h1 className="font-serif text-4xl sm:text-5xl font-bold tracking-tight">
@@ -236,15 +236,15 @@ export default function DidYouKnowPage() {
           {/* Stats bar */}
           <div className="flex flex-wrap gap-4 mt-6">
             <div className="flex items-center gap-2 bg-white/15 backdrop-blur-sm rounded-lg px-4 py-2 text-sm">
-              <Sparkles className="w-4 h-4 text-[#F59E0B]" />
+              <Sparkles className="w-4 h-4 text-[var(--accent)]" />
               <span>{FACTS.length} facts</span>
             </div>
             <div className="flex items-center gap-2 bg-white/15 backdrop-blur-sm rounded-lg px-4 py-2 text-sm">
-              <Calendar className="w-4 h-4 text-[#F59E0B]" />
+              <Calendar className="w-4 h-4 text-[var(--accent)]" />
               <span>New daily fact every day</span>
             </div>
             <div className="flex items-center gap-2 bg-white/15 backdrop-blur-sm rounded-lg px-4 py-2 text-sm">
-              <Lightbulb className="w-4 h-4 text-[#F59E0B]" />
+              <Lightbulb className="w-4 h-4 text-[var(--accent)]" />
               <span>You&apos;ve read {factsRead} facts today</span>
             </div>
           </div>
@@ -254,7 +254,7 @@ export default function DidYouKnowPage() {
       <div className="max-w-6xl mx-auto px-4 py-10">
         {/* Daily Fact */}
         {showDailyFact && (
-          <div className="relative mb-10 bg-gradient-to-r from-[#F59E0B]/10 to-[#0EA5E9]/10 border border-[#F59E0B]/30 rounded-2xl p-6 sm:p-8">
+          <div className="relative mb-10 bg-gradient-to-r from-[var(--accent)]/10 to-[var(--primary)]/10 border border-[var(--accent)]/30 rounded-2xl p-6 sm:p-8">
             <button
               onClick={() => setShowDailyFact(false)}
               className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 transition-colors"
@@ -262,12 +262,12 @@ export default function DidYouKnowPage() {
               <X className="w-5 h-5" />
             </button>
             <div className="flex items-center gap-2 mb-3">
-              <Calendar className="w-5 h-5 text-[#F59E0B]" />
-              <span className="text-sm font-semibold text-[#F59E0B] uppercase tracking-wide">
+              <Calendar className="w-5 h-5 text-[var(--accent)]" />
+              <span className="text-sm font-semibold text-[var(--accent)] uppercase tracking-wide">
                 Today&apos;s Fact &mdash; {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
               </span>
             </div>
-            <p className="text-xl sm:text-2xl font-serif font-bold text-[#0F172A] leading-relaxed">
+            <p className="text-xl sm:text-2xl font-serif font-bold text-[var(--dark)] leading-relaxed">
               {dailyFact.flag} {dailyFact.text}
             </p>
             <div className="flex items-center gap-4 mt-4">
@@ -277,7 +277,7 @@ export default function DidYouKnowPage() {
               <span className="text-xs text-slate-500">Source: {dailyFact.source}</span>
               <button
                 onClick={() => copyFact(dailyFact)}
-                className="ml-auto flex items-center gap-1.5 text-sm text-[#0EA5E9] hover:text-[#0284C7] font-medium transition-colors"
+                className="ml-auto flex items-center gap-1.5 text-sm text-[var(--primary)] hover:text-[var(--primary-hover)] font-medium transition-colors"
               >
                 {copiedId === dailyFact.id ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 {copiedId === dailyFact.id ? 'Copied!' : 'Share this fact'}
@@ -290,7 +290,7 @@ export default function DidYouKnowPage() {
         <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between mb-8">
           <button
             onClick={getRandomFact}
-            className="flex items-center gap-2 bg-[#0EA5E9] hover:bg-[#0284C7] text-white font-semibold px-5 py-2.5 rounded-xl transition-colors shadow-sm"
+            className="flex items-center gap-2 bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white font-semibold px-5 py-2.5 rounded-xl transition-colors shadow-sm"
           >
             <Shuffle className="w-4 h-4" />
             Random Fact
@@ -301,8 +301,8 @@ export default function DidYouKnowPage() {
               onClick={() => setSelectedCategory('All')}
               className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-all ${
                 selectedCategory === 'All'
-                  ? 'bg-[#0EA5E9] text-white shadow-sm'
-                  : 'bg-white text-slate-600 border border-slate-200 hover:border-[#0EA5E9] hover:text-[#0EA5E9]'
+                  ? 'bg-[var(--primary)] text-white shadow-sm'
+                  : 'bg-white text-slate-600 border border-slate-200 hover:border-[var(--primary)] hover:text-[var(--primary)]'
               }`}
             >
               All
@@ -315,8 +315,8 @@ export default function DidYouKnowPage() {
                   onClick={() => setSelectedCategory(cat)}
                   className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-medium transition-all ${
                     selectedCategory === cat
-                      ? 'bg-[#0EA5E9] text-white shadow-sm'
-                      : 'bg-white text-slate-600 border border-slate-200 hover:border-[#0EA5E9] hover:text-[#0EA5E9]'
+                      ? 'bg-[var(--primary)] text-white shadow-sm'
+                      : 'bg-white text-slate-600 border border-slate-200 hover:border-[var(--primary)] hover:text-[var(--primary)]'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -329,12 +329,12 @@ export default function DidYouKnowPage() {
 
         {/* Random Fact Card */}
         {randomFact && (
-          <div className="mb-10 bg-white border-2 border-[#0EA5E9]/30 rounded-2xl p-6 shadow-lg shadow-[#0EA5E9]/5 animate-fade-in">
+          <div className="mb-10 bg-white border-2 border-[var(--primary)]/30 rounded-2xl p-6 shadow-lg shadow-[var(--primary)]/5 animate-fade-in">
             <div className="flex items-center gap-2 mb-2">
-              <Shuffle className="w-4 h-4 text-[#0EA5E9]" />
-              <span className="text-sm font-semibold text-[#0EA5E9] uppercase tracking-wide">Random Fact</span>
+              <Shuffle className="w-4 h-4 text-[var(--primary)]" />
+              <span className="text-sm font-semibold text-[var(--primary)] uppercase tracking-wide">Random Fact</span>
             </div>
-            <p className="text-xl font-serif font-bold text-[#0F172A] leading-relaxed">
+            <p className="text-xl font-serif font-bold text-[var(--dark)] leading-relaxed">
               {randomFact.flag} {randomFact.text}
             </p>
             <div className="flex items-center gap-4 mt-4">
@@ -344,7 +344,7 @@ export default function DidYouKnowPage() {
               <span className="text-xs text-slate-500">{randomFact.country}</span>
               <button
                 onClick={() => copyFact(randomFact)}
-                className="ml-auto flex items-center gap-1.5 text-sm text-[#0EA5E9] hover:text-[#0284C7] font-medium transition-colors"
+                className="ml-auto flex items-center gap-1.5 text-sm text-[var(--primary)] hover:text-[var(--primary-hover)] font-medium transition-colors"
               >
                 {copiedId === randomFact.id ? <Check className="w-4 h-4" /> : <Share2 className="w-4 h-4" />}
                 {copiedId === randomFact.id ? 'Copied!' : 'Share'}
@@ -364,19 +364,19 @@ export default function DidYouKnowPage() {
                 <div className={`p-2 rounded-lg ${colors.bg}`}>
                   <Icon className={`w-5 h-5 ${colors.text}`} />
                 </div>
-                <h2 className="text-2xl font-serif font-bold text-[#0F172A]">{category}</h2>
+                <h2 className="text-2xl font-serif font-bold text-[var(--dark)]">{category}</h2>
                 <span className="text-sm text-slate-400 ml-1">({facts.length})</span>
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 {facts.map((fact) => (
                   <div
                     key={fact.id}
-                    className="group bg-white rounded-xl border border-slate-200 p-5 hover:border-[#0EA5E9]/40 hover:shadow-md transition-all"
+                    className="group bg-white rounded-xl border border-slate-200 p-5 hover:border-[var(--primary)]/40 hover:shadow-md transition-all"
                   >
                     <div className="flex items-start gap-3">
                       <span className="text-2xl flex-shrink-0 mt-0.5">{fact.flag}</span>
                       <div className="flex-1 min-w-0">
-                        <p className="text-[#0F172A] font-medium leading-relaxed">
+                        <p className="text-[var(--dark)] font-medium leading-relaxed">
                           {fact.text}
                         </p>
                         <div className="flex items-center gap-3 mt-3">
@@ -390,7 +390,7 @@ export default function DidYouKnowPage() {
                     <div className="flex items-center gap-2 mt-3 pt-3 border-t border-slate-100">
                       <button
                         onClick={() => copyFact(fact)}
-                        className="flex items-center gap-1.5 text-xs text-slate-500 hover:text-[#0EA5E9] font-medium transition-colors"
+                        className="flex items-center gap-1.5 text-xs text-slate-500 hover:text-[var(--primary)] font-medium transition-colors"
                       >
                         {copiedId === fact.id ? (
                           <>
@@ -406,7 +406,7 @@ export default function DidYouKnowPage() {
                       </button>
                       <button
                         onClick={() => shareAsImage(fact.id)}
-                        className="flex items-center gap-1.5 text-xs text-slate-500 hover:text-[#F59E0B] font-medium transition-colors ml-auto"
+                        className="flex items-center gap-1.5 text-xs text-slate-500 hover:text-[var(--accent)] font-medium transition-colors ml-auto"
                       >
                         <ImageIcon className="w-3.5 h-3.5" />
                         Share as card
@@ -426,10 +426,10 @@ export default function DidYouKnowPage() {
               <button onClick={() => setCardImageId(null)} className="absolute -top-3 -right-3 bg-white rounded-full p-1.5 shadow-lg z-10 hover:bg-slate-50">
                 <X className="w-5 h-5 text-slate-600" />
               </button>
-              <div ref={cardRef} className="bg-gradient-to-br from-[#0EA5E9] to-[#0369A1] rounded-2xl p-8 text-white shadow-2xl">
+              <div ref={cardRef} className="bg-gradient-to-br from-[var(--primary)] to-[var(--primary-hover)] rounded-2xl p-8 text-white shadow-2xl">
                 <div className="flex items-center gap-2 mb-4">
-                  <Lightbulb className="w-5 h-5 text-[#F59E0B]" />
-                  <span className="font-semibold text-[#F59E0B] text-sm uppercase tracking-wide">Did You Know?</span>
+                  <Lightbulb className="w-5 h-5 text-[var(--accent)]" />
+                  <span className="font-semibold text-[var(--accent)] text-sm uppercase tracking-wide">Did You Know?</span>
                 </div>
                 <p className="text-xl font-serif font-bold leading-relaxed mb-6">
                   {FACTS.find((f) => f.id === cardImageId)?.flag}{' '}
@@ -439,7 +439,7 @@ export default function DidYouKnowPage() {
                   <span className="text-sm text-white/70">
                     {FACTS.find((f) => f.id === cardImageId)?.country}
                   </span>
-                  <span className="text-sm font-semibold text-[#F59E0B]">jayoti.com</span>
+                  <span className="text-sm font-semibold text-[var(--accent)]">jayoti.com</span>
                 </div>
               </div>
               <div className="flex justify-center gap-3 mt-4">
@@ -448,7 +448,7 @@ export default function DidYouKnowPage() {
                     const fact = FACTS.find((f) => f.id === cardImageId);
                     if (fact) copyFact(fact);
                   }}
-                  className="flex items-center gap-2 bg-white text-[#0F172A] font-semibold px-5 py-2.5 rounded-xl hover:bg-slate-100 transition-colors shadow-lg"
+                  className="flex items-center gap-2 bg-white text-[var(--dark)] font-semibold px-5 py-2.5 rounded-xl hover:bg-slate-100 transition-colors shadow-lg"
                 >
                   <Copy className="w-4 h-4" />
                   Copy Text

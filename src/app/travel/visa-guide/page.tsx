@@ -82,9 +82,9 @@ export default function VisaGuidePage() {
   const selectedCountry = COUNTRIES.find((c) => c.id === selectedCountryId)
 
   return (
-    <div className="min-h-screen bg-[#FAFBFC]">
+    <div className="min-h-screen bg-[var(--paper)]">
       {/* Hero */}
-      <section className="bg-gradient-to-br from-[#0EA5E9] to-[#0284C7] text-white py-16 px-4">
+      <section className="bg-gradient-to-br from-[var(--primary)] to-[var(--primary-hover)] text-white py-16 px-4">
         <div className="max-w-5xl mx-auto text-center">
           <h1 className="font-heading text-4xl md:text-5xl font-bold mb-4">Visa Requirements Guide</h1>
           <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto">
@@ -96,11 +96,11 @@ export default function VisaGuidePage() {
       <div className="max-w-5xl mx-auto px-4 py-12 space-y-16">
         {/* Country Selector */}
         <section>
-          <h2 className="font-heading text-3xl font-bold text-[#0F172A] mb-6">Select a Destination</h2>
+          <h2 className="font-heading text-3xl font-bold text-[var(--dark)] mb-6">Select a Destination</h2>
           <select
             value={selectedCountryId}
             onChange={(e) => setSelectedCountryId(e.target.value)}
-            className="w-full max-w-md bg-white border border-[#E2E8F0] rounded-xl px-4 py-3 text-[#0F172A] text-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] focus:border-transparent"
+            className="w-full max-w-md bg-white border border-[var(--ink)] rounded-xl px-4 py-3 text-[var(--dark)] text-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent"
           >
             <option value="">-- Choose a country --</option>
             {COUNTRIES.map((c) => (
@@ -114,7 +114,7 @@ export default function VisaGuidePage() {
         {/* Visa Details for Selected Country */}
         {selectedCountry && (
           <section className="space-y-6">
-            <h2 className="font-heading text-3xl font-bold text-[#0F172A]">
+            <h2 className="font-heading text-3xl font-bold text-[var(--dark)]">
               <span className="mr-2">{selectedCountry.flag}</span>
               {selectedCountry.name} Visa Requirements
             </h2>
@@ -126,12 +126,12 @@ export default function VisaGuidePage() {
                 return (
                   <div
                     key={visa.passport}
-                    className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm"
+                    className="bg-white rounded-xl border border-[var(--ink)] p-6 shadow-sm"
                   >
                     <div className="flex items-center gap-3 mb-4">
                       <span className="text-3xl">{PASSPORT_FLAGS[visa.passport] || '🌍'}</span>
                       <div>
-                        <h3 className="font-heading text-lg font-semibold text-[#0F172A]">
+                        <h3 className="font-heading text-lg font-semibold text-[var(--dark)]">
                           {visa.passport} Passport
                         </h3>
                         <span className={`inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-semibold ${badge.bg} ${badge.text}`}>
@@ -142,23 +142,23 @@ export default function VisaGuidePage() {
 
                     <div className="space-y-3 text-sm">
                       <div>
-                        <span className="font-medium text-[#0F172A]/60">Requirement</span>
-                        <p className="text-[#0F172A]">{visa.requirement}</p>
+                        <span className="font-medium text-[var(--dark)]/60">Requirement</span>
+                        <p className="text-[var(--dark)]">{visa.requirement}</p>
                       </div>
                       <div>
-                        <span className="font-medium text-[#0F172A]/60">Cost</span>
-                        <p className="text-[#0F172A] font-semibold">{visa.cost}</p>
+                        <span className="font-medium text-[var(--dark)]/60">Cost</span>
+                        <p className="text-[var(--dark)] font-semibold">{visa.cost}</p>
                       </div>
                       <div>
-                        <span className="font-medium text-[#0F172A]/60">Duration</span>
-                        <p className="text-[#0F172A]">{visa.duration}</p>
+                        <span className="font-medium text-[var(--dark)]/60">Duration</span>
+                        <p className="text-[var(--dark)]">{visa.duration}</p>
                       </div>
                       <div>
-                        <span className="font-medium text-[#0F172A]/60">Required Documents</span>
+                        <span className="font-medium text-[var(--dark)]/60">Required Documents</span>
                         <ul className="mt-1 space-y-1">
                           {docs.map((doc, i) => (
-                            <li key={i} className="flex gap-2 text-[#0F172A]/80">
-                              <span className="flex-shrink-0 mt-1 w-1.5 h-1.5 rounded-full bg-[#0EA5E9]" />
+                            <li key={i} className="flex gap-2 text-[var(--dark)]/80">
+                              <span className="flex-shrink-0 mt-1 w-1.5 h-1.5 rounded-full bg-[var(--primary)]" />
                               {doc}
                             </li>
                           ))}
@@ -172,8 +172,8 @@ export default function VisaGuidePage() {
 
             {/* Embassy Links */}
             {EMBASSY_LINKS[selectedCountry.id] && (
-              <div className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm">
-                <h3 className="font-heading text-xl font-semibold text-[#0F172A] mb-4">Embassy Links</h3>
+              <div className="bg-white rounded-xl border border-[var(--ink)] p-6 shadow-sm">
+                <h3 className="font-heading text-xl font-semibold text-[var(--dark)] mb-4">Embassy Links</h3>
                 <div className="flex flex-wrap gap-3">
                   {EMBASSY_LINKS[selectedCountry.id].map((link) => (
                     <a
@@ -181,7 +181,7 @@ export default function VisaGuidePage() {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 bg-[#0EA5E9]/10 text-[#0EA5E9] hover:bg-[#0EA5E9]/20 rounded-lg px-4 py-2 text-sm font-medium transition-colors"
+                      className="inline-flex items-center gap-2 bg-[var(--primary)]/10 text-[var(--primary)] hover:bg-[var(--primary)]/20 rounded-lg px-4 py-2 text-sm font-medium transition-colors"
                     >
                       {link.country}
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -197,17 +197,17 @@ export default function VisaGuidePage() {
 
         {/* General Visa Tips */}
         <section>
-          <h2 className="font-heading text-3xl font-bold text-[#0F172A] mb-6">General Visa Tips</h2>
+          <h2 className="font-heading text-3xl font-bold text-[var(--dark)] mb-6">General Visa Tips</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {GENERAL_VISA_TIPS.map((tip, i) => (
-              <div key={i} className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm">
+              <div key={i} className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm">
                 <div className="flex items-start gap-3">
-                  <span className="flex-shrink-0 w-8 h-8 rounded-lg bg-[#F59E0B]/10 text-[#F59E0B] flex items-center justify-center font-bold text-sm">
+                  <span className="flex-shrink-0 w-8 h-8 rounded-lg bg-[var(--accent)]/10 text-[var(--accent)] flex items-center justify-center font-bold text-sm">
                     {i + 1}
                   </span>
                   <div>
-                    <h3 className="font-heading text-base font-semibold text-[#0F172A]">{tip.title}</h3>
-                    <p className="text-sm text-[#0F172A]/70 mt-1">{tip.description}</p>
+                    <h3 className="font-heading text-base font-semibold text-[var(--dark)]">{tip.title}</h3>
+                    <p className="text-sm text-[var(--dark)]/70 mt-1">{tip.description}</p>
                   </div>
                 </div>
               </div>
@@ -217,17 +217,17 @@ export default function VisaGuidePage() {
 
         {/* Quick Overview Table */}
         <section>
-          <h2 className="font-heading text-3xl font-bold text-[#0F172A] mb-6">Quick Overview — All Countries</h2>
-          <div className="bg-white rounded-xl border border-[#E2E8F0] shadow-sm overflow-hidden">
+          <h2 className="font-heading text-3xl font-bold text-[var(--dark)] mb-6">Quick Overview — All Countries</h2>
+          <div className="bg-white rounded-xl border border-[var(--ink)] shadow-sm overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="bg-[#0EA5E9]/10">
-                    <th className="px-5 py-3 font-heading font-semibold text-[#0F172A]">Country</th>
-                    <th className="px-5 py-3 font-heading font-semibold text-[#0F172A]">Passport</th>
-                    <th className="px-5 py-3 font-heading font-semibold text-[#0F172A]">Type</th>
-                    <th className="px-5 py-3 font-heading font-semibold text-[#0F172A]">Cost</th>
-                    <th className="px-5 py-3 font-heading font-semibold text-[#0F172A]">Duration</th>
+                  <tr className="bg-[var(--primary)]/10">
+                    <th className="px-5 py-3 font-heading font-semibold text-[var(--dark)]">Country</th>
+                    <th className="px-5 py-3 font-heading font-semibold text-[var(--dark)]">Passport</th>
+                    <th className="px-5 py-3 font-heading font-semibold text-[var(--dark)]">Type</th>
+                    <th className="px-5 py-3 font-heading font-semibold text-[var(--dark)]">Cost</th>
+                    <th className="px-5 py-3 font-heading font-semibold text-[var(--dark)]">Duration</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -235,13 +235,13 @@ export default function VisaGuidePage() {
                     country.visaInfo.map((visa, i) => {
                       const badge = getVisaTypeBadge(visa.requirement)
                       return (
-                        <tr key={`${country.id}-${visa.passport}`} className="border-t border-[#E2E8F0] hover:bg-[#FAFBFC]">
+                        <tr key={`${country.id}-${visa.passport}`} className="border-t border-[var(--ink)] hover:bg-[var(--paper)]">
                           {i === 0 ? (
-                            <td className="px-5 py-3 font-medium text-[#0F172A]" rowSpan={country.visaInfo.length}>
+                            <td className="px-5 py-3 font-medium text-[var(--dark)]" rowSpan={country.visaInfo.length}>
                               <span className="mr-2">{country.flag}</span>{country.name}
                             </td>
                           ) : null}
-                          <td className="px-5 py-3 text-[#0F172A]/80">
+                          <td className="px-5 py-3 text-[var(--dark)]/80">
                             <span className="mr-1">{PASSPORT_FLAGS[visa.passport] || '🌍'}</span>{visa.passport}
                           </td>
                           <td className="px-5 py-3">
@@ -249,8 +249,8 @@ export default function VisaGuidePage() {
                               {badge.label}
                             </span>
                           </td>
-                          <td className="px-5 py-3 text-[#0F172A]/80">{visa.cost}</td>
-                          <td className="px-5 py-3 text-[#0F172A]/80">{visa.duration}</td>
+                          <td className="px-5 py-3 text-[var(--dark)]/80">{visa.cost}</td>
+                          <td className="px-5 py-3 text-[var(--dark)]/80">{visa.duration}</td>
                         </tr>
                       )
                     })

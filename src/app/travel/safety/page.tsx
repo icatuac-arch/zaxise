@@ -65,9 +65,9 @@ const ADVISORY_SITES = [
 
 export default function SafetyPage() {
   return (
-    <div className="min-h-screen bg-[#FAFBFC]">
+    <div className="min-h-screen bg-[var(--paper)]">
       {/* Hero */}
-      <section className="bg-gradient-to-br from-[#0EA5E9] to-[#0284C7] text-white py-16 px-4">
+      <section className="bg-gradient-to-br from-[var(--primary)] to-[var(--primary-hover)] text-white py-16 px-4">
         <div className="max-w-5xl mx-auto text-center">
           <h1 className="font-heading text-4xl md:text-5xl font-bold mb-4">Travel Safety Guide</h1>
           <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto">
@@ -79,19 +79,19 @@ export default function SafetyPage() {
       <div className="max-w-5xl mx-auto px-4 py-12 space-y-16">
         {/* Safety Ratings */}
         <section>
-          <h2 className="font-heading text-3xl font-bold text-[#0F172A] mb-6">Country Safety Ratings</h2>
+          <h2 className="font-heading text-3xl font-bold text-[var(--dark)] mb-6">Country Safety Ratings</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {COUNTRIES.map((country) => {
               const rating = SAFETY_COLORS[country.safetyRating]
               return (
                 <div
                   key={country.id}
-                  className="bg-white rounded-xl border border-[#E2E8F0] p-5 flex items-center gap-4 shadow-sm hover:shadow-md transition-shadow"
+                  className="bg-white rounded-xl border border-[var(--ink)] p-5 flex items-center gap-4 shadow-sm hover:shadow-md transition-shadow"
                 >
                   <span className="text-4xl">{country.flag}</span>
                   <div className="flex-1 min-w-0">
-                    <h3 className="font-heading text-lg font-semibold text-[#0F172A] truncate">{country.name}</h3>
-                    <p className="text-sm text-[#0F172A]/60">{country.continent}</p>
+                    <h3 className="font-heading text-lg font-semibold text-[var(--dark)] truncate">{country.name}</h3>
+                    <p className="text-sm text-[var(--dark)]/60">{country.continent}</p>
                   </div>
                   <span className={`px-3 py-1 rounded-full text-sm font-semibold ${rating.bg} ${rating.text}`}>
                     {rating.label}
@@ -104,12 +104,12 @@ export default function SafetyPage() {
 
         {/* General Tips */}
         <section>
-          <h2 className="font-heading text-3xl font-bold text-[#0F172A] mb-6">10 Essential Safety Tips</h2>
-          <div className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm">
+          <h2 className="font-heading text-3xl font-bold text-[var(--dark)] mb-6">10 Essential Safety Tips</h2>
+          <div className="bg-white rounded-xl border border-[var(--ink)] p-6 shadow-sm">
             <ol className="space-y-3">
               {GENERAL_TIPS.map((tip, i) => (
-                <li key={i} className="flex gap-3 text-[#0F172A]">
-                  <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[#0EA5E9] text-white flex items-center justify-center text-sm font-bold">
+                <li key={i} className="flex gap-3 text-[var(--dark)]">
+                  <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--primary)] text-white flex items-center justify-center text-sm font-bold">
                     {i + 1}
                   </span>
                   <span className="pt-0.5">{tip}</span>
@@ -121,12 +121,12 @@ export default function SafetyPage() {
 
         {/* Solo Travel */}
         <section>
-          <h2 className="font-heading text-3xl font-bold text-[#0F172A] mb-6">Solo Travel Safety</h2>
-          <div className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm">
+          <h2 className="font-heading text-3xl font-bold text-[var(--dark)] mb-6">Solo Travel Safety</h2>
+          <div className="bg-white rounded-xl border border-[var(--ink)] p-6 shadow-sm">
             <ul className="space-y-2">
               {SOLO_TRAVEL_TIPS.map((tip, i) => (
-                <li key={i} className="flex gap-3 text-[#0F172A]">
-                  <span className="flex-shrink-0 mt-1.5 w-2 h-2 rounded-full bg-[#0EA5E9]" />
+                <li key={i} className="flex gap-3 text-[var(--dark)]">
+                  <span className="flex-shrink-0 mt-1.5 w-2 h-2 rounded-full bg-[var(--primary)]" />
                   <span>{tip}</span>
                 </li>
               ))}
@@ -136,12 +136,12 @@ export default function SafetyPage() {
 
         {/* Solo Female Traveler */}
         <section>
-          <h2 className="font-heading text-3xl font-bold text-[#0F172A] mb-6">Solo Female Traveler Tips</h2>
-          <div className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm">
+          <h2 className="font-heading text-3xl font-bold text-[var(--dark)] mb-6">Solo Female Traveler Tips</h2>
+          <div className="bg-white rounded-xl border border-[var(--ink)] p-6 shadow-sm">
             <ul className="space-y-2">
               {SOLO_FEMALE_TIPS.map((tip, i) => (
-                <li key={i} className="flex gap-3 text-[#0F172A]">
-                  <span className="flex-shrink-0 mt-1.5 w-2 h-2 rounded-full bg-[#F59E0B]" />
+                <li key={i} className="flex gap-3 text-[var(--dark)]">
+                  <span className="flex-shrink-0 mt-1.5 w-2 h-2 rounded-full bg-[var(--accent)]" />
                   <span>{tip}</span>
                 </li>
               ))}
@@ -151,17 +151,17 @@ export default function SafetyPage() {
 
         {/* Common Scams */}
         <section>
-          <h2 className="font-heading text-3xl font-bold text-[#0F172A] mb-6">Common Scams by Region</h2>
+          <h2 className="font-heading text-3xl font-bold text-[var(--dark)] mb-6">Common Scams by Region</h2>
           <div className="space-y-6">
             {Object.entries(COMMON_SCAMS).map(([region, scams]) => (
-              <div key={region} className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm">
-                <h3 className="font-heading text-xl font-semibold text-[#0F172A] mb-4">{region}</h3>
+              <div key={region} className="bg-white rounded-xl border border-[var(--ink)] p-6 shadow-sm">
+                <h3 className="font-heading text-xl font-semibold text-[var(--dark)] mb-4">{region}</h3>
                 <div className="space-y-4">
                   {scams.map((s, i) => (
-                    <div key={i} className="border-l-4 border-[#F59E0B] pl-4">
-                      <p className="font-semibold text-[#0F172A]">{s.scam}</p>
-                      <p className="text-sm text-[#0F172A]/70 mt-1">
-                        <span className="font-medium text-[#0EA5E9]">How to avoid:</span> {s.howToAvoid}
+                    <div key={i} className="border-l-4 border-[var(--accent)] pl-4">
+                      <p className="font-semibold text-[var(--dark)]">{s.scam}</p>
+                      <p className="text-sm text-[var(--dark)]/70 mt-1">
+                        <span className="font-medium text-[var(--primary)]">How to avoid:</span> {s.howToAvoid}
                       </p>
                     </div>
                   ))}
@@ -173,29 +173,29 @@ export default function SafetyPage() {
 
         {/* Emergency Numbers */}
         <section>
-          <h2 className="font-heading text-3xl font-bold text-[#0F172A] mb-6">Emergency Numbers</h2>
-          <div className="bg-white rounded-xl border border-[#E2E8F0] shadow-sm overflow-hidden">
+          <h2 className="font-heading text-3xl font-bold text-[var(--dark)] mb-6">Emergency Numbers</h2>
+          <div className="bg-white rounded-xl border border-[var(--ink)] shadow-sm overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left">
                 <thead>
-                  <tr className="bg-[#0EA5E9]/10">
-                    <th className="px-6 py-3 font-heading font-semibold text-[#0F172A]">Country</th>
-                    <th className="px-6 py-3 font-heading font-semibold text-[#0F172A]">Service</th>
-                    <th className="px-6 py-3 font-heading font-semibold text-[#0F172A]">Number</th>
+                  <tr className="bg-[var(--primary)]/10">
+                    <th className="px-6 py-3 font-heading font-semibold text-[var(--dark)]">Country</th>
+                    <th className="px-6 py-3 font-heading font-semibold text-[var(--dark)]">Service</th>
+                    <th className="px-6 py-3 font-heading font-semibold text-[var(--dark)]">Number</th>
                   </tr>
                 </thead>
                 <tbody>
                   {COUNTRIES.map((country) =>
                     country.emergencyNumbers.map((en, i) => (
-                      <tr key={`${country.id}-${i}`} className="border-t border-[#E2E8F0] hover:bg-[#FAFBFC]">
+                      <tr key={`${country.id}-${i}`} className="border-t border-[var(--ink)] hover:bg-[var(--paper)]">
                         {i === 0 ? (
-                          <td className="px-6 py-3 font-medium text-[#0F172A]" rowSpan={country.emergencyNumbers.length}>
+                          <td className="px-6 py-3 font-medium text-[var(--dark)]" rowSpan={country.emergencyNumbers.length}>
                             <span className="mr-2">{country.flag}</span>
                             {country.name}
                           </td>
                         ) : null}
-                        <td className="px-6 py-3 text-[#0F172A]/80">{en.service}</td>
-                        <td className="px-6 py-3 font-mono font-semibold text-[#0EA5E9]">{en.number}</td>
+                        <td className="px-6 py-3 text-[var(--dark)]/80">{en.service}</td>
+                        <td className="px-6 py-3 font-mono font-semibold text-[var(--primary)]">{en.number}</td>
                       </tr>
                     ))
                   )}
@@ -207,7 +207,7 @@ export default function SafetyPage() {
 
         {/* Official Advisory Sites */}
         <section>
-          <h2 className="font-heading text-3xl font-bold text-[#0F172A] mb-6">Official Travel Advisory Sites</h2>
+          <h2 className="font-heading text-3xl font-bold text-[var(--dark)] mb-6">Official Travel Advisory Sites</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {ADVISORY_SITES.map((site) => (
               <a
@@ -215,12 +215,12 @@ export default function SafetyPage() {
                 href={site.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm hover:shadow-md hover:border-[#0EA5E9] transition-all group"
+                className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm hover:shadow-md hover:border-[var(--primary)] transition-all group"
               >
-                <h3 className="font-heading text-base font-semibold text-[#0F172A] group-hover:text-[#0EA5E9] transition-colors">
+                <h3 className="font-heading text-base font-semibold text-[var(--dark)] group-hover:text-[var(--primary)] transition-colors">
                   {site.name}
                 </h3>
-                <p className="text-sm text-[#0EA5E9] mt-2 truncate">{site.url}</p>
+                <p className="text-sm text-[var(--primary)] mt-2 truncate">{site.url}</p>
               </a>
             ))}
           </div>

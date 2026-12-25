@@ -4,12 +4,12 @@ import { useState } from 'react'
 
 /* ───────── colour tokens ───────── */
 const C = {
-  primary: '#0EA5E9',
-  secondary: '#F59E0B',
-  dark: '#0F172A',
-  bg: '#FAFBFC',
+  primary: 'var(--primary)',
+  secondary: 'var(--accent)',
+  dark: 'var(--dark)',
+  bg: 'var(--paper)',
   card: '#FFFFFF',
-  border: '#E2E8F0',
+  border: 'var(--ink)',
 } as const
 
 /* ───────── personas ───────── */
@@ -301,7 +301,7 @@ export default function TravelByTypePage() {
       {/* ───── HERO ───── */}
       <section
         style={{
-          background: `linear-gradient(135deg, ${C.primary} 0%, #0284C7 100%)`,
+          background: `linear-gradient(135deg, ${C.primary} 0%, var(--primary-hover) 100%)`,
           padding: '80px 24px 60px',
           textAlign: 'center',
         }}
@@ -417,7 +417,7 @@ export default function TravelByTypePage() {
           >
             {persona.label} Guide
           </h2>
-          <p style={{ color: '#64748B', fontSize: '1rem', margin: 0 }}>
+          <p style={{ color: 'var(--muted)', fontSize: '1rem', margin: 0 }}>
             Country-specific advice tailored for {persona.label.toLowerCase()} travel
           </p>
         </div>
@@ -470,7 +470,7 @@ export default function TravelByTypePage() {
                       >
                         {tip.title}
                       </h4>
-                      <p style={{ margin: 0, color: '#475569', fontSize: '0.93rem', lineHeight: 1.65 }}>
+                      <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.93rem', lineHeight: 1.65 }}>
                         {tip.detail}
                       </p>
                     </div>

@@ -105,7 +105,7 @@ function AnalogClock({ timezone, colors, size = 120 }: { timezone: string; color
       <path d={arcPath(120, 240, ringR)} fill="none" stroke={colors[1]} strokeWidth={5} strokeLinecap="butt" />
       <path d={arcPath(240, 360, ringR)} fill="none" stroke={colors[2]} strokeWidth={5} strokeLinecap="butt" />
       {/* Clock face with subtle gradient */}
-      <circle cx={r} cy={r} r={faceR} fill="#0F172A" />
+      <circle cx={r} cy={r} r={faceR} fill="var(--dark)" />
       <circle cx={r} cy={r} r={faceR} fill="url(#faceGrad)" opacity={0.3} />
       <defs>
         <radialGradient id="faceGrad">
@@ -124,7 +124,7 @@ function AnalogClock({ timezone, colors, size = 120 }: { timezone: string; color
             key={i}
             x1={r + inner * Math.cos(angle)} y1={r + inner * Math.sin(angle)}
             x2={r + outer * Math.cos(angle)} y2={r + outer * Math.sin(angle)}
-            stroke={isMain ? "#E2E8F0" : "#475569"} strokeWidth={isMain ? 2.5 : 1} strokeLinecap="round"
+            stroke={isMain ? "var(--ink)" : "#475569"} strokeWidth={isMain ? 2.5 : 1} strokeLinecap="round"
           />
         );
       })}
@@ -139,7 +139,7 @@ function AnalogClock({ timezone, colors, size = 120 }: { timezone: string; color
             key={`m${i}`}
             x1={r + inner * Math.cos(angle)} y1={r + inner * Math.sin(angle)}
             x2={r + outer * Math.cos(angle)} y2={r + outer * Math.sin(angle)}
-            stroke="#334155" strokeWidth={0.5}
+            stroke="var(--muted)" strokeWidth={0.5}
           />
         );
       })}
@@ -151,7 +151,7 @@ function AnalogClock({ timezone, colors, size = 120 }: { timezone: string; color
       {/* Minute hand — tapered */}
       <polygon
         points={`${r},${r - 2} ${r + (faceR * 0.72) * Math.sin((angles.m * Math.PI) / 180)},${r - (faceR * 0.72) * Math.cos((angles.m * Math.PI) / 180)} ${r},${r + 2}`}
-        fill="#CBD5E1"
+        fill="var(--line)"
       />
       {/* Second hand — thin with tail */}
       <line
@@ -163,7 +163,7 @@ function AnalogClock({ timezone, colors, size = 120 }: { timezone: string; color
       />
       {/* Center cap */}
       <circle cx={r} cy={r} r={4} fill={colors[0]} />
-      <circle cx={r} cy={r} r={2} fill="#0F172A" />
+      <circle cx={r} cy={r} r={2} fill="var(--dark)" />
     </svg>
   );
 }
@@ -461,7 +461,7 @@ function HeroSection({ userTz, dateStr, weekNum }: { userTz: string | null; date
               </button>
 
               {locationOpen && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-48 rounded-xl border border-card-border bg-[#0F172A] shadow-2xl py-2 z-[100]">
+                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-48 rounded-xl border border-card-border bg-[var(--dark)] shadow-2xl py-2 z-[100]">
                   {LOCATION_PRESETS.map(loc => (
                     <button
                       key={loc.tz}
@@ -1565,7 +1565,7 @@ function HomeWorldClock({ userTz }: { userTz: string | null }) {
 
   const userInfo = ALL_CLOCK_OPTIONS.find(c => c.tz === tz) || {
     city: TZ_TO_CITY[tz]?.city || tz.split("/").pop()?.replace(/_/g, " ") || "Local",
-    tz, flag: "📍", colors: ["#0EA5E9", "#F59E0B", "#FFFFFF"],
+    tz, flag: "📍", colors: ["var(--primary)", "var(--accent)", "#FFFFFF"],
   };
 
   const otherClocks = selectedCityNames
@@ -1915,7 +1915,7 @@ function LiveWorldMap() {
                   <circle cx={x} cy={y} r={isHov ? 12 : 7} fill={dotColor} fillOpacity={isHov ? 0.25 : 0.12} />
                   <circle cx={x} cy={y} r={isHov ? 4.5 : 3} fill={dotColor} stroke="#0a1628" strokeWidth="1.5" />
                   <rect x={bgX} y={y - 8} width={labelW} height={16} rx="3" fill="rgba(11,22,36,0.9)" stroke={isHov ? 'rgba(129,140,248,0.5)' : 'rgba(42,74,107,0.4)'} strokeWidth="0.5" />
-                  <text x={labelX} y={y + 2} textAnchor={anchor} fill={isHov ? '#A5B4FC' : '#E2E8F0'} fontSize="8" fontFamily="Inter, sans-serif" fontWeight="600">
+                  <text x={labelX} y={y + 2} textAnchor={anchor} fill={isHov ? '#A5B4FC' : 'var(--ink)'} fontSize="8" fontFamily="Inter, sans-serif" fontWeight="600">
                     {inDay ? '☀ ' : '🌙 '}{city.name}
                   </text>
                   <text x={labelOnLeft ? bgX + 3 : bgX + labelW - 3} y={y + 2} textAnchor={labelOnLeft ? 'start' : 'end'} fill={timeColor} fontSize="8" fontFamily="Inter, sans-serif" fontWeight="700">
@@ -1924,13 +1924,13 @@ function LiveWorldMap() {
                   {isHov && (
                     <foreignObject x={x - 85} y={y - 80} width="170" height="70">
                       <div style={{ background: 'rgba(11,22,36,0.97)', border: '1px solid rgba(79,70,229,0.4)', borderRadius: '10px', padding: '6px 10px', boxShadow: '0 8px 32px rgba(0,0,0,0.5)', textAlign: 'center' }}>
-                        <div style={{ fontSize: '12px', fontWeight: 700, color: '#4F46E5', fontFamily: 'Inter, sans-serif' }}>
+                        <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--primary)', fontFamily: 'Inter, sans-serif' }}>
                           {city.flag} {city.name}, {city.country}
                         </div>
                         <div style={{ fontSize: '16px', fontWeight: 700, color: '#fff', fontFamily: 'Inter, sans-serif', marginTop: '2px' }}>
                           {timeFmt}
                         </div>
-                        <div style={{ fontSize: '9px', color: '#CBD5E1', fontFamily: 'Inter, sans-serif', marginTop: '2px' }}>
+                        <div style={{ fontSize: '9px', color: 'var(--line)', fontFamily: 'Inter, sans-serif', marginTop: '2px' }}>
                           {inDay ? '☀️ Day' : '🌙 Night'} · {new Intl.DateTimeFormat('en-US', { timeZone: city.tz, weekday: 'short', month: 'short', day: 'numeric' }).format(now)}
                         </div>
                       </div>
@@ -2114,7 +2114,7 @@ function HomeMeetingPlanner() {
             </div>
           )}
           {searchOpen && filtered.length > 0 && (
-            <div className="absolute right-0 top-full mt-1 w-40 max-h-40 overflow-y-auto rounded-lg border border-card-border bg-[#0F172A] shadow-xl z-50">
+            <div className="absolute right-0 top-full mt-1 w-40 max-h-40 overflow-y-auto rounded-lg border border-card-border bg-[var(--dark)] shadow-xl z-50">
               {filtered.map(c => (
                 <button key={c.tz} onClick={() => addCity(c.tz)} className="w-full text-left px-3 py-1.5 text-xs text-muted hover:bg-card-bg hover:text-white">{c.name}</button>
               ))}

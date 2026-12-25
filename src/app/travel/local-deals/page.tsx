@@ -4,12 +4,12 @@ import { useState } from 'react'
 
 /* ───────── colour tokens ───────── */
 const C = {
-  primary: '#0EA5E9',
-  secondary: '#F59E0B',
-  dark: '#0F172A',
-  bg: '#FAFBFC',
+  primary: 'var(--primary)',
+  secondary: 'var(--accent)',
+  dark: 'var(--dark)',
+  bg: 'var(--paper)',
   card: '#FFFFFF',
-  border: '#E2E8F0',
+  border: 'var(--ink)',
 } as const
 
 /* ───────── countries ───────── */
@@ -315,7 +315,7 @@ export default function LocalDealsPage() {
               >
                 {country.flag} {country.name} — Money-Saving Secrets
               </h2>
-              <p style={{ color: '#64748B', marginBottom: 28, fontSize: '0.95rem' }}>
+              <p style={{ color: 'var(--muted)', marginBottom: 28, fontSize: '0.95rem' }}>
                 Insider tips that most tourists never learn. Each one can save you real money.
               </p>
               <div
@@ -354,7 +354,7 @@ export default function LocalDealsPage() {
                         {deal.tip}
                       </h3>
                     </div>
-                    <p style={{ margin: 0, color: '#475569', fontSize: '0.92rem', lineHeight: 1.65 }}>
+                    <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.92rem', lineHeight: 1.65 }}>
                       {deal.detail}
                     </p>
                   </div>
@@ -376,7 +376,7 @@ export default function LocalDealsPage() {
               >
                 {country.flag} {country.name} — Scam Alerts
               </h2>
-              <p style={{ color: '#64748B', marginBottom: 28, fontSize: '0.95rem' }}>
+              <p style={{ color: 'var(--muted)', marginBottom: 28, fontSize: '0.95rem' }}>
                 Know what to watch for so you don&apos;t learn the hard way.
               </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
@@ -411,7 +411,7 @@ export default function LocalDealsPage() {
                       >
                         What they do
                       </span>
-                      <p style={{ margin: 0, color: '#475569', fontSize: '0.93rem', lineHeight: 1.6 }}>
+                      <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.93rem', lineHeight: 1.6 }}>
                         {scam.what}
                       </p>
                     </div>
@@ -432,7 +432,7 @@ export default function LocalDealsPage() {
                       >
                         How to avoid it
                       </span>
-                      <p style={{ margin: 0, color: '#475569', fontSize: '0.93rem', lineHeight: 1.6 }}>
+                      <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.93rem', lineHeight: 1.6 }}>
                         {scam.avoid}
                       </p>
                     </div>
@@ -455,7 +455,7 @@ export default function LocalDealsPage() {
               >
                 What $50 Gets You in Each Country
               </h2>
-              <p style={{ color: '#64748B', marginBottom: 28, fontSize: '0.95rem' }}>
+              <p style={{ color: 'var(--muted)', marginBottom: 28, fontSize: '0.95rem' }}>
                 A visual comparison of purchasing power across all five destinations.
               </p>
               <div
@@ -499,7 +499,7 @@ export default function LocalDealsPage() {
                     </div>
                     <ul style={{ margin: 0, paddingLeft: 20 }}>
                       {FIFTY[c.id].map((item, i) => (
-                        <li key={i} style={{ color: '#475569', fontSize: '0.92rem', lineHeight: 1.8 }}>
+                        <li key={i} style={{ color: 'var(--muted)', fontSize: '0.92rem', lineHeight: 1.8 }}>
                           {item.item}
                         </li>
                       ))}
@@ -523,7 +523,7 @@ export default function LocalDealsPage() {
               >
                 {country.flag} {country.name} — Tipping Guide
               </h2>
-              <p style={{ color: '#64748B', marginBottom: 28, fontSize: '0.95rem' }}>
+              <p style={{ color: 'var(--muted)', marginBottom: 28, fontSize: '0.95rem' }}>
                 What to tip, where, and how much. Stop the awkward mental math.
               </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -556,7 +556,7 @@ export default function LocalDealsPage() {
                     >
                       {t.situation}
                     </span>
-                    <p style={{ margin: 0, color: '#475569', fontSize: '0.93rem', lineHeight: 1.6 }}>
+                    <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.93rem', lineHeight: 1.6 }}>
                       {t.recommendation}
                     </p>
                   </div>
@@ -578,7 +578,7 @@ export default function LocalDealsPage() {
               >
                 {country.flag} {country.name} — Haggling Guide
               </h2>
-              <p style={{ color: '#64748B', marginBottom: 28, fontSize: '0.95rem' }}>
+              <p style={{ color: 'var(--muted)', marginBottom: 28, fontSize: '0.95rem' }}>
                 Where to haggle, where not to, and how to do it without being rude.
               </p>
               {(() => {
@@ -608,10 +608,10 @@ export default function LocalDealsPage() {
                       </div>
                     </div>
                     <div>
-                      <h4 style={{ color: '#64748B', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.06em', margin: '0 0 8px' }}>
+                      <h4 style={{ color: 'var(--muted)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.06em', margin: '0 0 8px' }}>
                         How It Works
                       </h4>
-                      <p style={{ margin: 0, color: '#475569', fontSize: '0.95rem', lineHeight: 1.7 }}>{h.tips}</p>
+                      <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.95rem', lineHeight: 1.7 }}>{h.tips}</p>
                     </div>
                   </div>
                 )
@@ -675,8 +675,8 @@ export default function LocalDealsPage() {
                       >
                         <div style={{ background: C.primary, height: '100%', width: barWidth, borderRadius: 6, transition: 'width .3s' }} />
                       </div>
-                      <span style={{ fontSize: '0.82rem', color: '#64748B', fontWeight: 600 }}>{intensity}</span>
-                      <p style={{ margin: '6px 0 0', fontSize: '0.8rem', color: '#94A3B8' }}>Start at {h.startAt}</p>
+                      <span style={{ fontSize: '0.82rem', color: 'var(--muted)', fontWeight: 600 }}>{intensity}</span>
+                      <p style={{ margin: '6px 0 0', fontSize: '0.8rem', color: 'var(--muted)' }}>Start at {h.startAt}</p>
                     </div>
                   )
                 })}

@@ -90,37 +90,37 @@ export default function LoremIpsumPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-[#E8970A] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+          <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
             <Type size={28} /> Lorem Ipsum Generator
           </h1>
           <p className="text-gray-400 mt-1 text-sm">Generate placeholder text for your designs.</p>
         </div>
 
         {/* Intro Section */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
             <div className="flex flex-col items-center gap-1">
-              <div className="w-20 h-14 rounded-lg border-2 border-[#E8970A]/60 bg-[#E8970A]/10 flex flex-col items-center justify-center gap-0.5 p-2">
-                <div className="w-14 h-[2px] bg-[#E8970A]/40 rounded"></div>
-                <div className="w-12 h-[2px] bg-[#E8970A]/40 rounded"></div>
-                <div className="w-14 h-[2px] bg-[#E8970A]/40 rounded"></div>
-                <div className="w-10 h-[2px] bg-[#E8970A]/40 rounded"></div>
+              <div className="w-20 h-14 rounded-lg border-2 border-[var(--primary)]/60 bg-[var(--primary)]/10 flex flex-col items-center justify-center gap-0.5 p-2">
+                <div className="w-14 h-[2px] bg-[var(--primary)]/40 rounded"></div>
+                <div className="w-12 h-[2px] bg-[var(--primary)]/40 rounded"></div>
+                <div className="w-14 h-[2px] bg-[var(--primary)]/40 rounded"></div>
+                <div className="w-10 h-[2px] bg-[var(--primary)]/40 rounded"></div>
               </div>
               <span className="text-[10px] text-gray-500">Lorem ipsum...</span>
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Set amount</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Generate</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Copy text</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -128,10 +128,10 @@ export default function LoremIpsumPage() {
           </p>
         </div>
 
-        <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-5 mb-4 grid grid-cols-1 sm:grid-cols-4 gap-4">
+        <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-5 mb-4 grid grid-cols-1 sm:grid-cols-4 gap-4">
           <div>
             <label className="block text-xs text-gray-400 mb-1">Type</label>
-            <select value={unit} onChange={(e) => setUnit(e.target.value as any)} className="w-full px-3 py-2 rounded-lg bg-[#070510] border border-[#1A1726] text-white text-sm">
+            <select value={unit} onChange={(e) => setUnit(e.target.value as any)} className="w-full px-3 py-2 rounded-lg bg-[var(--paper)] border border-[var(--line)] text-white text-sm">
               <option value="words">Words</option>
               <option value="sentences">Sentences</option>
               <option value="paragraphs">Paragraphs</option>
@@ -139,11 +139,11 @@ export default function LoremIpsumPage() {
           </div>
           <div>
             <label className="block text-xs text-gray-400 mb-1">Count</label>
-            <input type="number" min="1" max="100" value={count} onChange={(e) => setCount(parseInt(e.target.value) || 1)} className="w-full px-3 py-2 rounded-lg bg-[#070510] border border-[#1A1726] text-white text-sm" />
+            <input type="number" min="1" max="100" value={count} onChange={(e) => setCount(parseInt(e.target.value) || 1)} className="w-full px-3 py-2 rounded-lg bg-[var(--paper)] border border-[var(--line)] text-white text-sm" />
           </div>
           <div>
             <label className="block text-xs text-gray-400 mb-1">Style</label>
-            <select value={style} onChange={(e) => setStyle(e.target.value as any)} className="w-full px-3 py-2 rounded-lg bg-[#070510] border border-[#1A1726] text-white text-sm">
+            <select value={style} onChange={(e) => setStyle(e.target.value as any)} className="w-full px-3 py-2 rounded-lg bg-[var(--paper)] border border-[var(--line)] text-white text-sm">
               <option value="latin">Latin (Classic)</option>
               <option value="english">English Placeholder</option>
               <option value="hipster">Hipster Ipsum</option>
@@ -151,22 +151,22 @@ export default function LoremIpsumPage() {
           </div>
           <div className="flex flex-col gap-2 justify-end">
             <label className="flex items-center gap-2 text-sm text-gray-300">
-              <input type="checkbox" checked={startWithLorem} onChange={(e) => setStartWithLorem(e.target.checked)} className="accent-[#E8970A]" />
+              <input type="checkbox" checked={startWithLorem} onChange={(e) => setStartWithLorem(e.target.checked)} className="accent-[var(--primary)]" />
               Start with "Lorem ipsum..."
             </label>
             <label className="flex items-center gap-2 text-sm text-gray-300">
-              <input type="checkbox" checked={htmlWrap} onChange={(e) => setHtmlWrap(e.target.checked)} className="accent-[#E8970A]" />
+              <input type="checkbox" checked={htmlWrap} onChange={(e) => setHtmlWrap(e.target.checked)} className="accent-[var(--primary)]" />
               Wrap in &lt;p&gt; tags
             </label>
           </div>
         </div>
 
         <div className="flex gap-2 mb-4">
-          <button onClick={generate} className="px-5 py-2 rounded-lg bg-[#E8970A] text-black font-medium text-sm">
+          <button onClick={generate} className="px-5 py-2 rounded-lg bg-[var(--primary)] text-black font-medium text-sm">
             <RefreshCw size={14} className="inline mr-1" />Generate
           </button>
           {output && (
-            <button onClick={copy} className="px-5 py-2 rounded-lg bg-[#E8970A]/15 text-[#E8970A] border border-[#E8970A]/30 text-sm">
+            <button onClick={copy} className="px-5 py-2 rounded-lg bg-[var(--primary)]/15 text-[var(--primary)] border border-[var(--primary)]/30 text-sm">
               {copied ? <><Check size={14} className="inline mr-1" />Copied</> : <><Copy size={14} className="inline mr-1" />Copy</>}
             </button>
           )}
@@ -175,7 +175,7 @@ export default function LoremIpsumPage() {
         {output && (
           <>
             <div className="text-xs text-gray-500 mb-2">{outputWordCount} words | {output.length} characters</div>
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-5 text-gray-300 text-sm whitespace-pre-wrap leading-relaxed">{output}</div>
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-5 text-gray-300 text-sm whitespace-pre-wrap leading-relaxed">{output}</div>
           </>
         )}
       </main>

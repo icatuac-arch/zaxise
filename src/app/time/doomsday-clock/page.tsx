@@ -174,7 +174,7 @@ function DoomsdayClock() {
         <radialGradient id="clockGlow" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="#1a0000" />
           <stop offset="70%" stopColor="#0a0000" />
-          <stop offset="100%" stopColor="#030712" />
+          <stop offset="100%" stopColor="var(--paper)" />
         </radialGradient>
         <filter id="glow">
           <feGaussianBlur stdDeviation="3" result="blur" />
@@ -230,7 +230,7 @@ function DoomsdayClock() {
             y1={y1}
             x2={x2}
             y2={y2}
-            stroke={i === 0 ? "#ef4444" : "#94A3B8"}
+            stroke={i === 0 ? "#ef4444" : "var(--muted)"}
             strokeWidth={i === 0 ? 3 : 2}
             opacity={i === 0 ? 1 : 0.5}
           />
@@ -267,7 +267,7 @@ function DoomsdayClock() {
             y1={y1}
             x2={x2}
             y2={y2}
-            stroke="#94A3B8"
+            stroke="var(--muted)"
             strokeWidth={1}
             opacity={0.2}
           />
@@ -380,14 +380,14 @@ function HistoryChart() {
             y1={yPos(min * 60)}
             x2={chartW - padR}
             y2={yPos(min * 60)}
-            stroke="#1E293B"
+            stroke="var(--dark)"
             strokeWidth="1"
           />
           <text
             x={padL - 8}
             y={yPos(min * 60) + 4}
             textAnchor="end"
-            fill="#94A3B8"
+            fill="var(--muted)"
             fontSize="10"
             fontFamily="monospace"
           >
@@ -451,7 +451,7 @@ function HistoryChart() {
                   x={x}
                   y={chartH - 5}
                   textAnchor="middle"
-                  fill="#E2E8F0"
+                  fill="var(--ink)"
                   fontSize="10"
                   fontFamily="monospace"
                 >
@@ -461,7 +461,7 @@ function HistoryChart() {
                   x={x}
                   y={y - 10}
                   textAnchor="middle"
-                  fill="#E2E8F0"
+                  fill="var(--ink)"
                   fontSize="9"
                   fontFamily="monospace"
                   fontWeight="bold"
@@ -481,7 +481,7 @@ function HistoryChart() {
           x={xPos(yr)}
           y={chartH - 5}
           textAnchor="middle"
-          fill="#64748B"
+          fill="var(--muted)"
           fontSize="9"
           fontFamily="monospace"
         >
@@ -500,7 +500,7 @@ export default function DoomsdayClockPage() {
   const [expandedEntry, setExpandedEntry] = useState<number | null>(null);
 
   return (
-    <main className="min-h-screen bg-dark-bg text-[#E2E8F0]">
+    <main className="min-h-screen bg-dark-bg text-[var(--ink)]">
       {/* ── Hero ──────────────────────────────────────────────────── */}
       <section className="max-w-5xl mx-auto px-4 pt-10 sm:pt-12 pb-8 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-sm mb-6">

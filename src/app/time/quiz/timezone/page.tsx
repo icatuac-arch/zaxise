@@ -691,7 +691,7 @@ export default function TimezoneQuizPage() {
   // ─── Menu Screen ─────────────────────────────────────────
   if (gameState === 'menu') {
     return (
-      <div className="min-h-screen bg-dark-bg text-[#E2E8F0]">
+      <div className="min-h-screen bg-dark-bg text-[var(--ink)]">
         <div className="max-w-2xl mx-auto px-4 pt-10 sm:pt-12 pb-8">
           {/* Hero */}
           <div className="text-center mb-12">
@@ -808,7 +808,7 @@ export default function TimezoneQuizPage() {
     const city = questions[currentQ]
 
     return (
-      <div className="min-h-screen bg-dark-bg text-[#E2E8F0]">
+      <div className="min-h-screen bg-dark-bg text-[var(--ink)]">
         <div className="max-w-2xl mx-auto px-4 py-8">
           {/* Header Stats */}
           <div className="flex items-center justify-between mb-4">
@@ -948,7 +948,7 @@ export default function TimezoneQuizPage() {
   const isNewBest = score >= bestScore && score > 0
 
   return (
-    <div className="min-h-screen bg-dark-bg text-[#E2E8F0]">
+    <div className="min-h-screen bg-dark-bg text-[var(--ink)]">
       <div className="max-w-2xl mx-auto px-4 py-12">
         {/* Score Hero */}
         <div className="text-center mb-8">
@@ -1057,7 +1057,7 @@ export default function TimezoneQuizPage() {
 
         <button
           onClick={() => setGameState('menu')}
-          className="w-full mt-3 py-3 rounded-xl text-muted hover:text-[#E2E8F0] font-heading font-semibold transition-all duration-300"
+          className="w-full mt-3 py-3 rounded-xl text-muted hover:text-[var(--ink)] font-heading font-semibold transition-all duration-300"
         >
           Change Difficulty
         </button>

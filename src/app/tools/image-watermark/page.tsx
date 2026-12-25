@@ -246,7 +246,7 @@ export default function ImageWatermarkPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-10">
         <h1 className="text-3xl md:text-4xl font-bold text-white mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>
@@ -255,28 +255,28 @@ export default function ImageWatermarkPage() {
         <p className="text-gray-400 mb-4">Add text or logo watermarks to your images. Supports batch watermarking. All processing happens in your browser.</p>
 
         {/* Intro Section */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
             <div className="flex flex-col items-center gap-1">
               <div className="w-14 h-14 rounded-lg border-2 border-blue-500/60 bg-blue-500/10 flex items-center justify-center text-blue-400 text-lg">&#128444;</div>
               <span className="text-[10px] text-gray-500">Image</span>
             </div>
             <div className="flex flex-col items-center">
-              <span className="text-[#E8970A] text-2xl">+</span>
+              <span className="text-[var(--primary)] text-2xl">+</span>
             </div>
             <div className="flex flex-col items-center gap-1">
-              <div className="w-14 h-14 rounded-lg border-2 border-[#E8970A]/60 bg-[#E8970A]/10 flex items-center justify-center text-[#E8970A] text-[10px] font-bold italic opacity-60">LOGO</div>
+              <div className="w-14 h-14 rounded-lg border-2 border-[var(--primary)]/60 bg-[var(--primary)]/10 flex items-center justify-center text-[var(--primary)] text-[10px] font-bold italic opacity-60">LOGO</div>
               <span className="text-[10px] text-gray-500">Watermark</span>
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Upload</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Add text or logo watermark</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Download</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -286,14 +286,14 @@ export default function ImageWatermarkPage() {
 
         {!image ? (
           <div
-            className={`border-2 border-dashed rounded-2xl p-16 text-center cursor-pointer transition-colors ${isDragging ? 'border-[#E8970A] bg-[#E8970A]/10' : 'border-[#1A1726] hover:border-[#E8970A]/50'}`}
-            style={{ background: '#0F0D1A' }}
+            className={`border-2 border-dashed rounded-2xl p-16 text-center cursor-pointer transition-colors ${isDragging ? 'border-[var(--primary)] bg-[var(--primary)]/10' : 'border-[var(--line)] hover:border-[var(--primary)]/50'}`}
+            style={{ background: 'var(--paper)' }}
             onDragOver={(e) => { e.preventDefault(); setIsDragging(true) }}
             onDragLeave={() => setIsDragging(false)}
             onDrop={handleDrop}
             onClick={() => fileInputRef.current?.click()}
           >
-            <Upload className="mx-auto mb-4 text-[#E8970A]" size={48} />
+            <Upload className="mx-auto mb-4 text-[var(--primary)]" size={48} />
             <p className="text-white text-lg mb-1">Drop an image here or click to upload</p>
             <p className="text-gray-500 text-sm">Supports JPG, PNG, WebP</p>
             <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={handleFileChange} />
@@ -301,22 +301,22 @@ export default function ImageWatermarkPage() {
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Controls */}
-            <div className="space-y-5 rounded-2xl p-6 border border-[#1A1726]" style={{ background: '#0F0D1A' }}>
+            <div className="space-y-5 rounded-2xl p-6 border border-[var(--line)]" style={{ background: 'var(--paper)' }}>
               <h2 className="text-white text-lg font-semibold flex items-center gap-2">
-                <Type size={18} className="text-[#E8970A]" /> Watermark Settings
+                <Type size={18} className="text-[var(--primary)]" /> Watermark Settings
               </h2>
 
               {/* Watermark mode toggle */}
               <div className="flex gap-2">
                 <button
                   onClick={() => setWatermarkMode('text')}
-                  className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-medium ${watermarkMode === 'text' ? 'bg-[#E8970A] text-black' : 'bg-[#070510] border border-[#1A1726] text-gray-300'}`}
+                  className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-medium ${watermarkMode === 'text' ? 'bg-[var(--primary)] text-black' : 'bg-[var(--paper)] border border-[var(--line)] text-gray-300'}`}
                 >
                   <Type size={14} /> Text
                 </button>
                 <button
                   onClick={() => setWatermarkMode('image')}
-                  className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-medium ${watermarkMode === 'image' ? 'bg-[#E8970A] text-black' : 'bg-[#070510] border border-[#1A1726] text-gray-300'}`}
+                  className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-medium ${watermarkMode === 'image' ? 'bg-[var(--primary)] text-black' : 'bg-[var(--paper)] border border-[var(--line)] text-gray-300'}`}
                 >
                   <ImageIcon size={14} /> Logo/Image
                 </button>
@@ -330,7 +330,7 @@ export default function ImageWatermarkPage() {
                       type="text"
                       value={text}
                       onChange={(e) => setText(e.target.value)}
-                      className="w-full bg-[#070510] border border-[#1A1726] rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#E8970A]"
+                      className="w-full bg-[var(--paper)] border border-[var(--line)] rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[var(--primary)]"
                     />
                   </div>
 
@@ -339,7 +339,7 @@ export default function ImageWatermarkPage() {
                     <input
                       type="range" min={12} max={200} value={fontSize}
                       onChange={(e) => setFontSize(Number(e.target.value))}
-                      className="w-full accent-[#E8970A]"
+                      className="w-full accent-[var(--primary)]"
                     />
                   </div>
 
@@ -348,7 +348,7 @@ export default function ImageWatermarkPage() {
                     <input
                       type="color" value={color}
                       onChange={(e) => setColor(e.target.value)}
-                      className="w-12 h-8 rounded cursor-pointer border border-[#1A1726] bg-transparent"
+                      className="w-12 h-8 rounded cursor-pointer border border-[var(--line)] bg-transparent"
                     />
                   </div>
                 </>
@@ -358,7 +358,7 @@ export default function ImageWatermarkPage() {
                   <input ref={logoInputRef} type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) loadLogo(f) }} />
                   <button
                     onClick={() => logoInputRef.current?.click()}
-                    className="w-full border-2 border-dashed border-[#1A1726] hover:border-[#E8970A]/50 rounded-lg p-4 text-center cursor-pointer"
+                    className="w-full border-2 border-dashed border-[var(--line)] hover:border-[var(--primary)]/50 rounded-lg p-4 text-center cursor-pointer"
                   >
                     {logoUrl ? (
                       <img src={logoUrl} alt="Logo" className="h-12 mx-auto object-contain" />
@@ -375,7 +375,7 @@ export default function ImageWatermarkPage() {
                       <input
                         type="range" min={5} max={80} value={logoScale}
                         onChange={(e) => setLogoScale(Number(e.target.value))}
-                        className="w-full accent-[#E8970A]"
+                        className="w-full accent-[var(--primary)]"
                       />
                     </div>
                   )}
@@ -387,13 +387,13 @@ export default function ImageWatermarkPage() {
                 <input
                   type="range" min={0} max={1} step={0.01} value={opacity}
                   onChange={(e) => setOpacity(Number(e.target.value))}
-                  className="w-full accent-[#E8970A]"
+                  className="w-full accent-[var(--primary)]"
                 />
                 {/* Opacity preview bar */}
                 <div className="mt-1 h-2 rounded-full overflow-hidden" style={{ background: 'repeating-conic-gradient(#333 0% 25%, #222 0% 50%) 50% / 8px 8px' }}>
                   <div
                     className="h-full rounded-full"
-                    style={{ width: '100%', backgroundColor: watermarkMode === 'text' ? color : '#E8970A', opacity }}
+                    style={{ width: '100%', backgroundColor: watermarkMode === 'text' ? color : 'var(--primary)', opacity }}
                   />
                 </div>
               </div>
@@ -405,7 +405,7 @@ export default function ImageWatermarkPage() {
                 <input
                   type="range" min={-180} max={180} value={rotation}
                   onChange={(e) => setRotation(Number(e.target.value))}
-                  className="w-full accent-[#E8970A]"
+                  className="w-full accent-[var(--primary)]"
                 />
               </div>
 
@@ -417,7 +417,7 @@ export default function ImageWatermarkPage() {
                     <button
                       key={p.value}
                       onClick={() => setPosition(p.value)}
-                      className={`px-2 py-1 rounded text-[10px] ${position === p.value ? 'bg-[#E8970A]/20 text-[#E8970A] border border-[#E8970A]/30' : 'bg-[#070510] text-gray-500 border border-[#1A1726]'}`}
+                      className={`px-2 py-1 rounded text-[10px] ${position === p.value ? 'bg-[var(--primary)]/20 text-[var(--primary)] border border-[var(--primary)]/30' : 'bg-[var(--paper)] text-gray-500 border border-[var(--line)]'}`}
                     >
                       {p.label}
                     </button>
@@ -429,7 +429,7 @@ export default function ImageWatermarkPage() {
                     <button
                       key={p.value}
                       onClick={() => setPosition(p.value)}
-                      className={`py-1.5 rounded text-xs font-medium transition-colors ${position === p.value ? 'bg-[#E8970A] text-black' : 'bg-[#070510] text-gray-400 hover:text-white border border-[#1A1726]'}`}
+                      className={`py-1.5 rounded text-xs font-medium transition-colors ${position === p.value ? 'bg-[var(--primary)] text-black' : 'bg-[var(--paper)] text-gray-400 hover:text-white border border-[var(--line)]'}`}
                     >
                       {p.label}
                     </button>
@@ -441,7 +441,7 @@ export default function ImageWatermarkPage() {
                 <input
                   type="checkbox" checked={tile}
                   onChange={(e) => setTile(e.target.checked)}
-                  className="accent-[#E8970A] w-4 h-4"
+                  className="accent-[var(--primary)] w-4 h-4"
                 />
                 <span className="text-gray-300 text-sm">Tile / Repeat across image</span>
               </label>
@@ -449,13 +449,13 @@ export default function ImageWatermarkPage() {
               <div className="flex gap-3 pt-2">
                 <button
                   onClick={handleDownload}
-                  className="flex-1 flex items-center justify-center gap-2 bg-[#E8970A] hover:bg-[#d68a09] text-black font-semibold py-2.5 rounded-lg transition-colors"
+                  className="flex-1 flex items-center justify-center gap-2 bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-black font-semibold py-2.5 rounded-lg transition-colors"
                 >
                   <Download size={16} /> Download
                 </button>
                 <button
                   onClick={() => { setImage(null); setImageUrl('') }}
-                  className="px-4 py-2.5 rounded-lg border border-[#1A1726] text-gray-400 hover:text-white transition-colors"
+                  className="px-4 py-2.5 rounded-lg border border-[var(--line)] text-gray-400 hover:text-white transition-colors"
                 >
                   Reset
                 </button>
@@ -464,7 +464,7 @@ export default function ImageWatermarkPage() {
 
             {/* Preview + Batch */}
             <div className="lg:col-span-2 space-y-4">
-              <div className="rounded-2xl p-4 border border-[#1A1726] flex items-center justify-center" style={{ background: '#0F0D1A' }}>
+              <div className="rounded-2xl p-4 border border-[var(--line)] flex items-center justify-center" style={{ background: 'var(--paper)' }}>
                 <canvas
                   ref={canvasRef}
                   className="max-w-full max-h-[600px] rounded-lg"
@@ -473,12 +473,12 @@ export default function ImageWatermarkPage() {
               </div>
 
               {/* Batch watermarking */}
-              <div className="rounded-2xl p-4 border border-[#1A1726]" style={{ background: '#0F0D1A' }}>
+              <div className="rounded-2xl p-4 border border-[var(--line)]" style={{ background: 'var(--paper)' }}>
                 <button
                   onClick={() => setBatchMode(!batchMode)}
                   className="flex items-center gap-2 text-sm font-medium text-white mb-3"
                 >
-                  <Layers size={16} className="text-[#E8970A]" />
+                  <Layers size={16} className="text-[var(--primary)]" />
                   Batch Watermark ({batchImages.length} images)
                   <span className="text-xs text-gray-500 ml-1">{batchMode ? '(collapse)' : '(expand)'}</span>
                 </button>
@@ -488,7 +488,7 @@ export default function ImageWatermarkPage() {
                     <p className="text-xs text-gray-400">Apply the same watermark settings to multiple images at once.</p>
                     <label className="block">
                       <input type="file" accept="image/*" multiple className="hidden" onChange={(e) => { if (e.target.files) addBatchFiles(e.target.files); e.target.value = '' }} />
-                      <div className="border-2 border-dashed border-[#1A1726] hover:border-[#E8970A]/50 rounded-lg p-4 text-center cursor-pointer">
+                      <div className="border-2 border-dashed border-[var(--line)] hover:border-[var(--primary)]/50 rounded-lg p-4 text-center cursor-pointer">
                         <Upload size={20} className="mx-auto text-gray-500 mb-1" />
                         <span className="text-xs text-gray-400">Add images for batch watermarking</span>
                       </div>
@@ -498,7 +498,7 @@ export default function ImageWatermarkPage() {
                       <>
                         <div className="flex flex-wrap gap-2">
                           {batchImages.map(item => (
-                            <div key={item.id} className="relative w-14 h-14 rounded-lg overflow-hidden border border-[#1A1726]">
+                            <div key={item.id} className="relative w-14 h-14 rounded-lg overflow-hidden border border-[var(--line)]">
                               <img src={item.url} alt="" className="w-full h-full object-cover" />
                               <button
                                 onClick={() => setBatchImages(prev => prev.filter(i => i.id !== item.id))}
@@ -512,7 +512,7 @@ export default function ImageWatermarkPage() {
                         <button
                           onClick={handleBatchWatermark}
                           disabled={batchProcessing}
-                          className="w-full flex items-center justify-center gap-2 bg-[#E8970A] hover:bg-[#d68a09] disabled:opacity-50 text-black font-semibold py-2 rounded-lg"
+                          className="w-full flex items-center justify-center gap-2 bg-[var(--primary)] hover:bg-[var(--primary-hover)] disabled:opacity-50 text-black font-semibold py-2 rounded-lg"
                         >
                           <Download size={14} />
                           {batchProcessing ? 'Processing...' : `Watermark & Download ${batchImages.length} images`}

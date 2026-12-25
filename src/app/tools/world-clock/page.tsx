@@ -319,17 +319,17 @@ function AnalogClock({ hours, minutes, seconds, size = 120 }: { hours: number; m
   const toRad = (deg: number) => (deg * Math.PI) / 180
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
-      <circle cx={cx} cy={cy} r={cx - 2} fill="none" stroke="#E8970A" strokeWidth="2" opacity="0.3" />
+      <circle cx={cx} cy={cy} r={cx - 2} fill="none" stroke="var(--primary)" strokeWidth="2" opacity="0.3" />
       {[...Array(12)].map((_, i) => {
         const angle = (i * 30 - 90) * Math.PI / 180
         const x = cx + Math.cos(angle) * (cx - 10)
         const y = cy + Math.sin(angle) * (cx - 10)
-        return <circle key={i} cx={x} cy={y} r={i % 3 === 0 ? 3 : 1.5} fill="#E8970A" opacity={i % 3 === 0 ? 0.8 : 0.4} />
+        return <circle key={i} cx={x} cy={y} r={i % 3 === 0 ? 3 : 1.5} fill="var(--primary)" opacity={i % 3 === 0 ? 0.8 : 0.4} />
       })}
-      <line x1={cx} y1={cy} x2={cx + Math.cos(toRad(hourAngle)) * hourLen} y2={cy + Math.sin(toRad(hourAngle)) * hourLen} stroke="#E8970A" strokeWidth="3" strokeLinecap="round" />
+      <line x1={cx} y1={cy} x2={cx + Math.cos(toRad(hourAngle)) * hourLen} y2={cy + Math.sin(toRad(hourAngle)) * hourLen} stroke="var(--primary)" strokeWidth="3" strokeLinecap="round" />
       <line x1={cx} y1={cy} x2={cx + Math.cos(toRad(minAngle)) * minLen} y2={cy + Math.sin(toRad(minAngle)) * minLen} stroke="#ccc" strokeWidth="2" strokeLinecap="round" />
-      <line x1={cx} y1={cy} x2={cx + Math.cos(toRad(secAngle)) * secLen} y2={cy + Math.sin(toRad(secAngle)) * secLen} stroke="#E8970A" strokeWidth="1" strokeLinecap="round" />
-      <circle cx={cx} cy={cy} r={3} fill="#E8970A" />
+      <line x1={cx} y1={cy} x2={cx + Math.cos(toRad(secAngle)) * secLen} y2={cy + Math.sin(toRad(secAngle)) * secLen} stroke="var(--primary)" strokeWidth="1" strokeLinecap="round" />
+      <circle cx={cx} cy={cy} r={3} fill="var(--primary)" />
     </svg>
   )
 }
@@ -375,7 +375,7 @@ export default function TimeToolsPage() {
   // Countdown state
   interface CountdownItem { id: string; name: string; target: Date; color: string }
   const [countdowns, setCountdowns] = useState<CountdownItem[]>([
-    { id: 'diwali', name: 'Diwali 2026', target: new Date('2026-11-05T00:00:00'), color: '#E8970A' },
+    { id: 'diwali', name: 'Diwali 2026', target: new Date('2026-11-05T00:00:00'), color: 'var(--primary)' },
     { id: 'ny', name: 'New Year 2027', target: new Date('2027-01-01T00:00:00'), color: '#4CAF50' },
     { id: 'holi', name: 'Holi 2026', target: new Date('2026-03-10T00:00:00'), color: '#E91E63' },
   ])
@@ -515,10 +515,10 @@ export default function TimeToolsPage() {
 
   if (!mounted) {
     return (
-      <div className="min-h-screen bg-[#070510] text-white">
+      <div className="min-h-screen bg-[var(--paper)] text-white">
         
         <div className="flex items-center justify-center min-h-[60vh]">
-          <div className="animate-pulse text-[#E8970A] text-2xl">Loading Time Tools...</div>
+          <div className="animate-pulse text-[var(--primary)] text-2xl">Loading Time Tools...</div>
         </div>
         
       </div>
@@ -527,12 +527,12 @@ export default function TimeToolsPage() {
 
   // ─── Helper: card styles ────────────────────────────────────
   const cardCls = "rounded-xl p-5 border"
-  const cardStyle = { background: '#0F0D1A', borderColor: '#1A1726' }
+  const cardStyle = { background: 'var(--paper)', borderColor: 'var(--line)' }
   const inputCls = "rounded-lg px-3 py-2 text-sm outline-none w-full"
-  const inputStyle = { background: '#1A1726', border: '1px solid #2A2736', color: '#E0DFE3' }
+  const inputStyle = { background: 'var(--line)', border: '1px solid var(--tint)', color: 'var(--ink)' }
   const btnCls = "rounded-lg px-4 py-2 text-sm font-medium transition-colors cursor-pointer"
-  const btnPrimary = { background: '#E8970A', color: '#070510' }
-  const btnSecondary = { background: '#1A1726', color: '#E0DFE3', border: '1px solid #2A2736' }
+  const btnPrimary = { background: 'var(--primary)', color: 'var(--paper)' }
+  const btnSecondary = { background: 'var(--line)', color: 'var(--ink)', border: '1px solid var(--tint)' }
 
   // ─── World Map City Pins ────────────────────────────────────
   // Uses SVG overlay with Mercator projection — positions are always correct
@@ -587,13 +587,13 @@ export default function TimeToolsPage() {
     return (
       <div className="space-y-6">
         {/* ── Interactive World Map (desktop only) ── */}
-        <div className="hidden md:block" style={{ background: '#0F0D1A', border: '1px solid #1A1726', borderRadius: '12px', overflow: 'hidden' }}>
+        <div className="hidden md:block" style={{ background: 'var(--paper)', border: '1px solid var(--line)', borderRadius: '12px', overflow: 'hidden' }}>
           <div className="px-6 pt-5 pb-3 flex items-center justify-between">
             <div>
-              <h3 className="text-xl font-bold" style={{ color: '#E0DFE3', fontFamily: 'Playfair Display, serif' }}>
+              <h3 className="text-xl font-bold" style={{ color: 'var(--ink)', fontFamily: 'Playfair Display, serif' }}>
                 Live World Clock
               </h3>
-              <p className="text-xs mt-1" style={{ color: '#8B8A90', fontFamily: 'DM Sans, sans-serif' }}>
+              <p className="text-xs mt-1" style={{ color: 'var(--muted)', fontFamily: 'DM Sans, sans-serif' }}>
                 Hover over any city for details
               </p>
             </div>
@@ -613,7 +613,7 @@ export default function TimeToolsPage() {
                       fontFamily: 'DM Sans, sans-serif',
                       fontWeight: mapStyle === s.key ? 600 : 400,
                       background: mapStyle === s.key ? 'rgba(232,151,10,0.15)' : 'transparent',
-                      color: mapStyle === s.key ? '#E8970A' : '#8B8A90',
+                      color: mapStyle === s.key ? 'var(--primary)' : 'var(--muted)',
                       border: mapStyle === s.key ? '1px solid rgba(232,151,10,0.3)' : '1px solid transparent',
                     }}
                   >
@@ -621,7 +621,7 @@ export default function TimeToolsPage() {
                   </button>
                 ))}
               </div>
-              <div style={{ width: '1px', height: '20px', background: '#1A1726' }} />
+              <div style={{ width: '1px', height: '20px', background: 'var(--line)' }} />
               {/* Color theme */}
               <div className="flex items-center gap-1.5">
                 {([
@@ -637,7 +637,7 @@ export default function TimeToolsPage() {
                       fontFamily: 'DM Sans, sans-serif',
                       fontWeight: mapTheme === t.key ? 600 : 400,
                       background: mapTheme === t.key ? 'rgba(232,151,10,0.15)' : 'transparent',
-                      color: mapTheme === t.key ? '#E8970A' : '#8B8A90',
+                      color: mapTheme === t.key ? 'var(--primary)' : 'var(--muted)',
                       border: mapTheme === t.key ? '1px solid rgba(232,151,10,0.3)' : '1px solid transparent',
                     }}
                   >
@@ -711,7 +711,7 @@ export default function TimeToolsPage() {
                 const hourFmt = new Intl.DateTimeFormat('en-US', { timeZone: city.timezone, hour: 'numeric', hour12: false }).format(now)
                 const hour = parseInt(hourFmt)
                 const isDaytime = hour >= 6 && hour < 18
-                const dotColor = isDaytime ? '#E8970A' : '#7B8CDE'
+                const dotColor = isDaytime ? 'var(--primary)' : '#7B8CDE'
                 const timeFmt = new Intl.DateTimeFormat('en-US', { timeZone: city.timezone, hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true }).format(now)
 
                 // Label positioning — "labelOnLeft" means label goes LEFT of pin (for cities near right edge)
@@ -736,7 +736,7 @@ export default function TimeToolsPage() {
 
                     {/* Always-visible label: name + time */}
                     <rect x={bgX} y={y - 7} width={labelW} height={14} rx="3" fill={th.labelBg} stroke={isHovered ? 'rgba(232,151,10,0.5)' : th.labelStroke} strokeWidth="0.5" />
-                    <text x={labelX} y={y + 1.5} textAnchor={anchor} fill={isHovered ? '#E8970A' : '#c8d6e5'} fontSize="7.5" fontFamily="DM Sans, sans-serif" fontWeight="600">
+                    <text x={labelX} y={y + 1.5} textAnchor={anchor} fill={isHovered ? 'var(--primary)' : '#c8d6e5'} fontSize="7.5" fontFamily="DM Sans, sans-serif" fontWeight="600">
                       {isDaytime ? '☀ ' : '🌙 '}{city.name}
                     </text>
                     <text x={labelOnLeft ? bgX + 3 : bgX + labelW - 3} y={y + 1.5} textAnchor={labelOnLeft ? 'start' : 'end'} fill={dotColor} fontSize="7.5" fontFamily="DM Sans, sans-serif" fontWeight="700">
@@ -747,7 +747,7 @@ export default function TimeToolsPage() {
                     {isHovered && (
                       <foreignObject x={x - 90} y={y - 95} width="180" height="85">
                         <div style={{ background: 'rgba(11,22,36,0.97)', border: '1px solid rgba(232,151,10,0.4)', borderRadius: '10px', padding: '8px 12px', boxShadow: '0 8px 32px rgba(0,0,0,0.5)', textAlign: 'center' }}>
-                          <div style={{ fontSize: '13px', fontWeight: 700, color: '#E8970A', fontFamily: 'DM Sans, sans-serif' }}>
+                          <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--primary)', fontFamily: 'DM Sans, sans-serif' }}>
                             {city.flag} {city.name}, {city.country}
                           </div>
                           <div style={{ fontSize: '18px', fontWeight: 700, color: '#fff', fontFamily: 'DM Sans, sans-serif', marginTop: '4px' }}>
@@ -802,7 +802,7 @@ export default function TimeToolsPage() {
                   <div key={group.label}>
                     {/* Region header */}
                     <div className="flex items-center gap-3 mb-3">
-                      <h4 className="text-sm font-bold uppercase tracking-widest" style={{ color: '#E8970A', fontFamily: 'DM Sans, sans-serif', letterSpacing: '2px' }}>
+                      <h4 className="text-sm font-bold uppercase tracking-widest" style={{ color: 'var(--primary)', fontFamily: 'DM Sans, sans-serif', letterSpacing: '2px' }}>
                         {group.label}
                       </h4>
                       <div className="flex-1 h-px" style={{ background: 'linear-gradient(90deg, rgba(232,151,10,0.3) 0%, transparent 100%)' }} />
@@ -846,12 +846,12 @@ export default function TimeToolsPage() {
                                 ? 'linear-gradient(135deg, #15122A 0%, #1A1530 100%)'
                                 : isLocal
                                   ? 'linear-gradient(135deg, #1A1520 0%, #120F1E 100%)'
-                                  : '#0F0D1A',
+                                  : 'var(--paper)',
                               border: isLocal
                                 ? '1.5px solid rgba(232,151,10,0.5)'
                                 : isHighlighted
                                   ? '1px solid rgba(232,151,10,0.35)'
-                                  : '1px solid #1A1726',
+                                  : '1px solid var(--line)',
                               padding: '16px',
                               boxShadow: isHighlighted
                                 ? '0 4px 24px rgba(232,151,10,0.08), 0 0 0 1px rgba(232,151,10,0.05)'
@@ -866,7 +866,7 @@ export default function TimeToolsPage() {
                             {isLocal && (
                               <div
                                 className="absolute top-0 right-0 px-2 py-0.5 rounded-bl-lg text-[9px] font-bold uppercase tracking-wider"
-                                style={{ background: 'rgba(232,151,10,0.15)', color: '#E8970A', fontFamily: 'DM Sans, sans-serif' }}
+                                style={{ background: 'rgba(232,151,10,0.15)', color: 'var(--primary)', fontFamily: 'DM Sans, sans-serif' }}
                               >
                                 You
                               </div>
@@ -877,15 +877,15 @@ export default function TimeToolsPage() {
                               <div className="flex items-center gap-2.5">
                                 <span className="text-2xl leading-none">{city.flag}</span>
                                 <div>
-                                  <div style={{ fontSize: '14px', fontWeight: 700, color: isHighlighted ? '#E8970A' : '#E0DFE3', fontFamily: 'DM Sans, sans-serif', lineHeight: 1.2, transition: 'color 0.2s ease' }}>
+                                  <div style={{ fontSize: '14px', fontWeight: 700, color: isHighlighted ? 'var(--primary)' : 'var(--ink)', fontFamily: 'DM Sans, sans-serif', lineHeight: 1.2, transition: 'color 0.2s ease' }}>
                                     {city.name}
                                   </div>
-                                  <div style={{ fontSize: '11px', color: '#8B8A90', fontFamily: 'DM Sans, sans-serif', lineHeight: 1.3 }}>
+                                  <div style={{ fontSize: '11px', color: 'var(--muted)', fontFamily: 'DM Sans, sans-serif', lineHeight: 1.3 }}>
                                     {city.country}
                                   </div>
                                 </div>
                               </div>
-                              <div style={{ color: isDaytime ? '#E8970A' : '#7B8CDE', marginTop: '2px', opacity: 0.8 }}>
+                              <div style={{ color: isDaytime ? 'var(--primary)' : '#7B8CDE', marginTop: '2px', opacity: 0.8 }}>
                                 {isDaytime ? <Sun size={16} /> : <Moon size={16} />}
                               </div>
                             </div>
@@ -911,7 +911,7 @@ export default function TimeToolsPage() {
                                 {weekdayFmt}
                               </span>
                               <span style={{ fontSize: '10px', color: '#3A3746' }}>|</span>
-                              <span style={{ fontSize: '11px', color: '#8B8A90', fontFamily: 'DM Sans, sans-serif' }}>
+                              <span style={{ fontSize: '11px', color: 'var(--muted)', fontFamily: 'DM Sans, sans-serif' }}>
                                 {dateFmt}
                               </span>
                             </div>
@@ -939,11 +939,11 @@ export default function TimeToolsPage() {
 
         {/* Controls */}
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex rounded-lg overflow-hidden" style={{ border: '1px solid #2A2736' }}>
+          <div className="flex rounded-lg overflow-hidden" style={{ border: '1px solid var(--tint)' }}>
             <button className={btnCls} style={clockMode === 'digital' ? btnPrimary : btnSecondary} onClick={() => setClockMode('digital')}>Digital</button>
             <button className={btnCls} style={clockMode === 'analog' ? btnPrimary : btnSecondary} onClick={() => setClockMode('analog')}>Analog</button>
           </div>
-          <div className="flex rounded-lg overflow-hidden" style={{ border: '1px solid #2A2736' }}>
+          <div className="flex rounded-lg overflow-hidden" style={{ border: '1px solid var(--tint)' }}>
             {regions.map(r => (
               <button key={r} className={`${btnCls} text-xs`} style={wcFilter === r ? btnPrimary : btnSecondary} onClick={() => setWcFilter(r)}>
                 {r === 'all' ? 'All' : r}
@@ -954,19 +954,19 @@ export default function TimeToolsPage() {
             value={wcSearch}
             onChange={e => setWcSearch(e.target.value)}
             placeholder="Search cities..."
-            className="px-3 py-1.5 rounded-lg text-sm bg-[#070510] border border-[#1A1726] text-white placeholder-gray-500 focus:outline-none focus:border-[#E8970A] w-40"
+            className="px-3 py-1.5 rounded-lg text-sm bg-[var(--paper)] border border-[var(--line)] text-white placeholder-gray-500 focus:outline-none focus:border-[var(--primary)] w-40"
           />
         </div>
 
         {/* Your Local Time */}
-        <div className={cardCls} style={{ ...cardStyle, borderColor: '#E8970A', borderWidth: 2 }}>
-          <div className="text-xs uppercase tracking-wider mb-1" style={{ color: '#E8970A' }}>Your Local Time</div>
+        <div className={cardCls} style={{ ...cardStyle, borderColor: 'var(--primary)', borderWidth: 2 }}>
+          <div className="text-xs uppercase tracking-wider mb-1" style={{ color: 'var(--primary)' }}>Your Local Time</div>
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-3xl font-bold" style={{ fontFamily: 'Playfair Display, serif', color: '#E8970A' }}>
+              <div className="text-3xl font-bold" style={{ fontFamily: 'Playfair Display, serif', color: 'var(--primary)' }}>
                 {getWeatherEmoji(localTime.hours)} {localTime.fullStr}
               </div>
-              <div className="text-sm mt-1" style={{ color: '#8B8A90' }}>{localTime.dateStr} &middot; {localTz}</div>
+              <div className="text-sm mt-1" style={{ color: 'var(--muted)' }}>{localTime.dateStr} &middot; {localTz}</div>
             </div>
             {clockMode === 'analog' && <AnalogClock hours={localTime.hours} minutes={localTime.minutes} seconds={localTime.seconds} />}
           </div>
@@ -981,24 +981,24 @@ export default function TimeToolsPage() {
               <div key={city.name} className={cardCls} style={cardStyle}>
                 <div className="flex items-center justify-between">
                   <div>
-                    <div className="font-semibold" style={{ color: '#E0DFE3' }}>{city.name}</div>
-                    <div className="text-xs" style={{ color: '#8B8A90' }}>{city.country}</div>
+                    <div className="font-semibold" style={{ color: 'var(--ink)' }}>{city.name}</div>
+                    <div className="text-xs" style={{ color: 'var(--muted)' }}>{city.country}</div>
                   </div>
                   <span className="text-2xl">{emoji}</span>
                 </div>
                 {clockMode === 'digital' ? (
-                  <div className="text-2xl font-bold mt-2" style={{ fontFamily: 'Playfair Display, serif', color: '#E8970A' }}>
+                  <div className="text-2xl font-bold mt-2" style={{ fontFamily: 'Playfair Display, serif', color: 'var(--primary)' }}>
                     {t.fullStr}
                   </div>
                 ) : (
                   <div className="flex items-center gap-3 mt-2">
                     <AnalogClock hours={t.hours} minutes={t.minutes} seconds={t.seconds} size={80} />
-                    <div className="text-lg font-bold" style={{ color: '#E8970A' }}>{t.fullStr}</div>
+                    <div className="text-lg font-bold" style={{ color: 'var(--primary)' }}>{t.fullStr}</div>
                   </div>
                 )}
-                <div className="text-xs mt-1" style={{ color: '#8B8A90' }}>
+                <div className="text-xs mt-1" style={{ color: 'var(--muted)' }}>
                   {t.dateStr}
-                  {t.dateStr !== localTime.dateStr && <span className="ml-1" style={{ color: '#E8970A' }}>(date line crossing)</span>}
+                  {t.dateStr !== localTime.dateStr && <span className="ml-1" style={{ color: 'var(--primary)' }}>(date line crossing)</span>}
                 </div>
                 {/* Time difference and sunrise/sunset */}
                 {(() => {
@@ -1008,11 +1008,11 @@ export default function TimeToolsPage() {
                   const diffHrs = Math.round((cityDate.getTime() - localDate.getTime()) / 3600000)
                   const sunTimes = getSunTimes(city.lat, city.lng, now)
                   return (
-                    <div className="flex items-center justify-between mt-1.5 pt-1.5 border-t border-[#1A1726]">
+                    <div className="flex items-center justify-between mt-1.5 pt-1.5 border-t border-[var(--line)]">
                       <span className="text-[10px]" style={{ color: diffHrs >= 0 ? '#4ADE80' : '#F87171' }}>
                         {diffHrs >= 0 ? '+' : ''}{diffHrs}h from you
                       </span>
-                      <span className="text-[10px]" style={{ color: '#8B8A90' }}>
+                      <span className="text-[10px]" style={{ color: 'var(--muted)' }}>
                         {formatSunTime(sunTimes.sunrise, city.timezone)} - {formatSunTime(sunTimes.sunset, city.timezone)}
                       </span>
                     </div>
@@ -1087,26 +1087,26 @@ export default function TimeToolsPage() {
       <div className="space-y-6">
         {/* Converter */}
         <div className={cardCls} style={cardStyle}>
-          <h3 className="text-lg font-bold mb-4" style={{ color: '#E0DFE3', fontFamily: 'Playfair Display, serif' }}>Convert Time Between Zones</h3>
+          <h3 className="text-lg font-bold mb-4" style={{ color: 'var(--ink)', fontFamily: 'Playfair Display, serif' }}>Convert Time Between Zones</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs mb-1 block" style={{ color: '#8B8A90' }}>From</label>
+              <label className="text-xs mb-1 block" style={{ color: 'var(--muted)' }}>From</label>
               <select className={inputCls} style={inputStyle} value={tzFrom} onChange={e => setTzFrom(Number(e.target.value))}>
                 {CITIES.map((c, i) => <option key={i} value={i}>{c.name}, {c.country}</option>)}
               </select>
             </div>
             <div>
-              <label className="text-xs mb-1 block" style={{ color: '#8B8A90' }}>To</label>
+              <label className="text-xs mb-1 block" style={{ color: 'var(--muted)' }}>To</label>
               <select className={inputCls} style={inputStyle} value={tzTo} onChange={e => setTzTo(Number(e.target.value))}>
                 {CITIES.map((c, i) => <option key={i} value={i}>{c.name}, {c.country}</option>)}
               </select>
             </div>
             <div>
-              <label className="text-xs mb-1 block" style={{ color: '#8B8A90' }}>Date</label>
+              <label className="text-xs mb-1 block" style={{ color: 'var(--muted)' }}>Date</label>
               <input type="date" className={inputCls} style={inputStyle} value={tzDate} onChange={e => setTzDate(e.target.value)} />
             </div>
             <div>
-              <label className="text-xs mb-1 block" style={{ color: '#8B8A90' }}>Time</label>
+              <label className="text-xs mb-1 block" style={{ color: 'var(--muted)' }}>Time</label>
               <input type="time" className={inputCls} style={inputStyle} value={tzTime} onChange={e => setTzTime(e.target.value)} />
             </div>
           </div>
@@ -1117,9 +1117,9 @@ export default function TimeToolsPage() {
             </button>
           </div>
           {result && (
-            <div className="mt-4 p-4 rounded-lg" style={{ background: '#1A1726' }}>
-              <div className="text-sm" style={{ color: '#8B8A90' }}>{fromCity.name}: {result.from}</div>
-              <div className="text-2xl font-bold mt-1" style={{ color: '#E8970A', fontFamily: 'Playfair Display, serif' }}>{toCity.name}: {result.to}</div>
+            <div className="mt-4 p-4 rounded-lg" style={{ background: 'var(--line)' }}>
+              <div className="text-sm" style={{ color: 'var(--muted)' }}>{fromCity.name}: {result.from}</div>
+              <div className="text-2xl font-bold mt-1" style={{ color: 'var(--primary)', fontFamily: 'Playfair Display, serif' }}>{toCity.name}: {result.to}</div>
             </div>
           )}
         </div>
@@ -1127,10 +1127,10 @@ export default function TimeToolsPage() {
         {/* Favorites */}
         {favConversions.length > 0 && (
           <div className={cardCls} style={cardStyle}>
-            <h3 className="text-sm font-bold mb-2" style={{ color: '#E8970A' }}>★ Favorite Conversions</h3>
+            <h3 className="text-sm font-bold mb-2" style={{ color: 'var(--primary)' }}>★ Favorite Conversions</h3>
             <div className="flex flex-wrap gap-2">
               {favConversions.map(f => (
-                <span key={f} className="text-xs px-3 py-1 rounded-full" style={{ background: '#1A1726', color: '#E0DFE3', border: '1px solid #E8970A' }}>
+                <span key={f} className="text-xs px-3 py-1 rounded-full" style={{ background: 'var(--line)', color: 'var(--ink)', border: '1px solid var(--primary)' }}>
                   {f.replace('-', ' → ')}
                 </span>
               ))}
@@ -1140,24 +1140,24 @@ export default function TimeToolsPage() {
 
         {/* All Zones Comparison Table */}
         <div className={cardCls} style={cardStyle}>
-          <h3 className="text-lg font-bold mb-4" style={{ color: '#E0DFE3', fontFamily: 'Playfair Display, serif' }}>Current Time Across All Major Zones</h3>
+          <h3 className="text-lg font-bold mb-4" style={{ color: 'var(--ink)', fontFamily: 'Playfair Display, serif' }}>Current Time Across All Major Zones</h3>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr>
-                  <th className="text-left p-2" style={{ color: '#8B8A90' }}>Timezone</th>
-                  <th className="text-left p-2" style={{ color: '#8B8A90' }}>Current Time</th>
-                  <th className="text-left p-2" style={{ color: '#8B8A90' }}>Date</th>
+                  <th className="text-left p-2" style={{ color: 'var(--muted)' }}>Timezone</th>
+                  <th className="text-left p-2" style={{ color: 'var(--muted)' }}>Current Time</th>
+                  <th className="text-left p-2" style={{ color: 'var(--muted)' }}>Date</th>
                 </tr>
               </thead>
               <tbody>
                 {majorZones.map(z => {
                   const t = getTimeInZone(z.tz)
                   return (
-                    <tr key={z.tz} style={{ borderTop: '1px solid #1A1726' }}>
-                      <td className="p-2 font-medium" style={{ color: '#E0DFE3' }}>{z.label}</td>
-                      <td className="p-2 font-bold" style={{ color: '#E8970A' }}>{t.fullStr}</td>
-                      <td className="p-2" style={{ color: '#8B8A90' }}>{t.dateStr}</td>
+                    <tr key={z.tz} style={{ borderTop: '1px solid var(--line)' }}>
+                      <td className="p-2 font-medium" style={{ color: 'var(--ink)' }}>{z.label}</td>
+                      <td className="p-2 font-bold" style={{ color: 'var(--primary)' }}>{t.fullStr}</td>
+                      <td className="p-2" style={{ color: 'var(--muted)' }}>{t.dateStr}</td>
                     </tr>
                   )
                 })}
@@ -1231,7 +1231,7 @@ export default function TimeToolsPage() {
     return (
       <div className="space-y-6">
         <div className={cardCls} style={cardStyle}>
-          <h3 className="text-lg font-bold mb-4" style={{ color: '#E0DFE3', fontFamily: 'Playfair Display, serif' }}>Meeting Planner</h3>
+          <h3 className="text-lg font-bold mb-4" style={{ color: 'var(--ink)', fontFamily: 'Playfair Display, serif' }}>Meeting Planner</h3>
 
           {/* Presets */}
           <div className="flex flex-wrap gap-2 mb-4">
@@ -1251,7 +1251,7 @@ export default function TimeToolsPage() {
           {/* Selected cities */}
           <div className="flex flex-wrap gap-2 mb-4">
             {meetingCities.map(ci => (
-              <span key={ci} className="text-xs px-3 py-1 rounded-full flex items-center gap-1" style={{ background: '#1A1726', color: '#E0DFE3', border: '1px solid #E8970A' }}>
+              <span key={ci} className="text-xs px-3 py-1 rounded-full flex items-center gap-1" style={{ background: 'var(--line)', color: 'var(--ink)', border: '1px solid var(--primary)' }}>
                 {CITIES[ci].name}
                 <button onClick={() => removeCity(ci)} className="ml-1 opacity-60 hover:opacity-100">&times;</button>
               </span>
@@ -1259,7 +1259,7 @@ export default function TimeToolsPage() {
           </div>
 
           {/* Legend */}
-          <div className="flex gap-4 mb-3 text-xs" style={{ color: '#8B8A90' }}>
+          <div className="flex gap-4 mb-3 text-xs" style={{ color: 'var(--muted)' }}>
             <span className="flex items-center gap-1"><span className="w-3 h-3 rounded" style={{ background: '#22c55e' }}></span> Business (9-5)</span>
             <span className="flex items-center gap-1"><span className="w-3 h-3 rounded" style={{ background: '#eab308' }}></span> Extended (7-9, 5-7)</span>
             <span className="flex items-center gap-1"><span className="w-3 h-3 rounded" style={{ background: '#374151' }}></span> Off hours</span>
@@ -1272,19 +1272,19 @@ export default function TimeToolsPage() {
               <div className="flex mb-1">
                 <div className="w-32 flex-shrink-0"></div>
                 {[...Array(24)].map((_, h) => (
-                  <div key={h} className="flex-1 text-center text-[10px]" style={{ color: '#8B8A90' }}>{h}</div>
+                  <div key={h} className="flex-1 text-center text-[10px]" style={{ color: 'var(--muted)' }}>{h}</div>
                 ))}
               </div>
               {meetingCities.map(ci => (
                 <div key={ci} className="flex mb-1 items-center">
-                  <div className="w-32 flex-shrink-0 text-xs truncate pr-2" style={{ color: '#E0DFE3' }}>{CITIES[ci].name}</div>
+                  <div className="w-32 flex-shrink-0 text-xs truncate pr-2" style={{ color: 'var(--ink)' }}>{CITIES[ci].name}</div>
                   {[...Array(24)].map((_, utcH) => {
                     const localH = getHourInZone(utcH, CITIES[ci].timezone)
                     return (
                       <div
                         key={utcH}
                         className="flex-1 h-8 cursor-pointer border-r transition-opacity hover:opacity-80"
-                        style={{ background: getHourColor(localH), borderColor: '#0F0D1A', opacity: meetingClickedHour === utcH ? 1 : 0.7 }}
+                        style={{ background: getHourColor(localH), borderColor: 'var(--paper)', opacity: meetingClickedHour === utcH ? 1 : 0.7 }}
                         onClick={() => setMeetingClickedHour(utcH)}
                         title={`${CITIES[ci].name}: ${localH}:00`}
                       >
@@ -1301,15 +1301,15 @@ export default function TimeToolsPage() {
 
           {/* Clicked hour detail */}
           {meetingClickedHour !== null && (
-            <div className="mt-4 p-3 rounded-lg" style={{ background: '#1A1726' }}>
-              <div className="text-xs mb-1" style={{ color: '#8B8A90' }}>UTC {meetingClickedHour}:00</div>
+            <div className="mt-4 p-3 rounded-lg" style={{ background: 'var(--line)' }}>
+              <div className="text-xs mb-1" style={{ color: 'var(--muted)' }}>UTC {meetingClickedHour}:00</div>
               <div className="flex flex-wrap gap-3">
                 {meetingCities.map(ci => {
                   const h = getHourInZone(meetingClickedHour, CITIES[ci].timezone)
                   const ampm = h >= 12 ? 'PM' : 'AM'
                   const h12 = h % 12 || 12
                   return (
-                    <span key={ci} className="text-sm font-medium" style={{ color: '#E8970A' }}>
+                    <span key={ci} className="text-sm font-medium" style={{ color: 'var(--primary)' }}>
                       {CITIES[ci].name}: {h12}:00 {ampm}
                     </span>
                   )
@@ -1319,9 +1319,9 @@ export default function TimeToolsPage() {
           )}
 
           {/* Best meeting time */}
-          <div className="mt-4 p-3 rounded-lg" style={{ background: '#1A1726', borderLeft: '3px solid #E8970A' }}>
-            <div className="text-xs mb-1 font-bold" style={{ color: '#E8970A' }}>Best Meeting Time</div>
-            <div className="text-sm" style={{ color: '#E0DFE3' }}>{findBestTime()}</div>
+          <div className="mt-4 p-3 rounded-lg" style={{ background: 'var(--line)', borderLeft: '3px solid var(--primary)' }}>
+            <div className="text-xs mb-1 font-bold" style={{ color: 'var(--primary)' }}>Best Meeting Time</div>
+            <div className="text-sm" style={{ color: 'var(--ink)' }}>{findBestTime()}</div>
           </div>
         </div>
       </div>
@@ -1378,7 +1378,7 @@ export default function TimeToolsPage() {
           {/* Nav */}
           <div className="flex items-center justify-between mb-4">
             <button className={btnCls} style={btnSecondary} onClick={prevMonth}>&larr; Prev</button>
-            <h3 className="text-xl font-bold" style={{ color: '#E0DFE3', fontFamily: 'Playfair Display, serif' }}>
+            <h3 className="text-xl font-bold" style={{ color: 'var(--ink)', fontFamily: 'Playfair Display, serif' }}>
               {monthNames[calMonth]} {calYear}
             </h3>
             <button className={btnCls} style={btnSecondary} onClick={nextMonth}>Next &rarr;</button>
@@ -1388,7 +1388,7 @@ export default function TimeToolsPage() {
           {/* Grid */}
           <div className="grid grid-cols-7 gap-1">
             {dayNames.map(d => (
-              <div key={d} className="text-center text-xs font-bold py-2" style={{ color: '#8B8A90' }}>{d}</div>
+              <div key={d} className="text-center text-xs font-bold py-2" style={{ color: 'var(--muted)' }}>{d}</div>
             ))}
             {days.map((day, i) => {
               if (day === null) return <div key={`e-${i}`} />
@@ -1400,14 +1400,14 @@ export default function TimeToolsPage() {
                   key={i}
                   className="text-center py-2 rounded-lg cursor-pointer transition-colors relative"
                   style={{
-                    background: selected ? '#E8970A' : todayFlag ? '#1A1726' : 'transparent',
-                    color: selected ? '#070510' : todayFlag ? '#E8970A' : '#E0DFE3',
-                    border: todayFlag && !selected ? '1px solid #E8970A' : '1px solid transparent',
+                    background: selected ? 'var(--primary)' : todayFlag ? 'var(--line)' : 'transparent',
+                    color: selected ? 'var(--paper)' : todayFlag ? 'var(--primary)' : 'var(--ink)',
+                    border: todayFlag && !selected ? '1px solid var(--primary)' : '1px solid transparent',
                   }}
                   onClick={() => setCalSelectedDate(new Date(calYear, calMonth, day))}
                 >
                   <div className="text-sm font-medium">{day}</div>
-                  {holiday && <div className="w-1.5 h-1.5 rounded-full mx-auto mt-0.5" style={{ background: holiday.country === 'India' ? '#ff9933' : holiday.country === 'US' ? '#3b82f6' : '#E8970A' }}></div>}
+                  {holiday && <div className="w-1.5 h-1.5 rounded-full mx-auto mt-0.5" style={{ background: holiday.country === 'India' ? '#ff9933' : holiday.country === 'US' ? '#3b82f6' : 'var(--primary)' }}></div>}
                 </div>
               )
             })}
@@ -1416,12 +1416,12 @@ export default function TimeToolsPage() {
           {/* Holidays this month */}
           {monthHolidays.length > 0 && (
             <div className="mt-4 space-y-1">
-              <div className="text-xs font-bold mb-2" style={{ color: '#8B8A90' }}>Holidays & Festivals this month:</div>
+              <div className="text-xs font-bold mb-2" style={{ color: 'var(--muted)' }}>Holidays & Festivals this month:</div>
               {monthHolidays.map(h => (
-                <div key={h.name} className="flex items-center gap-2 text-xs" style={{ color: '#E0DFE3' }}>
-                  <span className="w-2 h-2 rounded-full" style={{ background: h.country === 'India' ? '#ff9933' : h.country === 'US' ? '#3b82f6' : '#E8970A' }}></span>
+                <div key={h.name} className="flex items-center gap-2 text-xs" style={{ color: 'var(--ink)' }}>
+                  <span className="w-2 h-2 rounded-full" style={{ background: h.country === 'India' ? '#ff9933' : h.country === 'US' ? '#3b82f6' : 'var(--primary)' }}></span>
                   <span>{new Date(h.date + 'T00:00:00').getDate()} — {h.name}</span>
-                  <span className="text-[10px]" style={{ color: '#8B8A90' }}>({h.country})</span>
+                  <span className="text-[10px]" style={{ color: 'var(--muted)' }}>({h.country})</span>
                 </div>
               ))}
             </div>
@@ -1430,8 +1430,8 @@ export default function TimeToolsPage() {
 
         {/* Selected date info */}
         {calSelectedDate && (
-          <div className={cardCls} style={{ ...cardStyle, borderColor: '#E8970A' }}>
-            <h4 className="text-lg font-bold mb-2" style={{ color: '#E8970A', fontFamily: 'Playfair Display, serif' }}>
+          <div className={cardCls} style={{ ...cardStyle, borderColor: 'var(--primary)' }}>
+            <h4 className="text-lg font-bold mb-2" style={{ color: 'var(--primary)', fontFamily: 'Playfair Display, serif' }}>
               {new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(calSelectedDate)}
             </h4>
             {(() => {
@@ -1439,20 +1439,20 @@ export default function TimeToolsPage() {
               return (
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div>
-                    <div className="text-xs" style={{ color: '#8B8A90' }}>Day of Week</div>
-                    <div className="font-bold" style={{ color: '#E0DFE3' }}>{info.dayOfWeek}</div>
+                    <div className="text-xs" style={{ color: 'var(--muted)' }}>Day of Week</div>
+                    <div className="font-bold" style={{ color: 'var(--ink)' }}>{info.dayOfWeek}</div>
                   </div>
                   <div>
-                    <div className="text-xs" style={{ color: '#8B8A90' }}>Week Number</div>
-                    <div className="font-bold" style={{ color: '#E0DFE3' }}>W{info.weekNum}</div>
+                    <div className="text-xs" style={{ color: 'var(--muted)' }}>Week Number</div>
+                    <div className="font-bold" style={{ color: 'var(--ink)' }}>W{info.weekNum}</div>
                   </div>
                   <div>
-                    <div className="text-xs" style={{ color: '#8B8A90' }}>Day of Year</div>
-                    <div className="font-bold" style={{ color: '#E0DFE3' }}>{info.dayOfYear} / {new Date(calSelectedDate.getFullYear(), 11, 31).getDate() === 31 ? (calSelectedDate.getFullYear() % 4 === 0 ? 366 : 365) : 365}</div>
+                    <div className="text-xs" style={{ color: 'var(--muted)' }}>Day of Year</div>
+                    <div className="font-bold" style={{ color: 'var(--ink)' }}>{info.dayOfYear} / {new Date(calSelectedDate.getFullYear(), 11, 31).getDate() === 31 ? (calSelectedDate.getFullYear() % 4 === 0 ? 366 : 365) : 365}</div>
                   </div>
                   <div>
-                    <div className="text-xs" style={{ color: '#8B8A90' }}>{info.diff === 0 ? 'Today' : info.diff > 0 ? 'Days from today' : 'Days ago'}</div>
-                    <div className="font-bold" style={{ color: '#E8970A' }}>{info.diff === 0 ? 'Today!' : Math.abs(info.diff) + ' days'}</div>
+                    <div className="text-xs" style={{ color: 'var(--muted)' }}>{info.diff === 0 ? 'Today' : info.diff > 0 ? 'Days from today' : 'Days ago'}</div>
+                    <div className="font-bold" style={{ color: 'var(--primary)' }}>{info.diff === 0 ? 'Today!' : Math.abs(info.diff) + ' days'}</div>
                   </div>
                 </div>
               )
@@ -1494,7 +1494,7 @@ export default function TimeToolsPage() {
     const nextDays = nextHoliday ? Math.ceil((new Date(nextHoliday.date + 'T00:00:00').getTime() - now.getTime()) / 86400000) : 0
 
     const countryEmoji: Record<string, string> = { US: '🇺🇸', India: '🇮🇳', Both: '🌍' }
-    const countryColor: Record<string, string> = { US: '#3b82f6', India: '#ff9933', Both: '#E8970A' }
+    const countryColor: Record<string, string> = { US: '#3b82f6', India: '#ff9933', Both: 'var(--primary)' }
     const typeEmoji: Record<string, string> = {
       'Festival': '🪔', 'Public Holiday': '🎉', 'Federal Holiday': '🏛️',
       'National Holiday': '🇮🇳', 'Holiday': '✨',
@@ -1504,20 +1504,20 @@ export default function TimeToolsPage() {
       <div className="space-y-6">
         {/* Next holiday banner */}
         {nextHoliday && (
-          <div className="rounded-xl overflow-hidden" style={{ background: 'linear-gradient(135deg, #1a1520 0%, #0F0D1A 100%)', border: '1px solid rgba(232,151,10,0.3)' }}>
+          <div className="rounded-xl overflow-hidden" style={{ background: 'linear-gradient(135deg, #1a1520 0%, var(--paper) 100%)', border: '1px solid rgba(232,151,10,0.3)' }}>
             <div className="p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
-                <div className="text-xs font-medium uppercase tracking-widest mb-2" style={{ color: '#E8970A', fontFamily: 'DM Sans, sans-serif' }}>Next Holiday</div>
-                <div className="text-2xl font-bold" style={{ color: '#E0DFE3', fontFamily: 'Playfair Display, serif' }}>
+                <div className="text-xs font-medium uppercase tracking-widest mb-2" style={{ color: 'var(--primary)', fontFamily: 'DM Sans, sans-serif' }}>Next Holiday</div>
+                <div className="text-2xl font-bold" style={{ color: 'var(--ink)', fontFamily: 'Playfair Display, serif' }}>
                   {countryEmoji[nextHoliday.country]} {nextHoliday.name}
                 </div>
-                <div className="text-sm mt-1" style={{ color: '#8B8A90', fontFamily: 'DM Sans, sans-serif' }}>
+                <div className="text-sm mt-1" style={{ color: 'var(--muted)', fontFamily: 'DM Sans, sans-serif' }}>
                   {new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(new Date(nextHoliday.date + 'T00:00:00'))}
                 </div>
               </div>
               <div className="text-right">
-                <div className="text-4xl font-bold" style={{ color: '#E8970A', fontFamily: 'DM Sans, sans-serif' }}>{nextDays}</div>
-                <div className="text-xs" style={{ color: '#8B8A90', fontFamily: 'DM Sans, sans-serif' }}>days away</div>
+                <div className="text-4xl font-bold" style={{ color: 'var(--primary)', fontFamily: 'DM Sans, sans-serif' }}>{nextDays}</div>
+                <div className="text-xs" style={{ color: 'var(--muted)', fontFamily: 'DM Sans, sans-serif' }}>days away</div>
               </div>
             </div>
           </div>
@@ -1532,8 +1532,8 @@ export default function TimeToolsPage() {
           ].map(s => (
             <div key={s.label} className={cardCls} style={{ ...cardStyle, padding: '16px', textAlign: 'center' as const }}>
               <div className="text-2xl mb-1">{s.icon}</div>
-              <div className="text-2xl font-bold" style={{ color: '#E0DFE3', fontFamily: 'DM Sans, sans-serif' }}>{s.value}</div>
-              <div className="text-xs" style={{ color: '#8B8A90', fontFamily: 'DM Sans, sans-serif' }}>{s.label}</div>
+              <div className="text-2xl font-bold" style={{ color: 'var(--ink)', fontFamily: 'DM Sans, sans-serif' }}>{s.value}</div>
+              <div className="text-xs" style={{ color: 'var(--muted)', fontFamily: 'DM Sans, sans-serif' }}>{s.label}</div>
             </div>
           ))}
         </div>
@@ -1541,9 +1541,9 @@ export default function TimeToolsPage() {
         {/* Filters */}
         <div className={cardCls} style={cardStyle}>
           <div className="flex flex-wrap items-center gap-3 mb-5">
-            <h3 className="text-lg font-bold" style={{ color: '#E0DFE3', fontFamily: 'Playfair Display, serif' }}>2026 Holidays & Festivals</h3>
+            <h3 className="text-lg font-bold" style={{ color: 'var(--ink)', fontFamily: 'Playfair Display, serif' }}>2026 Holidays & Festivals</h3>
             <div className="flex-1" />
-            <div className="flex rounded-lg overflow-hidden" style={{ border: '1px solid #2A2736' }}>
+            <div className="flex rounded-lg overflow-hidden" style={{ border: '1px solid var(--tint)' }}>
               {(['Both', 'US', 'India'] as const).map(f => (
                 <button key={f} className={btnCls} style={holidayFilter === f ? btnPrimary : btnSecondary} onClick={() => setHolidayFilter(f)}>
                   {f === 'Both' ? 'All' : f === 'US' ? 'US' : 'India'}
@@ -1567,16 +1567,16 @@ export default function TimeToolsPage() {
                   <div
                     className="px-3 py-1 rounded-lg text-sm font-bold"
                     style={{
-                      background: isCurrentMonth ? 'rgba(232,151,10,0.15)' : '#1A1726',
-                      color: isCurrentMonth ? '#E8970A' : '#8B8A90',
+                      background: isCurrentMonth ? 'rgba(232,151,10,0.15)' : 'var(--line)',
+                      color: isCurrentMonth ? 'var(--primary)' : 'var(--muted)',
                       border: isCurrentMonth ? '1px solid rgba(232,151,10,0.3)' : '1px solid transparent',
                       fontFamily: 'DM Sans, sans-serif',
                     }}
                   >
                     {monthNames[mi]}
                   </div>
-                  <div className="flex-1 h-px" style={{ background: isCurrentMonth ? 'rgba(232,151,10,0.2)' : '#1A1726' }} />
-                  <span className="text-xs" style={{ color: '#8B8A90' }}>{holidays.length} {holidays.length === 1 ? 'holiday' : 'holidays'}</span>
+                  <div className="flex-1 h-px" style={{ background: isCurrentMonth ? 'rgba(232,151,10,0.2)' : 'var(--line)' }} />
+                  <span className="text-xs" style={{ color: 'var(--muted)' }}>{holidays.length} {holidays.length === 1 ? 'holiday' : 'holidays'}</span>
                 </div>
 
                 {/* Holiday cards */}
@@ -1594,8 +1594,8 @@ export default function TimeToolsPage() {
                         key={h.name + h.date}
                         className="rounded-xl p-4 transition-all duration-200 hover:scale-[1.01]"
                         style={{
-                          background: isToday ? 'linear-gradient(135deg, rgba(232,151,10,0.1) 0%, #0F0D1A 100%)' : '#0F0D1A',
-                          border: isToday ? '1px solid rgba(232,151,10,0.4)' : '1px solid #1A1726',
+                          background: isToday ? 'linear-gradient(135deg, rgba(232,151,10,0.1) 0%, var(--paper) 100%)' : 'var(--paper)',
+                          border: isToday ? '1px solid rgba(232,151,10,0.4)' : '1px solid var(--line)',
                           opacity: isPast ? 0.5 : 1,
                         }}
                       >
@@ -1604,14 +1604,14 @@ export default function TimeToolsPage() {
                           <div
                             className="flex-shrink-0 w-14 h-14 rounded-lg flex flex-col items-center justify-center"
                             style={{
-                              background: isToday ? 'rgba(232,151,10,0.2)' : '#1A1726',
+                              background: isToday ? 'rgba(232,151,10,0.2)' : 'var(--line)',
                               border: isToday ? '1px solid rgba(232,151,10,0.3)' : 'none',
                             }}
                           >
                             <div className="text-[10px] font-bold uppercase" style={{ color: countryColor[h.country], fontFamily: 'DM Sans, sans-serif' }}>
                               {monthShort[d.getMonth()]}
                             </div>
-                            <div className="text-xl font-bold" style={{ color: '#E0DFE3', fontFamily: 'DM Sans, sans-serif', lineHeight: 1 }}>
+                            <div className="text-xl font-bold" style={{ color: 'var(--ink)', fontFamily: 'DM Sans, sans-serif', lineHeight: 1 }}>
                               {dayNum}
                             </div>
                           </div>
@@ -1620,13 +1620,13 @@ export default function TimeToolsPage() {
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2">
                               <span className="text-sm">{typeEmoji[h.type] || '📌'}</span>
-                              <span className="font-semibold text-sm truncate" style={{ color: '#E0DFE3', fontFamily: 'DM Sans, sans-serif' }}>
+                              <span className="font-semibold text-sm truncate" style={{ color: 'var(--ink)', fontFamily: 'DM Sans, sans-serif' }}>
                                 {h.name}
                               </span>
                             </div>
                             <div className="flex items-center gap-2 mt-1">
-                              <span className="text-xs" style={{ color: '#8B8A90', fontFamily: 'DM Sans, sans-serif' }}>{dayOfWeek}</span>
-                              <span style={{ color: '#2A2736' }}>·</span>
+                              <span className="text-xs" style={{ color: 'var(--muted)', fontFamily: 'DM Sans, sans-serif' }}>{dayOfWeek}</span>
+                              <span style={{ color: 'var(--tint)' }}>·</span>
                               <span className="text-xs px-1.5 py-0.5 rounded" style={{
                                 background: h.country === 'India' ? 'rgba(255,153,51,0.1)' : h.country === 'US' ? 'rgba(59,130,246,0.1)' : 'rgba(232,151,10,0.1)',
                                 color: countryColor[h.country],
@@ -1634,24 +1634,24 @@ export default function TimeToolsPage() {
                               }}>
                                 {countryEmoji[h.country]} {h.country === 'Both' ? 'Both' : h.country}
                               </span>
-                              <span style={{ color: '#2A2736' }}>��</span>
-                              <span className="text-xs" style={{ color: '#8B8A90', fontFamily: 'DM Sans, sans-serif' }}>{h.type}</span>
+                              <span style={{ color: 'var(--tint)' }}>��</span>
+                              <span className="text-xs" style={{ color: 'var(--muted)', fontFamily: 'DM Sans, sans-serif' }}>{h.type}</span>
                             </div>
                           </div>
 
                           {/* Days counter */}
                           <div className="flex-shrink-0 text-right">
                             {isToday ? (
-                              <div className="px-2 py-1 rounded-lg text-xs font-bold" style={{ background: 'rgba(232,151,10,0.2)', color: '#E8970A' }}>
+                              <div className="px-2 py-1 rounded-lg text-xs font-bold" style={{ background: 'rgba(232,151,10,0.2)', color: 'var(--primary)' }}>
                                 Today!
                               </div>
                             ) : daysUntil > 0 ? (
                               <div>
-                                <div className="text-lg font-bold" style={{ color: '#E8970A', fontFamily: 'DM Sans, sans-serif', lineHeight: 1 }}>{daysUntil}</div>
-                                <div className="text-[10px]" style={{ color: '#8B8A90' }}>days</div>
+                                <div className="text-lg font-bold" style={{ color: 'var(--primary)', fontFamily: 'DM Sans, sans-serif', lineHeight: 1 }}>{daysUntil}</div>
+                                <div className="text-[10px]" style={{ color: 'var(--muted)' }}>days</div>
                               </div>
                             ) : (
-                              <div className="text-xs" style={{ color: '#8B8A90' }}>Passed</div>
+                              <div className="text-xs" style={{ color: 'var(--muted)' }}>Passed</div>
                             )}
                           </div>
                         </div>
@@ -1663,7 +1663,7 @@ export default function TimeToolsPage() {
             )
           })}
 
-          <div className="text-xs mt-4 pt-3" style={{ color: '#8B8A90', borderTop: '1px solid #1A1726', fontFamily: 'DM Sans, sans-serif' }}>
+          <div className="text-xs mt-4 pt-3" style={{ color: 'var(--muted)', borderTop: '1px solid var(--line)', fontFamily: 'DM Sans, sans-serif' }}>
             Showing {filtered.length} holidays & festivals · Past holidays are dimmed
           </div>
         </div>
@@ -1687,7 +1687,7 @@ export default function TimeToolsPage() {
 
     const addCountdown = () => {
       if (!newCdName || !newCdDate) return
-      const item = { id: Date.now().toString(), name: newCdName, target: new Date(newCdDate + 'T00:00:00'), color: '#E8970A' }
+      const item = { id: Date.now().toString(), name: newCdName, target: new Date(newCdDate + 'T00:00:00'), color: 'var(--primary)' }
       const next = [...countdowns, item]
       setCountdowns(next)
       setNewCdName('')
@@ -1711,7 +1711,7 @@ export default function TimeToolsPage() {
       <div className="space-y-6">
         {/* Add custom */}
         <div className={cardCls} style={cardStyle}>
-          <h3 className="text-lg font-bold mb-4" style={{ color: '#E0DFE3', fontFamily: 'Playfair Display, serif' }}>Create Countdown</h3>
+          <h3 className="text-lg font-bold mb-4" style={{ color: 'var(--ink)', fontFamily: 'Playfair Display, serif' }}>Create Countdown</h3>
           <div className="flex flex-wrap gap-3">
             <input className={inputCls} style={{ ...inputStyle, maxWidth: 200 }} placeholder="Event name" value={newCdName} onChange={e => setNewCdName(e.target.value)} />
             <input type="date" className={inputCls} style={{ ...inputStyle, maxWidth: 180 }} value={newCdDate} onChange={e => setNewCdDate(e.target.value)} />
@@ -1728,14 +1728,14 @@ export default function TimeToolsPage() {
                 <div className="flex items-center justify-between mb-3">
                   <h4 className="font-bold" style={{ color: cd.color }}>{cd.name}</h4>
                   {!['diwali', 'ny', 'holi'].includes(cd.id) && (
-                    <button className="text-xs opacity-60 hover:opacity-100" style={{ color: '#E0DFE3' }} onClick={() => removeCountdown(cd.id)}>&times;</button>
+                    <button className="text-xs opacity-60 hover:opacity-100" style={{ color: 'var(--ink)' }} onClick={() => removeCountdown(cd.id)}>&times;</button>
                   )}
                 </div>
-                <div className="text-xs mb-3" style={{ color: '#8B8A90' }}>
+                <div className="text-xs mb-3" style={{ color: 'var(--muted)' }}>
                   {new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(cd.target)}
                 </div>
                 {parts.past ? (
-                  <div className="text-xl font-bold" style={{ color: '#8B8A90' }}>Event has passed</div>
+                  <div className="text-xl font-bold" style={{ color: 'var(--muted)' }}>Event has passed</div>
                 ) : (
                   <div className="grid grid-cols-4 gap-2 text-center">
                     {[
@@ -1748,7 +1748,7 @@ export default function TimeToolsPage() {
                         <div className="text-3xl font-bold" style={{ fontFamily: 'Playfair Display, serif', color: cd.color }}>
                           {String(p.val).padStart(2, '0')}
                         </div>
-                        <div className="text-[10px] uppercase" style={{ color: '#8B8A90' }}>{p.label}</div>
+                        <div className="text-[10px] uppercase" style={{ color: 'var(--muted)' }}>{p.label}</div>
                       </div>
                     ))}
                   </div>
@@ -1809,7 +1809,7 @@ export default function TimeToolsPage() {
     return (
       <div className="space-y-6">
         <div className={cardCls} style={cardStyle}>
-          <h3 className="text-lg font-bold mb-4" style={{ color: '#E0DFE3', fontFamily: 'Playfair Display, serif' }}>Date Calculator</h3>
+          <h3 className="text-lg font-bold mb-4" style={{ color: 'var(--ink)', fontFamily: 'Playfair Display, serif' }}>Date Calculator</h3>
           <div className="flex gap-2 mb-6">
             {(['between', 'add', 'business'] as const).map(m => (
               <button key={m} className={btnCls} style={dateCalcMode === m ? btnPrimary : btnSecondary} onClick={() => setDateCalcMode(m)}>
@@ -1822,11 +1822,11 @@ export default function TimeToolsPage() {
             <div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                 <div>
-                  <label className="text-xs mb-1 block" style={{ color: '#8B8A90' }}>Start Date</label>
+                  <label className="text-xs mb-1 block" style={{ color: 'var(--muted)' }}>Start Date</label>
                   <input type="date" className={inputCls} style={inputStyle} value={dcDate1} onChange={e => setDcDate1(e.target.value)} />
                 </div>
                 <div>
-                  <label className="text-xs mb-1 block" style={{ color: '#8B8A90' }}>End Date</label>
+                  <label className="text-xs mb-1 block" style={{ color: 'var(--muted)' }}>End Date</label>
                   <input type="date" className={inputCls} style={inputStyle} value={dcDate2} onChange={e => setDcDate2(e.target.value)} />
                 </div>
               </div>
@@ -1843,9 +1843,9 @@ export default function TimeToolsPage() {
                       { label: 'Hours', val: r.totalHours.toLocaleString() },
                       { label: 'Minutes', val: r.totalMinutes.toLocaleString() },
                     ].map(item => (
-                      <div key={item.label} className="p-3 rounded-lg" style={{ background: '#1A1726' }}>
-                        <div className="text-xs" style={{ color: '#8B8A90' }}>{item.label}</div>
-                        <div className="text-xl font-bold" style={{ color: '#E8970A' }}>{item.val}</div>
+                      <div key={item.label} className="p-3 rounded-lg" style={{ background: 'var(--line)' }}>
+                        <div className="text-xs" style={{ color: 'var(--muted)' }}>{item.label}</div>
+                        <div className="text-xl font-bold" style={{ color: 'var(--primary)' }}>{item.val}</div>
                       </div>
                     ))}
                   </div>
@@ -1857,25 +1857,25 @@ export default function TimeToolsPage() {
           {dateCalcMode === 'add' && (
             <div>
               <div className="mb-4">
-                <label className="text-xs mb-1 block" style={{ color: '#8B8A90' }}>Start Date</label>
+                <label className="text-xs mb-1 block" style={{ color: 'var(--muted)' }}>Start Date</label>
                 <input type="date" className={inputCls} style={{ ...inputStyle, maxWidth: 200 }} value={dcDate1} onChange={e => setDcDate1(e.target.value)} />
               </div>
               <div className="flex items-center gap-3 mb-4">
-                <label className="flex items-center gap-2 text-sm" style={{ color: '#E0DFE3' }}>
+                <label className="flex items-center gap-2 text-sm" style={{ color: 'var(--ink)' }}>
                   <input type="checkbox" checked={dcSubtract} onChange={e => setDcSubtract(e.target.checked)} /> Subtract
                 </label>
               </div>
               <div className="grid grid-cols-3 gap-3 mb-4">
                 <div>
-                  <label className="text-xs mb-1 block" style={{ color: '#8B8A90' }}>Years</label>
+                  <label className="text-xs mb-1 block" style={{ color: 'var(--muted)' }}>Years</label>
                   <input type="number" className={inputCls} style={inputStyle} value={dcAddYears} onChange={e => setDcAddYears(Number(e.target.value))} min={0} />
                 </div>
                 <div>
-                  <label className="text-xs mb-1 block" style={{ color: '#8B8A90' }}>Months</label>
+                  <label className="text-xs mb-1 block" style={{ color: 'var(--muted)' }}>Months</label>
                   <input type="number" className={inputCls} style={inputStyle} value={dcAddMonths} onChange={e => setDcAddMonths(Number(e.target.value))} min={0} />
                 </div>
                 <div>
-                  <label className="text-xs mb-1 block" style={{ color: '#8B8A90' }}>Days</label>
+                  <label className="text-xs mb-1 block" style={{ color: 'var(--muted)' }}>Days</label>
                   <input type="number" className={inputCls} style={inputStyle} value={dcAddDays} onChange={e => setDcAddDays(Number(e.target.value))} min={0} />
                 </div>
               </div>
@@ -1883,11 +1883,11 @@ export default function TimeToolsPage() {
                 const r = calcAdd()
                 if (!r) return null
                 return (
-                  <div className="p-4 rounded-lg" style={{ background: '#1A1726' }}>
-                    <div className="text-2xl font-bold" style={{ color: '#E8970A', fontFamily: 'Playfair Display, serif' }}>
+                  <div className="p-4 rounded-lg" style={{ background: 'var(--line)' }}>
+                    <div className="text-2xl font-bold" style={{ color: 'var(--primary)', fontFamily: 'Playfair Display, serif' }}>
                       {new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(r.date)}
                     </div>
-                    <div className="text-sm mt-1" style={{ color: '#8B8A90' }}>Week {r.weekNumber} &middot; {r.dayOfWeek}</div>
+                    <div className="text-sm mt-1" style={{ color: 'var(--muted)' }}>Week {r.weekNumber} &middot; {r.dayOfWeek}</div>
                   </div>
                 )
               })()}
@@ -1898,22 +1898,22 @@ export default function TimeToolsPage() {
             <div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                 <div>
-                  <label className="text-xs mb-1 block" style={{ color: '#8B8A90' }}>Start Date</label>
+                  <label className="text-xs mb-1 block" style={{ color: 'var(--muted)' }}>Start Date</label>
                   <input type="date" className={inputCls} style={inputStyle} value={dcDate1} onChange={e => setDcDate1(e.target.value)} />
                 </div>
                 <div>
-                  <label className="text-xs mb-1 block" style={{ color: '#8B8A90' }}>End Date</label>
+                  <label className="text-xs mb-1 block" style={{ color: 'var(--muted)' }}>End Date</label>
                   <input type="date" className={inputCls} style={inputStyle} value={dcDate2} onChange={e => setDcDate2(e.target.value)} />
                 </div>
               </div>
-              <label className="flex items-center gap-2 text-sm mb-4" style={{ color: '#E0DFE3' }}>
+              <label className="flex items-center gap-2 text-sm mb-4" style={{ color: 'var(--ink)' }}>
                 <input type="checkbox" checked={dcExcludeHolidays} onChange={e => setDcExcludeHolidays(e.target.checked)} /> Exclude US holidays
               </label>
               {dcDate1 && dcDate2 && (
-                <div className="p-4 rounded-lg" style={{ background: '#1A1726' }}>
-                  <div className="text-xs" style={{ color: '#8B8A90' }}>Business Days</div>
-                  <div className="text-4xl font-bold" style={{ color: '#E8970A', fontFamily: 'Playfair Display, serif' }}>{calcBusinessDays()}</div>
-                  <div className="text-xs mt-1" style={{ color: '#8B8A90' }}>{dcExcludeHolidays ? 'Excluding weekends & US holidays' : 'Excluding weekends only'}</div>
+                <div className="p-4 rounded-lg" style={{ background: 'var(--line)' }}>
+                  <div className="text-xs" style={{ color: 'var(--muted)' }}>Business Days</div>
+                  <div className="text-4xl font-bold" style={{ color: 'var(--primary)', fontFamily: 'Playfair Display, serif' }}>{calcBusinessDays()}</div>
+                  <div className="text-xs mt-1" style={{ color: 'var(--muted)' }}>{dcExcludeHolidays ? 'Excluding weekends & US holidays' : 'Excluding weekends only'}</div>
                 </div>
               )}
             </div>
@@ -1930,8 +1930,8 @@ export default function TimeToolsPage() {
     if (!birthDate) {
       return (
         <div className={cardCls} style={cardStyle}>
-          <h3 className="text-lg font-bold mb-4" style={{ color: '#E0DFE3', fontFamily: 'Playfair Display, serif' }}>Age Calculator</h3>
-          <label className="text-xs mb-1 block" style={{ color: '#8B8A90' }}>Enter your birth date</label>
+          <h3 className="text-lg font-bold mb-4" style={{ color: 'var(--ink)', fontFamily: 'Playfair Display, serif' }}>Age Calculator</h3>
+          <label className="text-xs mb-1 block" style={{ color: 'var(--muted)' }}>Enter your birth date</label>
           <input type="date" className={inputCls} style={{ ...inputStyle, maxWidth: 200 }} value={birthDate} onChange={e => setBirthDate(e.target.value)} />
         </div>
       )
@@ -1942,9 +1942,9 @@ export default function TimeToolsPage() {
     if (diffMs < 0) {
       return (
         <div className={cardCls} style={cardStyle}>
-          <h3 className="text-lg font-bold mb-4" style={{ color: '#E0DFE3', fontFamily: 'Playfair Display, serif' }}>Age Calculator</h3>
+          <h3 className="text-lg font-bold mb-4" style={{ color: 'var(--ink)', fontFamily: 'Playfair Display, serif' }}>Age Calculator</h3>
           <input type="date" className={inputCls} style={{ ...inputStyle, maxWidth: 200 }} value={birthDate} onChange={e => setBirthDate(e.target.value)} />
-          <div className="mt-4 text-sm" style={{ color: '#E8970A' }}>Please enter a past date.</div>
+          <div className="mt-4 text-sm" style={{ color: 'var(--primary)' }}>Please enter a past date.</div>
         </div>
       )
     }
@@ -1987,16 +1987,16 @@ export default function TimeToolsPage() {
       <div className="space-y-6">
         <div className={cardCls} style={cardStyle}>
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-bold" style={{ color: '#E0DFE3', fontFamily: 'Playfair Display, serif' }}>Age Calculator</h3>
+            <h3 className="text-lg font-bold" style={{ color: 'var(--ink)', fontFamily: 'Playfair Display, serif' }}>Age Calculator</h3>
             <input type="date" className={inputCls} style={{ ...inputStyle, maxWidth: 180 }} value={birthDate} onChange={e => setBirthDate(e.target.value)} />
           </div>
 
           {/* Main age */}
           <div className="text-center mb-6">
-            <div className="text-5xl font-bold" style={{ color: '#E8970A', fontFamily: 'Playfair Display, serif' }}>
+            <div className="text-5xl font-bold" style={{ color: 'var(--primary)', fontFamily: 'Playfair Display, serif' }}>
               {years} years, {months} months, {days} days
             </div>
-            <div className="text-sm mt-2" style={{ color: '#8B8A90' }}>Born on {bornDay}, {new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric' }).format(bd)}</div>
+            <div className="text-sm mt-2" style={{ color: 'var(--muted)' }}>Born on {bornDay}, {new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric' }).format(bd)}</div>
           </div>
 
           {/* Live counters */}
@@ -2007,20 +2007,20 @@ export default function TimeToolsPage() {
               { label: 'Total Minutes', val: totalMinutes.toLocaleString() },
               { label: 'Total Seconds', val: totalSeconds.toLocaleString() },
             ].map(item => (
-              <div key={item.label} className="p-3 rounded-lg text-center" style={{ background: '#1A1726' }}>
-                <div className="text-xs" style={{ color: '#8B8A90' }}>{item.label}</div>
-                <div className="text-lg font-bold" style={{ color: '#E8970A' }}>{item.val}</div>
+              <div key={item.label} className="p-3 rounded-lg text-center" style={{ background: 'var(--line)' }}>
+                <div className="text-xs" style={{ color: 'var(--muted)' }}>{item.label}</div>
+                <div className="text-lg font-bold" style={{ color: 'var(--primary)' }}>{item.val}</div>
               </div>
             ))}
           </div>
 
           {/* Birthday countdown */}
-          <div className="p-4 rounded-lg mb-6" style={{ background: '#1A1726', borderLeft: '3px solid #E8970A' }}>
-            <div className="text-sm" style={{ color: '#8B8A90' }}>Next Birthday</div>
-            <div className="text-2xl font-bold" style={{ color: '#E8970A' }}>
+          <div className="p-4 rounded-lg mb-6" style={{ background: 'var(--line)', borderLeft: '3px solid var(--primary)' }}>
+            <div className="text-sm" style={{ color: 'var(--muted)' }}>Next Birthday</div>
+            <div className="text-2xl font-bold" style={{ color: 'var(--primary)' }}>
               {daysUntilBd === 0 ? 'Happy Birthday! 🎉' : `${daysUntilBd} days away`}
             </div>
-            <div className="text-xs" style={{ color: '#8B8A90' }}>
+            <div className="text-xs" style={{ color: 'var(--muted)' }}>
               {new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(nextBd)} &middot; Turning {years + (daysUntilBd === 0 ? 0 : 1)}
             </div>
           </div>
@@ -2033,9 +2033,9 @@ export default function TimeToolsPage() {
               { label: 'Generation', val: generation },
               { label: 'Season Born', val: season },
             ].map(item => (
-              <div key={item.label} className="p-3 rounded-lg text-center" style={{ background: '#1A1726' }}>
-                <div className="text-xs" style={{ color: '#8B8A90' }}>{item.label}</div>
-                <div className="text-sm font-bold" style={{ color: '#E0DFE3' }}>{item.val}</div>
+              <div key={item.label} className="p-3 rounded-lg text-center" style={{ background: 'var(--line)' }}>
+                <div className="text-xs" style={{ color: 'var(--muted)' }}>{item.label}</div>
+                <div className="text-sm font-bold" style={{ color: 'var(--ink)' }}>{item.val}</div>
               </div>
             ))}
           </div>
@@ -2047,20 +2047,20 @@ export default function TimeToolsPage() {
               { label: 'Breaths', val: breaths.toLocaleString(), sub: '~15/min avg' },
               { label: 'Blinks', val: blinks.toLocaleString(), sub: '~15/min avg' },
             ].map(item => (
-              <div key={item.label} className="p-3 rounded-lg text-center" style={{ background: '#1A1726' }}>
-                <div className="text-xs" style={{ color: '#8B8A90' }}>{item.label}</div>
-                <div className="text-sm font-bold" style={{ color: '#E8970A' }}>{item.val}</div>
-                <div className="text-[10px]" style={{ color: '#8B8A90' }}>{item.sub}</div>
+              <div key={item.label} className="p-3 rounded-lg text-center" style={{ background: 'var(--line)' }}>
+                <div className="text-xs" style={{ color: 'var(--muted)' }}>{item.label}</div>
+                <div className="text-sm font-bold" style={{ color: 'var(--primary)' }}>{item.val}</div>
+                <div className="text-[10px]" style={{ color: 'var(--muted)' }}>{item.sub}</div>
               </div>
             ))}
           </div>
 
           {/* Famous birthdays */}
-          <div className="p-4 rounded-lg" style={{ background: '#1A1726' }}>
-            <div className="text-xs font-bold mb-2" style={{ color: '#E8970A' }}>Famous people born in {new Intl.DateTimeFormat('en-US', { month: 'long' }).format(bd)}</div>
+          <div className="p-4 rounded-lg" style={{ background: 'var(--line)' }}>
+            <div className="text-xs font-bold mb-2" style={{ color: 'var(--primary)' }}>Famous people born in {new Intl.DateTimeFormat('en-US', { month: 'long' }).format(bd)}</div>
             <div className="flex flex-wrap gap-2">
               {monthBirthdays.map(p => (
-                <span key={p} className="text-xs px-2 py-1 rounded" style={{ background: '#0F0D1A', color: '#E0DFE3' }}>{p}</span>
+                <span key={p} className="text-xs px-2 py-1 rounded" style={{ background: 'var(--paper)', color: 'var(--ink)' }}>{p}</span>
               ))}
             </div>
           </div>
@@ -2086,7 +2086,7 @@ export default function TimeToolsPage() {
       <div className="space-y-6">
         <div className={cardCls} style={cardStyle}>
           <div className="text-center">
-            <div className="text-6xl sm:text-8xl font-bold tracking-wide" style={{ fontFamily: 'Playfair Display, serif', color: '#E8970A' }}>
+            <div className="text-6xl sm:text-8xl font-bold tracking-wide" style={{ fontFamily: 'Playfair Display, serif', color: 'var(--primary)' }}>
               {String(hours).padStart(2, '0')}:{String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
               <span className="text-3xl sm:text-4xl opacity-60">.{String(centis).padStart(2, '0')}</span>
             </div>
@@ -2097,20 +2097,20 @@ export default function TimeToolsPage() {
               {swRunning && <button className={btnCls} style={btnSecondary} onClick={addLap}>Lap</button>}
               {!swRunning && swElapsed > 0 && <button className={btnCls} style={btnSecondary} onClick={resetSw}>Reset</button>}
             </div>
-            <div className="text-xs mt-3" style={{ color: '#8B8A90' }}>Press Space to start/stop</div>
+            <div className="text-xs mt-3" style={{ color: 'var(--muted)' }}>Press Space to start/stop</div>
           </div>
 
           {swLaps.length > 0 && (
             <div className="mt-6">
-              <h4 className="text-sm font-bold mb-2" style={{ color: '#8B8A90' }}>Laps</h4>
+              <h4 className="text-sm font-bold mb-2" style={{ color: 'var(--muted)' }}>Laps</h4>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
                     <tr>
-                      <th className="text-left p-2" style={{ color: '#8B8A90' }}>#</th>
-                      <th className="text-left p-2" style={{ color: '#8B8A90' }}>Lap Time</th>
-                      <th className="text-left p-2" style={{ color: '#8B8A90' }}>Split</th>
-                      <th className="text-left p-2" style={{ color: '#8B8A90' }}>Delta</th>
+                      <th className="text-left p-2" style={{ color: 'var(--muted)' }}>#</th>
+                      <th className="text-left p-2" style={{ color: 'var(--muted)' }}>Lap Time</th>
+                      <th className="text-left p-2" style={{ color: 'var(--muted)' }}>Split</th>
+                      <th className="text-left p-2" style={{ color: 'var(--muted)' }}>Delta</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -2124,10 +2124,10 @@ export default function TimeToolsPage() {
                         return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${String(c).padStart(2, '0')}`
                       }
                       return (
-                        <tr key={i} style={{ borderTop: '1px solid #1A1726' }}>
-                          <td className="p-2" style={{ color: '#E0DFE3' }}>{i + 1}</td>
-                          <td className="p-2 font-mono" style={{ color: '#E8970A' }}>{fmtTime(lap)}</td>
-                          <td className="p-2 font-mono" style={{ color: '#E0DFE3' }}>{fmtTime(split)}</td>
+                        <tr key={i} style={{ borderTop: '1px solid var(--line)' }}>
+                          <td className="p-2" style={{ color: 'var(--ink)' }}>{i + 1}</td>
+                          <td className="p-2 font-mono" style={{ color: 'var(--primary)' }}>{fmtTime(lap)}</td>
+                          <td className="p-2 font-mono" style={{ color: 'var(--ink)' }}>{fmtTime(split)}</td>
                           <td className="p-2" style={{ color: delta === '+' ? '#ef4444' : '#22c55e' }}>{delta}</td>
                         </tr>
                       )
@@ -2195,15 +2195,15 @@ export default function TimeToolsPage() {
           {/* Custom */}
           <div className="flex items-end gap-2 mb-6">
             <div>
-              <label className="text-[10px] block" style={{ color: '#8B8A90' }}>H</label>
+              <label className="text-[10px] block" style={{ color: 'var(--muted)' }}>H</label>
               <input type="number" className={inputCls} style={{ ...inputStyle, width: 60 }} min={0} max={23} value={timerCustomH} onChange={e => setTimerCustomH(Number(e.target.value))} />
             </div>
             <div>
-              <label className="text-[10px] block" style={{ color: '#8B8A90' }}>M</label>
+              <label className="text-[10px] block" style={{ color: 'var(--muted)' }}>M</label>
               <input type="number" className={inputCls} style={{ ...inputStyle, width: 60 }} min={0} max={59} value={timerCustomM} onChange={e => setTimerCustomM(Number(e.target.value))} />
             </div>
             <div>
-              <label className="text-[10px] block" style={{ color: '#8B8A90' }}>S</label>
+              <label className="text-[10px] block" style={{ color: 'var(--muted)' }}>S</label>
               <input type="number" className={inputCls} style={{ ...inputStyle, width: 60 }} min={0} max={59} value={timerCustomS} onChange={e => setTimerCustomS(Number(e.target.value))} />
             </div>
             <button className={btnCls} style={btnPrimary} onClick={startCustom}>Start</button>
@@ -2213,10 +2213,10 @@ export default function TimeToolsPage() {
           <div className="flex flex-col items-center">
             <div className="relative">
               <svg width="200" height="200" viewBox="0 0 200 200">
-                <circle cx="100" cy="100" r={radius} fill="none" stroke="#1A1726" strokeWidth="8" />
+                <circle cx="100" cy="100" r={radius} fill="none" stroke="var(--line)" strokeWidth="8" />
                 <circle
                   cx="100" cy="100" r={radius}
-                  fill="none" stroke="#E8970A" strokeWidth="8"
+                  fill="none" stroke="var(--primary)" strokeWidth="8"
                   strokeLinecap="round"
                   strokeDasharray={circumference}
                   strokeDashoffset={strokeDashoffset}
@@ -2225,7 +2225,7 @@ export default function TimeToolsPage() {
                 />
               </svg>
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-4xl font-bold" style={{ fontFamily: 'Playfair Display, serif', color: timerRemaining === 0 && timerDuration > 0 ? '#ef4444' : '#E8970A' }}>
+                <div className="text-4xl font-bold" style={{ fontFamily: 'Playfair Display, serif', color: timerRemaining === 0 && timerDuration > 0 ? '#ef4444' : 'var(--primary)' }}>
                   {timerRemaining === 0 && timerDuration > 0 && progress >= 1 ? "Time's up!" :
                     `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`}
                 </div>
@@ -2269,7 +2269,7 @@ export default function TimeToolsPage() {
     return (
       <div className="space-y-6">
         <div className={cardCls} style={cardStyle}>
-          <h3 className="text-lg font-bold mb-4" style={{ color: '#E0DFE3', fontFamily: 'Playfair Display, serif' }}>Sun & Moon</h3>
+          <h3 className="text-lg font-bold mb-4" style={{ color: 'var(--ink)', fontFamily: 'Playfair Display, serif' }}>Sun & Moon</h3>
           <select className={inputCls} style={{ ...inputStyle, maxWidth: 250 }} value={sunMoonCity} onChange={e => setSunMoonCity(Number(e.target.value))}>
             {CITIES.map((c, i) => <option key={i} value={i}>{c.name}, {c.country}</option>)}
           </select>
@@ -2278,47 +2278,47 @@ export default function TimeToolsPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Sun */}
           <div className={cardCls} style={cardStyle}>
-            <h4 className="text-lg font-bold mb-4 flex items-center gap-2" style={{ color: '#E8970A', fontFamily: 'Playfair Display, serif' }}>
+            <h4 className="text-lg font-bold mb-4 flex items-center gap-2" style={{ color: 'var(--primary)', fontFamily: 'Playfair Display, serif' }}>
               ☀️ Sunlight — {city.name}
             </h4>
             <div className="grid grid-cols-3 gap-4">
               <div className="text-center">
                 <div className="text-3xl">🌅</div>
-                <div className="text-xs mt-1" style={{ color: '#8B8A90' }}>Sunrise</div>
-                <div className="font-bold" style={{ color: '#E8970A' }}>{formatSunTime(sun.sunrise, city.timezone)}</div>
+                <div className="text-xs mt-1" style={{ color: 'var(--muted)' }}>Sunrise</div>
+                <div className="font-bold" style={{ color: 'var(--primary)' }}>{formatSunTime(sun.sunrise, city.timezone)}</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl">🌇</div>
-                <div className="text-xs mt-1" style={{ color: '#8B8A90' }}>Sunset</div>
-                <div className="font-bold" style={{ color: '#E8970A' }}>{formatSunTime(sun.sunset, city.timezone)}</div>
+                <div className="text-xs mt-1" style={{ color: 'var(--muted)' }}>Sunset</div>
+                <div className="font-bold" style={{ color: 'var(--primary)' }}>{formatSunTime(sun.sunset, city.timezone)}</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl">⏱️</div>
-                <div className="text-xs mt-1" style={{ color: '#8B8A90' }}>Day Length</div>
-                <div className="font-bold" style={{ color: '#E8970A' }}>
+                <div className="text-xs mt-1" style={{ color: 'var(--muted)' }}>Day Length</div>
+                <div className="font-bold" style={{ color: 'var(--primary)' }}>
                   {Math.floor(sun.dayLength)}h {Math.round((sun.dayLength % 1) * 60)}m
                 </div>
               </div>
             </div>
-            <div className="text-xs mt-4" style={{ color: '#8B8A90' }}>
+            <div className="text-xs mt-4" style={{ color: 'var(--muted)' }}>
               Lat: {city.lat.toFixed(2)}° &middot; Lng: {city.lng.toFixed(2)}° &middot; Approximate calculation
             </div>
           </div>
 
           {/* Moon */}
           <div className={cardCls} style={cardStyle}>
-            <h4 className="text-lg font-bold mb-4 flex items-center gap-2" style={{ color: '#E8970A', fontFamily: 'Playfair Display, serif' }}>
+            <h4 className="text-lg font-bold mb-4 flex items-center gap-2" style={{ color: 'var(--primary)', fontFamily: 'Playfair Display, serif' }}>
               🌙 Moon Phase
             </h4>
             <div className="text-center">
               <div className="text-7xl mb-3">{moonInfo.emoji}</div>
-              <div className="text-xl font-bold" style={{ color: '#E0DFE3' }}>{moonInfo.name}</div>
-              <div className="text-sm mt-1" style={{ color: '#8B8A90' }}>
+              <div className="text-xl font-bold" style={{ color: 'var(--ink)' }}>{moonInfo.name}</div>
+              <div className="text-sm mt-1" style={{ color: 'var(--muted)' }}>
                 Illumination: ~{Math.round(phase < 0.5 ? phase * 200 : (1 - phase) * 200)}%
               </div>
-              <div className="mt-4 p-3 rounded-lg" style={{ background: '#1A1726' }}>
-                <div className="text-xs" style={{ color: '#8B8A90' }}>Next Full Moon</div>
-                <div className="text-lg font-bold" style={{ color: '#E8970A' }}>
+              <div className="mt-4 p-3 rounded-lg" style={{ background: 'var(--line)' }}>
+                <div className="text-xs" style={{ color: 'var(--muted)' }}>Next Full Moon</div>
+                <div className="text-lg font-bold" style={{ color: 'var(--primary)' }}>
                   {daysToFull > 0 ? `${daysToFull} days` : 'Tonight!'}
                 </div>
               </div>
@@ -2363,35 +2363,35 @@ export default function TimeToolsPage() {
     return (
       <div className="space-y-6">
         <div className={cardCls} style={cardStyle}>
-          <h3 className="text-lg font-bold mb-2" style={{ color: '#E0DFE3', fontFamily: 'Playfair Display, serif' }}>Current Unix Timestamp</h3>
+          <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--ink)', fontFamily: 'Playfair Display, serif' }}>Current Unix Timestamp</h3>
           <div className="flex items-center gap-3">
-            <div className="text-4xl font-bold font-mono" style={{ color: '#E8970A' }}>{currentUnix}</div>
+            <div className="text-4xl font-bold font-mono" style={{ color: 'var(--primary)' }}>{currentUnix}</div>
             <button className={btnCls} style={btnSecondary} onClick={() => copyToClipboard(currentUnix.toString())}>Copy</button>
           </div>
-          <div className="text-xs mt-1" style={{ color: '#8B8A90' }}>Seconds since January 1, 1970 00:00:00 UTC</div>
+          <div className="text-xs mt-1" style={{ color: 'var(--muted)' }}>Seconds since January 1, 1970 00:00:00 UTC</div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Unix to Date */}
           <div className={cardCls} style={cardStyle}>
-            <h4 className="text-sm font-bold mb-3" style={{ color: '#E8970A' }}>Unix Timestamp → Date</h4>
+            <h4 className="text-sm font-bold mb-3" style={{ color: 'var(--primary)' }}>Unix Timestamp → Date</h4>
             <input className={inputCls} style={inputStyle} placeholder="Enter Unix timestamp" value={unixInput} onChange={e => setUnixInput(e.target.value)} />
             {parsedFromUnix && (
-              <div className="mt-3 p-3 rounded-lg flex items-center justify-between" style={{ background: '#1A1726' }}>
-                <span className="text-sm" style={{ color: '#E0DFE3' }}>{parsedFromUnix}</span>
-                <button className="text-xs" style={{ color: '#E8970A' }} onClick={() => copyToClipboard(parsedFromUnix)}>Copy</button>
+              <div className="mt-3 p-3 rounded-lg flex items-center justify-between" style={{ background: 'var(--line)' }}>
+                <span className="text-sm" style={{ color: 'var(--ink)' }}>{parsedFromUnix}</span>
+                <button className="text-xs" style={{ color: 'var(--primary)' }} onClick={() => copyToClipboard(parsedFromUnix)}>Copy</button>
               </div>
             )}
           </div>
 
           {/* Date to Unix */}
           <div className={cardCls} style={cardStyle}>
-            <h4 className="text-sm font-bold mb-3" style={{ color: '#E8970A' }}>Date → Unix Timestamp</h4>
+            <h4 className="text-sm font-bold mb-3" style={{ color: 'var(--primary)' }}>Date → Unix Timestamp</h4>
             <input type="datetime-local" className={inputCls} style={inputStyle} value={unixDateInput} onChange={e => setUnixDateInput(e.target.value)} />
             {parsedToUnix !== null && (
-              <div className="mt-3 p-3 rounded-lg flex items-center justify-between" style={{ background: '#1A1726' }}>
-                <span className="text-sm font-mono" style={{ color: '#E0DFE3' }}>{parsedToUnix}</span>
-                <button className="text-xs" style={{ color: '#E8970A' }} onClick={() => copyToClipboard(parsedToUnix.toString())}>Copy</button>
+              <div className="mt-3 p-3 rounded-lg flex items-center justify-between" style={{ background: 'var(--line)' }}>
+                <span className="text-sm font-mono" style={{ color: 'var(--ink)' }}>{parsedToUnix}</span>
+                <button className="text-xs" style={{ color: 'var(--primary)' }} onClick={() => copyToClipboard(parsedToUnix.toString())}>Copy</button>
               </div>
             )}
           </div>
@@ -2427,20 +2427,20 @@ export default function TimeToolsPage() {
 
     return (
       <div className="space-y-6">
-        <div className={cardCls} style={{ ...cardStyle, borderColor: '#E8970A' }}>
+        <div className={cardCls} style={{ ...cardStyle, borderColor: 'var(--primary)' }}>
           <div className="text-center">
-            <div className="text-sm" style={{ color: '#8B8A90' }}>Current Week Number</div>
-            <div className="text-6xl font-bold" style={{ color: '#E8970A', fontFamily: 'Playfair Display, serif' }}>W{currentWeek}</div>
-            <div className="text-sm mt-1" style={{ color: '#8B8A90' }}>ISO 8601 &middot; {currentYear}</div>
+            <div className="text-sm" style={{ color: 'var(--muted)' }}>Current Week Number</div>
+            <div className="text-6xl font-bold" style={{ color: 'var(--primary)', fontFamily: 'Playfair Display, serif' }}>W{currentWeek}</div>
+            <div className="text-sm mt-1" style={{ color: 'var(--muted)' }}>ISO 8601 &middot; {currentYear}</div>
           </div>
         </div>
 
         {/* Query */}
         <div className={cardCls} style={cardStyle}>
-          <h4 className="text-sm font-bold mb-3" style={{ color: '#E8970A' }}>What week is a specific date in?</h4>
+          <h4 className="text-sm font-bold mb-3" style={{ color: 'var(--primary)' }}>What week is a specific date in?</h4>
           <input type="date" className={inputCls} style={{ ...inputStyle, maxWidth: 200 }} value={weekDateInput} onChange={e => setWeekDateInput(e.target.value)} />
           {queriedWeek && (
-            <div className="mt-3 text-lg font-bold" style={{ color: '#E8970A' }}>
+            <div className="mt-3 text-lg font-bold" style={{ color: 'var(--primary)' }}>
               {new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric' }).format(new Date(weekDateInput + 'T00:00:00'))} is in Week {queriedWeek}
             </div>
           )}
@@ -2448,15 +2448,15 @@ export default function TimeToolsPage() {
 
         {/* All weeks */}
         <div className={cardCls} style={cardStyle}>
-          <h4 className="text-sm font-bold mb-3" style={{ color: '#E8970A' }}>All Weeks of {currentYear}</h4>
+          <h4 className="text-sm font-bold mb-3" style={{ color: 'var(--primary)' }}>All Weeks of {currentYear}</h4>
           <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2 max-h-96 overflow-y-auto">
             {weeks.map(w => (
               <div
                 key={w.week}
                 className="p-2 rounded text-center text-xs"
                 style={{
-                  background: w.week === currentWeek ? '#E8970A' : '#1A1726',
-                  color: w.week === currentWeek ? '#070510' : '#E0DFE3',
+                  background: w.week === currentWeek ? 'var(--primary)' : 'var(--line)',
+                  color: w.week === currentWeek ? 'var(--paper)' : 'var(--ink)',
                 }}
               >
                 <div className="font-bold">W{w.week}</div>
@@ -2481,33 +2481,33 @@ export default function TimeToolsPage() {
 
     return (
       <div className="space-y-6">
-        <div className={cardCls} style={{ ...cardStyle, borderColor: '#E8970A' }}>
+        <div className={cardCls} style={{ ...cardStyle, borderColor: 'var(--primary)' }}>
           <div className="text-center">
-            <div className="text-sm" style={{ color: '#8B8A90' }}>Current Year in Roman Numerals</div>
-            <div className="text-5xl font-bold" style={{ color: '#E8970A', fontFamily: 'Playfair Display, serif' }}>{yearRoman}</div>
-            <div className="text-sm mt-1" style={{ color: '#8B8A90' }}>{now.getFullYear()}</div>
+            <div className="text-sm" style={{ color: 'var(--muted)' }}>Current Year in Roman Numerals</div>
+            <div className="text-5xl font-bold" style={{ color: 'var(--primary)', fontFamily: 'Playfair Display, serif' }}>{yearRoman}</div>
+            <div className="text-sm mt-1" style={{ color: 'var(--muted)' }}>{now.getFullYear()}</div>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Number to Roman */}
           <div className={cardCls} style={cardStyle}>
-            <h4 className="text-sm font-bold mb-3" style={{ color: '#E8970A' }}>Number → Roman Numeral</h4>
+            <h4 className="text-sm font-bold mb-3" style={{ color: 'var(--primary)' }}>Number → Roman Numeral</h4>
             <input type="number" className={inputCls} style={inputStyle} placeholder="Enter number (1-3999)" min={1} max={3999} value={romanNumber} onChange={e => setRomanNumber(e.target.value)} />
             {numResult && (
-              <div className="mt-3 p-4 rounded-lg text-center" style={{ background: '#1A1726' }}>
-                <div className="text-3xl font-bold" style={{ color: '#E8970A', fontFamily: 'Playfair Display, serif' }}>{numResult}</div>
+              <div className="mt-3 p-4 rounded-lg text-center" style={{ background: 'var(--line)' }}>
+                <div className="text-3xl font-bold" style={{ color: 'var(--primary)', fontFamily: 'Playfair Display, serif' }}>{numResult}</div>
               </div>
             )}
           </div>
 
           {/* Roman to Number */}
           <div className={cardCls} style={cardStyle}>
-            <h4 className="text-sm font-bold mb-3" style={{ color: '#E8970A' }}>Roman Numeral → Number</h4>
+            <h4 className="text-sm font-bold mb-3" style={{ color: 'var(--primary)' }}>Roman Numeral → Number</h4>
             <input className={inputCls} style={inputStyle} placeholder="Enter Roman numeral (e.g. XLII)" value={romanString} onChange={e => setRomanString(e.target.value.toUpperCase())} />
             {romanString && strResult > 0 && (
-              <div className="mt-3 p-4 rounded-lg text-center" style={{ background: '#1A1726' }}>
-                <div className="text-3xl font-bold" style={{ color: '#E8970A', fontFamily: 'Playfair Display, serif' }}>{strResult.toLocaleString()}</div>
+              <div className="mt-3 p-4 rounded-lg text-center" style={{ background: 'var(--line)' }}>
+                <div className="text-3xl font-bold" style={{ color: 'var(--primary)', fontFamily: 'Playfair Display, serif' }}>{strResult.toLocaleString()}</div>
               </div>
             )}
           </div>
@@ -2566,7 +2566,7 @@ export default function TimeToolsPage() {
     return (
       <div className="space-y-6">
         <div className={cardCls} style={cardStyle}>
-          <h3 className="text-lg font-bold mb-4" style={{ color: '#E0DFE3', fontFamily: 'Playfair Display, serif' }}>International Call Planner</h3>
+          <h3 className="text-lg font-bold mb-4" style={{ color: 'var(--ink)', fontFamily: 'Playfair Display, serif' }}>International Call Planner</h3>
 
           {/* Quick presets */}
           <div className="flex flex-wrap gap-2 mb-4">
@@ -2577,13 +2577,13 @@ export default function TimeToolsPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
             <div>
-              <label className="text-xs mb-1 block" style={{ color: '#8B8A90' }}>Your City</label>
+              <label className="text-xs mb-1 block" style={{ color: 'var(--muted)' }}>Your City</label>
               <select className={inputCls} style={inputStyle} value={callFrom} onChange={e => setCallFrom(Number(e.target.value))}>
                 {CITIES.map((c, i) => <option key={i} value={i}>{c.name}, {c.country}</option>)}
               </select>
             </div>
             <div>
-              <label className="text-xs mb-1 block" style={{ color: '#8B8A90' }}>Calling To</label>
+              <label className="text-xs mb-1 block" style={{ color: 'var(--muted)' }}>Calling To</label>
               <select className={inputCls} style={inputStyle} value={callTo} onChange={e => setCallTo(Number(e.target.value))}>
                 {CITIES.map((c, i) => <option key={i} value={i}>{c.name}, {c.country}</option>)}
               </select>
@@ -2592,35 +2592,35 @@ export default function TimeToolsPage() {
 
           {/* Current times */}
           <div className="grid grid-cols-2 gap-4 mb-6">
-            <div className="p-4 rounded-lg text-center" style={{ background: '#1A1726' }}>
-              <div className="text-xs" style={{ color: '#8B8A90' }}>{fromCity.name}</div>
-              <div className="text-2xl font-bold" style={{ color: '#E8970A', fontFamily: 'Playfair Display, serif' }}>{fromTime.fullStr}</div>
-              <div className="text-xs" style={{ color: '#8B8A90' }}>{fromTime.dateStr}</div>
+            <div className="p-4 rounded-lg text-center" style={{ background: 'var(--line)' }}>
+              <div className="text-xs" style={{ color: 'var(--muted)' }}>{fromCity.name}</div>
+              <div className="text-2xl font-bold" style={{ color: 'var(--primary)', fontFamily: 'Playfair Display, serif' }}>{fromTime.fullStr}</div>
+              <div className="text-xs" style={{ color: 'var(--muted)' }}>{fromTime.dateStr}</div>
             </div>
-            <div className="p-4 rounded-lg text-center" style={{ background: '#1A1726' }}>
-              <div className="text-xs" style={{ color: '#8B8A90' }}>{toCity.name}</div>
-              <div className="text-2xl font-bold" style={{ color: '#E8970A', fontFamily: 'Playfair Display, serif' }}>{toTime.fullStr}</div>
-              <div className="text-xs" style={{ color: '#8B8A90' }}>{toTime.dateStr}</div>
+            <div className="p-4 rounded-lg text-center" style={{ background: 'var(--line)' }}>
+              <div className="text-xs" style={{ color: 'var(--muted)' }}>{toCity.name}</div>
+              <div className="text-2xl font-bold" style={{ color: 'var(--primary)', fontFamily: 'Playfair Display, serif' }}>{toTime.fullStr}</div>
+              <div className="text-xs" style={{ color: 'var(--muted)' }}>{toTime.dateStr}</div>
             </div>
           </div>
 
           {/* Time difference */}
-          <div className="p-4 rounded-lg mb-6 text-center" style={{ background: '#1A1726', borderLeft: '3px solid #E8970A' }}>
-            <div className="text-sm" style={{ color: '#8B8A90' }}>Time Difference</div>
-            <div className="text-2xl font-bold" style={{ color: '#E8970A' }}>
+          <div className="p-4 rounded-lg mb-6 text-center" style={{ background: 'var(--line)', borderLeft: '3px solid var(--primary)' }}>
+            <div className="text-sm" style={{ color: 'var(--muted)' }}>Time Difference</div>
+            <div className="text-2xl font-bold" style={{ color: 'var(--primary)' }}>
               {diff > 0 ? '+' : ''}{diff % 1 === 0 ? diff : diff.toFixed(1)} hours
             </div>
-            <div className="text-xs" style={{ color: '#8B8A90' }}>
+            <div className="text-xs" style={{ color: 'var(--muted)' }}>
               {toCity.name} is {Math.abs(diff)} hours {diff > 0 ? 'ahead of' : 'behind'} {fromCity.name}
             </div>
           </div>
 
           {/* Calling windows */}
           <div>
-            <h4 className="text-sm font-bold mb-3" style={{ color: '#E8970A' }}>Best Calling Windows (8 AM - 10 PM both sides)</h4>
+            <h4 className="text-sm font-bold mb-3" style={{ color: 'var(--primary)' }}>Best Calling Windows (8 AM - 10 PM both sides)</h4>
             {windows.length === 0 ? (
-              <div className="p-4 rounded-lg text-center" style={{ background: '#1A1726' }}>
-                <div className="text-sm" style={{ color: '#8B8A90' }}>No overlapping hours where both cities are between 8 AM and 10 PM.</div>
+              <div className="p-4 rounded-lg text-center" style={{ background: 'var(--line)' }}>
+                <div className="text-sm" style={{ color: 'var(--muted)' }}>No overlapping hours where both cities are between 8 AM and 10 PM.</div>
               </div>
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -2630,12 +2630,12 @@ export default function TimeToolsPage() {
                   const f12 = w.fromHour % 12 || 12
                   const t12 = w.toHour % 12 || 12
                   return (
-                    <div key={i} className="p-2 rounded-lg text-center" style={{ background: '#1A1726' }}>
-                      <div className="text-xs font-bold" style={{ color: '#E8970A' }}>{f12}:00 {fromAmPm}</div>
-                      <div className="text-[10px]" style={{ color: '#8B8A90' }}>{fromCity.name}</div>
-                      <div className="text-[10px] my-0.5" style={{ color: '#8B8A90' }}>↕</div>
-                      <div className="text-xs font-bold" style={{ color: '#E0DFE3' }}>{t12}:00 {toAmPm}</div>
-                      <div className="text-[10px]" style={{ color: '#8B8A90' }}>{toCity.name}</div>
+                    <div key={i} className="p-2 rounded-lg text-center" style={{ background: 'var(--line)' }}>
+                      <div className="text-xs font-bold" style={{ color: 'var(--primary)' }}>{f12}:00 {fromAmPm}</div>
+                      <div className="text-[10px]" style={{ color: 'var(--muted)' }}>{fromCity.name}</div>
+                      <div className="text-[10px] my-0.5" style={{ color: 'var(--muted)' }}>↕</div>
+                      <div className="text-xs font-bold" style={{ color: 'var(--ink)' }}>{t12}:00 {toAmPm}</div>
+                      <div className="text-[10px]" style={{ color: 'var(--muted)' }}>{toCity.name}</div>
                     </div>
                   )
                 })}
@@ -2672,22 +2672,22 @@ export default function TimeToolsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#070510] text-white">
+    <div className="min-h-screen bg-[var(--paper)] text-white">
       
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl sm:text-5xl font-bold" style={{ fontFamily: 'Playfair Display, serif', color: '#E0DFE3' }}>
+          <h1 className="text-4xl sm:text-5xl font-bold" style={{ fontFamily: 'Playfair Display, serif', color: 'var(--ink)' }}>
             Time & Date Tools
           </h1>
-          <p className="text-sm sm:text-base mt-3 max-w-2xl mx-auto" style={{ color: '#8B8A90' }}>
+          <p className="text-sm sm:text-base mt-3 max-w-2xl mx-auto" style={{ color: 'var(--muted)' }}>
             The most comprehensive free time tools on the internet. World clock, timezone converter, calendars, calculators, and more.
           </p>
         </div>
 
         {/* Intro Section */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
             <div className="flex flex-col items-center gap-1">
               <div className="w-12 h-12 rounded-full border-2 border-blue-500/60 bg-blue-500/10 flex items-center justify-center text-blue-400 text-[10px] font-bold">9 AM</div>
@@ -2698,7 +2698,7 @@ export default function TimeToolsPage() {
               <span className="text-[10px] text-gray-500">London</span>
             </div>
             <div className="flex flex-col items-center gap-1">
-              <div className="w-12 h-12 rounded-full border-2 border-[#E8970A]/60 bg-[#E8970A]/10 flex items-center justify-center text-[#E8970A] text-[10px] font-bold">6:30</div>
+              <div className="w-12 h-12 rounded-full border-2 border-[var(--primary)]/60 bg-[var(--primary)]/10 flex items-center justify-center text-[var(--primary)] text-[10px] font-bold">6:30</div>
               <span className="text-[10px] text-gray-500">Mumbai</span>
             </div>
             <div className="flex flex-col items-center gap-1">
@@ -2707,13 +2707,13 @@ export default function TimeToolsPage() {
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>View world times</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Add cities</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Compare zones</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -2723,14 +2723,14 @@ export default function TimeToolsPage() {
 
         {/* Tab Navigation */}
         <div className="mb-8">
-          <div className="flex flex-wrap gap-1.5 p-1.5 rounded-xl" style={{ background: '#0F0D1A' }}>
+          <div className="flex flex-wrap gap-1.5 p-1.5 rounded-xl" style={{ background: 'var(--paper)' }}>
             {TABS.map(tab => (
               <button
                 key={tab.id}
                 className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all"
                 style={{
-                  background: activeTab === tab.id ? '#E8970A' : 'transparent',
-                  color: activeTab === tab.id ? '#070510' : '#8B8A90',
+                  background: activeTab === tab.id ? 'var(--primary)' : 'transparent',
+                  color: activeTab === tab.id ? 'var(--paper)' : 'var(--muted)',
                 }}
                 onClick={() => setActiveTab(tab.id)}
               >

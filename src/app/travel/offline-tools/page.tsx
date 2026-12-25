@@ -153,9 +153,9 @@ const PHONE_SETUP_STEPS = [
 
 export default function OfflineToolsPage() {
   return (
-    <div className="min-h-screen bg-[#FAFBFC]">
+    <div className="min-h-screen bg-[var(--paper)]">
       {/* Hero */}
-      <section className="bg-gradient-to-br from-[#0EA5E9] to-[#0284C7] text-white py-16 px-4">
+      <section className="bg-gradient-to-br from-[var(--primary)] to-[var(--primary-hover)] text-white py-16 px-4">
         <div className="max-w-5xl mx-auto text-center">
           <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">Offline Travel Tools</h1>
           <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto">
@@ -167,12 +167,12 @@ export default function OfflineToolsPage() {
       <div className="max-w-5xl mx-auto px-4 py-12 space-y-16">
         {/* Download Checklist */}
         <section>
-          <h2 className="font-serif text-3xl font-bold text-[#0F172A] mb-6">Download Before You Go</h2>
-          <div className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm">
+          <h2 className="font-serif text-3xl font-bold text-[var(--dark)] mb-6">Download Before You Go</h2>
+          <div className="bg-white rounded-xl border border-[var(--ink)] p-6 shadow-sm">
             <ol className="space-y-3">
               {DOWNLOAD_CHECKLIST.map((item, i) => (
-                <li key={i} className="flex gap-3 text-[#0F172A]">
-                  <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[#0EA5E9] text-white flex items-center justify-center text-sm font-bold">
+                <li key={i} className="flex gap-3 text-[var(--dark)]">
+                  <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--primary)] text-white flex items-center justify-center text-sm font-bold">
                     {i + 1}
                   </span>
                   <span className="pt-0.5">{item}</span>
@@ -184,23 +184,23 @@ export default function OfflineToolsPage() {
 
         {/* Offline Map Apps */}
         <section>
-          <h2 className="font-serif text-3xl font-bold text-[#0F172A] mb-6">Offline Map Apps</h2>
+          <h2 className="font-serif text-3xl font-bold text-[var(--dark)] mb-6">Offline Map Apps</h2>
           <div className="space-y-4">
             {MAP_APPS.map((app) => (
-              <div key={app.name} className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm">
+              <div key={app.name} className="bg-white rounded-xl border border-[var(--ink)] p-6 shadow-sm">
                 <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-3">
-                  <h3 className="font-serif text-xl font-semibold text-[#0F172A]">{app.name}</h3>
-                  <span className="text-xs px-2 py-0.5 rounded-full bg-[#0EA5E9]/10 text-[#0EA5E9] font-medium w-fit">{app.platforms}</span>
+                  <h3 className="font-serif text-xl font-semibold text-[var(--dark)]">{app.name}</h3>
+                  <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--primary)]/10 text-[var(--primary)] font-medium w-fit">{app.platforms}</span>
                 </div>
-                <p className="text-[#0F172A]/80 mb-3">{app.description}</p>
+                <p className="text-[var(--dark)]/80 mb-3">{app.description}</p>
                 <div className="flex flex-wrap gap-2 mb-3">
                   {app.pros.map((pro, i) => (
                     <span key={i} className="text-xs px-2 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">{pro}</span>
                   ))}
                 </div>
-                <div className="bg-[#FAFBFC] rounded-lg p-3 border border-[#E2E8F0]">
-                  <p className="text-sm text-[#0F172A]/70">
-                    <span className="font-semibold text-[#F59E0B]">Tip:</span> {app.tip}
+                <div className="bg-[var(--paper)] rounded-lg p-3 border border-[var(--ink)]">
+                  <p className="text-sm text-[var(--dark)]/70">
+                    <span className="font-semibold text-[var(--accent)]">Tip:</span> {app.tip}
                   </p>
                 </div>
               </div>
@@ -210,27 +210,27 @@ export default function OfflineToolsPage() {
 
         {/* Translation Apps */}
         <section>
-          <h2 className="font-serif text-3xl font-bold text-[#0F172A] mb-6">Offline Translation Apps</h2>
+          <h2 className="font-serif text-3xl font-bold text-[var(--dark)] mb-6">Offline Translation Apps</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {TRANSLATION_APPS.map((app) => (
-              <div key={app.name} className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm">
-                <h3 className="font-serif text-xl font-semibold text-[#0F172A] mb-1">{app.name}</h3>
+              <div key={app.name} className="bg-white rounded-xl border border-[var(--ink)] p-6 shadow-sm">
+                <h3 className="font-serif text-xl font-semibold text-[var(--dark)] mb-1">{app.name}</h3>
                 <div className="flex flex-wrap gap-2 mb-3">
-                  <span className="text-xs px-2 py-0.5 rounded-full bg-[#0EA5E9]/10 text-[#0EA5E9] font-medium">{app.platforms}</span>
-                  <span className="text-xs px-2 py-0.5 rounded-full bg-[#F59E0B]/10 text-[#F59E0B] font-medium">{app.languages}</span>
+                  <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--primary)]/10 text-[var(--primary)] font-medium">{app.platforms}</span>
+                  <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] font-medium">{app.languages}</span>
                 </div>
-                <p className="text-sm text-[#0F172A]/80 mb-3">{app.description}</p>
+                <p className="text-sm text-[var(--dark)]/80 mb-3">{app.description}</p>
                 <ul className="space-y-1 mb-3">
                   {app.features.map((feature, i) => (
-                    <li key={i} className="flex gap-2 text-sm text-[#0F172A]">
-                      <span className="flex-shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0EA5E9]" />
+                    <li key={i} className="flex gap-2 text-sm text-[var(--dark)]">
+                      <span className="flex-shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--primary)]" />
                       <span>{feature}</span>
                     </li>
                   ))}
                 </ul>
-                <div className="bg-[#FAFBFC] rounded-lg p-3 border border-[#E2E8F0]">
-                  <p className="text-sm text-[#0F172A]/70">
-                    <span className="font-semibold text-[#F59E0B]">Tip:</span> {app.tip}
+                <div className="bg-[var(--paper)] rounded-lg p-3 border border-[var(--ink)]">
+                  <p className="text-sm text-[var(--dark)]/70">
+                    <span className="font-semibold text-[var(--accent)]">Tip:</span> {app.tip}
                   </p>
                 </div>
               </div>
@@ -240,18 +240,18 @@ export default function OfflineToolsPage() {
 
         {/* Currency Converter Apps */}
         <section>
-          <h2 className="font-serif text-3xl font-bold text-[#0F172A] mb-6">Currency Converter Apps</h2>
+          <h2 className="font-serif text-3xl font-bold text-[var(--dark)] mb-6">Currency Converter Apps</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {CURRENCY_APPS.map((app) => (
-              <div key={app.name} className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm">
+              <div key={app.name} className="bg-white rounded-xl border border-[var(--ink)] p-6 shadow-sm">
                 <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-3">
-                  <h3 className="font-serif text-xl font-semibold text-[#0F172A]">{app.name}</h3>
-                  <span className="text-xs px-2 py-0.5 rounded-full bg-[#0EA5E9]/10 text-[#0EA5E9] font-medium w-fit">{app.platforms}</span>
+                  <h3 className="font-serif text-xl font-semibold text-[var(--dark)]">{app.name}</h3>
+                  <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--primary)]/10 text-[var(--primary)] font-medium w-fit">{app.platforms}</span>
                 </div>
-                <p className="text-sm text-[#0F172A]/80 mb-3">{app.description}</p>
-                <div className="bg-[#FAFBFC] rounded-lg p-3 border border-[#E2E8F0]">
-                  <p className="text-sm text-[#0F172A]/70">
-                    <span className="font-semibold text-[#F59E0B]">Tip:</span> {app.tip}
+                <p className="text-sm text-[var(--dark)]/80 mb-3">{app.description}</p>
+                <div className="bg-[var(--paper)] rounded-lg p-3 border border-[var(--ink)]">
+                  <p className="text-sm text-[var(--dark)]/70">
+                    <span className="font-semibold text-[var(--accent)]">Tip:</span> {app.tip}
                   </p>
                 </div>
               </div>
@@ -261,33 +261,33 @@ export default function OfflineToolsPage() {
 
         {/* Emergency Info Cards */}
         <section>
-          <h2 className="font-serif text-3xl font-bold text-[#0F172A] mb-6">Emergency Info Cards</h2>
-          <p className="text-[#0F172A]/70 mb-4">
+          <h2 className="font-serif text-3xl font-bold text-[var(--dark)] mb-6">Emergency Info Cards</h2>
+          <p className="text-[var(--dark)]/70 mb-4">
             Print these cards (Ctrl+P / Cmd+P) and keep them in your wallet. Each card shows emergency numbers for the country you are visiting.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 print:grid-cols-2 print:gap-2">
             {COUNTRIES.map((country) => (
               <div
                 key={country.id}
-                className="bg-white rounded-xl border-2 border-[#E2E8F0] p-5 shadow-sm print:border-black print:rounded-none print:shadow-none print:break-inside-avoid"
+                className="bg-white rounded-xl border-2 border-[var(--ink)] p-5 shadow-sm print:border-black print:rounded-none print:shadow-none print:break-inside-avoid"
               >
-                <div className="flex items-center gap-2 mb-3 border-b border-[#E2E8F0] pb-3 print:border-black">
+                <div className="flex items-center gap-2 mb-3 border-b border-[var(--ink)] pb-3 print:border-black">
                   <span className="text-3xl">{country.flag}</span>
                   <div>
-                    <h3 className="font-serif text-lg font-bold text-[#0F172A]">{country.name}</h3>
-                    <p className="text-xs text-[#0F172A]/60">Emergency Numbers</p>
+                    <h3 className="font-serif text-lg font-bold text-[var(--dark)]">{country.name}</h3>
+                    <p className="text-xs text-[var(--dark)]/60">Emergency Numbers</p>
                   </div>
                 </div>
                 <div className="space-y-2">
                   {country.emergencyNumbers.map((num, i) => (
                     <div key={i} className="flex justify-between items-center">
-                      <span className="text-sm text-[#0F172A]/80">{num.service}</span>
-                      <span className="font-mono font-bold text-[#0EA5E9] text-lg print:text-black">{num.number}</span>
+                      <span className="text-sm text-[var(--dark)]/80">{num.service}</span>
+                      <span className="font-mono font-bold text-[var(--primary)] text-lg print:text-black">{num.number}</span>
                     </div>
                   ))}
                 </div>
-                <div className="mt-3 pt-3 border-t border-[#E2E8F0] print:border-black">
-                  <p className="text-xs text-[#0F172A]/50">Currency: {country.currency.code} ({country.currency.symbol}) | Language: {country.language.join(', ')}</p>
+                <div className="mt-3 pt-3 border-t border-[var(--ink)] print:border-black">
+                  <p className="text-xs text-[var(--dark)]/50">Currency: {country.currency.code} ({country.currency.symbol}) | Language: {country.language.join(', ')}</p>
                 </div>
               </div>
             ))}
@@ -296,18 +296,18 @@ export default function OfflineToolsPage() {
 
         {/* Packing Checklists */}
         <section>
-          <h2 className="font-serif text-3xl font-bold text-[#0F172A] mb-6">Packing Checklists</h2>
+          <h2 className="font-serif text-3xl font-bold text-[var(--dark)] mb-6">Packing Checklists</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {PACKING_LISTS.map((list) => (
-              <div key={list.type} className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm">
-                <h3 className="font-serif text-xl font-semibold text-[#0F172A] mb-4 flex items-center gap-2">
+              <div key={list.type} className="bg-white rounded-xl border border-[var(--ink)] p-6 shadow-sm">
+                <h3 className="font-serif text-xl font-semibold text-[var(--dark)] mb-4 flex items-center gap-2">
                   <span className="text-2xl">{list.icon}</span>
                   {list.type}
                 </h3>
                 <ul className="space-y-2">
                   {list.items.map((item, i) => (
-                    <li key={i} className="flex gap-3 text-[#0F172A] text-sm">
-                      <span className="flex-shrink-0 w-5 h-5 rounded border-2 border-[#E2E8F0] mt-0.5 print:border-black" />
+                    <li key={i} className="flex gap-3 text-[var(--dark)] text-sm">
+                      <span className="flex-shrink-0 w-5 h-5 rounded border-2 border-[var(--ink)] mt-0.5 print:border-black" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -319,18 +319,18 @@ export default function OfflineToolsPage() {
 
         {/* Essential Phone Setup */}
         <section>
-          <h2 className="font-serif text-3xl font-bold text-[#0F172A] mb-6">Essential Phone Setup</h2>
+          <h2 className="font-serif text-3xl font-bold text-[var(--dark)] mb-6">Essential Phone Setup</h2>
 
           {/* eSIM Options */}
-          <h3 className="font-serif text-2xl font-semibold text-[#0F172A] mb-4">eSIM Providers</h3>
+          <h3 className="font-serif text-2xl font-semibold text-[var(--dark)] mb-4">eSIM Providers</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
             {ESIM_OPTIONS.map((opt) => (
-              <div key={opt.name} className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm">
-                <h4 className="font-serif text-lg font-semibold text-[#0EA5E9] mb-2">{opt.name}</h4>
-                <p className="text-sm text-[#0F172A]/80 mb-3">{opt.description}</p>
-                <div className="bg-[#FAFBFC] rounded-lg p-3 border border-[#E2E8F0]">
-                  <p className="text-xs text-[#0F172A]/70">
-                    <span className="font-semibold text-[#F59E0B]">Tip:</span> {opt.tip}
+              <div key={opt.name} className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm">
+                <h4 className="font-serif text-lg font-semibold text-[var(--primary)] mb-2">{opt.name}</h4>
+                <p className="text-sm text-[var(--dark)]/80 mb-3">{opt.description}</p>
+                <div className="bg-[var(--paper)] rounded-lg p-3 border border-[var(--ink)]">
+                  <p className="text-xs text-[var(--dark)]/70">
+                    <span className="font-semibold text-[var(--accent)]">Tip:</span> {opt.tip}
                   </p>
                 </div>
               </div>
@@ -338,12 +338,12 @@ export default function OfflineToolsPage() {
           </div>
 
           {/* Setup Steps */}
-          <h3 className="font-serif text-2xl font-semibold text-[#0F172A] mb-4">Pre-Trip Phone Checklist</h3>
-          <div className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm">
+          <h3 className="font-serif text-2xl font-semibold text-[var(--dark)] mb-4">Pre-Trip Phone Checklist</h3>
+          <div className="bg-white rounded-xl border border-[var(--ink)] p-6 shadow-sm">
             <ol className="space-y-3">
               {PHONE_SETUP_STEPS.map((step, i) => (
-                <li key={i} className="flex gap-3 text-[#0F172A]">
-                  <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[#F59E0B] text-white flex items-center justify-center text-sm font-bold">
+                <li key={i} className="flex gap-3 text-[var(--dark)]">
+                  <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)] text-white flex items-center justify-center text-sm font-bold">
                     {i + 1}
                   </span>
                   <span className="pt-0.5">{step}</span>

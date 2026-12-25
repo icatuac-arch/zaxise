@@ -136,9 +136,9 @@ export default function FoodGuidePage() {
   }, [selectedCountryId])
 
   return (
-    <div className="min-h-screen bg-[#FAFBFC]">
+    <div className="min-h-screen bg-[var(--paper)]">
       {/* Hero */}
-      <section className="bg-gradient-to-br from-[#F59E0B] to-[#D97706] text-white py-16 px-4">
+      <section className="bg-gradient-to-br from-[var(--accent)] to-[#D97706] text-white py-16 px-4">
         <div className="max-w-5xl mx-auto text-center">
           <h1 className="font-heading text-4xl md:text-5xl font-bold mb-4">World Food Guide</h1>
           <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto">
@@ -153,7 +153,7 @@ export default function FoodGuidePage() {
           <select
             value={selectedCountryId}
             onChange={(e) => setSelectedCountryId(e.target.value)}
-            className="bg-white border border-[#E2E8F0] rounded-xl px-4 py-3 text-[#0F172A] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#F59E0B] focus:border-transparent"
+            className="bg-white border border-[var(--ink)] rounded-xl px-4 py-3 text-[var(--dark)] shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:border-transparent"
           >
             <option value="">All Countries</option>
             {COUNTRIES.map((c) => (
@@ -170,8 +170,8 @@ export default function FoodGuidePage() {
                 onClick={() => setActiveFilter(f.id)}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                   activeFilter === f.id
-                    ? 'bg-[#F59E0B] text-white shadow-md'
-                    : 'bg-white text-[#0F172A]/70 border border-[#E2E8F0] hover:border-[#F59E0B]'
+                    ? 'bg-[var(--accent)] text-white shadow-md'
+                    : 'bg-white text-[var(--dark)]/70 border border-[var(--ink)] hover:border-[var(--accent)]'
                 }`}
               >
                 {f.label}
@@ -189,14 +189,14 @@ export default function FoodGuidePage() {
 
           return (
             <section key={country.id} className="space-y-6">
-              <h2 className="font-heading text-3xl font-bold text-[#0F172A]">
+              <h2 className="font-heading text-3xl font-bold text-[var(--dark)]">
                 <span className="mr-2">{country.flag}</span>{country.name}
               </h2>
 
               {/* Top Dishes */}
               {dishes.length > 0 && (
                 <div>
-                  <h3 className="font-heading text-xl font-semibold text-[#0F172A] mb-3">Top Local Dishes</h3>
+                  <h3 className="font-heading text-xl font-semibold text-[var(--dark)] mb-3">Top Local Dishes</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {dishes
                       .filter((d) => {
@@ -204,16 +204,16 @@ export default function FoodGuidePage() {
                         return true
                       })
                       .map((dish) => (
-                        <div key={dish.name} className="bg-white rounded-xl border border-[#E2E8F0] p-4 shadow-sm">
+                        <div key={dish.name} className="bg-white rounded-xl border border-[var(--ink)] p-4 shadow-sm">
                           <div className="flex items-center justify-between mb-2">
-                            <h4 className="font-heading font-semibold text-[#0F172A]">{dish.name}</h4>
+                            <h4 className="font-heading font-semibold text-[var(--dark)]">{dish.name}</h4>
                             {dish.vegetarian && (
                               <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
                                 Veg
                               </span>
                             )}
                           </div>
-                          <p className="text-sm text-[#0F172A]/70">{dish.description}</p>
+                          <p className="text-sm text-[var(--dark)]/70">{dish.description}</p>
                         </div>
                       ))}
                   </div>
@@ -223,25 +223,25 @@ export default function FoodGuidePage() {
               {/* Restaurant Recommendations */}
               {filteredRestaurants.length > 0 && (
                 <div>
-                  <h3 className="font-heading text-xl font-semibold text-[#0F172A] mb-3">
+                  <h3 className="font-heading text-xl font-semibold text-[var(--dark)] mb-3">
                     Restaurant Recommendations
                     {activeFilter !== 'all' && (
-                      <span className="ml-2 text-sm font-normal text-[#0F172A]/50">
+                      <span className="ml-2 text-sm font-normal text-[var(--dark)]/50">
                         (filtered: {activeFilter})
                       </span>
                     )}
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {filteredRestaurants.map((r, i) => (
-                      <div key={`${r.name}-${i}`} className="bg-white rounded-xl border border-[#E2E8F0] p-4 shadow-sm">
+                      <div key={`${r.name}-${i}`} className="bg-white rounded-xl border border-[var(--ink)] p-4 shadow-sm">
                         <div className="flex items-start justify-between mb-2">
                           <div>
-                            <h4 className="font-heading font-semibold text-[#0F172A]">{r.name}</h4>
-                            <p className="text-xs text-[#0F172A]/50">{r.cityName} &middot; {r.cuisine}</p>
+                            <h4 className="font-heading font-semibold text-[var(--dark)]">{r.name}</h4>
+                            <p className="text-xs text-[var(--dark)]/50">{r.cityName} &middot; {r.cuisine}</p>
                           </div>
-                          <span className="text-[#F59E0B] font-bold text-sm">{r.priceRange}</span>
+                          <span className="text-[var(--accent)] font-bold text-sm">{r.priceRange}</span>
                         </div>
-                        <p className="text-sm text-[#0F172A]/70 mb-2">{r.specialty}</p>
+                        <p className="text-sm text-[var(--dark)]/70 mb-2">{r.specialty}</p>
                         <div className="flex flex-wrap gap-1.5">
                           {r.vegetarianFriendly && (
                             <span className="px-2 py-0.5 rounded-full text-xs bg-emerald-100 text-emerald-700">Vegetarian</span>
@@ -261,12 +261,12 @@ export default function FoodGuidePage() {
 
               {/* Food Etiquette */}
               {etiquette.length > 0 && (
-                <div className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm">
-                  <h3 className="font-heading text-xl font-semibold text-[#0F172A] mb-3">Food Etiquette</h3>
+                <div className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm">
+                  <h3 className="font-heading text-xl font-semibold text-[var(--dark)] mb-3">Food Etiquette</h3>
                   <ul className="space-y-2">
                     {etiquette.map((tip, i) => (
-                      <li key={i} className="flex gap-3 text-[#0F172A] text-sm">
-                        <span className="flex-shrink-0 mt-1 w-2 h-2 rounded-full bg-[#F59E0B]" />
+                      <li key={i} className="flex gap-3 text-[var(--dark)] text-sm">
+                        <span className="flex-shrink-0 mt-1 w-2 h-2 rounded-full bg-[var(--accent)]" />
                         <span>{tip}</span>
                       </li>
                     ))}
@@ -275,7 +275,7 @@ export default function FoodGuidePage() {
               )}
 
               {countriesToShow.length > 1 && (
-                <hr className="border-[#E2E8F0]" />
+                <hr className="border-[var(--ink)]" />
               )}
             </section>
           )
@@ -283,38 +283,38 @@ export default function FoodGuidePage() {
 
         {/* Dietary Sections */}
         <section className="space-y-6">
-          <h2 className="font-heading text-3xl font-bold text-[#0F172A]">Dietary Options Guide</h2>
+          <h2 className="font-heading text-3xl font-bold text-[var(--dark)]">Dietary Options Guide</h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm">
+            <div className="bg-white rounded-xl border border-[var(--ink)] p-6 shadow-sm">
               <div className="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center text-xl mb-3">🥬</div>
-              <h3 className="font-heading text-lg font-semibold text-[#0F172A] mb-2">Vegetarian Friendly</h3>
-              <p className="text-sm text-[#0F172A]/70 mb-3">
+              <h3 className="font-heading text-lg font-semibold text-[var(--dark)] mb-2">Vegetarian Friendly</h3>
+              <p className="text-sm text-[var(--dark)]/70 mb-3">
                 India offers the most vegetarian-friendly dining with dedicated vegetarian restaurants everywhere. Japan has shojin ryori (Buddhist temple cuisine). Italy has excellent cheese- and vegetable-based dishes.
               </p>
-              <p className="text-xs text-[#0F172A]/50">
+              <p className="text-xs text-[var(--dark)]/50">
                 Tip: In Japan, confirm no dashi (fish stock) is used. In Thailand, ask for &quot;jay&quot; (vegan Buddhist food).
               </p>
             </div>
 
-            <div className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm">
+            <div className="bg-white rounded-xl border border-[var(--ink)] p-6 shadow-sm">
               <div className="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center text-xl mb-3">🌱</div>
-              <h3 className="font-heading text-lg font-semibold text-[#0F172A] mb-2">Vegan Options</h3>
-              <p className="text-sm text-[#0F172A]/70 mb-3">
+              <h3 className="font-heading text-lg font-semibold text-[var(--dark)] mb-2">Vegan Options</h3>
+              <p className="text-sm text-[var(--dark)]/70 mb-3">
                 Thailand and India are most vegan-friendly with coconut milk-based curries and lentil dishes. France and Italy are adapting with growing vegan restaurant scenes in Paris, Rome, and Milan.
               </p>
-              <p className="text-xs text-[#0F172A]/50">
+              <p className="text-xs text-[var(--dark)]/50">
                 Tip: Learn to say &quot;no milk, no egg, no fish&quot; in the local language. Print a dietary card to show restaurants.
               </p>
             </div>
 
-            <div className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm">
+            <div className="bg-white rounded-xl border border-[var(--ink)] p-6 shadow-sm">
               <div className="w-10 h-10 rounded-lg bg-violet-100 flex items-center justify-center text-xl mb-3">🕌</div>
-              <h3 className="font-heading text-lg font-semibold text-[#0F172A] mb-2">Halal Options</h3>
-              <p className="text-sm text-[#0F172A]/70 mb-3">
+              <h3 className="font-heading text-lg font-semibold text-[var(--dark)] mb-2">Halal Options</h3>
+              <p className="text-sm text-[var(--dark)]/70 mb-3">
                 Thailand has abundant halal food, especially in southern regions and Bangkok. India offers halal options throughout, particularly in Muslim-majority areas. France has halal butchers in major cities.
               </p>
-              <p className="text-xs text-[#0F172A]/50">
+              <p className="text-xs text-[var(--dark)]/50">
                 Tip: Look for halal certification signs. In Japan, halal restaurants are growing but still limited — plan ahead.
               </p>
             </div>
@@ -323,12 +323,12 @@ export default function FoodGuidePage() {
 
         {/* Street Food Safety */}
         <section>
-          <h2 className="font-heading text-3xl font-bold text-[#0F172A] mb-6">Street Food Safety Tips</h2>
-          <div className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm">
+          <h2 className="font-heading text-3xl font-bold text-[var(--dark)] mb-6">Street Food Safety Tips</h2>
+          <div className="bg-white rounded-xl border border-[var(--ink)] p-6 shadow-sm">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {STREET_FOOD_SAFETY.map((tip, i) => (
-                <div key={i} className="flex gap-3 text-[#0F172A]">
-                  <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[#F59E0B]/10 text-[#F59E0B] flex items-center justify-center text-sm font-bold">
+                <div key={i} className="flex gap-3 text-[var(--dark)]">
+                  <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] flex items-center justify-center text-sm font-bold">
                     {i + 1}
                   </span>
                   <span className="text-sm pt-0.5">{tip}</span>

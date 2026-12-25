@@ -84,13 +84,13 @@ export default function UuidGeneratorPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-4xl mx-auto w-full px-4 py-12">
         <div className="mb-8 text-center">
           <div className="inline-flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 rounded-xl bg-[#E8970A]/10 flex items-center justify-center">
-              <Fingerprint className="w-6 h-6 text-[#E8970A]" />
+            <div className="w-12 h-12 rounded-xl bg-[var(--primary)]/10 flex items-center justify-center">
+              <Fingerprint className="w-6 h-6 text-[var(--primary)]" />
             </div>
             <h1 className="text-3xl font-bold text-white" style={{ fontFamily: 'Playfair Display, serif' }}>
               UUID Generator
@@ -100,32 +100,32 @@ export default function UuidGeneratorPage() {
         </div>
 
         {/* Intro */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
-            <div className="px-4 py-2 rounded-lg border-2 border-[#E8970A]/60 bg-[#E8970A]/10 text-[#E8970A] text-sm font-mono font-bold">550e8400-e29b-41d4-a716-446655440000</div>
+            <div className="px-4 py-2 rounded-lg border-2 border-[var(--primary)]/60 bg-[var(--primary)]/10 text-[var(--primary)] text-sm font-mono font-bold">550e8400-e29b-41d4-a716-446655440000</div>
             <div className="w-8 h-8 rounded-full bg-green-500/10 border-2 border-green-500/60 flex items-center justify-center text-green-400 text-lg">&#x21bb;</div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Set options</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Generate UUIDs</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Copy</span>
           </div>
-          <p className="text-center text-xs text-gray-500">&#128161; <strong>Tip:</strong> Uses crypto.randomUUID for true randomness.</p>
+          <p className="text-center text-xs text-gray-500">&var(--green); <strong>Tip:</strong> Uses crypto.randomUUID for true randomness.</p>
         </div>
 
         {/* Controls */}
-        <div className="rounded-xl border border-[#1A1726] bg-[#0F0D1A] p-6 mb-6">
+        <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-6 mb-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Count */}
             <div>
               <label className="text-sm font-medium text-gray-300 mb-2 flex items-center justify-between">
                 <span>Count</span>
-                <span className="text-[#E8970A]">{count}</span>
+                <span className="text-[var(--primary)]">{count}</span>
               </label>
               <input
                 type="range"
@@ -133,7 +133,7 @@ export default function UuidGeneratorPage() {
                 max={100}
                 value={count}
                 onChange={(e) => setCount(parseInt(e.target.value))}
-                className="w-full accent-[#E8970A]"
+                className="w-full accent-[var(--primary)]"
               />
               <div className="flex justify-between text-xs text-gray-500 mt-1">
                 <span>1</span>
@@ -148,7 +148,7 @@ export default function UuidGeneratorPage() {
               <select
                 value={format}
                 onChange={(e) => setFormat(e.target.value as FormatOption)}
-                className="w-full bg-[#070510] border border-[#1A1726] text-gray-300 text-sm rounded-lg px-3 py-2.5 focus:outline-none focus:border-[#E8970A]"
+                className="w-full bg-[var(--paper)] border border-[var(--line)] text-gray-300 text-sm rounded-lg px-3 py-2.5 focus:outline-none focus:border-[var(--primary)]"
               >
                 <option value="standard">Standard (with hyphens)</option>
                 <option value="no-hyphens">No hyphens</option>
@@ -161,7 +161,7 @@ export default function UuidGeneratorPage() {
             <div className="flex flex-col justify-end gap-2">
               <button
                 onClick={generate}
-                className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium bg-[#E8970A] text-black hover:bg-[#E8970A]/90 transition-colors"
+                className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium bg-[var(--primary)] text-black hover:bg-[var(--primary)]/90 transition-colors"
               >
                 <RefreshCw size={16} />
                 Generate
@@ -169,7 +169,7 @@ export default function UuidGeneratorPage() {
               <button
                 onClick={copyAll}
                 disabled={uuids.length === 0}
-                className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm bg-[#0F0D1A] text-gray-300 border border-[#1A1726] hover:border-[#E8970A] transition-colors disabled:opacity-40"
+                className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm bg-[var(--paper)] text-gray-300 border border-[var(--line)] hover:border-[var(--primary)] transition-colors disabled:opacity-40"
               >
                 {copiedAll ? <Check size={16} className="text-green-400" /> : <Clipboard size={16} />}
                 {copiedAll ? 'Copied All!' : 'Copy All'}
@@ -179,7 +179,7 @@ export default function UuidGeneratorPage() {
         </div>
 
         {/* UUID Validator */}
-        <div className="rounded-xl border border-[#1A1726] bg-[#0F0D1A] p-6 mb-6">
+        <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-6 mb-6">
           <h3 className="text-sm font-medium text-gray-300 mb-3">Validate UUID</h3>
           <div className="flex gap-2">
             <input
@@ -187,7 +187,7 @@ export default function UuidGeneratorPage() {
               value={validateInput}
               onChange={e => setValidateInput(e.target.value)}
               placeholder="Paste a UUID to validate..."
-              className="flex-1 bg-[#070510] border border-[#1A1726] text-gray-300 text-sm rounded-lg px-3 py-2.5 font-mono focus:outline-none focus:border-[#E8970A]"
+              className="flex-1 bg-[var(--paper)] border border-[var(--line)] text-gray-300 text-sm rounded-lg px-3 py-2.5 font-mono focus:outline-none focus:border-[var(--primary)]"
             />
             {validationResult && (
               <div className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium ${validationResult.valid ? 'bg-green-500/10 text-green-400 border border-green-500/30' : 'bg-red-500/10 text-red-400 border border-red-500/30'}`}>
@@ -199,7 +199,7 @@ export default function UuidGeneratorPage() {
         </div>
 
         {/* UUID list */}
-        <div className="rounded-xl border border-[#1A1726] bg-[#0F0D1A] p-4">
+        <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4">
           <div className="flex items-center justify-between mb-3">
             <span className="text-sm font-medium text-gray-300">
               Generated UUIDs ({formattedUuids.length})
@@ -209,7 +209,7 @@ export default function UuidGeneratorPage() {
             {formattedUuids.map((uuid, i) => (
               <div
                 key={i}
-                className="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-[#070510] group transition-colors"
+                className="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-[var(--paper)] group transition-colors"
               >
                 <div className="flex items-center gap-3">
                   <span className="text-xs text-gray-600 w-6 text-right">{i + 1}</span>
@@ -217,7 +217,7 @@ export default function UuidGeneratorPage() {
                 </div>
                 <button
                   onClick={() => copyOne(i)}
-                  className="p-1.5 rounded text-gray-600 hover:text-[#E8970A] opacity-0 group-hover:opacity-100 transition-all"
+                  className="p-1.5 rounded text-gray-600 hover:text-[var(--primary)] opacity-0 group-hover:opacity-100 transition-all"
                   title="Copy"
                 >
                   {copiedIndex === i ? <Check size={14} className="text-green-400" /> : <Copy size={14} />}

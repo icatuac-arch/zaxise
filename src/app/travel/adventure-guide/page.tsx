@@ -326,9 +326,9 @@ export default function AdventureGuidePage() {
   }, [selectedCountry, selectedCategory])
 
   return (
-    <div className="min-h-screen bg-[#FAFBFC]">
+    <div className="min-h-screen bg-[var(--paper)]">
       {/* Hero */}
-      <section className="bg-gradient-to-br from-[#0F172A] to-[#0EA5E9] text-white py-16 px-4">
+      <section className="bg-gradient-to-br from-[var(--dark)] to-[var(--primary)] text-white py-16 px-4">
         <div className="max-w-5xl mx-auto text-center">
           <h1 className="font-heading text-4xl md:text-5xl font-bold mb-4">Adventure & Activities Guide</h1>
           <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto">
@@ -343,7 +343,7 @@ export default function AdventureGuidePage() {
           <select
             value={selectedCountry}
             onChange={(e) => setSelectedCountry(e.target.value)}
-            className="bg-white border border-[#E2E8F0] rounded-xl px-4 py-3 text-[#0F172A] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] focus:border-transparent"
+            className="bg-white border border-[var(--ink)] rounded-xl px-4 py-3 text-[var(--dark)] shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent"
           >
             <option value="">All Countries</option>
             {COUNTRY_OPTIONS.map((c) => (
@@ -358,8 +358,8 @@ export default function AdventureGuidePage() {
               onClick={() => setSelectedCategory('')}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                 selectedCategory === ''
-                  ? 'bg-[#0EA5E9] text-white shadow-md'
-                  : 'bg-white text-[#0F172A]/70 border border-[#E2E8F0] hover:border-[#0EA5E9]'
+                  ? 'bg-[var(--primary)] text-white shadow-md'
+                  : 'bg-white text-[var(--dark)]/70 border border-[var(--ink)] hover:border-[var(--primary)]'
               }`}
             >
               All
@@ -370,8 +370,8 @@ export default function AdventureGuidePage() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                   selectedCategory === cat
-                    ? 'bg-[#0EA5E9] text-white shadow-md'
-                    : 'bg-white text-[#0F172A]/70 border border-[#E2E8F0] hover:border-[#0EA5E9]'
+                    ? 'bg-[var(--primary)] text-white shadow-md'
+                    : 'bg-white text-[var(--dark)]/70 border border-[var(--ink)] hover:border-[var(--primary)]'
                 }`}
               >
                 {CATEGORY_LABELS[cat]}
@@ -381,7 +381,7 @@ export default function AdventureGuidePage() {
         </div>
 
         {/* Results Count */}
-        <p className="text-sm text-[#0F172A]/50">
+        <p className="text-sm text-[var(--dark)]/50">
           Showing {filteredActivities.length} {filteredActivities.length === 1 ? 'activity' : 'activities'}
           {selectedCountry && ` in ${selectedCountry}`}
           {selectedCategory && ` — ${CATEGORY_LABELS[selectedCategory]}`}
@@ -390,12 +390,12 @@ export default function AdventureGuidePage() {
         {/* Activity Cards */}
         <div className="space-y-6">
           {filteredActivities.map((activity) => (
-            <div key={`${activity.country}-${activity.name}`} className="bg-white rounded-xl border border-[#E2E8F0] shadow-sm overflow-hidden">
+            <div key={`${activity.country}-${activity.name}`} className="bg-white rounded-xl border border-[var(--ink)] shadow-sm overflow-hidden">
               {/* Header */}
-              <div className="px-6 py-4 border-b border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div className="px-6 py-4 border-b border-[var(--ink)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                 <div>
-                  <h3 className="font-heading text-xl font-bold text-[#0F172A]">{activity.name}</h3>
-                  <p className="text-sm text-[#0F172A]/50">
+                  <h3 className="font-heading text-xl font-bold text-[var(--dark)]">{activity.name}</h3>
+                  <p className="text-sm text-[var(--dark)]/50">
                     {activity.countryFlag} {activity.country} &middot; {CATEGORY_LABELS[activity.category]}
                   </p>
                 </div>
@@ -406,34 +406,34 @@ export default function AdventureGuidePage() {
 
               {/* Body */}
               <div className="px-6 py-5 space-y-4">
-                <p className="text-sm text-[#0F172A]/80 leading-relaxed">{activity.description}</p>
+                <p className="text-sm text-[var(--dark)]/80 leading-relaxed">{activity.description}</p>
 
                 {/* Quick Info Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="bg-[#FAFBFC] rounded-lg p-3">
-                    <p className="text-xs font-semibold text-[#0EA5E9] uppercase tracking-wide mb-1">Best Season</p>
-                    <p className="text-sm text-[#0F172A]/80">{activity.bestSeason}</p>
+                  <div className="bg-[var(--paper)] rounded-lg p-3">
+                    <p className="text-xs font-semibold text-[var(--primary)] uppercase tracking-wide mb-1">Best Season</p>
+                    <p className="text-sm text-[var(--dark)]/80">{activity.bestSeason}</p>
                   </div>
-                  <div className="bg-[#FAFBFC] rounded-lg p-3">
-                    <p className="text-xs font-semibold text-[#F59E0B] uppercase tracking-wide mb-1">Estimated Cost</p>
-                    <p className="text-sm text-[#0F172A]/80">{activity.estimatedCost}</p>
+                  <div className="bg-[var(--paper)] rounded-lg p-3">
+                    <p className="text-xs font-semibold text-[var(--accent)] uppercase tracking-wide mb-1">Estimated Cost</p>
+                    <p className="text-sm text-[var(--dark)]/80">{activity.estimatedCost}</p>
                   </div>
-                  <div className="bg-[#FAFBFC] rounded-lg p-3">
-                    <p className="text-xs font-semibold text-[#0F172A]/50 uppercase tracking-wide mb-1">Physical Requirements</p>
-                    <p className="text-sm text-[#0F172A]/80">{activity.physicalRequirements}</p>
+                  <div className="bg-[var(--paper)] rounded-lg p-3">
+                    <p className="text-xs font-semibold text-[var(--dark)]/50 uppercase tracking-wide mb-1">Physical Requirements</p>
+                    <p className="text-sm text-[var(--dark)]/80">{activity.physicalRequirements}</p>
                   </div>
                 </div>
 
                 {/* Recommended Operators */}
                 <div>
-                  <h4 className="text-sm font-semibold text-[#0F172A] mb-1">Recommended Operators</h4>
-                  <p className="text-sm text-[#0F172A]/70 leading-relaxed">{activity.recommendedOperators}</p>
+                  <h4 className="text-sm font-semibold text-[var(--dark)] mb-1">Recommended Operators</h4>
+                  <p className="text-sm text-[var(--dark)]/70 leading-relaxed">{activity.recommendedOperators}</p>
                 </div>
 
                 {/* Safety Gear */}
-                <div className="bg-[#0EA5E9]/5 rounded-lg p-4 border border-[#0EA5E9]/10">
-                  <h4 className="text-sm font-semibold text-[#0EA5E9] mb-1">Safety & Gear Notes</h4>
-                  <p className="text-sm text-[#0F172A]/70 leading-relaxed">{activity.safetyGear}</p>
+                <div className="bg-[var(--primary)]/5 rounded-lg p-4 border border-[var(--primary)]/10">
+                  <h4 className="text-sm font-semibold text-[var(--primary)] mb-1">Safety & Gear Notes</h4>
+                  <p className="text-sm text-[var(--dark)]/70 leading-relaxed">{activity.safetyGear}</p>
                 </div>
               </div>
             </div>
@@ -443,7 +443,7 @@ export default function AdventureGuidePage() {
         {/* Empty State */}
         {filteredActivities.length === 0 && (
           <div className="text-center py-12">
-            <p className="text-[#0F172A]/50 text-lg">No activities match your current filters. Try adjusting your selection.</p>
+            <p className="text-[var(--dark)]/50 text-lg">No activities match your current filters. Try adjusting your selection.</p>
           </div>
         )}
       </div>

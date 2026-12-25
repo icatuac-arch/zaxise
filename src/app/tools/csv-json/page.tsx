@@ -150,64 +150,64 @@ export default function CsvJsonPage() {
   const delimiterLabel = delimiter === ',' ? 'Comma' : delimiter === ';' ? 'Semicolon' : 'Tab'
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         <div className="mb-6 flex items-start justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-[#E8970A] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+            <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
               <FileJson size={28} /> CSV &harr; JSON Converter
             </h1>
             <p className="text-gray-400 mt-1 text-sm">Convert between CSV and JSON formats.</p>
           </div>
           {input && (
-            <button onClick={() => setInput('')} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-gray-400 border border-[#1A1726] hover:bg-white/5 text-sm">
+            <button onClick={() => setInput('')} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-gray-400 border border-[var(--line)] hover:bg-white/5 text-sm">
               <Trash2 size={14} /> Clear
             </button>
           )}
         </div>
 
         {/* Intro */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
-            <div className="px-3 py-2 rounded-lg border-2 border-[#E8970A]/60 bg-[#E8970A]/10 text-[#E8970A] text-xs font-mono font-bold leading-relaxed">name,age<br/>Alice,30</div>
-            <span className="text-[#E8970A] text-2xl">&#8596;</span>
+            <div className="px-3 py-2 rounded-lg border-2 border-[var(--primary)]/60 bg-[var(--primary)]/10 text-[var(--primary)] text-xs font-mono font-bold leading-relaxed">name,age<br/>Alice,30</div>
+            <span className="text-[var(--primary)] text-2xl">&#8596;</span>
             <div className="px-3 py-2 rounded-lg border-2 border-green-500/60 bg-green-500/10 text-green-400 text-xs font-mono font-bold leading-relaxed">{`[{"name":"Alice"}]`}</div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Paste CSV or JSON</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Convert</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Copy or download</span>
           </div>
-          <p className="text-center text-xs text-gray-500">&#128161; <strong>Tip:</strong> Handles custom delimiters (comma, semicolon, tab).</p>
+          <p className="text-center text-xs text-gray-500">&var(--green); <strong>Tip:</strong> Handles custom delimiters (comma, semicolon, tab).</p>
         </div>
 
         {/* Mode toggle */}
         <div className="flex gap-2 mb-4">
           <button
             onClick={() => { setMode('csv2json'); setInput('') }}
-            className={`px-4 py-2 rounded-lg text-sm font-medium border transition-colors ${mode === 'csv2json' ? 'bg-[#E8970A] text-black border-[#E8970A]' : 'border-[#1A1726] text-gray-300 hover:bg-white/5'}`}
+            className={`px-4 py-2 rounded-lg text-sm font-medium border transition-colors ${mode === 'csv2json' ? 'bg-[var(--primary)] text-black border-[var(--primary)]' : 'border-[var(--line)] text-gray-300 hover:bg-white/5'}`}
           >
             CSV to JSON
           </button>
           <button
             onClick={() => { setMode('json2csv'); setInput('') }}
-            className={`px-4 py-2 rounded-lg text-sm font-medium border transition-colors flex items-center gap-1.5 ${mode === 'json2csv' ? 'bg-[#E8970A] text-black border-[#E8970A]' : 'border-[#1A1726] text-gray-300 hover:bg-white/5'}`}
+            className={`px-4 py-2 rounded-lg text-sm font-medium border transition-colors flex items-center gap-1.5 ${mode === 'json2csv' ? 'bg-[var(--primary)] text-black border-[var(--primary)]' : 'border-[var(--line)] text-gray-300 hover:bg-white/5'}`}
           >
             <ArrowRightLeft size={14} /> JSON to CSV
           </button>
         </div>
 
         {/* Options */}
-        <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 mb-4 flex flex-wrap gap-4 items-center text-sm">
+        <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 mb-4 flex flex-wrap gap-4 items-center text-sm">
           <label className="flex items-center gap-2">
             <span className="text-gray-400">Delimiter:</span>
-            <select value={delimiter} onChange={e => setDelimiter(e.target.value)} className="bg-[#070510] border border-[#1A1726] rounded px-2 py-1 text-white">
+            <select value={delimiter} onChange={e => setDelimiter(e.target.value)} className="bg-[var(--paper)] border border-[var(--line)] rounded px-2 py-1 text-white">
               <option value=",">Comma (,)</option>
               <option value=";">Semicolon (;)</option>
               <option value={'\t'}>Tab</option>
@@ -216,11 +216,11 @@ export default function CsvJsonPage() {
           {mode === 'csv2json' && (
             <>
               <label className="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" checked={hasHeader} onChange={e => setHasHeader(e.target.checked)} className="accent-[#E8970A]" />
+                <input type="checkbox" checked={hasHeader} onChange={e => setHasHeader(e.target.checked)} className="accent-[var(--primary)]" />
                 <span className="text-gray-400">Has header row</span>
               </label>
               <label className="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" checked={prettyPrint} onChange={e => setPrettyPrint(e.target.checked)} className="accent-[#E8970A]" />
+                <input type="checkbox" checked={prettyPrint} onChange={e => setPrettyPrint(e.target.checked)} className="accent-[var(--primary)]" />
                 <span className="text-gray-400">Pretty print</span>
               </label>
             </>
@@ -229,15 +229,15 @@ export default function CsvJsonPage() {
 
         {/* Auto-detected delimiter hint */}
         {mode === 'csv2json' && detectedDelimiter && detectedDelimiter !== delimiter && input.trim() && (
-          <div className="bg-[#E8970A]/10 border border-[#E8970A]/30 rounded-xl p-3 text-sm text-[#E8970A] mb-4 flex items-center justify-between">
+          <div className="bg-[var(--primary)]/10 border border-[var(--primary)]/30 rounded-xl p-3 text-sm text-[var(--primary)] mb-4 flex items-center justify-between">
             <span>Detected delimiter: {detectedDelimiter === '\t' ? 'Tab' : detectedDelimiter === ';' ? 'Semicolon' : 'Comma'}</span>
-            <button onClick={() => setDelimiter(detectedDelimiter)} className="px-3 py-1 rounded-lg bg-[#E8970A] text-black text-xs font-medium">Use it</button>
+            <button onClick={() => setDelimiter(detectedDelimiter)} className="px-3 py-1 rounded-lg bg-[var(--primary)] text-black text-xs font-medium">Use it</button>
           </div>
         )}
 
         {/* Preview table */}
         {previewData && (
-          <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 mb-4">
+          <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 mb-4">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs text-gray-400">Preview (first 5 of {previewData.totalRows} rows, {previewData.columnCount} columns)</span>
             </div>
@@ -246,7 +246,7 @@ export default function CsvJsonPage() {
                 <thead>
                   <tr>
                     {previewData.headers.map((h, i) => (
-                      <th key={i} className="px-3 py-1.5 text-left text-[#E8970A] bg-[#070510] border border-[#1A1726] font-medium">{h}</th>
+                      <th key={i} className="px-3 py-1.5 text-left text-[var(--primary)] bg-[var(--paper)] border border-[var(--line)] font-medium">{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -254,7 +254,7 @@ export default function CsvJsonPage() {
                   {previewData.rows.map((row, i) => (
                     <tr key={i}>
                       {previewData.headers.map((h, j) => (
-                        <td key={j} className="px-3 py-1.5 border border-[#1A1726]">{row[h]}</td>
+                        <td key={j} className="px-3 py-1.5 border border-[var(--line)]">{row[h]}</td>
                       ))}
                     </tr>
                   ))}
@@ -272,7 +272,7 @@ export default function CsvJsonPage() {
               value={input}
               onChange={e => setInput(e.target.value)}
               placeholder={mode === 'csv2json' ? 'name,age,city\nJohn,30,NYC\nJane,25,LA' : '[{"name":"John","age":30},{"name":"Jane","age":25}]'}
-              className="w-full h-72 bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#E8970A]/50 resize-none font-mono text-sm"
+              className="w-full h-72 bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/50 resize-none font-mono text-sm"
             />
           </div>
           <div className="relative">
@@ -280,16 +280,16 @@ export default function CsvJsonPage() {
             <textarea
               readOnly
               value={output}
-              className={`w-full h-72 bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 text-white resize-none font-mono text-sm ${isError ? 'text-red-400' : ''}`}
+              className={`w-full h-72 bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 text-white resize-none font-mono text-sm ${isError ? 'text-red-400' : ''}`}
               placeholder="Output will appear here..."
             />
             {output && !isError && (
               <div className="absolute top-8 right-3 flex gap-2">
-                <button onClick={handleCopy} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm border border-[#1A1726] hover:bg-white/10 text-gray-300">
+                <button onClick={handleCopy} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm border border-[var(--line)] hover:bg-white/10 text-gray-300">
                   {copied ? <Check size={14} className="text-green-400" /> : <Copy size={14} />}
                   {copied ? 'Copied' : 'Copy'}
                 </button>
-                <button onClick={handleDownload} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm border border-[#1A1726] hover:bg-white/10 text-gray-300">
+                <button onClick={handleDownload} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm border border-[var(--line)] hover:bg-white/10 text-gray-300">
                   <Download size={14} /> .{mode === 'csv2json' ? 'json' : 'csv'}
                 </button>
               </div>

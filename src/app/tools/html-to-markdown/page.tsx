@@ -154,13 +154,13 @@ export default function HtmlToMarkdownPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-7xl mx-auto w-full px-4 py-12">
         <div className="mb-8 text-center">
           <div className="inline-flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 rounded-xl bg-[#E8970A]/10 flex items-center justify-center">
-              <FileCode className="w-6 h-6 text-[#E8970A]" />
+            <div className="w-12 h-12 rounded-xl bg-[var(--primary)]/10 flex items-center justify-center">
+              <FileCode className="w-6 h-6 text-[var(--primary)]" />
             </div>
             <h1 className="text-3xl font-bold text-white" style={{ fontFamily: 'Playfair Display, serif' }}>
               HTML to Markdown
@@ -170,33 +170,33 @@ export default function HtmlToMarkdownPage() {
         </div>
 
         {/* Intro */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
-            <div className="px-4 py-2 rounded-lg border-2 border-[#E8970A]/60 bg-[#E8970A]/10 text-[#E8970A] text-sm font-mono font-bold">&lt;h1&gt;Hello&lt;/h1&gt;</div>
-            <span className="text-[#E8970A] text-2xl">&rarr;</span>
+            <div className="px-4 py-2 rounded-lg border-2 border-[var(--primary)]/60 bg-[var(--primary)]/10 text-[var(--primary)] text-sm font-mono font-bold">&lt;h1&gt;Hello&lt;/h1&gt;</div>
+            <span className="text-[var(--primary)] text-2xl">&rarr;</span>
             <div className="px-4 py-2 rounded-lg border-2 border-green-500/60 bg-green-500/10 text-green-400 text-sm font-mono font-bold"># Hello</div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Paste HTML</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Get Markdown</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Copy or download</span>
           </div>
-          <p className="text-center text-xs text-gray-500">&#128161; <strong>Tip:</strong> Handles tables, lists, and nested elements.</p>
+          <p className="text-center text-xs text-gray-500">&var(--green); <strong>Tip:</strong> Handles tables, lists, and nested elements.</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* HTML Input */}
-          <div className="rounded-xl border border-[#1A1726] bg-[#0F0D1A] flex flex-col overflow-hidden">
-            <div className="flex items-center justify-between px-4 py-2 border-b border-[#1A1726]">
+          <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] flex flex-col overflow-hidden">
+            <div className="flex items-center justify-between px-4 py-2 border-b border-[var(--line)]">
               <span className="text-sm font-medium text-gray-300">HTML Input</span>
               <button
                 onClick={pasteHtml}
-                className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs bg-[#070510] text-gray-400 border border-[#1A1726] hover:text-white transition-colors"
+                className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs bg-[var(--paper)] text-gray-400 border border-[var(--line)] hover:text-white transition-colors"
               >
                 <ClipboardPaste size={12} />
                 Paste
@@ -212,8 +212,8 @@ export default function HtmlToMarkdownPage() {
           </div>
 
           {/* Markdown Output */}
-          <div className="rounded-xl border border-[#1A1726] bg-[#0F0D1A] flex flex-col overflow-hidden">
-            <div className="flex items-center justify-between px-4 py-2 border-b border-[#1A1726]">
+          <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] flex flex-col overflow-hidden">
+            <div className="flex items-center justify-between px-4 py-2 border-b border-[var(--line)]">
               <div className="flex items-center gap-2">
                 <span className="text-sm font-medium text-gray-300">Markdown Output</span>
                 {markdownOutput && <span className="text-xs text-gray-500">{markdownOutput.length} chars</span>}
@@ -222,7 +222,7 @@ export default function HtmlToMarkdownPage() {
                 <button
                   onClick={copyMarkdown}
                   disabled={!markdownOutput}
-                  className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs bg-[#E8970A]/10 text-[#E8970A] hover:bg-[#E8970A]/20 transition-colors disabled:opacity-40"
+                  className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs bg-[var(--primary)]/10 text-[var(--primary)] hover:bg-[var(--primary)]/20 transition-colors disabled:opacity-40"
                 >
                   {copiedMd ? <Check size={12} /> : <Copy size={12} />}
                   {copiedMd ? 'Copied!' : 'Copy'}
@@ -230,7 +230,7 @@ export default function HtmlToMarkdownPage() {
                 <button
                   onClick={downloadMd}
                   disabled={!markdownOutput}
-                  className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs bg-[#070510] text-gray-400 border border-[#1A1726] hover:text-white transition-colors disabled:opacity-40"
+                  className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs bg-[var(--paper)] text-gray-400 border border-[var(--line)] hover:text-white transition-colors disabled:opacity-40"
                 >
                   <Download size={12} />
                   .md

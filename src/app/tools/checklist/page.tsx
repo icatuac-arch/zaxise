@@ -148,45 +148,45 @@ export default function ChecklistPage() {
   const progress = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-[#E8970A] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+          <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
             <ListChecks size={28} /> Checklist Maker
           </h1>
           <p className="text-gray-400 mt-1 text-sm">Create and manage checklists saved to your browser.</p>
         </div>
 
         {/* Intro Section */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
             <div className="flex flex-col items-center gap-1">
-              <div className="w-20 h-16 rounded-lg border-2 border-[#E8970A]/60 bg-[#E8970A]/10 flex flex-col items-start justify-center gap-1.5 p-2">
+              <div className="w-20 h-16 rounded-lg border-2 border-[var(--primary)]/60 bg-[var(--primary)]/10 flex flex-col items-start justify-center gap-1.5 p-2">
                 <div className="flex items-center gap-1">
                   <div className="w-3 h-3 rounded-sm border border-green-400/60 bg-green-500/20 flex items-center justify-center text-green-400 text-[6px]">&#10003;</div>
-                  <div className="w-10 h-[2px] bg-[#E8970A]/30 rounded"></div>
+                  <div className="w-10 h-[2px] bg-[var(--primary)]/30 rounded"></div>
                 </div>
                 <div className="flex items-center gap-1">
-                  <div className="w-3 h-3 rounded-sm border border-[#E8970A]/40"></div>
-                  <div className="w-8 h-[2px] bg-[#E8970A]/30 rounded"></div>
+                  <div className="w-3 h-3 rounded-sm border border-[var(--primary)]/40"></div>
+                  <div className="w-8 h-[2px] bg-[var(--primary)]/30 rounded"></div>
                 </div>
                 <div className="flex items-center gap-1">
-                  <div className="w-3 h-3 rounded-sm border border-[#E8970A]/40"></div>
-                  <div className="w-12 h-[2px] bg-[#E8970A]/30 rounded"></div>
+                  <div className="w-3 h-3 rounded-sm border border-[var(--primary)]/40"></div>
+                  <div className="w-12 h-[2px] bg-[var(--primary)]/30 rounded"></div>
                 </div>
               </div>
               <span className="text-[10px] text-gray-500">Checklist</span>
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Add items</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Check off tasks</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Track progress</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -202,29 +202,29 @@ export default function ChecklistPage() {
               onChange={e => setNewText(e.target.value)}
               onKeyDown={e => { if (e.key === 'Enter') addItem() }}
               placeholder="Add a new item..."
-              className="flex-1 bg-[#0F0D1A] border border-[#1A1726] rounded-xl px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#E8970A]/50"
+              className="flex-1 bg-[var(--paper)] border border-[var(--line)] rounded-xl px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/50"
             />
-            <button onClick={addItem} className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#E8970A] text-black font-medium hover:bg-[#E8970A]/90">
+            <button onClick={addItem} className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[var(--primary)] text-black font-medium hover:bg-[var(--primary)]/90">
               <Plus size={16} /> Add
             </button>
           </div>
           <div className="flex flex-wrap gap-2 text-sm">
-            <select value={newPriority} onChange={e => setNewPriority(e.target.value as Priority)} className="bg-[#070510] border border-[#1A1726] rounded-lg px-2 py-1 text-white text-xs">
+            <select value={newPriority} onChange={e => setNewPriority(e.target.value as Priority)} className="bg-[var(--paper)] border border-[var(--line)] rounded-lg px-2 py-1 text-white text-xs">
               <option value="low">Low</option>
               <option value="medium">Medium</option>
               <option value="high">High</option>
             </select>
-            <input type="date" value={newDueDate} onChange={e => setNewDueDate(e.target.value)} className="bg-[#070510] border border-[#1A1726] rounded-lg px-2 py-1 text-white text-xs" />
-            <input value={newCategory} onChange={e => setNewCategory(e.target.value)} placeholder="Category (optional)" className="bg-[#070510] border border-[#1A1726] rounded-lg px-2 py-1 text-white text-xs w-36" />
+            <input type="date" value={newDueDate} onChange={e => setNewDueDate(e.target.value)} className="bg-[var(--paper)] border border-[var(--line)] rounded-lg px-2 py-1 text-white text-xs" />
+            <input value={newCategory} onChange={e => setNewCategory(e.target.value)} placeholder="Category (optional)" className="bg-[var(--paper)] border border-[var(--line)] rounded-lg px-2 py-1 text-white text-xs w-36" />
           </div>
         </div>
 
         {/* Category filter */}
         {allCategories.length > 0 && (
           <div className="flex flex-wrap gap-1.5 mb-4">
-            <button onClick={() => setFilterCategory('')} className={`px-2.5 py-1 rounded-lg text-xs ${!filterCategory ? 'bg-[#E8970A] text-black' : 'border border-[#1A1726] text-gray-400'}`}>All</button>
+            <button onClick={() => setFilterCategory('')} className={`px-2.5 py-1 rounded-lg text-xs ${!filterCategory ? 'bg-[var(--primary)] text-black' : 'border border-[var(--line)] text-gray-400'}`}>All</button>
             {allCategories.map(cat => (
-              <button key={cat} onClick={() => setFilterCategory(cat)} className={`px-2.5 py-1 rounded-lg text-xs ${filterCategory === cat ? 'bg-[#E8970A] text-black' : 'border border-[#1A1726] text-gray-400'}`}>{cat}</button>
+              <button key={cat} onClick={() => setFilterCategory(cat)} className={`px-2.5 py-1 rounded-lg text-xs ${filterCategory === cat ? 'bg-[var(--primary)] text-black' : 'border border-[var(--line)] text-gray-400'}`}>{cat}</button>
             ))}
           </div>
         )}
@@ -236,8 +236,8 @@ export default function ChecklistPage() {
               <span>{completedCount}/{totalCount} completed</span>
               <span>{progress}%</span>
             </div>
-            <div className="h-2 bg-[#1A1726] rounded-full overflow-hidden">
-              <div className="h-full bg-[#E8970A] rounded-full transition-all duration-300" style={{ width: `${progress}%` }} />
+            <div className="h-2 bg-[var(--line)] rounded-full overflow-hidden">
+              <div className="h-full bg-[var(--primary)] rounded-full transition-all duration-300" style={{ width: `${progress}%` }} />
             </div>
           </div>
         )}
@@ -252,8 +252,8 @@ export default function ChecklistPage() {
               onDragOver={e => handleDragOver(e, idx)}
               onDrop={() => handleDrop(idx)}
               onDragEnd={() => { setDragIdx(null); setDragOverIdx(null) }}
-              className={`flex items-center gap-2 px-3 py-2 rounded-lg bg-[#0F0D1A] border transition-colors group ${
-                dragOverIdx === idx ? 'border-[#E8970A]' : 'border-[#1A1726]'
+              className={`flex items-center gap-2 px-3 py-2 rounded-lg bg-[var(--paper)] border transition-colors group ${
+                dragOverIdx === idx ? 'border-[var(--primary)]' : 'border-[var(--line)]'
               }`}
             >
               <GripVertical size={14} className="text-gray-600 cursor-grab shrink-0" />
@@ -261,7 +261,7 @@ export default function ChecklistPage() {
                 type="checkbox"
                 checked={item.done}
                 onChange={() => toggleItem(item.id)}
-                className="accent-[#E8970A] shrink-0"
+                className="accent-[var(--primary)] shrink-0"
               />
               {editingId === item.id ? (
                 <input
@@ -270,7 +270,7 @@ export default function ChecklistPage() {
                   onChange={e => setEditText(e.target.value)}
                   onBlur={finishEdit}
                   onKeyDown={e => { if (e.key === 'Enter') finishEdit(); if (e.key === 'Escape') setEditingId(null) }}
-                  className="flex-1 bg-transparent border-b border-[#E8970A] text-white focus:outline-none py-0.5"
+                  className="flex-1 bg-transparent border-b border-[var(--primary)] text-white focus:outline-none py-0.5"
                 />
               ) : (
                 <span
@@ -292,7 +292,7 @@ export default function ChecklistPage() {
               )}
               {/* Category */}
               {item.category && (
-                <span className="text-[10px] text-[#E8970A] bg-[#E8970A]/10 px-1.5 py-0.5 rounded shrink-0">{item.category}</span>
+                <span className="text-[10px] text-[var(--primary)] bg-[var(--primary)]/10 px-1.5 py-0.5 rounded shrink-0">{item.category}</span>
               )}
               <button onClick={() => deleteItem(item.id)} className="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-red-400 shrink-0">
                 <X size={14} />
@@ -308,17 +308,17 @@ export default function ChecklistPage() {
         {items.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {completedCount > 0 && (
-              <button onClick={clearCompleted} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm border border-[#1A1726] text-gray-400 hover:bg-white/5">
+              <button onClick={clearCompleted} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm border border-[var(--line)] text-gray-400 hover:bg-white/5">
                 <Trash2 size={14} /> Clear Completed
               </button>
             )}
-            <button onClick={clearAll} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm border border-[#1A1726] text-gray-400 hover:bg-white/5">
+            <button onClick={clearAll} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm border border-[var(--line)] text-gray-400 hover:bg-white/5">
               <Trash2 size={14} /> Clear All
             </button>
-            <button onClick={downloadList} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm border border-[#1A1726] text-gray-400 hover:bg-white/5">
+            <button onClick={downloadList} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm border border-[var(--line)] text-gray-400 hover:bg-white/5">
               <Download size={14} /> Download
             </button>
-            <button onClick={handlePrint} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm border border-[#1A1726] text-gray-400 hover:bg-white/5">
+            <button onClick={handlePrint} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm border border-[var(--line)] text-gray-400 hover:bg-white/5">
               <Printer size={14} /> Print
             </button>
           </div>

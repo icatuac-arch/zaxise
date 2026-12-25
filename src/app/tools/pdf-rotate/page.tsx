@@ -159,7 +159,7 @@ export default function PdfRotatePage() {
     if (rotation === 90) return 'text-blue-400 bg-blue-500/10 border-blue-500/30'
     if (rotation === 180) return 'text-purple-400 bg-purple-500/10 border-purple-500/30'
     if (rotation === 270) return 'text-orange-400 bg-orange-500/10 border-orange-500/30'
-    return 'text-[#E8970A] bg-[#E8970A]/10 border-[#E8970A]/30'
+    return 'text-[var(--primary)] bg-[var(--primary)]/10 border-[var(--primary)]/30'
   }
 
   const downloadRotated = async () => {
@@ -211,25 +211,25 @@ export default function PdfRotatePage() {
   }, [pages, processing, pdfBytes, file])
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-[#E8970A] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+          <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
             <RotateCw size={28} /> PDF Page Rotate
           </h1>
           <p className="text-gray-400 mt-1 text-sm">Rotate individual or all pages in your PDF. Runs entirely in your browser.</p>
         </div>
 
         {/* Intro Section */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
             <div className="flex flex-col items-center gap-1">
-              <div className="w-12 h-14 rounded-lg border-2 border-[#E8970A]/60 bg-[#E8970A]/10 flex items-center justify-center text-[#E8970A] text-xs font-bold">PDF</div>
+              <div className="w-12 h-14 rounded-lg border-2 border-[var(--primary)]/60 bg-[var(--primary)]/10 flex items-center justify-center text-[var(--primary)] text-xs font-bold">PDF</div>
               <span className="text-[10px] text-gray-500">Page</span>
             </div>
             <div className="flex flex-col items-center">
-              <span className="text-[#E8970A] text-2xl">&#8635;</span>
+              <span className="text-[var(--primary)] text-2xl">&#8635;</span>
               <span className="text-[10px] text-gray-500">90&deg;</span>
             </div>
             <div className="flex flex-col items-center gap-1">
@@ -238,13 +238,13 @@ export default function PdfRotatePage() {
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Upload PDF</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Select pages to rotate</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Download</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -254,7 +254,7 @@ export default function PdfRotatePage() {
 
         {!file && (
           <div
-            className="bg-[#0F0D1A] border-2 border-dashed border-[#1A1726] rounded-xl p-8"
+            className="bg-[var(--paper)] border-2 border-dashed border-[var(--line)] rounded-xl p-8"
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => { e.preventDefault(); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]) }}
           >
@@ -269,7 +269,7 @@ export default function PdfRotatePage() {
 
         {loading && (
           <div className="text-center py-10">
-            <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[#E8970A] border-r-transparent" />
+            <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[var(--primary)] border-r-transparent" />
             <p className="text-gray-400 mt-3">Loading pages...</p>
           </div>
         )}
@@ -281,7 +281,7 @@ export default function PdfRotatePage() {
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-sm text-gray-400">File: {file.name} ({pages.length} pages)</span>
                 {rotatedPageCount > 0 && (
-                  <span className="text-xs bg-[#E8970A]/15 text-[#E8970A] px-2 py-0.5 rounded-full">
+                  <span className="text-xs bg-[var(--primary)]/15 text-[var(--primary)] px-2 py-0.5 rounded-full">
                     {rotatedPageCount} page{rotatedPageCount !== 1 ? 's' : ''} rotated
                   </span>
                 )}
@@ -289,43 +289,43 @@ export default function PdfRotatePage() {
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-sm text-gray-400 mr-1">Rotate All:</span>
-                <button onClick={() => rotateAll(-90)} className="p-2 rounded-lg border border-[#1A1726] hover:border-[#E8970A] text-gray-400 hover:text-[#E8970A] transition-colors" title="Rotate all 90 CCW">
+                <button onClick={() => rotateAll(-90)} className="p-2 rounded-lg border border-[var(--line)] hover:border-[var(--primary)] text-gray-400 hover:text-[var(--primary)] transition-colors" title="Rotate all 90 CCW">
                   <RotateCcw size={16} />
                 </button>
-                <button onClick={() => rotateAll(90)} className="p-2 rounded-lg border border-[#1A1726] hover:border-[#E8970A] text-gray-400 hover:text-[#E8970A] transition-colors" title="Rotate all 90 CW">
+                <button onClick={() => rotateAll(90)} className="p-2 rounded-lg border border-[var(--line)] hover:border-[var(--primary)] text-gray-400 hover:text-[var(--primary)] transition-colors" title="Rotate all 90 CW">
                   <RotateCw size={16} />
                 </button>
-                <button onClick={() => rotateAll(180)} className="p-2 rounded-lg border border-[#1A1726] hover:border-[#E8970A] text-gray-400 hover:text-[#E8970A] transition-colors" title="Rotate all 180">
+                <button onClick={() => rotateAll(180)} className="p-2 rounded-lg border border-[var(--line)] hover:border-[var(--primary)] text-gray-400 hover:text-[var(--primary)] transition-colors" title="Rotate all 180">
                   <FlipVertical size={16} />
                 </button>
-                <div className="w-px h-6 bg-[#1A1726] mx-1" />
-                <button onClick={resetAll} className="p-2 rounded-lg border border-[#1A1726] hover:border-orange-500 text-gray-400 hover:text-orange-400 transition-colors" title="Reset all rotations">
+                <div className="w-px h-6 bg-[var(--line)] mx-1" />
+                <button onClick={resetAll} className="p-2 rounded-lg border border-[var(--line)] hover:border-orange-500 text-gray-400 hover:text-orange-400 transition-colors" title="Reset all rotations">
                   <Undo2 size={16} />
                 </button>
-                <button onClick={() => setShowShortcuts(!showShortcuts)} className="p-2 rounded-lg text-gray-500 border border-[#1A1726] hover:text-gray-300" title="Keyboard shortcuts">
+                <button onClick={() => setShowShortcuts(!showShortcuts)} className="p-2 rounded-lg text-gray-500 border border-[var(--line)] hover:text-gray-300" title="Keyboard shortcuts">
                   <Keyboard size={14} />
                 </button>
               </div>
             </div>
 
             {showShortcuts && (
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 text-sm space-y-1 mb-4">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 text-sm space-y-1 mb-4">
                 <p className="text-gray-400 font-medium mb-2">Keyboard Shortcuts</p>
                 <div className="flex justify-between text-gray-500">
                   <span>Download rotated PDF</span>
-                  <kbd className="bg-[#070510] px-2 py-0.5 rounded text-xs border border-[#1A1726]">Ctrl/Cmd + Enter</kbd>
+                  <kbd className="bg-[var(--paper)] px-2 py-0.5 rounded text-xs border border-[var(--line)]">Ctrl/Cmd + Enter</kbd>
                 </div>
               </div>
             )}
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mb-6">
               {pages.map((p, i) => (
-                <div key={i} className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-3 flex flex-col items-center">
-                  <div className="bg-[#070510] rounded-lg w-full aspect-[3/4] flex items-center justify-center overflow-hidden mb-2">
+                <div key={i} className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-3 flex flex-col items-center">
+                  <div className="bg-[var(--paper)] rounded-lg w-full aspect-[3/4] flex items-center justify-center overflow-hidden mb-2">
                     {p.thumbnail ? (
                       <img src={p.thumbnail} alt={`Page ${i + 1}`} className="max-w-full max-h-full object-contain" />
                     ) : (
-                      <div className="h-6 w-6 animate-spin rounded-full border-2 border-solid border-[#E8970A] border-r-transparent" />
+                      <div className="h-6 w-6 animate-spin rounded-full border-2 border-solid border-[var(--primary)] border-r-transparent" />
                     )}
                   </div>
                   <p className="text-xs text-gray-400 mb-1">Page {i + 1}</p>
@@ -334,13 +334,13 @@ export default function PdfRotatePage() {
                     {p.rotation === 0 ? 'No rotation' : `${p.rotation}\u00B0`}
                   </span>
                   <div className="flex gap-1">
-                    <button onClick={() => rotatePage(i, -90)} className="p-1.5 rounded border border-[#1A1726] hover:border-[#E8970A] text-gray-400 hover:text-[#E8970A] transition-colors" title="90 CCW">
+                    <button onClick={() => rotatePage(i, -90)} className="p-1.5 rounded border border-[var(--line)] hover:border-[var(--primary)] text-gray-400 hover:text-[var(--primary)] transition-colors" title="90 CCW">
                       <RotateCcw size={14} />
                     </button>
-                    <button onClick={() => rotatePage(i, 90)} className="p-1.5 rounded border border-[#1A1726] hover:border-[#E8970A] text-gray-400 hover:text-[#E8970A] transition-colors" title="90 CW">
+                    <button onClick={() => rotatePage(i, 90)} className="p-1.5 rounded border border-[var(--line)] hover:border-[var(--primary)] text-gray-400 hover:text-[var(--primary)] transition-colors" title="90 CW">
                       <RotateCw size={14} />
                     </button>
-                    <button onClick={() => rotatePage(i, 180)} className="p-1.5 rounded border border-[#1A1726] hover:border-[#E8970A] text-gray-400 hover:text-[#E8970A] transition-colors" title="180">
+                    <button onClick={() => rotatePage(i, 180)} className="p-1.5 rounded border border-[var(--line)] hover:border-[var(--primary)] text-gray-400 hover:text-[var(--primary)] transition-colors" title="180">
                       <FlipVertical size={14} />
                     </button>
                     {p.rotation !== 0 && (
@@ -350,7 +350,7 @@ export default function PdfRotatePage() {
                           next[i] = { ...next[i], rotation: 0, thumbnail: null }
                           return next
                         })}
-                        className="p-1.5 rounded border border-[#1A1726] hover:border-orange-500 text-gray-400 hover:text-orange-400 transition-colors"
+                        className="p-1.5 rounded border border-[var(--line)] hover:border-orange-500 text-gray-400 hover:text-orange-400 transition-colors"
                         title="Reset rotation"
                       >
                         <Undo2 size={14} />
@@ -364,7 +364,7 @@ export default function PdfRotatePage() {
             <button
               onClick={downloadRotated}
               disabled={processing}
-              className="w-full py-3 rounded-xl font-semibold text-sm bg-[#E8970A] text-black hover:bg-[#d18a09] disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-xl font-semibold text-sm bg-[var(--primary)] text-black hover:bg-[var(--primary-hover)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
             >
               <Download size={18} /> {processing ? 'Processing...' : 'Download Rotated PDF'}
             </button>
@@ -383,7 +383,7 @@ export default function PdfRotatePage() {
               <span className="text-xs">{showHistory ? '(hide)' : '(show)'}</span>
             </button>
             {showHistory && (
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl divide-y divide-[#1A1726]">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl divide-y divide-[var(--line)]">
                 {history.map((entry, i) => (
                   <div key={i} className="px-4 py-3 flex items-center justify-between text-sm">
                     <div>

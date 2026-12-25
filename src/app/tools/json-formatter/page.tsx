@@ -45,13 +45,13 @@ function JsonTreeNode({ data, path, onPathClick }: { data: any; path: string; on
         <span className="text-gray-500 cursor-pointer" onClick={() => setExpanded(true)}> ... {entries.length} items {bracketClose}</span>
       ) : (
         <>
-          <div className="ml-4 border-l border-[#1A1726] pl-2">
+          <div className="ml-4 border-l border-[var(--line)] pl-2">
             {entries.map((entry: any, i: number) => {
               const [key, value] = entry
               const childPath = isArray ? `${path}[${key}]` : `${path}${path ? '.' : ''}${key}`
               return (
                 <div key={i} className="leading-6">
-                  {!isArray && <span className="text-[#E8970A] cursor-pointer hover:underline" onClick={() => onPathClick(childPath)}>&quot;{key}&quot;</span>}
+                  {!isArray && <span className="text-[var(--primary)] cursor-pointer hover:underline" onClick={() => onPathClick(childPath)}>&quot;{key}&quot;</span>}
                   {isArray && <span className="text-gray-500 cursor-pointer hover:underline" onClick={() => onPathClick(childPath)}>{key}</span>}
                   <span className="text-gray-500">: </span>
                   <JsonTreeNode data={value} path={childPath} onPathClick={onPathClick} />
@@ -226,49 +226,49 @@ export default function JsonFormatterPage() {
   }
 
   const themeClasses = darkTheme
-    ? 'bg-[#070510] border-[#1A1726] text-white'
+    ? 'bg-[var(--paper)] border-[var(--line)] text-white'
     : 'bg-[#f8f9fa] border-gray-300 text-gray-900'
 
-  const editorBg = darkTheme ? 'bg-[#070510]' : 'bg-white'
+  const editorBg = darkTheme ? 'bg-[var(--paper)]' : 'bg-white'
   const editorText = darkTheme ? 'text-white' : 'text-gray-900'
-  const editorBorder = darkTheme ? 'border-[#1A1726]' : 'border-gray-300'
+  const editorBorder = darkTheme ? 'border-[var(--line)]' : 'border-gray-300'
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-[#E8970A] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+          <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
             <Braces size={28} /> JSON Formatter
           </h1>
           <p className="text-gray-400 mt-1 text-sm">Format, validate, minify, and convert JSON.</p>
         </div>
 
         {/* Intro Section */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
             <div className="flex flex-col items-center gap-1">
-              <div className="w-28 rounded-lg border border-red-400/30 bg-[#070510] p-2 font-mono text-[9px] text-red-300 leading-tight">
+              <div className="w-28 rounded-lg border border-red-400/30 bg-[var(--paper)] p-2 font-mono text-[9px] text-red-300 leading-tight">
                 {`{"name":"John","age":30,"active":true}`}
               </div>
               <span className="text-[10px] text-gray-500">Messy</span>
             </div>
-            <span className="text-[#E8970A] text-2xl">&rarr;</span>
+            <span className="text-[var(--primary)] text-2xl">&rarr;</span>
             <div className="flex flex-col items-center gap-1">
-              <div className="w-28 rounded-lg border border-green-500/30 bg-[#070510] p-2 font-mono text-[9px] leading-tight">
+              <div className="w-28 rounded-lg border border-green-500/30 bg-[var(--paper)] p-2 font-mono text-[9px] leading-tight">
                 <span className="text-gray-500">{'{'}</span><br/>
-                <span className="text-[#E8970A]">&nbsp;&nbsp;&quot;name&quot;</span><span className="text-gray-500">:</span> <span className="text-green-400">&quot;John&quot;</span><br/>
-                <span className="text-[#E8970A]">&nbsp;&nbsp;&quot;age&quot;</span><span className="text-gray-500">:</span> <span className="text-blue-400">30</span><br/>
+                <span className="text-[var(--primary)]">&nbsp;&nbsp;&quot;name&quot;</span><span className="text-gray-500">:</span> <span className="text-green-400">&quot;John&quot;</span><br/>
+                <span className="text-[var(--primary)]">&nbsp;&nbsp;&quot;age&quot;</span><span className="text-gray-500">:</span> <span className="text-blue-400">30</span><br/>
                 <span className="text-gray-500">{'}'}</span>
               </div>
               <span className="text-[10px] text-green-400">Formatted</span>
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Paste JSON</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Instantly formatted with syntax highlighting</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -277,7 +277,7 @@ export default function JsonFormatterPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className={`${darkTheme ? 'bg-[#0F0D1A] border-[#1A1726]' : 'bg-white border-gray-200'} border rounded-xl p-4`}>
+          <div className={`${darkTheme ? 'bg-[var(--paper)] border-[var(--line)]' : 'bg-white border-gray-200'} border rounded-xl p-4`}>
             <div className="flex items-center justify-between mb-2">
               <label className="text-xs text-gray-400">Input</label>
               <span className="text-xs text-gray-500">{input.length} chars</span>
@@ -299,14 +299,14 @@ export default function JsonFormatterPage() {
             </div>
             {renderInputWithError()}
           </div>
-          <div className={`${darkTheme ? 'bg-[#0F0D1A] border-[#1A1726]' : 'bg-white border-gray-200'} border rounded-xl p-4`}>
+          <div className={`${darkTheme ? 'bg-[var(--paper)] border-[var(--line)]' : 'bg-white border-gray-200'} border rounded-xl p-4`}>
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
                 <label className="text-xs text-gray-400">Output</label>
                 {parsedJson !== null && (
-                  <div className="flex bg-[#070510] rounded-lg p-0.5 border border-[#1A1726]">
-                    <button onClick={() => setViewMode('text')} className={`px-2 py-0.5 rounded text-xs ${viewMode === 'text' ? 'bg-[#E8970A] text-black' : 'text-gray-400'}`}>Text</button>
-                    <button onClick={() => setViewMode('tree')} className={`px-2 py-0.5 rounded text-xs ${viewMode === 'tree' ? 'bg-[#E8970A] text-black' : 'text-gray-400'}`}>Tree</button>
+                  <div className="flex bg-[var(--paper)] rounded-lg p-0.5 border border-[var(--line)]">
+                    <button onClick={() => setViewMode('text')} className={`px-2 py-0.5 rounded text-xs ${viewMode === 'text' ? 'bg-[var(--primary)] text-black' : 'text-gray-400'}`}>Text</button>
+                    <button onClick={() => setViewMode('tree')} className={`px-2 py-0.5 rounded text-xs ${viewMode === 'tree' ? 'bg-[var(--primary)] text-black' : 'text-gray-400'}`}>Tree</button>
                   </div>
                 )}
               </div>
@@ -330,7 +330,7 @@ export default function JsonFormatterPage() {
             {selectedPath && viewMode === 'tree' && (
               <div className="mt-2 flex items-center gap-2 text-xs">
                 <MousePointer size={12} className="text-gray-500" />
-                <code className="bg-[#070510] border border-[#1A1726] px-2 py-1 rounded text-[#E8970A] font-mono flex-1 truncate">{selectedPath || '(root)'}</code>
+                <code className="bg-[var(--paper)] border border-[var(--line)] px-2 py-1 rounded text-[var(--primary)] font-mono flex-1 truncate">{selectedPath || '(root)'}</code>
                 <button onClick={async () => { await navigator.clipboard.writeText(selectedPath); }} className="text-gray-400 hover:text-white"><Copy size={12} /></button>
               </div>
             )}
@@ -340,41 +340,41 @@ export default function JsonFormatterPage() {
         {error && <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-3 text-sm text-red-300 mt-3">{error}</div>}
 
         <div className="flex flex-wrap items-center gap-2 mt-4">
-          <button onClick={format} className="px-4 py-2 rounded-lg bg-[#E8970A] text-black font-medium text-sm"><Wand2 size={14} className="inline mr-1" />Format</button>
-          <button onClick={minify} className="px-4 py-2 rounded-lg bg-[#E8970A]/15 text-[#E8970A] border border-[#E8970A]/30 text-sm"><Minus size={14} className="inline mr-1" />Minify</button>
+          <button onClick={format} className="px-4 py-2 rounded-lg bg-[var(--primary)] text-black font-medium text-sm"><Wand2 size={14} className="inline mr-1" />Format</button>
+          <button onClick={minify} className="px-4 py-2 rounded-lg bg-[var(--primary)]/15 text-[var(--primary)] border border-[var(--primary)]/30 text-sm"><Minus size={14} className="inline mr-1" />Minify</button>
 
-          <div className="h-6 w-px bg-[#1A1726] mx-1" />
+          <div className="h-6 w-px bg-[var(--line)] mx-1" />
 
-          <button onClick={copyFormatted} className="px-3 py-2 rounded-lg text-sm text-gray-300 border border-[#1A1726] hover:bg-white/5">
+          <button onClick={copyFormatted} className="px-3 py-2 rounded-lg text-sm text-gray-300 border border-[var(--line)] hover:bg-white/5">
             {copiedFormatted ? <><Check size={14} className="inline mr-1 text-green-400" />Copied</> : <><Copy size={14} className="inline mr-1" />Copy Formatted</>}
           </button>
-          <button onClick={copyMinified} className="px-3 py-2 rounded-lg text-sm text-gray-300 border border-[#1A1726] hover:bg-white/5">
+          <button onClick={copyMinified} className="px-3 py-2 rounded-lg text-sm text-gray-300 border border-[var(--line)] hover:bg-white/5">
             {copiedMinified ? <><Check size={14} className="inline mr-1 text-green-400" />Copied</> : <><Copy size={14} className="inline mr-1" />Copy Minified</>}
           </button>
-          <button onClick={loadSample} className="px-3 py-2 rounded-lg text-sm text-gray-300 border border-[#1A1726] hover:bg-white/5">
+          <button onClick={loadSample} className="px-3 py-2 rounded-lg text-sm text-gray-300 border border-[var(--line)] hover:bg-white/5">
             <FileJson size={14} className="inline mr-1" />Sample JSON
           </button>
 
           {parsedJson !== null && (
             <>
-              <button onClick={convertToCsv} className="px-3 py-2 rounded-lg text-sm text-gray-300 border border-[#1A1726] hover:bg-white/5">
+              <button onClick={convertToCsv} className="px-3 py-2 rounded-lg text-sm text-gray-300 border border-[var(--line)] hover:bg-white/5">
                 <Table size={14} className="inline mr-1" />JSON to CSV
               </button>
-              <button onClick={downloadJson} className="px-3 py-2 rounded-lg text-sm text-gray-300 border border-[#1A1726] hover:bg-white/5">
+              <button onClick={downloadJson} className="px-3 py-2 rounded-lg text-sm text-gray-300 border border-[var(--line)] hover:bg-white/5">
                 <Download size={14} className="inline mr-1" />Download JSON
               </button>
             </>
           )}
 
           <div className="flex items-center gap-2 ml-auto">
-            <button onClick={() => setShowLineNumbers(!showLineNumbers)} className={`px-2 py-1 rounded text-xs border ${showLineNumbers ? 'border-[#E8970A]/40 text-[#E8970A] bg-[#E8970A]/10' : 'border-[#1A1726] text-gray-400'}`}>
+            <button onClick={() => setShowLineNumbers(!showLineNumbers)} className={`px-2 py-1 rounded text-xs border ${showLineNumbers ? 'border-[var(--primary)]/40 text-[var(--primary)] bg-[var(--primary)]/10' : 'border-[var(--line)] text-gray-400'}`}>
               Line #
             </button>
-            <button onClick={() => setDarkTheme(!darkTheme)} className="px-2 py-1 rounded text-xs border border-[#1A1726] text-gray-400 hover:text-white">
+            <button onClick={() => setDarkTheme(!darkTheme)} className="px-2 py-1 rounded text-xs border border-[var(--line)] text-gray-400 hover:text-white">
               {darkTheme ? <Sun size={12} className="inline" /> : <Moon size={12} className="inline" />}
             </button>
             <span className="text-xs text-gray-400">Indent:</span>
-            <select value={indent} onChange={(e) => setIndent(parseInt(e.target.value))} className="px-2 py-1 rounded bg-[#070510] border border-[#1A1726] text-white text-xs">
+            <select value={indent} onChange={(e) => setIndent(parseInt(e.target.value))} className="px-2 py-1 rounded bg-[var(--paper)] border border-[var(--line)] text-white text-xs">
               <option value="2">2 spaces</option>
               <option value="4">4 spaces</option>
               <option value="0">Tab</option>

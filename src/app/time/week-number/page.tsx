@@ -143,7 +143,7 @@ export default function WeekNumberPage() {
             <Hash className="w-4 h-4" />
             Week Tool
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-[#E2E8F0] mb-3">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-[var(--ink)] mb-3">
             What Week Is It?
           </h1>
           <p className="text-muted max-w-2xl mx-auto">
@@ -157,7 +157,7 @@ export default function WeekNumberPage() {
           <p className="text-muted text-sm mb-2 uppercase tracking-wider">
             Current Week
           </p>
-          <p className="text-5xl sm:text-7xl font-heading font-extrabold text-[#E2E8F0]">
+          <p className="text-5xl sm:text-7xl font-heading font-extrabold text-[var(--ink)]">
             Week{" "}
             <span className="text-primary">{currentWeek}</span>
           </p>
@@ -185,7 +185,7 @@ export default function WeekNumberPage() {
         <div className="grid md:grid-cols-2 gap-6 mb-8">
           {/* Lookup */}
           <div className="bg-card-bg border border-card-border rounded-2xl p-6">
-            <h2 className="font-heading text-lg font-semibold text-[#E2E8F0] mb-4 flex items-center gap-2">
+            <h2 className="font-heading text-lg font-semibold text-[var(--ink)] mb-4 flex items-center gap-2">
               <Search className="w-5 h-5 text-primary" />
               What week number is...?
             </h2>
@@ -193,11 +193,11 @@ export default function WeekNumberPage() {
               type="date"
               value={lookupDate}
               onChange={(e) => setLookupDate(e.target.value)}
-              className="w-full bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-primary/50 mb-4"
+              className="w-full bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-primary/50 mb-4"
             />
             {lookupResult && (
               <div className="space-y-2">
-                <p className="text-[#E2E8F0]">
+                <p className="text-[var(--ink)]">
                   ISO Week:{" "}
                   <span className="font-bold text-primary text-xl">
                     {lookupResult.iso}
@@ -206,7 +206,7 @@ export default function WeekNumberPage() {
                     of {lookupResult.year}
                   </span>
                 </p>
-                <p className="text-[#E2E8F0]">
+                <p className="text-[var(--ink)]">
                   US Week:{" "}
                   <span className="font-bold text-secondary text-xl">
                     {lookupResult.us}
@@ -218,7 +218,7 @@ export default function WeekNumberPage() {
 
           {/* Reverse lookup */}
           <div className="bg-card-bg border border-card-border rounded-2xl p-6">
-            <h2 className="font-heading text-lg font-semibold text-[#E2E8F0] mb-4 flex items-center gap-2">
+            <h2 className="font-heading text-lg font-semibold text-[var(--ink)] mb-4 flex items-center gap-2">
               <ArrowRight className="w-5 h-5 text-secondary" />
               When does week ___ start?
             </h2>
@@ -231,7 +231,7 @@ export default function WeekNumberPage() {
                   max={53}
                   value={reverseWeek}
                   onChange={(e) => setReverseWeek(e.target.value)}
-                  className="w-full bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-primary/50"
+                  className="w-full bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-primary/50"
                 />
               </div>
               <div>
@@ -242,12 +242,12 @@ export default function WeekNumberPage() {
                   max={2100}
                   value={reverseYear}
                   onChange={(e) => setReverseYear(e.target.value)}
-                  className="w-full bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-primary/50"
+                  className="w-full bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-primary/50"
                 />
               </div>
             </div>
             {reverseResult && (
-              <p className="text-[#E2E8F0]">
+              <p className="text-[var(--ink)]">
                 <span className="font-semibold">{fmtDate(reverseResult.start)}</span>
                 <span className="text-muted"> &mdash; </span>
                 <span className="font-semibold">{fmtDate(reverseResult.end)}</span>
@@ -260,7 +260,7 @@ export default function WeekNumberPage() {
 
         {/* Calendar grid */}
         <div className="bg-card-bg border border-card-border rounded-2xl p-6 sm:p-8 mb-8">
-          <h2 className="font-heading text-lg font-semibold text-[#E2E8F0] mb-4 flex items-center gap-2">
+          <h2 className="font-heading text-lg font-semibold text-[var(--ink)] mb-4 flex items-center gap-2">
             <CalendarDays className="w-5 h-5 text-primary" />
             {now.getFullYear()} Week Calendar
           </h2>
@@ -275,7 +275,7 @@ export default function WeekNumberPage() {
                 className={`rounded-lg py-2 text-center text-sm font-medium transition-colors ${
                   w.week === currentWeek
                     ? "bg-primary text-white ring-2 ring-primary/50"
-                    : "bg-dark-bg text-muted hover:bg-card-border hover:text-[#E2E8F0]"
+                    : "bg-dark-bg text-muted hover:bg-card-border hover:text-[var(--ink)]"
                 }`}
               >
                 {w.week}
@@ -289,7 +289,7 @@ export default function WeekNumberPage() {
 
         {/* Next 12 months */}
         <div className="bg-card-bg border border-card-border rounded-2xl p-6 sm:p-8 mb-8">
-          <h2 className="font-heading text-lg font-semibold text-[#E2E8F0] mb-4 flex items-center gap-2">
+          <h2 className="font-heading text-lg font-semibold text-[var(--ink)] mb-4 flex items-center gap-2">
             <Grid3X3 className="w-5 h-5 text-secondary" />
             Week Numbers for the Next 12 Months
           </h2>
@@ -299,7 +299,7 @@ export default function WeekNumberPage() {
                 key={i}
                 className="bg-dark-bg rounded-lg p-3 border border-card-border"
               >
-                <p className="text-sm font-semibold text-[#E2E8F0] mb-1">
+                <p className="text-sm font-semibold text-[var(--ink)] mb-1">
                   {m.month} {m.year}
                 </p>
                 <p className="text-xs text-muted">
@@ -326,7 +326,7 @@ export default function WeekNumberPage() {
 
         {/* ISO vs US explanation */}
         <div className="bg-card-bg border border-card-border rounded-2xl p-6 sm:p-8">
-          <h2 className="font-heading text-lg font-semibold text-[#E2E8F0] mb-4 flex items-center gap-2">
+          <h2 className="font-heading text-lg font-semibold text-[var(--ink)] mb-4 flex items-center gap-2">
             <Info className="w-5 h-5 text-primary" />
             ISO vs US Week Numbering
           </h2>
@@ -336,8 +336,8 @@ export default function WeekNumberPage() {
                 ISO 8601 (International)
               </h3>
               <ul className="space-y-1.5 text-sm text-muted">
-                <li>&#x2022; Weeks start on <span className="text-[#E2E8F0] font-medium">Monday</span></li>
-                <li>&#x2022; Week 1 contains the first <span className="text-[#E2E8F0] font-medium">Thursday</span> of the year</li>
+                <li>&#x2022; Weeks start on <span className="text-[var(--ink)] font-medium">Monday</span></li>
+                <li>&#x2022; Week 1 contains the first <span className="text-[var(--ink)] font-medium">Thursday</span> of the year</li>
                 <li>&#x2022; Used by most of Europe, Asia, and international business</li>
                 <li>&#x2022; A year has 52 or 53 weeks</li>
               </ul>
@@ -347,8 +347,8 @@ export default function WeekNumberPage() {
                 US / North American
               </h3>
               <ul className="space-y-1.5 text-sm text-muted">
-                <li>&#x2022; Weeks start on <span className="text-[#E2E8F0] font-medium">Sunday</span></li>
-                <li>&#x2022; Week 1 begins on <span className="text-[#E2E8F0] font-medium">January 1</span> regardless of day</li>
+                <li>&#x2022; Weeks start on <span className="text-[var(--ink)] font-medium">Sunday</span></li>
+                <li>&#x2022; Week 1 begins on <span className="text-[var(--ink)] font-medium">January 1</span> regardless of day</li>
                 <li>&#x2022; Used in the United States, Canada, and some others</li>
                 <li>&#x2022; A year can have 53 or 54 weeks</li>
               </ul>

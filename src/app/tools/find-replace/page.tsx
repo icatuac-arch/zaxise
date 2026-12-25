@@ -87,45 +87,45 @@ export default function FindReplacePage() {
   }, [text, find, matches])
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         <div className="mb-6 flex items-start justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-[#E8970A] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+            <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
               <Search size={28} /> Find & Replace
             </h1>
             <p className="text-gray-400 mt-1 text-sm">Find and replace text with regex support.</p>
           </div>
           {text && (
-            <button onClick={() => { setText(''); setResult(''); setFind(''); setReplace('') }} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-gray-400 border border-[#1A1726] hover:bg-white/5 text-sm">
+            <button onClick={() => { setText(''); setResult(''); setFind(''); setReplace('') }} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-gray-400 border border-[var(--line)] hover:bg-white/5 text-sm">
               <Trash2 size={14} /> Clear
             </button>
           )}
         </div>
 
         {/* Intro */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
-            <div className="px-3 py-2 rounded-lg border-2 border-[#E8970A]/60 bg-[#E8970A]/10 text-sm font-mono">
+            <div className="px-3 py-2 rounded-lg border-2 border-[var(--primary)]/60 bg-[var(--primary)]/10 text-sm font-mono">
               <span className="text-gray-400">The </span><span className="bg-red-500/30 text-red-400 px-0.5 rounded">cat</span><span className="text-gray-400"> sat on the mat</span>
             </div>
-            <span className="text-[#E8970A] text-2xl">&rarr;</span>
+            <span className="text-[var(--primary)] text-2xl">&rarr;</span>
             <div className="px-3 py-2 rounded-lg border-2 border-green-500/60 bg-green-500/10 text-sm font-mono">
               <span className="text-gray-400">The </span><span className="bg-green-500/30 text-green-400 px-0.5 rounded">dog</span><span className="text-gray-400"> sat on the mat</span>
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Paste text</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Enter find/replace</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Apply changes</span>
           </div>
-          <p className="text-center text-xs text-gray-500">&#128161; <strong>Tip:</strong> Supports regex and case-sensitive search.</p>
+          <p className="text-center text-xs text-gray-500">&var(--green); <strong>Tip:</strong> Supports regex and case-sensitive search.</p>
         </div>
 
         {/* Source text */}
@@ -135,7 +135,7 @@ export default function FindReplacePage() {
             value={text}
             onChange={e => { setText(e.target.value); setResult('') }}
             placeholder="Paste your text here..."
-            className="w-full h-40 bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#E8970A]/50 resize-none"
+            className="w-full h-40 bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/50 resize-none"
           />
         </div>
 
@@ -143,9 +143,9 @@ export default function FindReplacePage() {
         {find && text && (
           <div className="mb-4">
             <label className="block text-sm text-gray-400 mb-1">Preview ({matchCount} match{matchCount !== 1 ? 'es' : ''})</label>
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 min-h-[60px] max-h-48 overflow-auto whitespace-pre-wrap break-words text-sm font-mono">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 min-h-[60px] max-h-48 overflow-auto whitespace-pre-wrap break-words text-sm font-mono">
               {highlightedParts.map((part, i) => (
-                <span key={i} className={part.highlight ? 'bg-[#E8970A]/30 text-[#E8970A] rounded px-0.5' : 'text-gray-300'}>
+                <span key={i} className={part.highlight ? 'bg-[var(--primary)]/30 text-[var(--primary)] rounded px-0.5' : 'text-gray-300'}>
                   {part.text}
                 </span>
               ))}
@@ -161,7 +161,7 @@ export default function FindReplacePage() {
               value={find}
               onChange={e => setFind(e.target.value)}
               placeholder="Search term..."
-              className="w-full bg-[#0F0D1A] border border-[#1A1726] rounded-xl px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#E8970A]/50"
+              className="w-full bg-[var(--paper)] border border-[var(--line)] rounded-xl px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/50"
             />
           </div>
           <div>
@@ -170,7 +170,7 @@ export default function FindReplacePage() {
               value={replace}
               onChange={e => setReplace(e.target.value)}
               placeholder="Replacement..."
-              className="w-full bg-[#0F0D1A] border border-[#1A1726] rounded-xl px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#E8970A]/50"
+              className="w-full bg-[var(--paper)] border border-[var(--line)] rounded-xl px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/50"
             />
           </div>
         </div>
@@ -178,32 +178,32 @@ export default function FindReplacePage() {
         {/* Options + actions */}
         <div className="flex flex-wrap items-center gap-4 mb-6">
           <label className="flex items-center gap-2 cursor-pointer text-sm">
-            <input type="checkbox" checked={caseSensitive} onChange={e => setCaseSensitive(e.target.checked)} className="accent-[#E8970A]" />
+            <input type="checkbox" checked={caseSensitive} onChange={e => setCaseSensitive(e.target.checked)} className="accent-[var(--primary)]" />
             <span className="text-gray-400">Case sensitive</span>
           </label>
           <label className="flex items-center gap-2 cursor-pointer text-sm">
-            <input type="checkbox" checked={wholeWord} onChange={e => setWholeWord(e.target.checked)} className="accent-[#E8970A]" />
+            <input type="checkbox" checked={wholeWord} onChange={e => setWholeWord(e.target.checked)} className="accent-[var(--primary)]" />
             <span className="text-gray-400">Whole word</span>
           </label>
           <label className="flex items-center gap-2 cursor-pointer text-sm">
-            <input type="checkbox" checked={useRegex} onChange={e => setUseRegex(e.target.checked)} className="accent-[#E8970A]" />
+            <input type="checkbox" checked={useRegex} onChange={e => setUseRegex(e.target.checked)} className="accent-[var(--primary)]" />
             <span className="text-gray-400">Use regex</span>
           </label>
           <div className="flex items-center gap-2 text-sm text-gray-400">
-            <span className="text-[#E8970A] font-mono">{matchCount}</span> match{matchCount !== 1 ? 'es' : ''}
+            <span className="text-[var(--primary)] font-mono">{matchCount}</span> match{matchCount !== 1 ? 'es' : ''}
           </div>
           <div className="flex-1" />
           <button
             onClick={replaceOne}
             disabled={!find || !text}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium border border-[#1A1726] text-gray-300 hover:bg-white/5 disabled:opacity-40 disabled:cursor-not-allowed"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium border border-[var(--line)] text-gray-300 hover:bg-white/5 disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <Replace size={14} /> Replace First
           </button>
           <button
             onClick={replaceAll}
             disabled={!find || !text}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium bg-[#E8970A] text-black hover:bg-[#E8970A]/90 disabled:opacity-40 disabled:cursor-not-allowed"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium bg-[var(--primary)] text-black hover:bg-[var(--primary)]/90 disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <Replace size={14} /> Replace All
           </button>
@@ -216,9 +216,9 @@ export default function FindReplacePage() {
             <textarea
               readOnly
               value={result}
-              className="w-full h-40 bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 text-white resize-none"
+              className="w-full h-40 bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 text-white resize-none"
             />
-            <button onClick={handleCopy} className="absolute top-8 right-3 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm border border-[#1A1726] hover:bg-white/10 text-gray-300">
+            <button onClick={handleCopy} className="absolute top-8 right-3 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm border border-[var(--line)] hover:bg-white/10 text-gray-300">
               {copied ? <Check size={14} className="text-green-400" /> : <Copy size={14} />}
               {copied ? 'Copied' : 'Copy'}
             </button>

@@ -160,7 +160,7 @@ function MoonSVG({ phase }: { phase: number }) {
       <g clipPath="url(#moonClip)">
         {phase < 0.01 || phase > 0.99 ? (
           // New moon - fully dark
-          <circle cx={cx} cy={cy} r={r} fill="#030712" opacity="0.92" />
+          <circle cx={cx} cy={cy} r={r} fill="var(--paper)" opacity="0.92" />
         ) : phase > 0.49 && phase < 0.51 ? (
           // Full moon - no shadow
           <></>
@@ -171,7 +171,7 @@ function MoonSVG({ phase }: { phase: number }) {
                 ? `M ${cx} ${cy - r} A ${r} ${r} 0 0 0 ${cx} ${cy + r} A ${Math.abs(terminatorX)} ${r} 0 0 ${terminatorX > 0 ? 1 : 0} ${cx} ${cy - r} Z`
                 : `M ${cx} ${cy - r} A ${r} ${r} 0 0 1 ${cx} ${cy + r} A ${Math.abs(terminatorX)} ${r} 0 0 ${terminatorX < 0 ? 0 : 1} ${cx} ${cy - r} Z`
             }
-            fill="#030712"
+            fill="var(--paper)"
             opacity="0.88"
           />
         )}
@@ -418,27 +418,27 @@ export default function AstronomyPage() {
     <div className="relative overflow-hidden">
       {/* Background stars effect */}
       <div className="pointer-events-none fixed inset-0 z-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_#0F172A_0%,_#030712_70%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--dark)_0%,_var(--paper)_70%)]" />
         {/* Animated subtle star dots via CSS */}
         <div
           className="absolute inset-0 opacity-40"
           style={{
-            backgroundImage: `radial-gradient(1px 1px at 20px 30px, #E2E8F0, transparent),
-              radial-gradient(1px 1px at 80px 120px, #94A3B8, transparent),
-              radial-gradient(1px 1px at 160px 60px, #E2E8F0, transparent),
+            backgroundImage: `radial-gradient(1px 1px at 20px 30px, var(--ink), transparent),
+              radial-gradient(1px 1px at 80px 120px, var(--muted), transparent),
+              radial-gradient(1px 1px at 160px 60px, var(--ink), transparent),
               radial-gradient(1.5px 1.5px at 250px 200px, #FDE68A, transparent),
-              radial-gradient(1px 1px at 350px 80px, #94A3B8, transparent),
-              radial-gradient(1px 1px at 420px 160px, #E2E8F0, transparent),
-              radial-gradient(1.5px 1.5px at 550px 30px, #06B6D4, transparent),
-              radial-gradient(1px 1px at 650px 220px, #94A3B8, transparent),
-              radial-gradient(1px 1px at 750px 100px, #E2E8F0, transparent),
-              radial-gradient(1px 1px at 850px 180px, #94A3B8, transparent),
+              radial-gradient(1px 1px at 350px 80px, var(--muted), transparent),
+              radial-gradient(1px 1px at 420px 160px, var(--ink), transparent),
+              radial-gradient(1.5px 1.5px at 550px 30px, var(--accent), transparent),
+              radial-gradient(1px 1px at 650px 220px, var(--muted), transparent),
+              radial-gradient(1px 1px at 750px 100px, var(--ink), transparent),
+              radial-gradient(1px 1px at 850px 180px, var(--muted), transparent),
               radial-gradient(1.5px 1.5px at 950px 50px, #FDE68A, transparent),
-              radial-gradient(1px 1px at 100px 300px, #E2E8F0, transparent),
-              radial-gradient(1px 1px at 300px 350px, #94A3B8, transparent),
-              radial-gradient(1px 1px at 500px 310px, #E2E8F0, transparent),
-              radial-gradient(1.5px 1.5px at 700px 380px, #06B6D4, transparent),
-              radial-gradient(1px 1px at 900px 340px, #94A3B8, transparent)`,
+              radial-gradient(1px 1px at 100px 300px, var(--ink), transparent),
+              radial-gradient(1px 1px at 300px 350px, var(--muted), transparent),
+              radial-gradient(1px 1px at 500px 310px, var(--ink), transparent),
+              radial-gradient(1.5px 1.5px at 700px 380px, var(--accent), transparent),
+              radial-gradient(1px 1px at 900px 340px, var(--muted), transparent)`,
             backgroundSize: "1000px 400px",
           }}
         />

@@ -130,24 +130,24 @@ export default function TimezoneMapPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#030712] text-[#E2E8F0]">
+    <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 sm:pt-12 pb-8">
         {/* Hero */}
         <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#4F46E5]/10 border border-[#4F46E5]/20 text-[#4F46E5] text-sm font-medium mb-4">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--primary)]/10 border border-[var(--primary)]/20 text-[var(--primary)] text-sm font-medium mb-4">
             <Globe className="w-4 h-4" />
             Interactive Map
           </div>
-          <h1 className="font-heading text-4xl sm:text-5xl font-bold mb-3 bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] bg-clip-text text-transparent">
+          <h1 className="font-heading text-4xl sm:text-5xl font-bold mb-3 bg-gradient-to-r from-[var(--primary)] to-[var(--accent)] bg-clip-text text-transparent">
             World Time Zone Map
           </h1>
-          <p className="text-[#94A3B8] text-lg max-w-2xl mx-auto">
+          <p className="text-[var(--muted)] text-lg max-w-2xl mx-auto">
             Click any timezone band to explore countries and cities. Your timezone ({formatOffset(userOffset)}) is highlighted.
           </p>
         </div>
 
         {/* SVG Map */}
-        <div className="bg-[#0F172A] border border-[#1E293B] rounded-2xl p-4 sm:p-6 mb-8 overflow-hidden">
+        <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-2xl p-4 sm:p-6 mb-8 overflow-hidden">
           {/* UTC offset labels at top */}
           <div className="overflow-x-auto mb-2">
             <div className="min-w-[800px]">
@@ -163,7 +163,7 @@ export default function TimezoneMapPage() {
                       x={x + bandWidth / 2}
                       y={20}
                       textAnchor="middle"
-                      className={`text-[7px] ${isSelected ? 'fill-[#4F46E5]' : isUser ? 'fill-[#06B6D4]' : 'fill-[#94A3B8]'}`}
+                      className={`text-[7px] ${isSelected ? 'fill-[var(--primary)]' : isUser ? 'fill-[var(--accent)]' : 'fill-[var(--muted)]'}`}
                       fontWeight={isUser || isSelected ? 'bold' : 'normal'}
                     >
                       {offset >= 0 ? `+${offset}` : offset}
@@ -197,7 +197,7 @@ export default function TimezoneMapPage() {
                       width={bandWidth}
                       height={500}
                       fill={fillColor}
-                      stroke={isSelected ? '#4F46E5' : isUser ? '#06B6D4' : '#1E293B'}
+                      stroke={isSelected ? 'var(--primary)' : isUser ? 'var(--accent)' : 'var(--dark)'}
                       strokeWidth={isSelected ? 1.5 : isUser ? 1 : 0.3}
                       className="cursor-pointer transition-all hover:opacity-80"
                       onClick={() => setSelectedOffset(offset === selectedOffset ? null : offset)}
@@ -208,7 +208,7 @@ export default function TimezoneMapPage() {
                 {/* World map path */}
                 <path
                   d={MAP_PATH_DATA}
-                  fill="#334155"
+                  fill="var(--muted)"
                   stroke="#475569"
                   strokeWidth={0.3}
                   className="pointer-events-none"
@@ -241,19 +241,19 @@ export default function TimezoneMapPage() {
 
         {/* Selected zone detail */}
         {selectedZone && (
-          <div className="bg-[#0F172A] border border-[#4F46E5]/30 rounded-2xl p-6 mb-8 animate-in fade-in">
+          <div className="bg-[var(--dark)] border border-[var(--primary)]/30 rounded-2xl p-6 mb-8 animate-in fade-in">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h2 className="font-heading text-2xl font-bold text-[#4F46E5]">
+                <h2 className="font-heading text-2xl font-bold text-[var(--primary)]">
                   {selectedZone.label}
                 </h2>
-                <p className="text-[#06B6D4] text-lg font-mono mt-1">
+                <p className="text-[var(--accent)] text-lg font-mono mt-1">
                   {getTimeForOffset(selectedZone.offset)}
                 </p>
               </div>
               <button
                 onClick={() => setSelectedOffset(null)}
-                className="text-[#94A3B8] hover:text-white text-sm px-3 py-1 rounded-lg border border-[#1E293B] hover:border-[#4F46E5] transition-colors"
+                className="text-[var(--muted)] hover:text-white text-sm px-3 py-1 rounded-lg border border-[var(--dark)] hover:border-[var(--primary)] transition-colors"
               >
                 Close
               </button>
@@ -262,12 +262,12 @@ export default function TimezoneMapPage() {
               {selectedZone.cities.map((city) => (
                 <div
                   key={city.name}
-                  className="flex items-center gap-3 p-3 rounded-xl bg-[#030712] border border-[#1E293B]"
+                  className="flex items-center gap-3 p-3 rounded-xl bg-[var(--paper)] border border-[var(--dark)]"
                 >
-                  <MapPin className="w-4 h-4 text-[#4F46E5] shrink-0" />
+                  <MapPin className="w-4 h-4 text-[var(--primary)] shrink-0" />
                   <div>
                     <p className="font-medium text-sm">{city.name}</p>
-                    <p className="text-[#94A3B8] text-xs">{city.country}</p>
+                    <p className="text-[var(--muted)] text-xs">{city.country}</p>
                   </div>
                 </div>
               ))}
@@ -276,17 +276,17 @@ export default function TimezoneMapPage() {
         )}
 
         {/* Search + All Timezones */}
-        <div className="bg-[#0F172A] border border-[#1E293B] rounded-2xl p-6">
+        <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-2xl p-6">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
             <h2 className="font-heading text-2xl font-bold">All Time Zones</h2>
             <div className="relative w-full sm:w-72">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--muted)]" />
               <input
                 type="text"
                 placeholder="Search city or timezone..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#030712] border border-[#1E293B] text-sm text-[#E2E8F0] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#4F46E5] transition-colors"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[var(--paper)] border border-[var(--dark)] text-sm text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--primary)] transition-colors"
               />
             </div>
           </div>
@@ -298,22 +298,22 @@ export default function TimezoneMapPage() {
                 <button
                   key={tz.offset}
                   onClick={() => setSelectedOffset(tz.offset)}
-                  className={`text-left p-4 rounded-xl border transition-all hover:border-[#4F46E5]/50 hover:bg-[#4F46E5]/5 ${
+                  className={`text-left p-4 rounded-xl border transition-all hover:border-[var(--primary)]/50 hover:bg-[var(--primary)]/5 ${
                     isUser
-                      ? 'border-[#06B6D4]/40 bg-[#06B6D4]/5'
+                      ? 'border-[var(--accent)]/40 bg-[var(--accent)]/5'
                       : selectedOffset === tz.offset
-                      ? 'border-[#4F46E5]/40 bg-[#4F46E5]/5'
-                      : 'border-[#1E293B] bg-[#030712]'
+                      ? 'border-[var(--primary)]/40 bg-[var(--primary)]/5'
+                      : 'border-[var(--dark)] bg-[var(--paper)]'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
                     <span className="font-heading font-bold text-lg">
                       {tz.label}
                       {isUser && (
-                        <span className="ml-2 text-xs text-[#06B6D4] font-normal">(You)</span>
+                        <span className="ml-2 text-xs text-[var(--accent)] font-normal">(You)</span>
                       )}
                     </span>
-                    <span className="font-mono text-sm text-[#06B6D4]">
+                    <span className="font-mono text-sm text-[var(--accent)]">
                       {getTimeForOffset(tz.offset)}
                     </span>
                   </div>
@@ -321,14 +321,14 @@ export default function TimezoneMapPage() {
                     {tz.cities.slice(0, 4).map((c) => (
                       <span
                         key={c.name}
-                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#0F172A] text-xs text-[#94A3B8]"
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--dark)] text-xs text-[var(--muted)]"
                       >
                         <MapPin className="w-3 h-3" />
                         {c.name}
                       </span>
                     ))}
                     {tz.cities.length > 4 && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs text-[#4F46E5]">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs text-[var(--primary)]">
                         +{tz.cities.length - 4} more
                         <ChevronRight className="w-3 h-3" />
                       </span>
@@ -340,7 +340,7 @@ export default function TimezoneMapPage() {
           </div>
 
           {filteredZones.length === 0 && (
-            <div className="text-center py-12 text-[#94A3B8]">
+            <div className="text-center py-12 text-[var(--muted)]">
               <Globe className="w-12 h-12 mx-auto mb-3 opacity-30" />
               <p>No timezones match your search.</p>
             </div>

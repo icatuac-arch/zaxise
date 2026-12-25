@@ -98,7 +98,7 @@ function getContinentColor(continent: string) {
   if (c.includes('america')) return 'from-emerald-500 via-green-500 to-emerald-700';
   if (c.includes('africa')) return 'from-amber-500 via-orange-500 to-amber-700';
   if (c.includes('oceania') || c.includes('australia')) return 'from-teal-500 via-cyan-500 to-teal-700';
-  return 'from-[#0EA5E9] via-[#0284C7] to-[#0369A1]';
+  return 'from-[var(--primary)] via-[var(--primary-hover)] to-[var(--primary-hover)]';
 }
 
 function getWhyVisit(country: any) {
@@ -189,7 +189,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
   const continentBarColor = getContinentColor(country.continent);
 
   return (
-    <main className="min-h-screen bg-[#FAFBFC]">
+    <main className="min-h-screen bg-[var(--paper)]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(countryJsonLd) }}
@@ -197,7 +197,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
       {/* Travel Advisory Banner */}
       <TravelAdvisoryBanner advisory={advisory} countryName={country.name} />
       {/* Hero */}
-      <section className="relative bg-gradient-to-br from-[#0EA5E9] via-[#0284C7] to-[#0369A1] text-white overflow-hidden">
+      <section className="relative bg-gradient-to-br from-[var(--primary)] via-[var(--primary-hover)] to-[var(--primary-hover)] text-white overflow-hidden">
         {/* Unsplash background image (if available) */}
         {COUNTRY_IMAGES[country.slug] ? (
           <>
@@ -258,28 +258,28 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
       <div className="max-w-6xl mx-auto px-4 py-12 space-y-16">
         {/* Quick Facts */}
         <section>
-          <h2 className="font-serif text-3xl font-bold text-[#0F172A] mb-8">Quick Facts</h2>
+          <h2 className="font-serif text-3xl font-bold text-[var(--dark)] mb-8">Quick Facts</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
             {[
-              { icon: <Building className="w-5 h-5 text-[#0EA5E9]" />, label: 'Capital', value: country.capital },
-              { icon: <Languages className="w-5 h-5 text-[#0EA5E9]" />, label: 'Language', value: country.language.join(', ') },
-              { icon: <Banknote className="w-5 h-5 text-[#0EA5E9]" />, label: 'Currency', value: `${country.currency.name} (${country.currency.symbol})` },
-              { icon: <Calendar className="w-5 h-5 text-[#0EA5E9]" />, label: 'Best Time', value: country.bestTimeToVisit },
+              { icon: <Building className="w-5 h-5 text-[var(--primary)]" />, label: 'Capital', value: country.capital },
+              { icon: <Languages className="w-5 h-5 text-[var(--primary)]" />, label: 'Language', value: country.language.join(', ') },
+              { icon: <Banknote className="w-5 h-5 text-[var(--primary)]" />, label: 'Currency', value: `${country.currency.name} (${country.currency.symbol})` },
+              { icon: <Calendar className="w-5 h-5 text-[var(--primary)]" />, label: 'Best Time', value: country.bestTimeToVisit },
               {
-                icon: <Shield className="w-5 h-5 text-[#0EA5E9]" />,
+                icon: <Shield className="w-5 h-5 text-[var(--primary)]" />,
                 label: 'Safety',
                 value: country.safetyRating,
                 className: safetyColors[country.safetyRating?.toLowerCase()] || '',
               },
-              { icon: <Ticket className="w-5 h-5 text-[#0EA5E9]" />, label: 'Visa', value: country.visaInfo?.[0]?.requirement || 'Check embassy' },
+              { icon: <Ticket className="w-5 h-5 text-[var(--primary)]" />, label: 'Visa', value: country.visaInfo?.[0]?.requirement || 'Check embassy' },
             ].map((fact, i) => (
               <div
                 key={i}
-                className="bg-white rounded-xl border border-[#E2E8F0] p-4 flex flex-col items-center text-center shadow-sm hover:shadow-md transition-shadow"
+                className="bg-white rounded-xl border border-[var(--ink)] p-4 flex flex-col items-center text-center shadow-sm hover:shadow-md transition-shadow"
               >
                 {fact.icon}
                 <span className="text-xs text-slate-500 mt-2 uppercase tracking-wider">{fact.label}</span>
-                <span className={`text-sm font-semibold mt-1 ${fact.className || 'text-[#0F172A]'}`}>
+                <span className={`text-sm font-semibold mt-1 ${fact.className || 'text-[var(--dark)]'}`}>
                   {fact.value || 'N/A'}
                 </span>
               </div>
@@ -293,7 +293,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-200/50">
               <Star className="w-5 h-5 text-white" />
             </div>
-            <h2 className="font-serif text-3xl font-bold text-[#0F172A]">
+            <h2 className="font-serif text-3xl font-bold text-[var(--dark)]">
               Top 10 Attractions in {country.name}
             </h2>
           </div>
@@ -302,7 +302,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
             {top10.map(({ attraction, city, state, countryRank }) => (
               <div
                 key={`${city.id}-${attraction.name}`}
-                className={`bg-white rounded-xl border border-[#E2E8F0] overflow-hidden shadow-sm hover:shadow-xl hover:scale-[1.01] transition-all duration-200 group`}
+                className={`bg-white rounded-xl border border-[var(--ink)] overflow-hidden shadow-sm hover:shadow-xl hover:scale-[1.01] transition-all duration-200 group`}
               >
                 <div className="flex">
                   {getAttractionImage(attraction) ? (
@@ -326,7 +326,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <div className="flex items-center gap-2 flex-wrap">
-                          <h3 className="font-serif text-xl font-bold text-[#0F172A] group-hover:text-[#0EA5E9] transition-colors">
+                          <h3 className="font-serif text-xl font-bold text-[var(--dark)] group-hover:text-[var(--primary)] transition-colors">
                             {attraction.name}
                           </h3>
                           {attraction.countryRank && attraction.countryRank <= 10 && (
@@ -348,7 +348,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
                           <span>·</span>
                           <Link
                             href={`/travel/country/${country.slug}/${state.id}/${city.id}`}
-                            className="text-[#0EA5E9] hover:underline flex items-center gap-1"
+                            className="text-[var(--primary)] hover:underline flex items-center gap-1"
                           >
                             <MapPin className="w-3 h-3" />
                             {city.name}
@@ -356,7 +356,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
                         </div>
                       </div>
                       {attraction.entryFee !== undefined && (
-                        <span className="flex-shrink-0 text-sm font-medium bg-[#FAFBFC] border border-[#E2E8F0] rounded-lg px-3 py-1">
+                        <span className="flex-shrink-0 text-sm font-medium bg-[var(--paper)] border border-[var(--ink)] rounded-lg px-3 py-1">
                           {attraction.entryFee === 0 || attraction.entryFee === 'Free'
                             ? '🆓 Free'
                             : `💰 ${attraction.entryFee}`}
@@ -391,7 +391,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
 
         {/* States / Regions */}
         <section className="bg-gradient-to-b from-slate-50/80 to-transparent -mx-4 px-4 py-12 rounded-3xl">
-          <h2 className="font-serif text-3xl font-bold text-[#0F172A] mb-2">
+          <h2 className="font-serif text-3xl font-bold text-[var(--dark)] mb-2">
             States &amp; Regions
           </h2>
           <p className="text-slate-500 mb-8">Explore {country.name} by region</p>
@@ -409,21 +409,21 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
                 <Link
                   key={state.id}
                   href={`/travel/country/${country.slug}/${state.id}`}
-                  className="bg-white rounded-xl border border-[#E2E8F0] shadow-sm hover:shadow-xl hover:border-[#0EA5E9]/40 transition-all duration-200 group overflow-hidden"
+                  className="bg-white rounded-xl border border-[var(--ink)] shadow-sm hover:shadow-xl hover:border-[var(--primary)]/40 transition-all duration-200 group overflow-hidden"
                 >
                   {/* Colored top bar */}
                   <div className={`h-1.5 bg-gradient-to-r ${continentBarColor}`} />
                   <div className="p-5">
-                    <h3 className="font-serif text-lg font-bold text-[#0F172A] group-hover:text-[#0EA5E9] transition-colors">
+                    <h3 className="font-serif text-lg font-bold text-[var(--dark)] group-hover:text-[var(--primary)] transition-colors">
                       {state.name}
                     </h3>
                     <div className="flex items-center gap-4 mt-3 text-sm text-slate-500">
                       <span className="flex items-center gap-1">
-                        <MapPin className="w-4 h-4 text-[#0EA5E9]" />
+                        <MapPin className="w-4 h-4 text-[var(--primary)]" />
                         {state.cities.length} {state.cities.length === 1 ? 'city' : 'cities'}
                       </span>
                       <span className="flex items-center gap-1">
-                        <Star className="w-4 h-4 text-[#F59E0B]" />
+                        <Star className="w-4 h-4 text-[var(--accent)]" />
                         {attractionCount} attractions
                       </span>
                     </div>
@@ -432,7 +432,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
                         <span className="text-amber-500 font-medium">Top:</span> {topAttraction.name}
                       </p>
                     )}
-                    <div className="mt-3 text-sm text-[#0EA5E9] flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity font-medium">
+                    <div className="mt-3 text-sm text-[var(--primary)] flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity font-medium">
                       Explore <ChevronRight className="w-4 h-4" />
                     </div>
                   </div>
@@ -444,7 +444,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
 
         {/* Travel Essentials */}
         <section>
-          <h2 className="font-serif text-3xl font-bold text-[#0F172A] mb-8">Travel Essentials</h2>
+          <h2 className="font-serif text-3xl font-bold text-[var(--dark)] mb-8">Travel Essentials</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {/* Visa Info */}
             <div className="bg-gradient-to-br from-green-50 to-emerald-50/50 rounded-xl border border-green-200 p-5 shadow-sm hover:shadow-md transition-shadow">
@@ -452,7 +452,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
                 <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center shadow-md shadow-green-200/50">
                   <Ticket className="w-5 h-5 text-white" />
                 </div>
-                <h3 className="font-serif font-bold text-[#0F172A]">Visa Info</h3>
+                <h3 className="font-serif font-bold text-[var(--dark)]">Visa Info</h3>
               </div>
               <p className="text-sm text-slate-600 leading-relaxed">
                 {country.travelEssentials?.visa || country.visaSummary || 'Check with your local embassy for visa requirements.'}
@@ -465,7 +465,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
                 <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-400 to-sky-500 flex items-center justify-center shadow-md shadow-blue-200/50">
                   <Banknote className="w-5 h-5 text-white" />
                 </div>
-                <h3 className="font-serif font-bold text-[#0F172A]">Currency</h3>
+                <h3 className="font-serif font-bold text-[var(--dark)]">Currency</h3>
               </div>
               <p className="text-sm text-slate-600 leading-relaxed">
                 {`The local currency is ${country.currency.name} (${country.currency.code}, ${country.currency.symbol}).`}
@@ -478,7 +478,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
                 <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-400 to-purple-500 flex items-center justify-center shadow-md shadow-violet-200/50">
                   <Languages className="w-5 h-5 text-white" />
                 </div>
-                <h3 className="font-serif font-bold text-[#0F172A]">Language</h3>
+                <h3 className="font-serif font-bold text-[var(--dark)]">Language</h3>
               </div>
               <p className="text-sm text-slate-600 leading-relaxed">
                 {`The primary languages are ${country.language.join(', ')}.`}
@@ -491,7 +491,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
                 <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center shadow-md shadow-pink-200/50">
                   <Heart className="w-5 h-5 text-white" />
                 </div>
-                <h3 className="font-serif font-bold text-[#0F172A]">Etiquette</h3>
+                <h3 className="font-serif font-bold text-[var(--dark)]">Etiquette</h3>
               </div>
               <p className="text-sm text-slate-600 leading-relaxed">
                 {country.travelEssentials?.etiquette || 'Research local customs before your visit to ensure a respectful experience.'}
@@ -504,7 +504,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
                 <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-red-400 to-orange-500 flex items-center justify-center shadow-md shadow-red-200/50">
                   <Phone className="w-5 h-5 text-white" />
                 </div>
-                <h3 className="font-serif font-bold text-[#0F172A]">Emergency Numbers</h3>
+                <h3 className="font-serif font-bold text-[var(--dark)]">Emergency Numbers</h3>
               </div>
               <p className="text-sm text-slate-600 leading-relaxed">
                 {country.travelEssentials?.emergencyNumbers || 'Save local emergency numbers before traveling.'}
@@ -530,7 +530,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
                     <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${safetyIconGradient} flex items-center justify-center shadow-md`}>
                       <AlertTriangle className="w-5 h-5 text-white" />
                     </div>
-                    <h3 className="font-serif font-bold text-[#0F172A]">Safety</h3>
+                    <h3 className="font-serif font-bold text-[var(--dark)]">Safety</h3>
                   </div>
                   <p className="text-sm text-slate-600 leading-relaxed">
                     {country.travelEssentials?.safety || `Safety rating: ${country.safetyRating || 'N/A'}. Always stay aware of your surroundings.`}
@@ -548,7 +548,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
           if (!seasonalAdvice && firstTimerTips.length === 0) return null;
           return (
             <section className="bg-gradient-to-b from-slate-50/80 to-transparent -mx-4 px-4 py-12 rounded-3xl">
-              <h2 className="font-serif text-3xl font-bold text-[#0F172A] mb-2">
+              <h2 className="font-serif text-3xl font-bold text-[var(--dark)] mb-2">
                 Smart Recommendations
               </h2>
               <p className="text-slate-500 mb-8">Insider tips for visiting {country.name}</p>
@@ -556,9 +556,9 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
               <div className="space-y-6">
                 {/* Best Time to Visit */}
                 {seasonalAdvice && (
-                  <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden">
-                    <div className="bg-gradient-to-r from-[#0EA5E9]/5 to-transparent px-6 py-4 border-b border-[#E2E8F0]">
-                      <h3 className="font-serif text-xl font-bold text-[#0F172A] flex items-center gap-2">
+                  <div className="bg-white rounded-2xl border border-[var(--ink)] shadow-sm overflow-hidden">
+                    <div className="bg-gradient-to-r from-[var(--primary)]/5 to-transparent px-6 py-4 border-b border-[var(--ink)]">
+                      <h3 className="font-serif text-xl font-bold text-[var(--dark)] flex items-center gap-2">
                         <span className="w-8 h-8 rounded-lg bg-sky-50 flex items-center justify-center text-sm">📅</span>
                         Best Time to Visit
                       </h3>
@@ -600,9 +600,9 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
 
                 {/* First-Timer Tips */}
                 {firstTimerTips.length > 0 && (
-                  <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden">
-                    <div className="bg-gradient-to-r from-[#0EA5E9]/5 to-transparent px-6 py-4 border-b border-[#E2E8F0]">
-                      <h3 className="font-serif text-xl font-bold text-[#0F172A] flex items-center gap-2">
+                  <div className="bg-white rounded-2xl border border-[var(--ink)] shadow-sm overflow-hidden">
+                    <div className="bg-gradient-to-r from-[var(--primary)]/5 to-transparent px-6 py-4 border-b border-[var(--ink)]">
+                      <h3 className="font-serif text-xl font-bold text-[var(--dark)] flex items-center gap-2">
                         <span className="w-8 h-8 rounded-lg bg-amber-50 flex items-center justify-center text-sm">🎒</span>
                         First-Timer Tips for {country.name}
                       </h3>
@@ -610,11 +610,11 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
                     <div className="p-6">
                       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
                         {firstTimerTips.map((tip, i) => (
-                          <div key={i} className="rounded-xl border border-[#E2E8F0] p-4 hover:shadow-sm transition-shadow">
+                          <div key={i} className="rounded-xl border border-[var(--ink)] p-4 hover:shadow-sm transition-shadow">
                             <div className="flex items-start gap-3">
                               <span className="text-xl flex-shrink-0">{tip.icon}</span>
                               <div>
-                                <h4 className="font-bold text-sm text-[#0F172A]">{tip.title}</h4>
+                                <h4 className="font-bold text-sm text-[var(--dark)]">{tip.title}</h4>
                                 <p className="text-xs text-slate-600 leading-relaxed mt-1">{tip.tip}</p>
                               </div>
                             </div>
@@ -629,7 +629,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
                 <div className="text-center">
                   <Link
                     href="/travel/smart-tips"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-[#0EA5E9] hover:text-[#0284C7] transition-colors"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-[var(--primary)] hover:text-[var(--primary-hover)] transition-colors"
                   >
                     View all smart travel tips
                     <ChevronRight className="w-4 h-4" />
@@ -643,13 +643,13 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
         {/* Weather Overview */}
         {capitalCity?.weather && (
           <section>
-            <h2 className="font-serif text-3xl font-bold text-[#0F172A] mb-2">
+            <h2 className="font-serif text-3xl font-bold text-[var(--dark)] mb-2">
               Weather Overview
             </h2>
             <p className="text-slate-500 mb-8">
               Monthly climate data for {capitalCity.name} (capital)
             </p>
-            <div className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm overflow-x-auto">
+            <div className="bg-white rounded-xl border border-[var(--ink)] p-6 shadow-sm overflow-x-auto">
               <div className="grid grid-cols-12 gap-2 min-w-[700px]">
                 {capitalCity.weather.map((month: any, i: number) => {
                   const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -657,12 +657,12 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
                   const barHeight = maxTemp > 0 ? ((month.tempHigh || month.highC || month.high || 0) / maxTemp) * 100 : 50;
                   return (
                     <div key={i} className="flex flex-col items-center gap-1">
-                      <span className="text-xs font-medium text-[#0F172A]">
+                      <span className="text-xs font-medium text-[var(--dark)]">
                         {month.tempHigh ?? month.highC ?? month.high ?? '--'}°
                       </span>
                       <div className="w-full h-24 bg-slate-50 rounded-lg relative overflow-hidden">
                         <div
-                          className="absolute bottom-0 w-full rounded-lg bg-gradient-to-t from-[#0EA5E9] to-[#38BDF8]"
+                          className="absolute bottom-0 w-full rounded-lg bg-gradient-to-t from-[var(--primary)] to-[#38BDF8]"
                           style={{ height: `${Math.max(barHeight, 10)}%` }}
                         />
                       </div>
@@ -680,7 +680,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
               </div>
               <div className="flex items-center justify-center gap-6 mt-4 text-xs text-slate-500">
                 <span className="flex items-center gap-1">
-                  <Thermometer className="w-3 h-3 text-[#0EA5E9]" /> Temperature (°C)
+                  <Thermometer className="w-3 h-3 text-[var(--primary)]" /> Temperature (°C)
                 </span>
                 <span className="flex items-center gap-1">
                   <Droplets className="w-3 h-3 text-sky-500" /> Rainfall (mm)

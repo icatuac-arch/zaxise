@@ -4,12 +4,12 @@ import React, { useState } from 'react';
 
 /* ─── colour tokens ─── */
 const C = {
-  primary: '#0EA5E9',
-  secondary: '#F59E0B',
-  dark: '#0F172A',
-  bg: '#FAFBFC',
+  primary: 'var(--primary)',
+  secondary: 'var(--accent)',
+  dark: 'var(--dark)',
+  bg: 'var(--paper)',
   card: '#FFFFFF',
-  border: '#E2E8F0',
+  border: 'var(--ink)',
 };
 
 /* ─── tiny reusable bits ─── */
@@ -21,7 +21,7 @@ const SectionTitle = ({ children, sub }: { children: React.ReactNode; sub?: stri
     >
       {children}
     </h2>
-    {sub && <p className="text-lg max-w-3xl mx-auto" style={{ color: '#64748B' }}>{sub}</p>}
+    {sub && <p className="text-lg max-w-3xl mx-auto" style={{ color: 'var(--muted)' }}>{sub}</p>}
   </div>
 );
 
@@ -139,7 +139,7 @@ const routes: {
     title: 'India Golden Triangle + Goa',
     days: 14,
     tag: 'Adventure',
-    tagColor: '#F59E0B',
+    tagColor: 'var(--accent)',
     overview: 'India\'s most iconic monuments, vibrant cities, royal palaces, and tropical beaches in a single unforgettable trip.',
     cities: [
       { name: 'Delhi', country: 'India', stay: 'Days 1-3', highlights: ['Red Fort', 'Qutub Minar', 'Humayun\'s Tomb', 'Chandni Chowk street food tour', 'India Gate', 'Jama Masjid'] },
@@ -156,7 +156,7 @@ const routes: {
     title: 'China Highlights',
     days: 12,
     tag: 'Epic Journey',
-    tagColor: '#8B5CF6',
+    tagColor: 'var(--primary-light)',
     overview: 'From the Great Wall to futuristic Shanghai, experience five thousand years of civilization connected by the world\'s most advanced high-speed rail network.',
     cities: [
       { name: 'Beijing', country: 'China', stay: 'Days 1-3', highlights: ['Great Wall at Mutianyu (less crowded)', 'Forbidden City & Tiananmen Square', 'Temple of Heaven', 'Hutong neighborhood rickshaw tour', 'Peking duck dinner', 'Summer Palace'] },
@@ -189,7 +189,7 @@ export default function AsiaGuidePage() {
       <section
         className="relative overflow-hidden py-24 md:py-32 text-center text-white"
         style={{
-          background: `linear-gradient(135deg, ${C.primary} 0%, #0369A1 40%, #1E3A5F 70%, ${C.dark} 100%)`,
+          background: `linear-gradient(135deg, ${C.primary} 0%, var(--primary-hover) 40%, #1E3A5F 70%, ${C.dark} 100%)`,
         }}
       >
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")' }} />
@@ -254,7 +254,7 @@ export default function AsiaGuidePage() {
         {/* Southeast Asia */}
         <Card className="mb-8">
           <h3 className="font-serif text-2xl font-bold mb-4" style={{ color: C.dark }}>Southeast Asia</h3>
-          <p className="leading-relaxed mb-4" style={{ color: '#475569' }}>
+          <p className="leading-relaxed mb-4" style={{ color: 'var(--muted)' }}>
             Southeast Asia is one of the easiest regions in the world for visa-free travel. Most countries offer <strong>visa-free entry or visa-on-arrival</strong> for US, UK, EU, Australian, and Canadian passport holders.
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 mb-6">
@@ -269,7 +269,7 @@ export default function AsiaGuidePage() {
               </div>
             ))}
           </div>
-          <div className="space-y-3 text-sm leading-relaxed" style={{ color: '#475569' }}>
+          <div className="space-y-3 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
             <div className="p-4 rounded-xl" style={{ backgroundColor: C.bg }}>
               <p className="font-bold mb-2" style={{ color: C.dark }}>Country-by-Country Details:</p>
               <ul className="space-y-2 list-disc list-inside">
@@ -290,7 +290,7 @@ export default function AsiaGuidePage() {
         {/* East Asia */}
         <Card className="mb-8">
           <h3 className="font-serif text-2xl font-bold mb-4" style={{ color: C.dark }}>East Asia</h3>
-          <p className="leading-relaxed mb-4" style={{ color: '#475569' }}>
+          <p className="leading-relaxed mb-4" style={{ color: 'var(--muted)' }}>
             East Asia&apos;s highly developed nations have straightforward but distinct visa policies. Japan and South Korea are very traveler-friendly; China requires more planning.
           </p>
           <div className="flex flex-wrap gap-3 mb-6">
@@ -305,7 +305,7 @@ export default function AsiaGuidePage() {
               </div>
             ))}
           </div>
-          <div className="space-y-3 text-sm leading-relaxed" style={{ color: '#475569' }}>
+          <div className="space-y-3 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
             <div className="p-4 rounded-xl" style={{ backgroundColor: C.bg }}>
               <ul className="space-y-2 list-disc list-inside">
                 <li><strong>Japan:</strong> Visa-free 90 days for US/UK/EU/Australia/Canada. No visa needed &mdash; just show up with a valid passport and return ticket. India requires visa (apply at embassy, $25 single entry).</li>
@@ -323,7 +323,7 @@ export default function AsiaGuidePage() {
         {/* South Asia */}
         <Card className="mb-8">
           <h3 className="font-serif text-2xl font-bold mb-4" style={{ color: C.dark }}>South Asia</h3>
-          <p className="leading-relaxed mb-4" style={{ color: '#475569' }}>
+          <p className="leading-relaxed mb-4" style={{ color: 'var(--muted)' }}>
             South Asia offers incredible value for travelers. Most countries have easy visa processes, with e-visas and visas-on-arrival widely available.
           </p>
           <div className="flex flex-wrap gap-3 mb-6">
@@ -338,7 +338,7 @@ export default function AsiaGuidePage() {
               </div>
             ))}
           </div>
-          <div className="space-y-3 text-sm leading-relaxed" style={{ color: '#475569' }}>
+          <div className="space-y-3 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
             <div className="p-4 rounded-xl" style={{ backgroundColor: C.bg }}>
               <ul className="space-y-2 list-disc list-inside">
                 <li><strong>India:</strong> E-Visa required for US/UK/EU/Australia ($10-80 depending on duration: 30-day, 1-year, or 5-year e-visa). Apply online at indianvisaonline.gov.in. Processing: 3-5 business days. Valid at 28 designated airports and 5 seaports. Bring a printout of the e-visa.</li>
@@ -353,7 +353,7 @@ export default function AsiaGuidePage() {
         {/* Middle East */}
         <Card className="mb-8">
           <h3 className="font-serif text-2xl font-bold mb-4" style={{ color: C.dark }}>Middle East</h3>
-          <p className="leading-relaxed mb-4" style={{ color: '#475569' }}>
+          <p className="leading-relaxed mb-4" style={{ color: 'var(--muted)' }}>
             The Middle East has become increasingly tourist-friendly, with several countries offering visa-free access or easy e-visa processes.
           </p>
           <div className="flex flex-wrap gap-3 mb-6">
@@ -368,7 +368,7 @@ export default function AsiaGuidePage() {
               </div>
             ))}
           </div>
-          <div className="space-y-3 text-sm leading-relaxed" style={{ color: '#475569' }}>
+          <div className="space-y-3 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
             <div className="p-4 rounded-xl" style={{ backgroundColor: C.bg }}>
               <ul className="space-y-2 list-disc list-inside">
                 <li><strong>UAE (Dubai/Abu Dhabi):</strong> Visa-free 30 days for US/UK/EU/Australia. India passport holders can get visa-on-arrival if they hold a valid US visa or green card; otherwise, apply for a tourist visa ($80-100, 30 days) through an airline or hotel sponsor.</li>
@@ -393,7 +393,7 @@ export default function AsiaGuidePage() {
             ].map((tip) => (
               <div key={tip.title} className="p-4 rounded-xl" style={{ backgroundColor: C.bg }}>
                 <p className="font-bold text-sm mb-1" style={{ color: C.primary }}>{tip.title}</p>
-                <p className="text-sm" style={{ color: '#475569' }}>{tip.text}</p>
+                <p className="text-sm" style={{ color: 'var(--muted)' }}>{tip.text}</p>
               </div>
             ))}
           </div>
@@ -434,11 +434,11 @@ export default function AsiaGuidePage() {
                   <div>
                     <Badge color={route.tagColor}>{route.tag}</Badge>
                     <h3 className="font-serif text-2xl md:text-3xl font-bold mt-2" style={{ color: C.dark }}>{route.title}</h3>
-                    <p className="mt-2" style={{ color: '#64748B' }}>{route.overview}</p>
+                    <p className="mt-2" style={{ color: 'var(--muted)' }}>{route.overview}</p>
                   </div>
                   <div className="text-right">
                     <div className="text-3xl font-bold" style={{ color: C.primary }}>{route.days}</div>
-                    <div className="text-sm" style={{ color: '#64748B' }}>days</div>
+                    <div className="text-sm" style={{ color: 'var(--muted)' }}>days</div>
                   </div>
                 </div>
 
@@ -451,7 +451,7 @@ export default function AsiaGuidePage() {
                   ].map((b) => (
                     <div key={b.label} className="text-center p-3 rounded-xl" style={{ backgroundColor: C.bg }}>
                       <div className="text-xl mb-1">{b.icon}</div>
-                      <div className="text-xs font-medium mb-1" style={{ color: '#64748B' }}>{b.label}</div>
+                      <div className="text-xs font-medium mb-1" style={{ color: 'var(--muted)' }}>{b.label}</div>
                       <div className="text-sm font-bold" style={{ color: C.dark }}>{b.value}</div>
                     </div>
                   ))}
@@ -488,7 +488,7 @@ export default function AsiaGuidePage() {
 
                         <div className="flex flex-wrap gap-2">
                           {city.highlights.map((h) => (
-                            <span key={h} className="text-xs px-3 py-1 rounded-full" style={{ backgroundColor: `${C.primary}08`, color: '#475569', border: `1px solid ${C.border}` }}>
+                            <span key={h} className="text-xs px-3 py-1 rounded-full" style={{ backgroundColor: `${C.primary}08`, color: 'var(--muted)', border: `1px solid ${C.border}` }}>
                               {h}
                             </span>
                           ))}
@@ -518,7 +518,7 @@ export default function AsiaGuidePage() {
               </div>
               <h3 className="font-serif text-xl font-bold" style={{ color: C.dark }}>Asia&apos;s Best Trains</h3>
             </div>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <p><strong>Japan Shinkansen (Bullet Train):</strong> The gold standard. 320 km/h, always on time (average delay: 36 seconds/year). Get the <strong>JR Pass</strong>: 7-day ($280), 14-day ($450), 21-day ($575). Covers most Shinkansen lines, JR local trains, and some ferries. Book at japanrailpass.net before you leave home.</p>
               <p><strong>China High-Speed Rail:</strong> The world&apos;s largest high-speed network (40,000+ km). G-trains reach 350 km/h. Book on Trip.com or 12306.cn (Chinese app). Prices are very reasonable: Beijing to Shanghai (4h 30m) costs ~$80. Second class is comfortable; first class is spacious.</p>
               <p><strong>Indian Railways:</strong> The world&apos;s fourth-largest rail network. Book on irctc.co.in (requires Indian phone number &mdash; use Cleartrip or ixigo apps as alternatives). Classes: AC First ($$$), AC 2-Tier ($$), AC 3-Tier ($), Sleeper (cheapest). Book 2-3 months ahead for popular routes. The new Vande Bharat Express trains are modern and fast.</p>
@@ -534,7 +534,7 @@ export default function AsiaGuidePage() {
               </div>
               <h3 className="font-serif text-xl font-bold" style={{ color: C.dark }}>Budget Airlines</h3>
             </div>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <div className="grid grid-cols-2 gap-2 mb-3">
                 {['AirAsia', 'VietJet Air', 'IndiGo', 'Lion Air', 'Scoot', 'Cebu Pacific'].map((a) => (
                   <div key={a} className="px-3 py-2 rounded-lg text-center font-medium text-xs" style={{ backgroundColor: C.bg, border: `1px solid ${C.border}` }}>{a}</div>
@@ -551,12 +551,12 @@ export default function AsiaGuidePage() {
           {/* Local Transport */}
           <Card>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: '#10B98115' }}>
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'var(--green)15' }}>
                 <span className="text-xl">{'\u{1F6FA}'}</span>
               </div>
               <h3 className="font-serif text-xl font-bold" style={{ color: C.dark }}>Tuk-Tuks &amp; Motorbike Taxis</h3>
             </div>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <p><strong>Tuk-tuks:</strong> Iconic three-wheeled vehicles found across Thailand, Cambodia, India (auto-rickshaws), and Sri Lanka. Always agree on the price BEFORE getting in. In Bangkok, expect 50-150 THB ($1.50-4.50) for short trips. In India, insist on the meter or negotiate firmly.</p>
               <p><strong>Motorbike taxis:</strong> The fastest way through traffic in Bangkok (look for orange vests), Ho Chi Minh City, and Jakarta. Cheap (50-100 THB / $1.50-3 in Bangkok) but hold on tight. Not recommended with large luggage.</p>
               <p><strong>Songthaews (Thailand):</strong> Red trucks with benches in the back. Shared ride, fixed routes in Chiang Mai. 30 THB (~$1) per person. Wave them down, tell the driver your destination.</p>
@@ -567,12 +567,12 @@ export default function AsiaGuidePage() {
           {/* Ride Apps */}
           <Card>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: '#8B5CF615' }}>
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'var(--primary-light)15' }}>
                 <span className="text-xl">{'\u{1F4F1}'}</span>
               </div>
               <h3 className="font-serif text-xl font-bold" style={{ color: C.dark }}>Ride-Hailing Apps</h3>
             </div>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <p><strong>Grab:</strong> The Uber of Southeast Asia. Works in Thailand, Vietnam, Cambodia, Malaysia, Singapore, Philippines, Indonesia, and Myanmar. Download before you arrive. Accepts cash and cards. Also does food delivery (GrabFood). Prices are fixed &mdash; no haggling needed.</p>
               <p><strong>Gojek:</strong> Indonesia&apos;s super-app. Ride-hailing, food delivery, payments, massages, and more. Essential in Jakarta, Bali, and across Indonesia. Motorbike rides from $0.50.</p>
               <p><strong>Ola:</strong> India&apos;s largest ride-hailing app. Works in all major Indian cities. Auto-rickshaw, car, and bike options. Cheaper than international alternatives.</p>
@@ -596,7 +596,7 @@ export default function AsiaGuidePage() {
             ].map((s) => (
               <div key={s.name} className="p-3 rounded-xl" style={{ backgroundColor: C.bg }}>
                 <p className="font-bold text-sm mb-1" style={{ color: C.primary }}>{s.name}</p>
-                <p className="text-xs" style={{ color: '#64748B' }}>{s.desc}</p>
+                <p className="text-xs" style={{ color: 'var(--muted)' }}>{s.desc}</p>
               </div>
             ))}
           </div>
@@ -613,7 +613,7 @@ export default function AsiaGuidePage() {
           {/* Monsoon overview */}
           <Card className="mb-8">
             <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>Understanding the Asian Monsoon</h3>
-            <div className="space-y-3 text-sm leading-relaxed" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
               <p>The <strong>monsoon</strong> is the single most important weather factor in Asia. It brings heavy rainfall that can flood cities, wash out roads, and close beaches &mdash; but also makes landscapes lush and green, drops prices dramatically, and means fewer tourists.</p>
               <p>The monsoon moves in two directions: the <strong>Southwest Monsoon</strong> (June-September) brings rain to India, Southeast Asia, and southern China. The <strong>Northeast Monsoon</strong> (October-February) brings rain to eastern coasts of Thailand, Vietnam, and Malaysia&apos;s east coast.</p>
               <p>Some travelers prefer monsoon season for lower prices and fewer crowds. Rain often comes in intense afternoon bursts rather than all-day drizzle. Carry a rain jacket and embrace it.</p>
@@ -626,7 +626,7 @@ export default function AsiaGuidePage() {
                 season: 'Southeast Asia Dry Season',
                 months: 'November - March',
                 emoji: '\u2600\uFE0F',
-                color: '#F59E0B',
+                color: 'var(--accent)',
                 highlights: [
                   'Best weather for Thailand, Cambodia, Laos, Vietnam (south), Myanmar',
                   'Peak tourist season - highest prices but best conditions',
@@ -689,7 +689,7 @@ export default function AsiaGuidePage() {
                 </div>
                 <ul className="space-y-2 mb-4">
                   {s.highlights.map((h) => (
-                    <li key={h} className="flex items-start gap-2 text-sm" style={{ color: '#475569' }}>
+                    <li key={h} className="flex items-start gap-2 text-sm" style={{ color: 'var(--muted)' }}>
                       <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: s.color }} />
                       {h}
                     </li>
@@ -717,7 +717,7 @@ export default function AsiaGuidePage() {
                 <div key={f.name} className="p-3 rounded-xl" style={{ backgroundColor: C.bg }}>
                   <p className="font-bold text-sm" style={{ color: C.dark }}>{f.name}</p>
                   <p className="text-xs font-medium mt-1" style={{ color: C.primary }}>{f.when} &mdash; {f.where}</p>
-                  <p className="text-xs mt-1" style={{ color: '#64748B' }}>{f.note}</p>
+                  <p className="text-xs mt-1" style={{ color: 'var(--muted)' }}>{f.note}</p>
                 </div>
               ))}
             </div>
@@ -736,7 +736,7 @@ export default function AsiaGuidePage() {
           <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>Cheapest to Most Expensive Countries</h3>
           <div className="space-y-3">
             {[
-              { tier: 'Ultra-Budget', cost: '$15-25/day', countries: 'India, Nepal, Cambodia, Laos, Myanmar', color: '#10B981' },
+              { tier: 'Ultra-Budget', cost: '$15-25/day', countries: 'India, Nepal, Cambodia, Laos, Myanmar', color: 'var(--green)' },
               { tier: 'Budget', cost: '$25-40/day', countries: 'Vietnam, Indonesia, Philippines, Sri Lanka', color: '#22D3EE' },
               { tier: 'Mid-Range', cost: '$40-80/day', countries: 'Thailand, Malaysia, China, Turkey, Jordan', color: C.primary },
               { tier: 'Moderate', cost: '$80-150/day', countries: 'South Korea, Taiwan, Oman, Israel', color: C.secondary },
@@ -747,7 +747,7 @@ export default function AsiaGuidePage() {
                   <Badge color={t.color}>{t.tier}</Badge>
                   <span className="text-sm font-bold" style={{ color: t.color }}>{t.cost}</span>
                 </div>
-                <p className="text-sm" style={{ color: '#475569' }}>{t.countries}</p>
+                <p className="text-sm" style={{ color: 'var(--muted)' }}>{t.countries}</p>
               </div>
             ))}
           </div>
@@ -757,9 +757,9 @@ export default function AsiaGuidePage() {
         <div className="grid md:grid-cols-2 gap-6 mb-8">
           <Card>
             <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>Haggling Culture Map</h3>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
-              <div className="p-3 rounded-lg" style={{ backgroundColor: '#10B98110' }}>
-                <p className="font-bold text-xs mb-1" style={{ color: '#10B981' }}>Haggling Expected</p>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
+              <div className="p-3 rounded-lg" style={{ backgroundColor: 'var(--green)10' }}>
+                <p className="font-bold text-xs mb-1" style={{ color: 'var(--green)' }}>Haggling Expected</p>
                 <p>India, Vietnam, Cambodia, Indonesia (markets), China (markets), Turkey (Grand Bazaar), Morocco</p>
                 <p className="mt-1 text-xs">Start at 30-50% of the asking price. Walk away if the price does not come down &mdash; vendors often call you back with a lower offer.</p>
               </div>
@@ -778,9 +778,9 @@ export default function AsiaGuidePage() {
 
           <Card>
             <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>Cash vs Card by Country</h3>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <div className="p-3 rounded-lg" style={{ backgroundColor: C.bg }}>
-                <p className="font-bold text-xs mb-1" style={{ color: '#10B981' }}>Card-Friendly (Tap & Pay Everywhere)</p>
+                <p className="font-bold text-xs mb-1" style={{ color: 'var(--green)' }}>Card-Friendly (Tap & Pay Everywhere)</p>
                 <p>Japan (IC cards like Suica/Pasmo), South Korea, Singapore, UAE, Israel</p>
               </div>
               <div className="p-3 rounded-lg" style={{ backgroundColor: C.bg }}>
@@ -821,7 +821,7 @@ export default function AsiaGuidePage() {
               <div key={c.country} className="p-2 rounded-lg text-center" style={{ backgroundColor: C.bg }}>
                 <p className="text-xs font-medium" style={{ color: C.dark }}>{c.country}</p>
                 <p className="text-xs font-bold mt-1" style={{ color: C.primary }}>{c.currency}</p>
-                <p className="text-xs mt-0.5" style={{ color: '#64748B' }}>{c.rate}</p>
+                <p className="text-xs mt-0.5" style={{ color: 'var(--muted)' }}>{c.rate}</p>
               </div>
             ))}
           </div>
@@ -840,7 +840,7 @@ export default function AsiaGuidePage() {
               <Card key={op.name}>
                 <h4 className="font-serif text-lg font-bold mb-1" style={{ color: C.dark }}>{op.name}</h4>
                 <p className="text-xs font-medium mb-2" style={{ color: C.primary }}>{op.url}</p>
-                <p className="text-sm mb-3" style={{ color: '#475569' }}>{op.desc}</p>
+                <p className="text-sm mb-3" style={{ color: 'var(--muted)' }}>{op.desc}</p>
                 <div className="flex items-center justify-between">
                   <Badge color={C.primary}>{op.who}</Badge>
                   <span className="text-sm font-bold" style={{ color: C.secondary }}>{op.price}</span>
@@ -865,7 +865,7 @@ export default function AsiaGuidePage() {
               ].map((r) => (
                 <div key={r.name} className="p-3 rounded-xl" style={{ backgroundColor: C.bg }}>
                   <p className="font-bold text-sm mb-1" style={{ color: C.primary }}>{r.name}</p>
-                  <p className="text-xs" style={{ color: '#64748B' }}>{r.desc}</p>
+                  <p className="text-xs" style={{ color: 'var(--muted)' }}>{r.desc}</p>
                 </div>
               ))}
             </div>
@@ -883,7 +883,7 @@ export default function AsiaGuidePage() {
           {/* Vaccinations */}
           <Card>
             <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>Recommended Vaccinations</h3>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <p>Visit a travel clinic <strong>6-8 weeks before departure</strong>. Many vaccines require multiple doses over weeks.</p>
               <div className="space-y-2 mt-3">
                 {[
@@ -906,7 +906,7 @@ export default function AsiaGuidePage() {
           {/* Malaria & Mosquitoes */}
           <Card>
             <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>Malaria &amp; Dengue Zones</h3>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <div className="p-3 rounded-lg" style={{ backgroundColor: '#FEF2F2' }}>
                 <p className="font-bold text-sm mb-1" style={{ color: '#DC2626' }}>Malaria Risk Areas</p>
                 <p>Rural areas of India (especially northeast and central), Cambodia, Laos, Myanmar, Indonesia (outside Bali/Java), and Vietnam (central highlands). Consult your doctor about antimalarial medication (Malarone, Doxycycline, or Mefloquine).</p>
@@ -927,7 +927,7 @@ export default function AsiaGuidePage() {
           {/* Water & Food Safety */}
           <Card>
             <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>Water &amp; Food Safety</h3>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <p><strong>Water:</strong> Do NOT drink tap water anywhere in Asia except Japan, South Korea, and Singapore. In all other countries, drink bottled water or use a SteriPen/LifeStraw. Check that bottle seals are intact (some vendors refill bottles with tap water).</p>
               <p><strong>Ice:</strong> In tourist areas of Thailand, Vietnam, and Cambodia, ice in drinks is generally safe (made from purified water in tube or crescent shapes). Crushed or irregular ice may be suspect.</p>
               <p><strong>Street food:</strong> Paradoxically, busy street food stalls are often SAFER than empty restaurants. High turnover means fresh ingredients. Look for stalls with long queues of locals. Watch the cooking &mdash; high heat kills bacteria.</p>
@@ -939,7 +939,7 @@ export default function AsiaGuidePage() {
           {/* Scams */}
           <Card>
             <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>Common Scams by Country</h3>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               {[
                 { country: 'Thailand', scams: 'Tuk-tuk gem shop scam (driver takes you to "special sale"), jet ski damage scam (Phuket), Grand Palace "closed today" redirect, ping pong show overcharging.' },
                 { country: 'India', scams: 'Taxi/auto-rickshaw meter refusal, "my uncle has a shop" tours, train station fake tourist offices, free bracelet then demand payment, chai shop credit card skimming.' },
@@ -1055,7 +1055,7 @@ export default function AsiaGuidePage() {
                 </div>
                 <ul className="space-y-2">
                   {cat.items.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm" style={{ color: '#475569' }}>
+                    <li key={item} className="flex items-start gap-2 text-sm" style={{ color: 'var(--muted)' }}>
                       <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: C.primary }} />
                       {item}
                     </li>
@@ -1077,7 +1077,7 @@ export default function AsiaGuidePage() {
               ].map((tip) => (
                 <div key={tip.title} className="p-4 rounded-xl" style={{ backgroundColor: C.bg }}>
                   <p className="font-bold text-sm mb-1" style={{ color: C.primary }}>{tip.title}</p>
-                  <p className="text-sm" style={{ color: '#475569' }}>{tip.text}</p>
+                  <p className="text-sm" style={{ color: 'var(--muted)' }}>{tip.text}</p>
                 </div>
               ))}
             </div>
@@ -1086,7 +1086,7 @@ export default function AsiaGuidePage() {
       </section>
 
       {/* ════════ FOOTER CTA ════════ */}
-      <section className="py-20 text-center" style={{ background: `linear-gradient(135deg, ${C.dark} 0%, #1E293B 100%)` }}>
+      <section className="py-20 text-center" style={{ background: `linear-gradient(135deg, ${C.dark} 0%, var(--dark) 100%)` }}>
         <div className="max-w-3xl mx-auto px-4">
           <h2 className="font-serif text-3xl md:text-4xl font-bold text-white mb-4">
             Ready to Explore Asia?

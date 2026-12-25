@@ -275,7 +275,7 @@ function BrowseContent() {
               onChange={(e) => { setSearchInput(e.target.value); if (e.target.value) setCategory("All"); }}
               className="w-full pl-12 pr-4 py-4 rounded-2xl text-lg font-medium focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
               style={{
-                background: "var(--surface, #1a1a2e)",
+                background: "var(--surface, var(--dark))",
                 border: "2px solid rgba(124,58,237,0.3)",
                 color: "var(--text, #fff)",
               }}

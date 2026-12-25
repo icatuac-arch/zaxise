@@ -164,7 +164,7 @@ export default function ImageCompressPage() {
     : null
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-10">
         <h1 className="text-3xl md:text-4xl font-bold text-white mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>
@@ -173,7 +173,7 @@ export default function ImageCompressPage() {
         <p className="text-gray-400 mb-8">Compress images while maintaining quality. Supports batch compression. All processing in your browser.</p>
 
         {/* Intro Section */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
             <div className="flex flex-col items-center gap-1">
               <div className="w-16 h-14 rounded-lg border-2 border-red-400/40 bg-red-400/5 flex items-center justify-center">
@@ -181,7 +181,7 @@ export default function ImageCompressPage() {
               </div>
               <span className="text-[10px] text-gray-500">Original</span>
             </div>
-            <span className="text-[#E8970A] text-2xl">&rarr;</span>
+            <span className="text-[var(--primary)] text-2xl">&rarr;</span>
             <div className="flex flex-col items-center gap-1">
               <div className="w-16 h-14 rounded-lg border-2 border-green-500/40 bg-green-500/5 flex items-center justify-center">
                 <span className="text-sm font-bold text-green-400">820 KB</span>
@@ -190,13 +190,13 @@ export default function ImageCompressPage() {
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Upload</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Adjust quality slider</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Download compressed</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -206,14 +206,14 @@ export default function ImageCompressPage() {
 
         {/* Upload area (always visible for batch) */}
         <div
-          className={`border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer transition-colors mb-6 ${isDragging ? 'border-[#E8970A] bg-[#E8970A]/10' : 'border-[#1A1726] hover:border-[#E8970A]/50'}`}
-          style={{ background: '#0F0D1A' }}
+          className={`border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer transition-colors mb-6 ${isDragging ? 'border-[var(--primary)] bg-[var(--primary)]/10' : 'border-[var(--line)] hover:border-[var(--primary)]/50'}`}
+          style={{ background: 'var(--paper)' }}
           onDragOver={(e) => { e.preventDefault(); setIsDragging(true) }}
           onDragLeave={() => setIsDragging(false)}
           onDrop={handleDrop}
           onClick={() => fileInputRef.current?.click()}
         >
-          <Upload className="mx-auto mb-4 text-[#E8970A]" size={40} />
+          <Upload className="mx-auto mb-4 text-[var(--primary)]" size={40} />
           <p className="text-white text-lg mb-1">Drop images here or click to upload</p>
           <p className="text-gray-500 text-sm">Multiple files supported. Supports JPG, PNG, WebP</p>
           <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp" multiple className="hidden" onChange={handleFileChange} />
@@ -222,9 +222,9 @@ export default function ImageCompressPage() {
         {items.length > 0 && (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Controls */}
-            <div className="space-y-5 rounded-2xl p-6 border border-[#1A1726]" style={{ background: '#0F0D1A' }}>
+            <div className="space-y-5 rounded-2xl p-6 border border-[var(--line)]" style={{ background: 'var(--paper)' }}>
               <h2 className="text-white text-lg font-semibold flex items-center gap-2">
-                <Minimize2 size={18} className="text-[#E8970A]" /> Compression Settings
+                <Minimize2 size={18} className="text-[var(--primary)]" /> Compression Settings
               </h2>
 
               <div>
@@ -232,7 +232,7 @@ export default function ImageCompressPage() {
                 <input
                   type="range" min={1} max={100} value={quality}
                   onChange={(e) => setQuality(Number(e.target.value))}
-                  className="w-full accent-[#E8970A]"
+                  className="w-full accent-[var(--primary)]"
                 />
                 <div className="flex justify-between text-xs text-gray-600 mt-1">
                   <span>Smaller file</span>
@@ -247,10 +247,10 @@ export default function ImageCompressPage() {
                     type="checkbox"
                     checked={useTargetSize}
                     onChange={(e) => setUseTargetSize(e.target.checked)}
-                    className="accent-[#E8970A] w-4 h-4"
+                    className="accent-[var(--primary)] w-4 h-4"
                   />
                   <span className="text-gray-300 text-sm flex items-center gap-1">
-                    <Target size={14} className="text-[#E8970A]" />
+                    <Target size={14} className="text-[var(--primary)]" />
                     Compress to target size
                   </span>
                 </label>
@@ -261,7 +261,7 @@ export default function ImageCompressPage() {
                       type="number" min={10} placeholder="200"
                       value={targetSizeKB}
                       onChange={(e) => setTargetSizeKB(e.target.value ? Number(e.target.value) : '')}
-                      className="w-24 bg-[#070510] border border-[#1A1726] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-[#E8970A]"
+                      className="w-24 bg-[var(--paper)] border border-[var(--line)] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-[var(--primary)]"
                     />
                     <span className="text-xs text-gray-500">KB</span>
                   </div>
@@ -274,7 +274,7 @@ export default function ImageCompressPage() {
                     type="checkbox"
                     checked={useResize}
                     onChange={(e) => setUseResize(e.target.checked)}
-                    className="accent-[#E8970A] w-4 h-4"
+                    className="accent-[var(--primary)] w-4 h-4"
                   />
                   <span className="text-gray-300 text-sm">Resize while compressing</span>
                 </label>
@@ -284,13 +284,13 @@ export default function ImageCompressPage() {
                       type="number" min={1} placeholder="Max width"
                       value={maxWidth}
                       onChange={(e) => setMaxWidth(e.target.value ? Number(e.target.value) : '')}
-                      className="flex-1 bg-[#070510] border border-[#1A1726] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-[#E8970A]"
+                      className="flex-1 bg-[var(--paper)] border border-[var(--line)] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-[var(--primary)]"
                     />
                     <input
                       type="number" min={1} placeholder="Max height"
                       value={maxHeight}
                       onChange={(e) => setMaxHeight(e.target.value ? Number(e.target.value) : '')}
-                      className="flex-1 bg-[#070510] border border-[#1A1726] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-[#E8970A]"
+                      className="flex-1 bg-[var(--paper)] border border-[var(--line)] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-[var(--primary)]"
                     />
                   </div>
                 )}
@@ -298,7 +298,7 @@ export default function ImageCompressPage() {
 
               {/* Compression ratio visual */}
               {totalCompressed > 0 && (
-                <div className="rounded-xl p-4 border border-[#1A1726] bg-[#070510]">
+                <div className="rounded-xl p-4 border border-[var(--line)] bg-[var(--paper)]">
                   <div className="flex justify-between text-sm mb-2">
                     <span className="text-gray-400">Original total</span>
                     <span className="text-white font-medium">{formatBytes(totalOriginal)}</span>
@@ -314,7 +314,7 @@ export default function ImageCompressPage() {
                     </span>
                   </div>
                   {/* Progress bar */}
-                  <div className="mt-3 h-3 rounded-full bg-[#1A1726] overflow-hidden relative">
+                  <div className="mt-3 h-3 rounded-full bg-[var(--line)] overflow-hidden relative">
                     <div
                       className="h-full rounded-full transition-all duration-500"
                       style={{
@@ -335,7 +335,7 @@ export default function ImageCompressPage() {
                 <button
                   onClick={compressAll}
                   disabled={isCompressing || items.length === 0}
-                  className="w-full flex items-center justify-center gap-2 bg-[#E8970A] hover:bg-[#d68a09] disabled:opacity-40 disabled:cursor-not-allowed text-black font-semibold py-2.5 rounded-lg transition-colors"
+                  className="w-full flex items-center justify-center gap-2 bg-[var(--primary)] hover:bg-[var(--primary-hover)] disabled:opacity-40 disabled:cursor-not-allowed text-black font-semibold py-2.5 rounded-lg transition-colors"
                 >
                   <Minimize2 size={16} />
                   {isCompressing ? `Compressing... (${doneCount}/${items.length})` : `Compress ${items.length} image${items.length === 1 ? '' : 's'}`}
@@ -348,7 +348,7 @@ export default function ImageCompressPage() {
                 )}
                 <button
                   onClick={clearAll}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-[#1A1726] text-gray-400 hover:text-white transition-colors"
+                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-[var(--line)] text-gray-400 hover:text-white transition-colors"
                 >
                   <RefreshCw size={14} /> Clear All
                 </button>
@@ -359,11 +359,11 @@ export default function ImageCompressPage() {
             <div className="lg:col-span-2 space-y-4">
               {/* Side by side for single image */}
               {singleItem && (
-                <div className="rounded-2xl p-4 border border-[#1A1726]" style={{ background: '#0F0D1A' }}>
+                <div className="rounded-2xl p-4 border border-[var(--line)]" style={{ background: 'var(--paper)' }}>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 h-full">
                     <div className="text-center">
                       <p className="text-gray-400 text-sm mb-2">Original ({formatBytes(singleItem.file.size)})</p>
-                      <div className="rounded-lg overflow-hidden border border-[#1A1726] flex items-center justify-center min-h-[200px] bg-[#070510]">
+                      <div className="rounded-lg overflow-hidden border border-[var(--line)] flex items-center justify-center min-h-[200px] bg-[var(--paper)]">
                         <img src={singleItem.originalUrl} alt="Original" className="max-w-full max-h-[400px] object-contain" />
                       </div>
                     </div>
@@ -374,11 +374,11 @@ export default function ImageCompressPage() {
                           <span className="text-green-400 ml-1">-{singleSavings}%</span>
                         )}
                       </p>
-                      <div className="rounded-lg overflow-hidden border border-[#1A1726] flex items-center justify-center min-h-[200px] bg-[#070510]">
+                      <div className="rounded-lg overflow-hidden border border-[var(--line)] flex items-center justify-center min-h-[200px] bg-[var(--paper)]">
                         {singleItem.compressedUrl ? (
                           <img src={singleItem.compressedUrl} alt="Compressed" className="max-w-full max-h-[400px] object-contain" />
                         ) : singleItem.status === 'compressing' ? (
-                          <div className="text-[#E8970A] animate-pulse">
+                          <div className="text-[var(--primary)] animate-pulse">
                             <Minimize2 size={32} className="mx-auto mb-2" />
                             <p className="text-sm">Compressing...</p>
                           </div>
@@ -398,7 +398,7 @@ export default function ImageCompressPage() {
               {items.length > 1 && (
                 <div className="space-y-2">
                   {items.map(item => (
-                    <div key={item.id} className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-3 flex items-center gap-3">
+                    <div key={item.id} className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-3 flex items-center gap-3">
                       <img src={item.originalUrl} alt="" className="w-14 h-14 object-cover rounded-lg flex-shrink-0" />
                       <div className="flex-1 min-w-0">
                         <div className="text-sm text-white truncate">{item.file.name}</div>
@@ -410,12 +410,12 @@ export default function ImageCompressPage() {
                               <span className="text-green-400">-{Math.round((1 - item.compressedBlob.size / item.file.size) * 100)}%</span>
                             </>
                           )}
-                          {item.status === 'compressing' && <span className="text-[#E8970A]">compressing...</span>}
+                          {item.status === 'compressing' && <span className="text-[var(--primary)]">compressing...</span>}
                           {item.status === 'error' && <span className="text-red-400">{item.error}</span>}
                         </div>
                         {/* Per-item compression bar */}
                         {item.status === 'done' && item.compressedBlob && (
-                          <div className="mt-1 h-1.5 rounded-full bg-[#1A1726] overflow-hidden w-full max-w-[200px]">
+                          <div className="mt-1 h-1.5 rounded-full bg-[var(--line)] overflow-hidden w-full max-w-[200px]">
                             <div
                               className="h-full rounded-full bg-green-500 transition-all"
                               style={{ width: `${Math.max(3, (item.compressedBlob.size / item.file.size) * 100)}%` }}

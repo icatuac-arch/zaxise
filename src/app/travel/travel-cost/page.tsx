@@ -174,31 +174,31 @@ export default function TravelCostPage() {
   const valueExamples = city ? VALUE_EXAMPLES[city.id] : null;
 
   return (
-    <div className="min-h-screen" style={{ background: '#FAFBFC' }}>
+    <div className="min-h-screen" style={{ background: 'var(--paper)' }}>
       <div className="mx-auto max-w-4xl px-4 py-16">
         {/* header */}
         <div className="text-center mb-12">
-          <h1 className="font-serif text-4xl md:text-5xl font-bold mb-3" style={{ color: '#0F172A' }}>
+          <h1 className="font-serif text-4xl md:text-5xl font-bold mb-3" style={{ color: 'var(--dark)' }}>
             How Much Does It Cost?
           </h1>
-          <p className="text-lg max-w-2xl mx-auto" style={{ color: '#64748B' }}>
+          <p className="text-lg max-w-2xl mx-auto" style={{ color: 'var(--muted)' }}>
             Travel Budget Calculator — select a city, pick your style, and see a detailed cost breakdown.
           </p>
         </div>
 
         {/* controls */}
-        <div className="rounded-2xl border p-6 mb-8" style={{ background: '#fff', borderColor: '#E2E8F0' }}>
+        <div className="rounded-2xl border p-6 mb-8" style={{ background: '#fff', borderColor: 'var(--ink)' }}>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {/* city select */}
             <div>
-              <label className="block text-sm font-semibold mb-2" style={{ color: '#0F172A' }}>
+              <label className="block text-sm font-semibold mb-2" style={{ color: 'var(--dark)' }}>
                 Destination
               </label>
               <select
                 value={cityId}
                 onChange={(e) => setCityId(e.target.value)}
                 className="w-full rounded-xl border-2 px-4 py-3 text-sm font-medium appearance-none"
-                style={{ borderColor: '#E2E8F0', color: '#0F172A', background: '#FAFBFC' }}
+                style={{ borderColor: 'var(--ink)', color: 'var(--dark)', background: 'var(--paper)' }}
               >
                 <option value="">Choose a city...</option>
                 {COUNTRIES.map((country) => (
@@ -217,7 +217,7 @@ export default function TravelCostPage() {
 
             {/* style select */}
             <div>
-              <label className="block text-sm font-semibold mb-2" style={{ color: '#0F172A' }}>
+              <label className="block text-sm font-semibold mb-2" style={{ color: 'var(--dark)' }}>
                 Travel Style
               </label>
               <div className="grid grid-cols-2 gap-2">
@@ -227,9 +227,9 @@ export default function TravelCostPage() {
                     onClick={() => setStyle(key)}
                     className="rounded-xl px-3 py-2.5 text-xs font-semibold border-2 transition-all"
                     style={{
-                      borderColor: style === key ? '#0EA5E9' : '#E2E8F0',
+                      borderColor: style === key ? 'var(--primary)' : 'var(--ink)',
                       background: style === key ? '#F0F9FF' : '#fff',
-                      color: style === key ? '#0369A1' : '#64748B',
+                      color: style === key ? 'var(--primary-hover)' : 'var(--muted)',
                     }}
                   >
                     {STYLE_EMOJIS[key]} {label}
@@ -240,24 +240,24 @@ export default function TravelCostPage() {
 
             {/* days */}
             <div>
-              <label className="block text-sm font-semibold mb-2" style={{ color: '#0F172A' }}>
+              <label className="block text-sm font-semibold mb-2" style={{ color: 'var(--dark)' }}>
                 Number of Days
               </label>
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => setDays(Math.max(1, days - 1))}
                   className="w-10 h-10 rounded-full border-2 text-lg font-bold transition-colors"
-                  style={{ borderColor: '#E2E8F0', color: '#0F172A' }}
+                  style={{ borderColor: 'var(--ink)', color: 'var(--dark)' }}
                 >
                   -
                 </button>
-                <span className="text-3xl font-bold tabular-nums" style={{ color: '#0EA5E9' }}>
+                <span className="text-3xl font-bold tabular-nums" style={{ color: 'var(--primary)' }}>
                   {days}
                 </span>
                 <button
                   onClick={() => setDays(Math.min(30, days + 1))}
                   className="w-10 h-10 rounded-full border-2 text-lg font-bold transition-colors"
-                  style={{ borderColor: '#E2E8F0', color: '#0F172A' }}
+                  style={{ borderColor: 'var(--ink)', color: 'var(--dark)' }}
                 >
                   +
                 </button>
@@ -280,7 +280,7 @@ export default function TravelCostPage() {
             {/* total hero */}
             <div
               className="rounded-2xl p-8 text-center mb-8"
-              style={{ background: 'linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%)' }}
+              style={{ background: 'linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%)' }}
             >
               <p className="text-white/80 text-sm font-semibold uppercase tracking-wider mb-1">
                 Estimated Total for {days} Days in {city.name}
@@ -305,32 +305,32 @@ export default function TravelCostPage() {
                 <div
                   key={item.label}
                   className="rounded-2xl border p-5 transition-shadow hover:shadow-md"
-                  style={{ background: '#fff', borderColor: '#E2E8F0' }}
+                  style={{ background: '#fff', borderColor: 'var(--ink)' }}
                 >
                   <span className="text-3xl">{item.emoji}</span>
-                  <p className="text-xs font-semibold uppercase tracking-wider mt-3 mb-1" style={{ color: '#94A3B8' }}>
+                  <p className="text-xs font-semibold uppercase tracking-wider mt-3 mb-1" style={{ color: 'var(--muted)' }}>
                     {item.label}
                   </p>
-                  <p className="text-2xl font-bold" style={{ color: '#0F172A' }}>
+                  <p className="text-2xl font-bold" style={{ color: 'var(--dark)' }}>
                     ${item.value.toLocaleString()}
                   </p>
-                  <p className="text-xs mt-2" style={{ color: '#64748B' }}>{item.detail}</p>
-                  <p className="text-xs" style={{ color: '#94A3B8' }}>{item.sub}</p>
+                  <p className="text-xs mt-2" style={{ color: 'var(--muted)' }}>{item.detail}</p>
+                  <p className="text-xs" style={{ color: 'var(--muted)' }}>{item.sub}</p>
                 </div>
               ))}
             </div>
 
             {/* budget bar visualization */}
-            <div className="rounded-2xl border p-6 mb-8" style={{ background: '#fff', borderColor: '#E2E8F0' }}>
-              <h3 className="font-serif text-lg font-bold mb-4" style={{ color: '#0F172A' }}>
+            <div className="rounded-2xl border p-6 mb-8" style={{ background: '#fff', borderColor: 'var(--ink)' }}>
+              <h3 className="font-serif text-lg font-bold mb-4" style={{ color: 'var(--dark)' }}>
                 Where Your Money Goes
               </h3>
               <div className="flex rounded-full overflow-hidden h-8 mb-4">
                 {[
-                  { pct: 35, color: '#0EA5E9', label: 'Stay' },
-                  { pct: 30, color: '#F59E0B', label: 'Food' },
-                  { pct: 10, color: '#10B981', label: 'Transport' },
-                  { pct: 15, color: '#8B5CF6', label: 'Attractions' },
+                  { pct: 35, color: 'var(--primary)', label: 'Stay' },
+                  { pct: 30, color: 'var(--accent)', label: 'Food' },
+                  { pct: 10, color: 'var(--green)', label: 'Transport' },
+                  { pct: 15, color: 'var(--primary-light)', label: 'Attractions' },
                   { pct: 10, color: '#EF4444', label: 'Misc' },
                 ].map((seg) => (
                   <div
@@ -345,13 +345,13 @@ export default function TravelCostPage() {
               </div>
               <div className="flex flex-wrap gap-4 text-xs">
                 {[
-                  { color: '#0EA5E9', label: 'Accommodation 35%' },
-                  { color: '#F59E0B', label: 'Food 30%' },
-                  { color: '#10B981', label: 'Transport 10%' },
-                  { color: '#8B5CF6', label: 'Attractions 15%' },
+                  { color: 'var(--primary)', label: 'Accommodation 35%' },
+                  { color: 'var(--accent)', label: 'Food 30%' },
+                  { color: 'var(--green)', label: 'Transport 10%' },
+                  { color: 'var(--primary-light)', label: 'Attractions 15%' },
                   { color: '#EF4444', label: 'Misc 10%' },
                 ].map((l) => (
-                  <span key={l.label} className="flex items-center gap-1.5 font-medium" style={{ color: '#475569' }}>
+                  <span key={l.label} className="flex items-center gap-1.5 font-medium" style={{ color: 'var(--muted)' }}>
                     <span className="w-3 h-3 rounded-sm inline-block" style={{ background: l.color }} />
                     {l.label}
                   </span>
@@ -362,7 +362,7 @@ export default function TravelCostPage() {
             {/* "your $X gets you" */}
             {valueExamples && (
               <div className="mb-8">
-                <h3 className="font-serif text-2xl font-bold mb-4 text-center" style={{ color: '#0F172A' }}>
+                <h3 className="font-serif text-2xl font-bold mb-4 text-center" style={{ color: 'var(--dark)' }}>
                   Your Money in {city.name} {city.countryFlag}
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -370,15 +370,15 @@ export default function TravelCostPage() {
                     <div
                       key={ex.budget}
                       className="rounded-2xl border p-6 transition-shadow hover:shadow-md"
-                      style={{ background: '#fff', borderColor: '#E2E8F0' }}
+                      style={{ background: '#fff', borderColor: 'var(--ink)' }}
                     >
-                      <p className="font-bold text-lg mb-3" style={{ color: '#0EA5E9' }}>
+                      <p className="font-bold text-lg mb-3" style={{ color: 'var(--primary)' }}>
                         {ex.budget} gets you...
                       </p>
                       <ul className="space-y-2">
                         {ex.items.map((item, i) => (
-                          <li key={i} className="flex items-start gap-2 text-sm" style={{ color: '#475569' }}>
-                            <span style={{ color: '#F59E0B' }}>&#10003;</span>
+                          <li key={i} className="flex items-start gap-2 text-sm" style={{ color: 'var(--muted)' }}>
+                            <span style={{ color: 'var(--accent)' }}>&#10003;</span>
                             {item}
                           </li>
                         ))}
@@ -412,10 +412,10 @@ export default function TravelCostPage() {
         {!city && (
           <div className="text-center py-20 rounded-2xl border-2 border-dashed" style={{ borderColor: '#CBD5E1' }}>
             <span className="text-5xl block mb-4">💰</span>
-            <p className="text-lg font-medium" style={{ color: '#64748B' }}>
+            <p className="text-lg font-medium" style={{ color: 'var(--muted)' }}>
               Select a city above to calculate your travel budget
             </p>
-            <p className="text-sm mt-2" style={{ color: '#94A3B8' }}>
+            <p className="text-sm mt-2" style={{ color: 'var(--muted)' }}>
               We&apos;ll show accommodation, food, transport, attractions, and more
             </p>
           </div>

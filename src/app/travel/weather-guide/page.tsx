@@ -74,7 +74,7 @@ function getCapitalCity(countryId: string) {
 function WeatherChart({ countryId }: { countryId: string }) {
   const city = getCapitalCity(countryId)
   if (!city || !city.weather || city.weather.length === 0) {
-    return <p className="text-sm text-[#0F172A]/50 italic">Weather data not available for the capital city.</p>
+    return <p className="text-sm text-[var(--dark)]/50 italic">Weather data not available for the capital city.</p>
   }
 
   const weather = city.weather
@@ -86,21 +86,21 @@ function WeatherChart({ countryId }: { countryId: string }) {
   const totalW = weather.length * (barW * 2 + gap * 3)
 
   return (
-    <div className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm overflow-x-auto">
-      <h3 className="font-heading text-xl font-semibold text-[#0F172A] mb-1">
+    <div className="bg-white rounded-xl border border-[var(--ink)] p-6 shadow-sm overflow-x-auto">
+      <h3 className="font-heading text-xl font-semibold text-[var(--dark)] mb-1">
         Monthly Weather — {city.name}
       </h3>
-      <p className="text-sm text-[#0F172A]/50 mb-4">Temperature (C) and Rainfall (mm)</p>
+      <p className="text-sm text-[var(--dark)]/50 mb-4">Temperature (C) and Rainfall (mm)</p>
 
-      <div className="flex items-center gap-4 text-xs text-[#0F172A]/60 mb-3">
+      <div className="flex items-center gap-4 text-xs text-[var(--dark)]/60 mb-3">
         <span className="flex items-center gap-1">
-          <span className="w-3 h-3 rounded-sm bg-[#0EA5E9]" /> High Temp
+          <span className="w-3 h-3 rounded-sm bg-[var(--primary)]" /> High Temp
         </span>
         <span className="flex items-center gap-1">
-          <span className="w-3 h-3 rounded-sm bg-[#0EA5E9]/40" /> Low Temp
+          <span className="w-3 h-3 rounded-sm bg-[var(--primary)]/40" /> Low Temp
         </span>
         <span className="flex items-center gap-1">
-          <span className="w-3 h-3 rounded-sm bg-[#F59E0B]" /> Rainfall
+          <span className="w-3 h-3 rounded-sm bg-[var(--accent)]" /> Rainfall
         </span>
       </div>
 
@@ -117,7 +117,7 @@ function WeatherChart({ countryId }: { countryId: string }) {
             y1={chartH * (1 - frac) + 10}
             x2={totalW + 30}
             y2={chartH * (1 - frac) + 10}
-            stroke="#E2E8F0"
+            stroke="var(--ink)"
             strokeWidth={1}
           />
         ))}
@@ -137,9 +137,9 @@ function WeatherChart({ countryId }: { countryId: string }) {
                 width={barW}
                 height={highH}
                 rx={3}
-                fill="#0EA5E9"
+                fill="var(--primary)"
               />
-              <text x={x + barW / 2} y={chartH - highH + 6} textAnchor="middle" className="text-[9px] fill-[#0F172A]/70">
+              <text x={x + barW / 2} y={chartH - highH + 6} textAnchor="middle" className="text-[9px] fill-[var(--dark)]/70">
                 {w.tempHigh}°
               </text>
 
@@ -150,7 +150,7 @@ function WeatherChart({ countryId }: { countryId: string }) {
                 width={barW}
                 height={lowH}
                 rx={3}
-                fill="#0EA5E9"
+                fill="var(--primary)"
                 opacity={0.35}
               />
 
@@ -161,9 +161,9 @@ function WeatherChart({ countryId }: { countryId: string }) {
                 width={barW}
                 height={rainH}
                 rx={3}
-                fill="#F59E0B"
+                fill="var(--accent)"
               />
-              <text x={x + barW + gap + barW / 2} y={chartH - rainH + 6} textAnchor="middle" className="text-[9px] fill-[#0F172A]/70">
+              <text x={x + barW + gap + barW / 2} y={chartH - rainH + 6} textAnchor="middle" className="text-[9px] fill-[var(--dark)]/70">
                 {w.rainfall}
               </text>
 
@@ -172,7 +172,7 @@ function WeatherChart({ countryId }: { countryId: string }) {
                 x={x + barW + gap / 2}
                 y={chartH + 28}
                 textAnchor="middle"
-                className="text-[10px] fill-[#0F172A]/60 font-medium"
+                className="text-[10px] fill-[var(--dark)]/60 font-medium"
               >
                 {w.month.slice(0, 3)}
               </text>
@@ -184,8 +184,8 @@ function WeatherChart({ countryId }: { countryId: string }) {
       {/* Weather descriptions */}
       <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
         {weather.map((w) => (
-          <div key={w.month} className="text-xs text-[#0F172A]/60">
-            <span className="font-medium text-[#0F172A]">{w.month}:</span> {w.description}
+          <div key={w.month} className="text-xs text-[var(--dark)]/60">
+            <span className="font-medium text-[var(--dark)]">{w.month}:</span> {w.description}
           </div>
         ))}
       </div>
@@ -203,9 +203,9 @@ export default function WeatherGuidePage() {
   )
 
   return (
-    <div className="min-h-screen bg-[#FAFBFC]">
+    <div className="min-h-screen bg-[var(--paper)]">
       {/* Hero */}
-      <section className="bg-gradient-to-br from-[#0EA5E9] to-[#10B981] text-white py-16 px-4">
+      <section className="bg-gradient-to-br from-[var(--primary)] to-[var(--green)] text-white py-16 px-4">
         <div className="max-w-5xl mx-auto text-center">
           <h1 className="font-heading text-4xl md:text-5xl font-bold mb-4">Best Time to Visit</h1>
           <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto">
@@ -217,24 +217,24 @@ export default function WeatherGuidePage() {
       <div className="max-w-5xl mx-auto px-4 py-12 space-y-16">
         {/* Best Season Overview */}
         <section>
-          <h2 className="font-heading text-3xl font-bold text-[#0F172A] mb-6">Best Season by Country</h2>
+          <h2 className="font-heading text-3xl font-bold text-[var(--dark)] mb-6">Best Season by Country</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {COUNTRIES.map((country) => (
               <div
                 key={country.id}
-                className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm hover:shadow-md transition-shadow cursor-pointer"
+                className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm hover:shadow-md transition-shadow cursor-pointer"
                 onClick={() => setSelectedCountryId(country.id)}
               >
                 <div className="flex items-center gap-3 mb-3">
                   <span className="text-3xl">{country.flag}</span>
                   <div>
-                    <h3 className="font-heading text-lg font-semibold text-[#0F172A]">{country.name}</h3>
-                    <p className="text-xs text-[#0F172A]/50">{country.continent}</p>
+                    <h3 className="font-heading text-lg font-semibold text-[var(--dark)]">{country.name}</h3>
+                    <p className="text-xs text-[var(--dark)]/50">{country.continent}</p>
                   </div>
                 </div>
-                <div className="bg-[#0EA5E9]/10 rounded-lg px-3 py-2">
-                  <span className="text-xs font-medium text-[#0EA5E9] block">Best Time to Visit</span>
-                  <span className="text-sm text-[#0F172A] font-medium">{country.bestTimeToVisit}</span>
+                <div className="bg-[var(--primary)]/10 rounded-lg px-3 py-2">
+                  <span className="text-xs font-medium text-[var(--primary)] block">Best Time to Visit</span>
+                  <span className="text-sm text-[var(--dark)] font-medium">{country.bestTimeToVisit}</span>
                 </div>
               </div>
             ))}
@@ -243,11 +243,11 @@ export default function WeatherGuidePage() {
 
         {/* Country Selector */}
         <section>
-          <h2 className="font-heading text-3xl font-bold text-[#0F172A] mb-6">Detailed Weather</h2>
+          <h2 className="font-heading text-3xl font-bold text-[var(--dark)] mb-6">Detailed Weather</h2>
           <select
             value={selectedCountryId}
             onChange={(e) => setSelectedCountryId(e.target.value)}
-            className="w-full max-w-md bg-white border border-[#E2E8F0] rounded-xl px-4 py-3 text-[#0F172A] text-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] focus:border-transparent"
+            className="w-full max-w-md bg-white border border-[var(--ink)] rounded-xl px-4 py-3 text-[var(--dark)] text-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent"
           >
             <option value="">-- Choose a country --</option>
             {COUNTRIES.map((c) => (
@@ -261,7 +261,7 @@ export default function WeatherGuidePage() {
         {/* Weather Chart */}
         {selectedCountry && (
           <section className="space-y-6">
-            <h2 className="font-heading text-3xl font-bold text-[#0F172A]">
+            <h2 className="font-heading text-3xl font-bold text-[var(--dark)]">
               <span className="mr-2">{selectedCountry.flag}</span>
               {selectedCountry.name} Weather
             </h2>
@@ -271,7 +271,7 @@ export default function WeatherGuidePage() {
             {/* Avoid Warnings */}
             {AVOID_WARNINGS[selectedCountry.id] && AVOID_WARNINGS[selectedCountry.id].length > 0 && (
               <div className="space-y-3">
-                <h3 className="font-heading text-xl font-semibold text-[#0F172A]">Travel Warnings</h3>
+                <h3 className="font-heading text-xl font-semibold text-[var(--dark)]">Travel Warnings</h3>
                 {AVOID_WARNINGS[selectedCountry.id].map((w, i) => (
                   <div
                     key={i}
@@ -289,9 +289,9 @@ export default function WeatherGuidePage() {
                       >
                         {w.severity === 'high' ? 'Avoid' : 'Caution'}
                       </span>
-                      <span className="font-semibold text-[#0F172A] text-sm">{w.period}</span>
+                      <span className="font-semibold text-[var(--dark)] text-sm">{w.period}</span>
                     </div>
-                    <p className="text-sm text-[#0F172A]/80">{w.warning}</p>
+                    <p className="text-sm text-[var(--dark)]/80">{w.warning}</p>
                   </div>
                 ))}
               </div>
@@ -301,7 +301,7 @@ export default function WeatherGuidePage() {
 
         {/* Packing Suggestions */}
         <section>
-          <h2 className="font-heading text-3xl font-bold text-[#0F172A] mb-6">Packing Suggestions</h2>
+          <h2 className="font-heading text-3xl font-bold text-[var(--dark)] mb-6">Packing Suggestions</h2>
 
           <div className="flex flex-wrap gap-2 mb-6">
             {Object.keys(PACKING_SUGGESTIONS).map((season) => (
@@ -310,8 +310,8 @@ export default function WeatherGuidePage() {
                 onClick={() => setSelectedSeason(season)}
                 className={`px-5 py-2 rounded-full text-sm font-medium transition-all ${
                   selectedSeason === season
-                    ? 'bg-[#0EA5E9] text-white shadow-md'
-                    : 'bg-white text-[#0F172A]/70 border border-[#E2E8F0] hover:border-[#0EA5E9]'
+                    ? 'bg-[var(--primary)] text-white shadow-md'
+                    : 'bg-white text-[var(--dark)]/70 border border-[var(--ink)] hover:border-[var(--primary)]'
                 }`}
               >
                 {season}
@@ -319,12 +319,12 @@ export default function WeatherGuidePage() {
             ))}
           </div>
 
-          <div className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm">
-            <h3 className="font-heading text-xl font-semibold text-[#0F172A] mb-4">{selectedSeason} Packing List</h3>
+          <div className="bg-white rounded-xl border border-[var(--ink)] p-6 shadow-sm">
+            <h3 className="font-heading text-xl font-semibold text-[var(--dark)] mb-4">{selectedSeason} Packing List</h3>
             <ul className="space-y-2">
               {PACKING_SUGGESTIONS[selectedSeason]?.map((item, i) => (
-                <li key={i} className="flex gap-3 text-[#0F172A]">
-                  <span className="flex-shrink-0 mt-1 w-5 h-5 rounded border-2 border-[#E2E8F0]" />
+                <li key={i} className="flex gap-3 text-[var(--dark)]">
+                  <span className="flex-shrink-0 mt-1 w-5 h-5 rounded border-2 border-[var(--ink)]" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -334,31 +334,31 @@ export default function WeatherGuidePage() {
 
         {/* All Warnings Overview */}
         <section>
-          <h2 className="font-heading text-3xl font-bold text-[#0F172A] mb-6">All Travel Warnings at a Glance</h2>
-          <div className="bg-white rounded-xl border border-[#E2E8F0] shadow-sm overflow-hidden">
+          <h2 className="font-heading text-3xl font-bold text-[var(--dark)] mb-6">All Travel Warnings at a Glance</h2>
+          <div className="bg-white rounded-xl border border-[var(--ink)] shadow-sm overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="bg-[#0EA5E9]/10">
-                    <th className="px-5 py-3 font-heading font-semibold text-[#0F172A]">Country</th>
-                    <th className="px-5 py-3 font-heading font-semibold text-[#0F172A]">Period</th>
-                    <th className="px-5 py-3 font-heading font-semibold text-[#0F172A]">Severity</th>
-                    <th className="px-5 py-3 font-heading font-semibold text-[#0F172A]">Warning</th>
+                  <tr className="bg-[var(--primary)]/10">
+                    <th className="px-5 py-3 font-heading font-semibold text-[var(--dark)]">Country</th>
+                    <th className="px-5 py-3 font-heading font-semibold text-[var(--dark)]">Period</th>
+                    <th className="px-5 py-3 font-heading font-semibold text-[var(--dark)]">Severity</th>
+                    <th className="px-5 py-3 font-heading font-semibold text-[var(--dark)]">Warning</th>
                   </tr>
                 </thead>
                 <tbody>
                   {COUNTRIES.flatMap((country) =>
                     (AVOID_WARNINGS[country.id] || []).map((w, i) => (
-                      <tr key={`${country.id}-${i}`} className="border-t border-[#E2E8F0] hover:bg-[#FAFBFC]">
+                      <tr key={`${country.id}-${i}`} className="border-t border-[var(--ink)] hover:bg-[var(--paper)]">
                         {i === 0 ? (
                           <td
-                            className="px-5 py-3 font-medium text-[#0F172A]"
+                            className="px-5 py-3 font-medium text-[var(--dark)]"
                             rowSpan={(AVOID_WARNINGS[country.id] || []).length}
                           >
                             <span className="mr-1">{country.flag}</span> {country.name}
                           </td>
                         ) : null}
-                        <td className="px-5 py-3 text-[#0F172A]/80 whitespace-nowrap">{w.period}</td>
+                        <td className="px-5 py-3 text-[var(--dark)]/80 whitespace-nowrap">{w.period}</td>
                         <td className="px-5 py-3">
                           <span
                             className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
@@ -368,7 +368,7 @@ export default function WeatherGuidePage() {
                             {w.severity === 'high' ? 'Avoid' : 'Caution'}
                           </span>
                         </td>
-                        <td className="px-5 py-3 text-[#0F172A]/80">{w.warning}</td>
+                        <td className="px-5 py-3 text-[var(--dark)]/80">{w.warning}</td>
                       </tr>
                     ))
                   )}

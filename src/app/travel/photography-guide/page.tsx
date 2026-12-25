@@ -183,9 +183,9 @@ export default function PhotographyGuidePage() {
   }, [selectedCountry])
 
   return (
-    <div className="min-h-screen bg-[#FAFBFC]">
+    <div className="min-h-screen bg-[var(--paper)]">
       {/* Hero */}
-      <section className="bg-gradient-to-br from-[#0F172A] to-[#1E293B] text-white py-16 px-4">
+      <section className="bg-gradient-to-br from-[var(--dark)] to-[var(--dark)] text-white py-16 px-4">
         <div className="max-w-5xl mx-auto text-center">
           <h1 className="font-heading text-4xl md:text-5xl font-bold mb-4">Travel Photography Guide</h1>
           <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto">
@@ -200,7 +200,7 @@ export default function PhotographyGuidePage() {
           <select
             value={selectedCountry}
             onChange={(e) => setSelectedCountry(e.target.value)}
-            className="bg-white border border-[#E2E8F0] rounded-xl px-4 py-3 text-[#0F172A] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] focus:border-transparent"
+            className="bg-white border border-[var(--ink)] rounded-xl px-4 py-3 text-[var(--dark)] shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent"
           >
             <option value="">All Countries</option>
             {COUNTRIES.map((c) => (
@@ -219,25 +219,25 @@ export default function PhotographyGuidePage() {
 
           return (
             <section key={country.id} className="space-y-8">
-              <h2 className="font-heading text-3xl font-bold text-[#0F172A]">
+              <h2 className="font-heading text-3xl font-bold text-[var(--dark)]">
                 <span className="mr-2">{country.flag}</span>{country.name}
               </h2>
 
               {/* Best Photo Spots */}
               {spots.length > 0 && (
                 <div>
-                  <h3 className="font-heading text-xl font-semibold text-[#0F172A] mb-3">Best Photo Spots</h3>
+                  <h3 className="font-heading text-xl font-semibold text-[var(--dark)] mb-3">Best Photo Spots</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {spots.map((spot) => (
-                      <div key={`${spot.name}-${spot.city}`} className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm">
+                      <div key={`${spot.name}-${spot.city}`} className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm">
                         <div className="flex items-start justify-between mb-2">
-                          <h4 className="font-heading font-semibold text-[#0F172A]">{spot.name}</h4>
-                          <span className="text-xs px-2 py-0.5 rounded-full bg-[#0EA5E9]/10 text-[#0EA5E9] font-medium shrink-0 ml-2">
+                          <h4 className="font-heading font-semibold text-[var(--dark)]">{spot.name}</h4>
+                          <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--primary)]/10 text-[var(--primary)] font-medium shrink-0 ml-2">
                             {spot.category}
                           </span>
                         </div>
-                        <p className="text-xs text-[#0F172A]/50 mb-2">{spot.city} &middot; Best time: {spot.bestTime}</p>
-                        <p className="text-sm text-[#0F172A]/80 leading-relaxed">{spot.photoTip}</p>
+                        <p className="text-xs text-[var(--dark)]/50 mb-2">{spot.city} &middot; Best time: {spot.bestTime}</p>
+                        <p className="text-sm text-[var(--dark)]/80 leading-relaxed">{spot.photoTip}</p>
                       </div>
                     ))}
                   </div>
@@ -247,24 +247,24 @@ export default function PhotographyGuidePage() {
               {/* Golden Hour */}
               {goldenHour.length > 0 && (
                 <div>
-                  <h3 className="font-heading text-xl font-semibold text-[#0F172A] mb-3">Golden Hour Timing</h3>
+                  <h3 className="font-heading text-xl font-semibold text-[var(--dark)] mb-3">Golden Hour Timing</h3>
                   <div className="overflow-x-auto">
-                    <table className="w-full bg-white rounded-xl border border-[#E2E8F0] shadow-sm overflow-hidden text-sm">
+                    <table className="w-full bg-white rounded-xl border border-[var(--ink)] shadow-sm overflow-hidden text-sm">
                       <thead>
-                        <tr className="bg-[#F59E0B]/5 border-b border-[#E2E8F0]">
-                          <th className="text-left px-4 py-3 font-semibold text-[#0F172A]">Location</th>
-                          <th className="text-left px-4 py-3 font-semibold text-[#0F172A]">Sunrise</th>
-                          <th className="text-left px-4 py-3 font-semibold text-[#0F172A]">Sunset</th>
-                          <th className="text-left px-4 py-3 font-semibold text-[#0F172A]">Best Spot</th>
+                        <tr className="bg-[var(--accent)]/5 border-b border-[var(--ink)]">
+                          <th className="text-left px-4 py-3 font-semibold text-[var(--dark)]">Location</th>
+                          <th className="text-left px-4 py-3 font-semibold text-[var(--dark)]">Sunrise</th>
+                          <th className="text-left px-4 py-3 font-semibold text-[var(--dark)]">Sunset</th>
+                          <th className="text-left px-4 py-3 font-semibold text-[var(--dark)]">Best Spot</th>
                         </tr>
                       </thead>
                       <tbody>
                         {goldenHour.map((gh, i) => (
-                          <tr key={gh.location} className={i % 2 === 1 ? 'bg-[#FAFBFC]' : ''}>
-                            <td className="px-4 py-3 font-medium text-[#0F172A]">{gh.location}</td>
-                            <td className="px-4 py-3 text-[#0F172A]/70">{gh.sunrise}</td>
-                            <td className="px-4 py-3 text-[#0F172A]/70">{gh.sunset}</td>
-                            <td className="px-4 py-3 text-[#0F172A]/70">{gh.bestSpot}</td>
+                          <tr key={gh.location} className={i % 2 === 1 ? 'bg-[var(--paper)]' : ''}>
+                            <td className="px-4 py-3 font-medium text-[var(--dark)]">{gh.location}</td>
+                            <td className="px-4 py-3 text-[var(--dark)]/70">{gh.sunrise}</td>
+                            <td className="px-4 py-3 text-[var(--dark)]/70">{gh.sunset}</td>
+                            <td className="px-4 py-3 text-[var(--dark)]/70">{gh.bestSpot}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -276,8 +276,8 @@ export default function PhotographyGuidePage() {
               {/* Drone Regulations */}
               {drone && (
                 <div>
-                  <h3 className="font-heading text-xl font-semibold text-[#0F172A] mb-3">Drone Regulations</h3>
-                  <div className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm">
+                  <h3 className="font-heading text-xl font-semibold text-[var(--dark)] mb-3">Drone Regulations</h3>
+                  <div className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm">
                     <div className="flex items-center gap-3 mb-3">
                       <span className={`px-3 py-1 rounded-full text-xs font-semibold ${drone.color}`}>
                         {drone.status}
@@ -285,8 +285,8 @@ export default function PhotographyGuidePage() {
                     </div>
                     <ul className="space-y-2">
                       {drone.details.map((d, i) => (
-                        <li key={i} className="flex items-start gap-2 text-sm text-[#0F172A]/80">
-                          <span className="text-[#0F172A]/40 font-bold mt-0.5 shrink-0">&bull;</span>
+                        <li key={i} className="flex items-start gap-2 text-sm text-[var(--dark)]/80">
+                          <span className="text-[var(--dark)]/40 font-bold mt-0.5 shrink-0">&bull;</span>
                           <span>{d}</span>
                         </li>
                       ))}
@@ -300,12 +300,12 @@ export default function PhotographyGuidePage() {
 
         {/* Ethical Photography */}
         <section className="space-y-4">
-          <h2 className="font-heading text-3xl font-bold text-[#0F172A]">Ethical Photography Guidelines</h2>
-          <div className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-sm">
+          <h2 className="font-heading text-3xl font-bold text-[var(--dark)]">Ethical Photography Guidelines</h2>
+          <div className="bg-white rounded-xl border border-[var(--ink)] p-6 shadow-sm">
             <ul className="space-y-3">
               {ETHICAL_GUIDELINES.map((tip, i) => (
-                <li key={i} className="flex items-start gap-2 text-sm text-[#0F172A]/80">
-                  <span className="text-[#0EA5E9] font-bold mt-0.5 shrink-0">&bull;</span>
+                <li key={i} className="flex items-start gap-2 text-sm text-[var(--dark)]/80">
+                  <span className="text-[var(--primary)] font-bold mt-0.5 shrink-0">&bull;</span>
                   <span>{tip}</span>
                 </li>
               ))}
@@ -315,15 +315,15 @@ export default function PhotographyGuidePage() {
 
         {/* Camera Gear Packing */}
         <section className="space-y-4">
-          <h2 className="font-heading text-3xl font-bold text-[#0F172A]">Camera Gear Packing Tips</h2>
+          <h2 className="font-heading text-3xl font-bold text-[var(--dark)]">Camera Gear Packing Tips</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {GEAR_TIPS.map((section) => (
-              <div key={section.category} className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm">
-                <h3 className="font-heading font-semibold text-[#0F172A] mb-3">{section.category}</h3>
+              <div key={section.category} className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm">
+                <h3 className="font-heading font-semibold text-[var(--dark)] mb-3">{section.category}</h3>
                 <ul className="space-y-2">
                   {section.items.map((item, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-[#0F172A]/70">
-                      <span className="text-[#0EA5E9] mt-0.5 shrink-0">&bull;</span>
+                    <li key={i} className="flex items-start gap-2 text-sm text-[var(--dark)]/70">
+                      <span className="text-[var(--primary)] mt-0.5 shrink-0">&bull;</span>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -335,22 +335,22 @@ export default function PhotographyGuidePage() {
 
         {/* Phone vs Camera */}
         <section className="space-y-4">
-          <h2 className="font-heading text-3xl font-bold text-[#0F172A]">Phone vs Camera</h2>
+          <h2 className="font-heading text-3xl font-bold text-[var(--dark)]">Phone vs Camera</h2>
           <div className="overflow-x-auto">
-            <table className="w-full bg-white rounded-xl border border-[#E2E8F0] shadow-sm overflow-hidden text-sm">
+            <table className="w-full bg-white rounded-xl border border-[var(--ink)] shadow-sm overflow-hidden text-sm">
               <thead>
-                <tr className="bg-[#0EA5E9]/5 border-b border-[#E2E8F0]">
-                  <th className="text-left px-4 py-3 font-semibold text-[#0F172A]">Aspect</th>
-                  <th className="text-left px-4 py-3 font-semibold text-[#0F172A]">Smartphone</th>
-                  <th className="text-left px-4 py-3 font-semibold text-[#0F172A]">Dedicated Camera</th>
+                <tr className="bg-[var(--primary)]/5 border-b border-[var(--ink)]">
+                  <th className="text-left px-4 py-3 font-semibold text-[var(--dark)]">Aspect</th>
+                  <th className="text-left px-4 py-3 font-semibold text-[var(--dark)]">Smartphone</th>
+                  <th className="text-left px-4 py-3 font-semibold text-[var(--dark)]">Dedicated Camera</th>
                 </tr>
               </thead>
               <tbody>
                 {PHONE_VS_CAMERA.map((row, i) => (
-                  <tr key={row.aspect} className={i % 2 === 1 ? 'bg-[#FAFBFC]' : ''}>
-                    <td className="px-4 py-3 font-medium text-[#0F172A]">{row.aspect}</td>
-                    <td className="px-4 py-3 text-[#0F172A]/70">{row.phone}</td>
-                    <td className="px-4 py-3 text-[#0F172A]/70">{row.camera}</td>
+                  <tr key={row.aspect} className={i % 2 === 1 ? 'bg-[var(--paper)]' : ''}>
+                    <td className="px-4 py-3 font-medium text-[var(--dark)]">{row.aspect}</td>
+                    <td className="px-4 py-3 text-[var(--dark)]/70">{row.phone}</td>
+                    <td className="px-4 py-3 text-[var(--dark)]/70">{row.camera}</td>
                   </tr>
                 ))}
               </tbody>
@@ -360,12 +360,12 @@ export default function PhotographyGuidePage() {
 
         {/* General Tips */}
         <section className="space-y-4">
-          <h2 className="font-heading text-3xl font-bold text-[#0F172A]">Photography Techniques</h2>
+          <h2 className="font-heading text-3xl font-bold text-[var(--dark)]">Photography Techniques</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {GENERAL_PHOTO_TIPS.map((tip) => (
-              <div key={tip.title} className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm">
-                <h3 className="font-heading font-semibold text-[#0F172A] mb-2">{tip.title}</h3>
-                <p className="text-sm text-[#0F172A]/70 leading-relaxed">{tip.description}</p>
+              <div key={tip.title} className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm">
+                <h3 className="font-heading font-semibold text-[var(--dark)] mb-2">{tip.title}</h3>
+                <p className="text-sm text-[var(--dark)]/70 leading-relaxed">{tip.description}</p>
               </div>
             ))}
           </div>

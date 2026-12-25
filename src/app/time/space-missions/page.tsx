@@ -462,7 +462,7 @@ const CATEGORY_CONFIG: Record<
 > = {
   all: {
     label: "All Missions",
-    color: "#4F46E5",
+    color: "var(--primary)",
     icon: <Rocket className="w-4 h-4" />,
   },
   moon: {
@@ -477,7 +477,7 @@ const CATEGORY_CONFIG: Record<
   },
   iss: {
     label: "ISS",
-    color: "#06B6D4",
+    color: "var(--accent)",
     icon: <Orbit className="w-4 h-4" />,
   },
   stations: {
@@ -492,7 +492,7 @@ const CATEGORY_CONFIG: Record<
   },
   satellites: {
     label: "Satellites",
-    color: "#10B981",
+    color: "var(--green)",
     icon: <Satellite className="w-4 h-4" />,
   },
 };
@@ -561,12 +561,12 @@ function StatCard({
   icon: React.ReactNode;
 }) {
   return (
-    <div className="bg-[#0F172A] border border-[#1E293B] rounded-2xl p-6 text-center hover:border-[#4F46E5]/40 transition-colors">
-      <div className="flex justify-center mb-3 text-[#06B6D4]">{icon}</div>
-      <p className="text-3xl md:text-4xl font-bold font-[family-name:var(--font-outfit)] text-[#E2E8F0]">
+    <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-2xl p-6 text-center hover:border-[var(--primary)]/40 transition-colors">
+      <div className="flex justify-center mb-3 text-[var(--accent)]">{icon}</div>
+      <p className="text-3xl md:text-4xl font-bold font-[family-name:var(--font-outfit)] text-[var(--ink)]">
         {value}
       </p>
-      <p className="text-sm text-[#94A3B8] mt-1">{label}</p>
+      <p className="text-sm text-[var(--muted)] mt-1">{label}</p>
     </div>
   );
 }
@@ -576,7 +576,7 @@ function TimelineCard({ mission }: { mission: Mission }) {
   return (
     <div className="relative pl-8 md:pl-12 pb-10 group">
       {/* Timeline connector line */}
-      <div className="absolute left-3 md:left-5 top-0 bottom-0 w-px bg-[#1E293B] group-last:bg-gradient-to-b group-last:from-[#1E293B] group-last:to-transparent" />
+      <div className="absolute left-3 md:left-5 top-0 bottom-0 w-px bg-[var(--dark)] group-last:bg-gradient-to-b group-last:from-[var(--dark)] group-last:to-transparent" />
 
       {/* Timeline dot */}
       <div
@@ -593,14 +593,14 @@ function TimelineCard({ mission }: { mission: Mission }) {
       </div>
 
       {/* Card */}
-      <div className="bg-[#0F172A] border border-[#1E293B] rounded-2xl p-5 md:p-6 hover:border-[#4F46E5]/30 transition-all hover:shadow-lg hover:shadow-[#4F46E5]/5">
+      <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-2xl p-5 md:p-6 hover:border-[var(--primary)]/30 transition-all hover:shadow-lg hover:shadow-[var(--primary)]/5">
         {/* Header row */}
         <div className="flex flex-wrap items-center gap-2 mb-2">
-          <span className="text-sm font-semibold text-[#06B6D4] font-[family-name:var(--font-outfit)]">
+          <span className="text-sm font-semibold text-[var(--accent)] font-[family-name:var(--font-outfit)]">
             {mission.year}
           </span>
           <span className="text-lg">{mission.flag}</span>
-          <span className="text-xs text-[#94A3B8]">{mission.country}</span>
+          <span className="text-xs text-[var(--muted)]">{mission.country}</span>
           <div className="ml-auto flex items-center gap-2">
             <CategoryTag category={mission.category} />
             <OutcomeBadge outcome={mission.outcome} />
@@ -608,26 +608,26 @@ function TimelineCard({ mission }: { mission: Mission }) {
         </div>
 
         {/* Title */}
-        <h3 className="text-lg md:text-xl font-bold font-[family-name:var(--font-outfit)] text-[#E2E8F0] mb-2">
+        <h3 className="text-lg md:text-xl font-bold font-[family-name:var(--font-outfit)] text-[var(--ink)] mb-2">
           {mission.name}
         </h3>
 
         {/* Description */}
-        <p className="text-sm text-[#94A3B8] leading-relaxed mb-3">
+        <p className="text-sm text-[var(--muted)] leading-relaxed mb-3">
           {mission.description}
         </p>
 
         {/* Meta row */}
-        <div className="flex flex-wrap gap-3 text-xs text-[#94A3B8]">
+        <div className="flex flex-wrap gap-3 text-xs text-[var(--muted)]">
           {mission.duration && (
             <span className="inline-flex items-center gap-1">
-              <Timer className="w-3.5 h-3.5 text-[#06B6D4]" />
+              <Timer className="w-3.5 h-3.5 text-[var(--accent)]" />
               {mission.duration}
             </span>
           )}
           {mission.crew && mission.crew.length > 0 && (
             <span className="inline-flex items-center gap-1">
-              <Users className="w-3.5 h-3.5 text-[#06B6D4]" />
+              <Users className="w-3.5 h-3.5 text-[var(--accent)]" />
               {mission.crew.join(", ")}
             </span>
           )}
@@ -639,26 +639,26 @@ function TimelineCard({ mission }: { mission: Mission }) {
 
 function AstronautCard({ astronaut }: { astronaut: Astronaut }) {
   return (
-    <div className="bg-[#0F172A] border border-[#1E293B] rounded-2xl p-5 hover:border-[#4F46E5]/30 transition-all hover:shadow-lg hover:shadow-[#4F46E5]/5">
+    <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-2xl p-5 hover:border-[var(--primary)]/30 transition-all hover:shadow-lg hover:shadow-[var(--primary)]/5">
       <div className="flex items-start gap-3 mb-3">
-        <div className="w-10 h-10 rounded-full bg-[#4F46E5]/10 border border-[#4F46E5]/20 flex items-center justify-center flex-shrink-0">
-          <User className="w-5 h-5 text-[#4F46E5]" />
+        <div className="w-10 h-10 rounded-full bg-[var(--primary)]/10 border border-[var(--primary)]/20 flex items-center justify-center flex-shrink-0">
+          <User className="w-5 h-5 text-[var(--primary)]" />
         </div>
         <div>
-          <h4 className="font-bold font-[family-name:var(--font-outfit)] text-[#E2E8F0]">
+          <h4 className="font-bold font-[family-name:var(--font-outfit)] text-[var(--ink)]">
             {astronaut.name}
           </h4>
-          <div className="flex items-center gap-2 text-xs text-[#94A3B8]">
+          <div className="flex items-center gap-2 text-xs text-[var(--muted)]">
             <span>{astronaut.flag} {astronaut.country}</span>
-            <span className="text-[#1E293B]">|</span>
+            <span className="text-[var(--dark)]">|</span>
             <span className="flex items-center gap-1">
-              <Calendar className="w-3 h-3 text-[#06B6D4]" />
+              <Calendar className="w-3 h-3 text-[var(--accent)]" />
               {astronaut.year}
             </span>
           </div>
         </div>
       </div>
-      <p className="text-sm text-[#94A3B8] leading-relaxed">
+      <p className="text-sm text-[var(--muted)] leading-relaxed">
         {astronaut.achievement}
       </p>
     </div>
@@ -688,7 +688,7 @@ function DebrisStat({
       >
         {value}
       </p>
-      <p className="text-xs text-[#94A3B8] mt-1">{label}</p>
+      <p className="text-xs text-[var(--muted)] mt-1">{label}</p>
     </div>
   );
 }
@@ -707,27 +707,27 @@ export default function SpaceMissionsPage() {
       : MISSIONS.filter((m) => m.category === activeCategory);
 
   return (
-    <div className="min-h-screen bg-[#030712]">
+    <div className="min-h-screen bg-[var(--paper)]">
       {/* ============ HERO ============ */}
       <section className="relative overflow-hidden pt-10 sm:pt-12 pb-8">
         {/* Ambient glow */}
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-[#4F46E5]/8 rounded-full blur-[120px]" />
-          <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-[#06B6D4]/5 rounded-full blur-[100px]" />
+          <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-[var(--primary)]/8 rounded-full blur-[120px]" />
+          <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-[var(--accent)]/5 rounded-full blur-[100px]" />
         </div>
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#4F46E5]/10 border border-[#4F46E5]/20 text-[#4F46E5] text-sm font-medium mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--primary)]/10 border border-[var(--primary)]/20 text-[var(--primary)] text-sm font-medium mb-6">
             <Rocket className="w-4 h-4" />
             From Sputnik to the Stars
           </div>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold font-[family-name:var(--font-outfit)] text-[#E2E8F0] mb-4 leading-tight">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold font-[family-name:var(--font-outfit)] text-[var(--ink)] mb-4 leading-tight">
             Space Exploration{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4F46E5] to-[#06B6D4]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--primary)] to-[var(--accent)]">
               Timeline
             </span>
           </h1>
-          <p className="text-lg md:text-xl text-[#94A3B8] max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-[var(--muted)] max-w-2xl mx-auto">
             A journey through humanity&apos;s greatest adventure &mdash; from the
             first satellite beep to rovers on Mars and telescopes peering at the
             dawn of the universe.
@@ -774,7 +774,7 @@ export default function SpaceMissionsPage() {
                 className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium border transition-all cursor-pointer ${
                   isActive
                     ? "text-white shadow-lg"
-                    : "text-[#94A3B8] bg-[#0F172A] border-[#1E293B] hover:border-[#4F46E5]/40 hover:text-[#E2E8F0]"
+                    : "text-[var(--muted)] bg-[var(--dark)] border-[var(--dark)] hover:border-[var(--primary)]/40 hover:text-[var(--ink)]"
                 }`}
                 style={
                   isActive
@@ -792,7 +792,7 @@ export default function SpaceMissionsPage() {
             );
           })}
         </div>
-        <p className="text-sm text-[#94A3B8] mt-3">
+        <p className="text-sm text-[var(--muted)] mt-3">
           Showing {filteredMissions.length} mission
           {filteredMissions.length !== 1 && "s"}
         </p>
@@ -800,8 +800,8 @@ export default function SpaceMissionsPage() {
 
       {/* ============ TIMELINE ============ */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 mb-20">
-        <h2 className="text-2xl md:text-3xl font-bold font-[family-name:var(--font-outfit)] text-[#E2E8F0] mb-8 flex items-center gap-3">
-          <Star className="w-6 h-6 text-[#4F46E5]" />
+        <h2 className="text-2xl md:text-3xl font-bold font-[family-name:var(--font-outfit)] text-[var(--ink)] mb-8 flex items-center gap-3">
+          <Star className="w-6 h-6 text-[var(--primary)]" />
           Mission Timeline
         </h2>
         <div>
@@ -810,7 +810,7 @@ export default function SpaceMissionsPage() {
           ))}
         </div>
         {filteredMissions.length === 0 && (
-          <div className="text-center py-16 text-[#94A3B8]">
+          <div className="text-center py-16 text-[var(--muted)]">
             <Satellite className="w-12 h-12 mx-auto mb-4 opacity-40" />
             <p className="text-lg">
               No missions found for this category.
@@ -823,11 +823,11 @@ export default function SpaceMissionsPage() {
 
       {/* ============ PEOPLE WHO VISITED SPACE ============ */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20">
-        <h2 className="text-2xl md:text-3xl font-bold font-[family-name:var(--font-outfit)] text-[#E2E8F0] mb-3 flex items-center gap-3">
-          <Users className="w-6 h-6 text-[#06B6D4]" />
+        <h2 className="text-2xl md:text-3xl font-bold font-[family-name:var(--font-outfit)] text-[var(--ink)] mb-3 flex items-center gap-3">
+          <Users className="w-6 h-6 text-[var(--accent)]" />
           People Who Visited Space
         </h2>
-        <p className="text-[#94A3B8] mb-8 max-w-2xl">
+        <p className="text-[var(--muted)] mb-8 max-w-2xl">
           From the first cosmonaut to modern-day explorers, these pioneers
           pushed the boundaries of what it means to be human.
         </p>
@@ -840,12 +840,12 @@ export default function SpaceMissionsPage() {
 
       {/* ============ SPACE DEBRIS ============ */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20">
-        <div className="bg-[#0F172A] border border-[#1E293B] rounded-2xl p-6 md:p-10">
-          <h2 className="text-2xl md:text-3xl font-bold font-[family-name:var(--font-outfit)] text-[#E2E8F0] mb-3 flex items-center gap-3">
+        <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-2xl p-6 md:p-10">
+          <h2 className="text-2xl md:text-3xl font-bold font-[family-name:var(--font-outfit)] text-[var(--ink)] mb-3 flex items-center gap-3">
             <Shield className="w-6 h-6 text-[#F97316]" />
             Space Debris &mdash; The Growing Threat
           </h2>
-          <p className="text-[#94A3B8] mb-8 max-w-3xl">
+          <p className="text-[var(--muted)] mb-8 max-w-3xl">
             Decades of space activity have littered Earth&apos;s orbit with millions
             of debris fragments, each traveling fast enough to destroy a
             spacecraft on impact.
@@ -871,22 +871,22 @@ export default function SpaceMissionsPage() {
             <DebrisStat
               value="28,000 km/h"
               label="Average orbital speed"
-              color="#06B6D4"
+              color="var(--accent)"
             />
           </div>
 
           {/* Major events */}
-          <h3 className="text-lg font-bold font-[family-name:var(--font-outfit)] text-[#E2E8F0] mb-4 flex items-center gap-2">
+          <h3 className="text-lg font-bold font-[family-name:var(--font-outfit)] text-[var(--ink)] mb-4 flex items-center gap-2">
             <AlertTriangle className="w-5 h-5 text-[#F97316]" />
             Major Debris Events
           </h3>
           <div className="space-y-3 mb-6">
             <div className="flex gap-3 items-start">
-              <span className="text-sm font-semibold text-[#06B6D4] font-[family-name:var(--font-outfit)] w-12 flex-shrink-0">
+              <span className="text-sm font-semibold text-[var(--accent)] font-[family-name:var(--font-outfit)] w-12 flex-shrink-0">
                 2007
               </span>
-              <p className="text-sm text-[#94A3B8]">
-                <span className="text-[#E2E8F0] font-medium">
+              <p className="text-sm text-[var(--muted)]">
+                <span className="text-[var(--ink)] font-medium">
                   Chinese ASAT Test
                 </span>{" "}
                 &mdash; China destroyed its own Fengyun-1C weather satellite with
@@ -896,11 +896,11 @@ export default function SpaceMissionsPage() {
               </p>
             </div>
             <div className="flex gap-3 items-start">
-              <span className="text-sm font-semibold text-[#06B6D4] font-[family-name:var(--font-outfit)] w-12 flex-shrink-0">
+              <span className="text-sm font-semibold text-[var(--accent)] font-[family-name:var(--font-outfit)] w-12 flex-shrink-0">
                 2009
               </span>
-              <p className="text-sm text-[#94A3B8]">
-                <span className="text-[#E2E8F0] font-medium">
+              <p className="text-sm text-[var(--muted)]">
+                <span className="text-[var(--ink)] font-medium">
                   Iridium-Cosmos Collision
                 </span>{" "}
                 &mdash; An active Iridium 33 communications satellite and a
@@ -914,7 +914,7 @@ export default function SpaceMissionsPage() {
           {/* Kessler Syndrome + Cleanup */}
           <button
             onClick={() => setShowAllDebris(!showAllDebris)}
-            className="inline-flex items-center gap-2 text-sm text-[#4F46E5] hover:text-[#06B6D4] transition-colors cursor-pointer mb-4"
+            className="inline-flex items-center gap-2 text-sm text-[var(--primary)] hover:text-[var(--accent)] transition-colors cursor-pointer mb-4"
           >
             {showAllDebris ? (
               <ChevronUp className="w-4 h-4" />
@@ -926,12 +926,12 @@ export default function SpaceMissionsPage() {
 
           {showAllDebris && (
             <div className="space-y-6 animate-in">
-              <div className="bg-[#030712] border border-[#1E293B] rounded-xl p-5">
-                <h4 className="text-base font-bold font-[family-name:var(--font-outfit)] text-[#E2E8F0] mb-2 flex items-center gap-2">
+              <div className="bg-[var(--paper)] border border-[var(--dark)] rounded-xl p-5">
+                <h4 className="text-base font-bold font-[family-name:var(--font-outfit)] text-[var(--ink)] mb-2 flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4 text-[#EAB308]" />
                   Kessler Syndrome
                 </h4>
-                <p className="text-sm text-[#94A3B8] leading-relaxed">
+                <p className="text-sm text-[var(--muted)] leading-relaxed">
                   Proposed by NASA scientist Donald Kessler in 1978, this
                   scenario describes a cascading chain reaction where collisions
                   between orbiting objects generate debris that causes further
@@ -943,13 +943,13 @@ export default function SpaceMissionsPage() {
                 </p>
               </div>
 
-              <div className="bg-[#030712] border border-[#1E293B] rounded-xl p-5">
-                <h4 className="text-base font-bold font-[family-name:var(--font-outfit)] text-[#E2E8F0] mb-2 flex items-center gap-2">
-                  <Trash2 className="w-4 h-4 text-[#10B981]" />
+              <div className="bg-[var(--paper)] border border-[var(--dark)] rounded-xl p-5">
+                <h4 className="text-base font-bold font-[family-name:var(--font-outfit)] text-[var(--ink)] mb-2 flex items-center gap-2">
+                  <Trash2 className="w-4 h-4 text-[var(--green)]" />
                   Cleanup Efforts
                 </h4>
-                <p className="text-sm text-[#94A3B8] leading-relaxed">
-                  <span className="text-[#E2E8F0] font-medium">
+                <p className="text-sm text-[var(--muted)] leading-relaxed">
+                  <span className="text-[var(--ink)] font-medium">
                     ESA ClearSpace-1
                   </span>{" "}
                   is a pioneering mission planned to launch in 2026. It will use
@@ -968,12 +968,12 @@ export default function SpaceMissionsPage() {
 
       {/* ============ BOTTOM CTA ============ */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 mb-20 text-center">
-        <div className="bg-gradient-to-br from-[#4F46E5]/10 to-[#06B6D4]/10 border border-[#1E293B] rounded-2xl p-8 md:p-12">
-          <Rocket className="w-10 h-10 text-[#4F46E5] mx-auto mb-4" />
-          <h2 className="text-2xl md:text-3xl font-bold font-[family-name:var(--font-outfit)] text-[#E2E8F0] mb-3">
+        <div className="bg-gradient-to-br from-[var(--primary)]/10 to-[var(--accent)]/10 border border-[var(--dark)] rounded-2xl p-8 md:p-12">
+          <Rocket className="w-10 h-10 text-[var(--primary)] mx-auto mb-4" />
+          <h2 className="text-2xl md:text-3xl font-bold font-[family-name:var(--font-outfit)] text-[var(--ink)] mb-3">
             The Journey Continues
           </h2>
-          <p className="text-[#94A3B8] max-w-xl mx-auto">
+          <p className="text-[var(--muted)] max-w-xl mx-auto">
             From the first beep of Sputnik in 1957 to rovers driving on Mars
             and telescopes revealing the first galaxies, humanity&apos;s reach
             into space grows every year. The best chapters are still being

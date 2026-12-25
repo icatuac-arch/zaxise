@@ -107,7 +107,7 @@ export default function AgeCalculatorPage() {
   const fullMoons = totalDays / 29.53059;
 
   return (
-    <main className="min-h-screen bg-dark-bg text-[#E2E8F0]">
+    <main className="min-h-screen bg-dark-bg text-[var(--ink)]">
       <div className="mx-auto max-w-6xl px-4 pt-10 sm:pt-12 pb-8">
         {/* Header */}
         <div className="mb-12 text-center">

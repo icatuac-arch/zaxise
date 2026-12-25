@@ -4,12 +4,12 @@ import React, { useState } from 'react';
 
 /* ─── colour tokens ─── */
 const C = {
-  primary: '#0EA5E9',
-  secondary: '#F59E0B',
-  dark: '#0F172A',
-  bg: '#FAFBFC',
+  primary: 'var(--primary)',
+  secondary: 'var(--accent)',
+  dark: 'var(--dark)',
+  bg: 'var(--paper)',
   card: '#FFFFFF',
-  border: '#E2E8F0',
+  border: 'var(--ink)',
 };
 
 /* ─── tiny reusable bits ─── */
@@ -21,7 +21,7 @@ const SectionTitle = ({ children, sub }: { children: React.ReactNode; sub?: stri
     >
       {children}
     </h2>
-    {sub && <p className="text-lg max-w-3xl mx-auto" style={{ color: '#64748B' }}>{sub}</p>}
+    {sub && <p className="text-lg max-w-3xl mx-auto" style={{ color: 'var(--muted)' }}>{sub}</p>}
   </div>
 );
 
@@ -103,7 +103,7 @@ const routes: {
     title: 'Central America Adventure',
     days: 14,
     tag: 'Adventure',
-    tagColor: '#10B981',
+    tagColor: 'var(--green)',
     overview: 'Ancient ruins, tropical rainforests, Caribbean coastlines, and volcanic landscapes across five countries at incredible value.',
     cities: [
       { name: 'Mexico City', country: 'Mexico', stay: 'Days 1-3', highlights: ['Teotihuacan pyramids day trip', 'Zocalo & National Palace murals', 'Chapultepec Castle & Park', 'Street tacos at every corner', 'Frida Kahlo Museum (Blue House)', 'Coyoacan neighborhood', 'Lucha libre wrestling'] },
@@ -120,7 +120,7 @@ const routes: {
     title: 'South America Epic',
     days: 21,
     tag: 'Epic Journey',
-    tagColor: '#8B5CF6',
+    tagColor: 'var(--primary-light)',
     overview: 'From the Inca citadel of Machu Picchu to the thundering Iguazu Falls and the beaches of Rio &mdash; South America\'s greatest hits in three weeks.',
     cities: [
       { name: 'Lima', country: 'Peru', stay: 'Days 1-2', highlights: ['Miraflores clifftop walk', 'Ceviche at La Mar or Central', 'Barranco bohemian neighborhood', 'Huaca Pucllana ruins', 'Peruvian food tour (one of the world\'s best cuisines)'] },
@@ -138,7 +138,7 @@ const routes: {
     title: 'Canada Coast to Coast',
     days: 12,
     tag: 'Nature',
-    tagColor: '#F59E0B',
+    tagColor: 'var(--accent)',
     overview: 'French-speaking Quebec, multicultural Toronto, and the stunning Pacific coast &mdash; Canada offers European charm with North American scale.',
     cities: [
       { name: 'Montreal', country: 'Canada', stay: 'Days 1-2', highlights: ['Old Montreal cobblestone streets', 'Notre-Dame Basilica', 'Schwartz\'s smoked meat sandwich', 'Mont Royal park viewpoint', 'Mile End neighborhood bagels', 'Plateau-Mont-Royal street art'] },
@@ -172,7 +172,7 @@ export default function AmericasGuidePage() {
       <section
         className="relative overflow-hidden py-24 md:py-32 text-center text-white"
         style={{
-          background: `linear-gradient(135deg, ${C.primary} 0%, #0369A1 40%, #1E3A5F 70%, ${C.dark} 100%)`,
+          background: `linear-gradient(135deg, ${C.primary} 0%, var(--primary-hover) 40%, #1E3A5F 70%, ${C.dark} 100%)`,
         }}
       >
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")' }} />
@@ -242,9 +242,9 @@ export default function AmericasGuidePage() {
             </div>
             <div className="flex-1">
               <h3 className="font-serif text-2xl font-bold mb-2" style={{ color: C.dark }}>United States</h3>
-              <div className="space-y-3 text-sm leading-relaxed" style={{ color: '#475569' }}>
-                <div className="p-4 rounded-xl" style={{ backgroundColor: '#10B98110' }}>
-                  <p className="font-bold mb-2" style={{ color: '#10B981' }}>ESTA (Visa Waiver Program) &mdash; 40 Countries</p>
+              <div className="space-y-3 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
+                <div className="p-4 rounded-xl" style={{ backgroundColor: 'var(--green)10' }}>
+                  <p className="font-bold mb-2" style={{ color: 'var(--green)' }}>ESTA (Visa Waiver Program) &mdash; 40 Countries</p>
                   <p>Citizens of UK, EU countries, Japan, Australia, South Korea, Singapore, Taiwan, and other visa waiver countries can enter the US without a visa using ESTA.</p>
                   <ul className="list-disc list-inside mt-2 space-y-1">
                     <li><strong>Cost:</strong> $21</li>
@@ -291,9 +291,9 @@ export default function AmericasGuidePage() {
             </div>
             <div className="flex-1">
               <h3 className="font-serif text-2xl font-bold mb-2" style={{ color: C.dark }}>Canada</h3>
-              <div className="space-y-3 text-sm leading-relaxed" style={{ color: '#475569' }}>
-                <div className="p-4 rounded-xl" style={{ backgroundColor: '#10B98110' }}>
-                  <p className="font-bold mb-2" style={{ color: '#10B981' }}>eTA (Electronic Travel Authorization)</p>
+              <div className="space-y-3 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
+                <div className="p-4 rounded-xl" style={{ backgroundColor: 'var(--green)10' }}>
+                  <p className="font-bold mb-2" style={{ color: 'var(--green)' }}>eTA (Electronic Travel Authorization)</p>
                   <p>For visa-exempt countries including UK, EU, Australia, Japan, South Korea, and Mexico.</p>
                   <ul className="list-disc list-inside mt-2 space-y-1">
                     <li><strong>Cost:</strong> CAD $7 (~$5 USD)</li>
@@ -321,7 +321,7 @@ export default function AmericasGuidePage() {
             </div>
             <div className="flex-1">
               <h3 className="font-serif text-2xl font-bold mb-2" style={{ color: C.dark }}>Mexico</h3>
-              <div className="text-sm leading-relaxed" style={{ color: '#475569' }}>
+              <div className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
                 <p><strong>Visa-free</strong> for US, UK, EU, Canada, Japan, Australia, and Indian passport holders (up to <strong>180 days</strong>). One of the most generous visa policies in the world.</p>
                 <p className="mt-2">You will receive a tourist card (FMM) on arrival &mdash; keep this safe, you need it to leave. If you lose it, you will pay a fine at the airport (~$30). Some airlines include the FMM digitally now.</p>
                 <p className="mt-2"><strong>Note for India:</strong> Indian nationals can enter Mexico visa-free if they hold a valid US, Canada, Japan, UK, or Schengen visa.</p>
@@ -333,7 +333,7 @@ export default function AmericasGuidePage() {
         {/* Central America */}
         <Card className="mb-8">
           <h3 className="font-serif text-2xl font-bold mb-4" style={{ color: C.dark }}>Central America</h3>
-          <div className="space-y-3 text-sm leading-relaxed" style={{ color: '#475569' }}>
+          <div className="space-y-3 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
             <div className="p-4 rounded-xl" style={{ backgroundColor: C.bg }}>
               <ul className="space-y-2 list-disc list-inside">
                 <li><strong>Costa Rica:</strong> Visa-free 90 days for US/UK/EU/Canada/Australia. India requires visa. Proof of onward ticket strictly enforced.</li>
@@ -349,7 +349,7 @@ export default function AmericasGuidePage() {
         {/* South America */}
         <Card className="mb-8">
           <h3 className="font-serif text-2xl font-bold mb-4" style={{ color: C.dark }}>South America</h3>
-          <div className="space-y-3 text-sm leading-relaxed" style={{ color: '#475569' }}>
+          <div className="space-y-3 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
             <div className="p-4 rounded-xl" style={{ backgroundColor: C.bg }}>
               <ul className="space-y-2 list-disc list-inside">
                 <li><strong>Brazil:</strong> E-Visa required for US citizens ($44.50, valid 2 years, 90 days per visit). Apply at vfrg.com.br. UK/EU/Australia/Japan/Canada are visa-free 90 days. India needs visa ($40, apply at embassy).</li>
@@ -367,7 +367,7 @@ export default function AmericasGuidePage() {
         {/* Caribbean */}
         <Card className="mb-8">
           <h3 className="font-serif text-2xl font-bold mb-4" style={{ color: C.dark }}>Caribbean</h3>
-          <div className="text-sm leading-relaxed" style={{ color: '#475569' }}>
+          <div className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
             <p className="mb-3">The Caribbean is generally very welcoming to tourists. Most islands offer visa-free or visa-on-arrival entry for US, UK, EU, and Canadian passport holders.</p>
             <div className="grid sm:grid-cols-2 gap-3">
               {[
@@ -399,7 +399,7 @@ export default function AmericasGuidePage() {
             ].map((tip) => (
               <div key={tip.title} className="p-4 rounded-xl" style={{ backgroundColor: C.bg }}>
                 <p className="font-bold text-sm mb-1" style={{ color: C.primary }}>{tip.title}</p>
-                <p className="text-sm" style={{ color: '#475569' }}>{tip.text}</p>
+                <p className="text-sm" style={{ color: 'var(--muted)' }}>{tip.text}</p>
               </div>
             ))}
           </div>
@@ -439,11 +439,11 @@ export default function AmericasGuidePage() {
                   <div>
                     <Badge color={route.tagColor}>{route.tag}</Badge>
                     <h3 className="font-serif text-2xl md:text-3xl font-bold mt-2" style={{ color: C.dark }}>{route.title}</h3>
-                    <p className="mt-2" style={{ color: '#64748B' }}>{route.overview}</p>
+                    <p className="mt-2" style={{ color: 'var(--muted)' }}>{route.overview}</p>
                   </div>
                   <div className="text-right">
                     <div className="text-3xl font-bold" style={{ color: C.primary }}>{route.days}</div>
-                    <div className="text-sm" style={{ color: '#64748B' }}>days</div>
+                    <div className="text-sm" style={{ color: 'var(--muted)' }}>days</div>
                   </div>
                 </div>
 
@@ -455,7 +455,7 @@ export default function AmericasGuidePage() {
                   ].map((b) => (
                     <div key={b.label} className="text-center p-3 rounded-xl" style={{ backgroundColor: C.bg }}>
                       <div className="text-xl mb-1">{b.icon}</div>
-                      <div className="text-xs font-medium mb-1" style={{ color: '#64748B' }}>{b.label}</div>
+                      <div className="text-xs font-medium mb-1" style={{ color: 'var(--muted)' }}>{b.label}</div>
                       <div className="text-sm font-bold" style={{ color: C.dark }}>{b.value}</div>
                     </div>
                   ))}
@@ -491,7 +491,7 @@ export default function AmericasGuidePage() {
 
                         <div className="flex flex-wrap gap-2">
                           {city.highlights.map((h) => (
-                            <span key={h} className="text-xs px-3 py-1 rounded-full" style={{ backgroundColor: `${C.primary}08`, color: '#475569', border: `1px solid ${C.border}` }}>
+                            <span key={h} className="text-xs px-3 py-1 rounded-full" style={{ backgroundColor: `${C.primary}08`, color: 'var(--muted)', border: `1px solid ${C.border}` }}>
                               {h}
                             </span>
                           ))}
@@ -521,7 +521,7 @@ export default function AmericasGuidePage() {
               </div>
               <h3 className="font-serif text-xl font-bold" style={{ color: C.dark }}>US &amp; Canada Domestic Flights</h3>
             </div>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <div className="grid grid-cols-2 gap-2 mb-3">
                 {['Southwest', 'JetBlue', 'Spirit', 'Frontier', 'WestJet', 'Flair'].map((a) => (
                   <div key={a} className="px-3 py-2 rounded-lg text-center font-medium text-xs" style={{ backgroundColor: C.bg, border: `1px solid ${C.border}` }}>{a}</div>
@@ -542,7 +542,7 @@ export default function AmericasGuidePage() {
               </div>
               <h3 className="font-serif text-xl font-bold" style={{ color: C.dark }}>Car Rentals (Essential in USA)</h3>
             </div>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <p><strong>The USA is built for driving.</strong> Outside major cities (NYC, Chicago, SF, Boston), a car is practically essential. Public transport is limited or nonexistent in most American cities and suburbs.</p>
               <p><strong>Rental companies:</strong> Enterprise, Hertz, Avis, Budget, National, Sixt. Also check <strong>Turo</strong> (peer-to-peer car rental, like Airbnb for cars).</p>
               <p><strong>Costs:</strong> $30-60/day for economy car. Gas: $3.50-5.00/gallon. Tolls vary by state (E-ZPass electronic toll pass saves money in the Northeast).</p>
@@ -555,12 +555,12 @@ export default function AmericasGuidePage() {
           {/* Amtrak & Buses */}
           <Card>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: '#10B98115' }}>
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'var(--green)15' }}>
                 <span className="text-xl">{'\u{1F684}'}</span>
               </div>
               <h3 className="font-serif text-xl font-bold" style={{ color: C.dark }}>Amtrak &amp; Greyhound</h3>
             </div>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <p><strong>Amtrak trains:</strong> Covers the US but is slower and often more expensive than flying. The Northeast Corridor (Boston-NYC-DC) is the exception &mdash; fast, frequent, and useful. Acela express: NYC to DC in 2h 50m ($50-150).</p>
               <p><strong>Scenic routes worth the ride:</strong></p>
               <ul className="list-disc list-inside space-y-1 ml-2">
@@ -576,12 +576,12 @@ export default function AmericasGuidePage() {
           {/* South America Transport */}
           <Card>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: '#8B5CF615' }}>
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'var(--primary-light)15' }}>
                 <span className="text-xl">{'\u{1F68C}'}</span>
               </div>
               <h3 className="font-serif text-xl font-bold" style={{ color: C.dark }}>South &amp; Central America Transport</h3>
             </div>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <p><strong>Long-distance buses:</strong> The backbone of South American travel. Companies like <strong>Cruz del Sur</strong> (Peru), <strong>Pullman</strong> (Chile), and <strong>Pluma</strong> (Brazil) offer luxury overnight buses with fully reclining seats (cama or leito class), meals, and entertainment. Often cheaper and more comfortable than flying.</p>
               <p><strong>Budget airlines:</strong> LATAM, Avianca, Gol (Brazil), SKY (Chile), Viva Air (Colombia). Book early for $30-80 domestic flights. JetSmart expanding across South America with ultra-low fares.</p>
               <p><strong>Chicken buses (Central America):</strong> Retired US school buses repainted in wild colors. Cheap ($1-3 per ride), slow, crowded, and an authentic cultural experience. Watch your belongings.</p>
@@ -605,7 +605,7 @@ export default function AmericasGuidePage() {
             ].map((s) => (
               <div key={s.name} className="p-3 rounded-xl" style={{ backgroundColor: C.bg }}>
                 <p className="font-bold text-sm mb-1" style={{ color: C.primary }}>{s.name}</p>
-                <p className="text-xs" style={{ color: '#64748B' }}>{s.desc}</p>
+                <p className="text-xs" style={{ color: 'var(--muted)' }}>{s.desc}</p>
               </div>
             ))}
           </div>
@@ -625,7 +625,7 @@ export default function AmericasGuidePage() {
                 season: 'US & Canada Summer',
                 months: 'June - September',
                 emoji: '\u2600\uFE0F',
-                color: '#F59E0B',
+                color: 'var(--accent)',
                 highlights: [
                   'Best weather across the US and Canada (warm, long days)',
                   'National parks are fully open (some roads close in winter)',
@@ -670,7 +670,7 @@ export default function AmericasGuidePage() {
                 season: 'South America Dry Season',
                 months: 'May - September',
                 emoji: '\u{1F3D4}\uFE0F',
-                color: '#10B981',
+                color: 'var(--green)',
                 highlights: [
                   'Best time for Peru (Machu Picchu), Bolivia (Uyuni Salt Flats), and Patagonia',
                   'Inca Trail to Machu Picchu is driest June-August (closed February for maintenance)',
@@ -692,7 +692,7 @@ export default function AmericasGuidePage() {
                 </div>
                 <ul className="space-y-2 mb-4">
                   {s.highlights.map((h) => (
-                    <li key={h} className="flex items-start gap-2 text-sm" style={{ color: '#475569' }}>
+                    <li key={h} className="flex items-start gap-2 text-sm" style={{ color: 'var(--muted)' }}>
                       <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: s.color }} />
                       {h}
                     </li>
@@ -709,7 +709,7 @@ export default function AmericasGuidePage() {
           <div className="grid md:grid-cols-2 gap-6 mt-8">
             <Card>
               <h3 className="font-serif text-xl font-bold mb-4" style={{ color: '#DC2626' }}>Hurricane Season Warning</h3>
-              <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+              <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
                 <p><strong>When:</strong> June 1 to November 30. Peak: August to October.</p>
                 <p><strong>Where:</strong> Caribbean islands, Gulf Coast (Florida, Texas, Louisiana), Mexico&apos;s Caribbean coast (Cancun, Riviera Maya), Central America&apos;s Caribbean coast.</p>
                 <p><strong>Should you avoid it?</strong> Not necessarily. Hurricane season means lower prices (30-50% off) and fewer tourists. Most days are sunny. Storms typically give 3-5 days warning. Get travel insurance with hurricane coverage.</p>
@@ -719,7 +719,7 @@ export default function AmericasGuidePage() {
 
             <Card>
               <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.primary }}>Ski Season</h3>
-              <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+              <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
                 <p><strong>Western US:</strong> December to April. Top resorts: Park City (Utah), Vail/Aspen (Colorado), Jackson Hole (Wyoming), Mammoth (California), Big Sky (Montana).</p>
                 <p><strong>Eastern US:</strong> December to March. Killington (Vermont), Stowe (Vermont), Sunday River (Maine). Shorter season, lower prices.</p>
                 <p><strong>Canada:</strong> November to May. Whistler Blackcomb (BC), Lake Louise/Banff (Alberta), Tremblant (Quebec). Some of the longest seasons in North America.</p>
@@ -739,7 +739,7 @@ export default function AmericasGuidePage() {
         {/* USD Dominance */}
         <Card className="mb-8">
           <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>The US Dollar&apos;s Dominance</h3>
-          <div className="space-y-3 text-sm leading-relaxed" style={{ color: '#475569' }}>
+          <div className="space-y-3 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
             <p>The <strong>US dollar (USD)</strong> is not just the currency of the United States &mdash; it is accepted or used as the primary currency in several other countries:</p>
             <div className="flex flex-wrap gap-2 mt-2">
               {['Ecuador (official currency)', 'Panama (alongside Balboa)', 'El Salvador', 'Puerto Rico (US territory)', 'US Virgin Islands', 'Cambodia-like acceptance in Belize'].map((c) => (
@@ -753,7 +753,7 @@ export default function AmericasGuidePage() {
         {/* Tipping */}
         <Card className="mb-8">
           <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>Tipping Culture (Very Important!)</h3>
-          <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+          <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
             <div className="p-4 rounded-xl" style={{ backgroundColor: '#FEF2F2' }}>
               <p className="font-bold mb-2" style={{ color: '#DC2626' }}>USA: 18-20% is MANDATORY (not optional)</p>
               <p>In the US, servers earn $2-5/hour in base wages. Tips make up the majority of their income. Not tipping is considered extremely rude and harmful.</p>
@@ -795,16 +795,16 @@ export default function AmericasGuidePage() {
               {[
                 { region: 'USA & Canada', budget: '$80-250+/day', color: '#EF4444', detail: 'Expensive. Hotels from $100+, meals $15-30, transport adds up.' },
                 { region: 'Mexico', budget: '$30-80/day', color: C.secondary, detail: 'Great value. Street food $1-3, nice hotels $30-60, transport cheap.' },
-                { region: 'Central America', budget: '$25-60/day', color: '#10B981', detail: 'Budget paradise. Dorms $8-15, meals $3-8, chicken bus $1-3.' },
+                { region: 'Central America', budget: '$25-60/day', color: 'var(--green)', detail: 'Budget paradise. Dorms $8-15, meals $3-8, chicken bus $1-3.' },
                 { region: 'South America', budget: '$25-80/day', color: C.primary, detail: 'Varies widely. Bolivia ultra-cheap ($15/day). Brazil/Chile/Argentina more expensive.' },
-                { region: 'Caribbean', budget: '$60-200+/day', color: '#8B5CF6', detail: 'Island premiums apply. Everything is imported. All-inclusives offer value.' },
+                { region: 'Caribbean', budget: '$60-200+/day', color: 'var(--primary-light)', detail: 'Island premiums apply. Everything is imported. All-inclusives offer value.' },
               ].map((r) => (
                 <div key={r.region} className="p-3 rounded-xl" style={{ backgroundColor: `${r.color}08`, border: `1px solid ${r.color}20` }}>
                   <div className="flex items-center justify-between mb-1">
                     <span className="font-bold text-sm" style={{ color: C.dark }}>{r.region}</span>
                     <Badge color={r.color}>{r.budget}</Badge>
                   </div>
-                  <p className="text-xs" style={{ color: '#64748B' }}>{r.detail}</p>
+                  <p className="text-xs" style={{ color: 'var(--muted)' }}>{r.detail}</p>
                 </div>
               ))}
             </div>
@@ -812,7 +812,7 @@ export default function AmericasGuidePage() {
 
           <Card>
             <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>Bargaining &amp; Exchange Tips</h3>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <div className="p-3 rounded-lg" style={{ backgroundColor: `${C.primary}08` }}>
                 <p className="font-bold text-xs mb-1" style={{ color: C.primary }}>USA &amp; Canada: Fixed Prices Everywhere</p>
                 <p className="text-xs">No bargaining. Prices are what they say. Only exception: flea markets, Craigslist/Facebook Marketplace, and car dealerships.</p>
@@ -854,7 +854,7 @@ export default function AmericasGuidePage() {
               <div key={c.country} className="p-2 rounded-lg text-center" style={{ backgroundColor: C.bg }}>
                 <p className="text-xs font-medium" style={{ color: C.dark }}>{c.country}</p>
                 <p className="text-xs font-bold mt-1" style={{ color: C.primary }}>{c.currency}</p>
-                <p className="text-xs mt-0.5" style={{ color: '#64748B' }}>{c.rate}</p>
+                <p className="text-xs mt-0.5" style={{ color: 'var(--muted)' }}>{c.rate}</p>
               </div>
             ))}
           </div>
@@ -873,7 +873,7 @@ export default function AmericasGuidePage() {
               <Card key={op.name}>
                 <h4 className="font-serif text-lg font-bold mb-1" style={{ color: C.dark }}>{op.name}</h4>
                 <p className="text-xs font-medium mb-2" style={{ color: C.primary }}>{op.url}</p>
-                <p className="text-sm mb-3" style={{ color: '#475569' }}>{op.desc}</p>
+                <p className="text-sm mb-3" style={{ color: 'var(--muted)' }}>{op.desc}</p>
                 <div className="flex items-center justify-between">
                   <Badge color={C.primary}>{op.who}</Badge>
                   <span className="text-sm font-bold" style={{ color: C.secondary }}>{op.price}</span>
@@ -898,7 +898,7 @@ export default function AmericasGuidePage() {
               ].map((r) => (
                 <div key={r.name} className="p-3 rounded-xl" style={{ backgroundColor: C.bg }}>
                   <p className="font-bold text-sm mb-1" style={{ color: C.primary }}>{r.name}</p>
-                  <p className="text-xs" style={{ color: '#64748B' }}>{r.desc}</p>
+                  <p className="text-xs" style={{ color: 'var(--muted)' }}>{r.desc}</p>
                 </div>
               ))}
             </div>
@@ -916,9 +916,9 @@ export default function AmericasGuidePage() {
           {/* Safety Overview */}
           <Card>
             <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>Safety Overview by Region</h3>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
-              <div className="p-3 rounded-lg" style={{ backgroundColor: '#10B98110' }}>
-                <p className="font-bold text-sm mb-1" style={{ color: '#10B981' }}>Very Safe</p>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
+              <div className="p-3 rounded-lg" style={{ backgroundColor: 'var(--green)10' }}>
+                <p className="font-bold text-sm mb-1" style={{ color: 'var(--green)' }}>Very Safe</p>
                 <p><strong>USA &amp; Canada:</strong> Generally very safe for tourists. Standard precautions in big cities (avoid walking alone at night in unfamiliar areas, watch for pickpockets in tourist zones). Emergency: 911.</p>
               </div>
               <div className="p-3 rounded-lg" style={{ backgroundColor: `${C.secondary}10` }}>
@@ -939,7 +939,7 @@ export default function AmericasGuidePage() {
           {/* Health */}
           <Card>
             <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>Health Concerns</h3>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <div className="p-3 rounded-lg" style={{ backgroundColor: '#FEF2F2' }}>
                 <p className="font-bold text-sm mb-1" style={{ color: '#DC2626' }}>Yellow Fever Zones</p>
                 <p>Vaccination recommended or required for parts of <strong>Brazil</strong> (Amazon, rural areas outside Rio/Sao Paulo), <strong>Bolivia</strong> (lowlands), <strong>Colombia</strong> (Amazon/rural), <strong>Ecuador</strong> (Amazon/lowlands), and <strong>Peru</strong> (Amazon). Get vaccinated at least 10 days before travel. The certificate is valid for life.</p>
@@ -975,7 +975,7 @@ export default function AmericasGuidePage() {
             ].map((tip) => (
               <div key={tip.title} className="p-4 rounded-xl" style={{ backgroundColor: C.bg }}>
                 <p className="font-bold text-sm mb-1" style={{ color: C.primary }}>{tip.title}</p>
-                <p className="text-sm" style={{ color: '#475569' }}>{tip.text}</p>
+                <p className="text-sm" style={{ color: 'var(--muted)' }}>{tip.text}</p>
               </div>
             ))}
           </div>
@@ -1079,7 +1079,7 @@ export default function AmericasGuidePage() {
                 </div>
                 <ul className="space-y-2">
                   {cat.items.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm" style={{ color: '#475569' }}>
+                    <li key={item} className="flex items-start gap-2 text-sm" style={{ color: 'var(--muted)' }}>
                       <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: C.primary }} />
                       {item}
                     </li>
@@ -1101,7 +1101,7 @@ export default function AmericasGuidePage() {
               ].map((tip) => (
                 <div key={tip.title} className="p-4 rounded-xl" style={{ backgroundColor: C.bg }}>
                   <p className="font-bold text-sm mb-1" style={{ color: C.primary }}>{tip.title}</p>
-                  <p className="text-sm" style={{ color: '#475569' }}>{tip.text}</p>
+                  <p className="text-sm" style={{ color: 'var(--muted)' }}>{tip.text}</p>
                 </div>
               ))}
             </div>
@@ -1110,7 +1110,7 @@ export default function AmericasGuidePage() {
       </section>
 
       {/* ════════ FOOTER CTA ════════ */}
-      <section className="py-20 text-center" style={{ background: `linear-gradient(135deg, ${C.dark} 0%, #1E293B 100%)` }}>
+      <section className="py-20 text-center" style={{ background: `linear-gradient(135deg, ${C.dark} 0%, var(--dark) 100%)` }}>
         <div className="max-w-3xl mx-auto px-4">
           <h2 className="font-serif text-3xl md:text-4xl font-bold text-white mb-4">
             Ready to Explore the Americas?

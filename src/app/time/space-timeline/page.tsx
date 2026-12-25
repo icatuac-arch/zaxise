@@ -309,7 +309,7 @@ export default function SpaceTimelinePage() {
   }
 
   return (
-    <main className="min-h-screen bg-dark-bg text-[#E2E8F0]">
+    <main className="min-h-screen bg-dark-bg text-[var(--ink)]">
       {/* ── Hero ──────────────────────────────────────────────────── */}
       <section className="max-w-5xl mx-auto px-4 pt-10 sm:pt-12 pb-8 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm mb-6">

@@ -230,12 +230,12 @@ function HeroSVG() {
           <stop offset="100%" stopColor="#FBBF24" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#1E293B" />
-          <stop offset="100%" stopColor="#030712" />
+          <stop offset="0%" stopColor="var(--dark)" />
+          <stop offset="100%" stopColor="var(--paper)" />
         </linearGradient>
         <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#0F172A" stopOpacity="0.7" />
-          <stop offset="100%" stopColor="#030712" />
+          <stop offset="0%" stopColor="var(--dark)" stopOpacity="0.7" />
+          <stop offset="100%" stopColor="var(--paper)" />
         </linearGradient>
       </defs>
       {/* Sky */}
@@ -479,11 +479,11 @@ export default function SunriseSunsetPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#030712]">
+    <div className="min-h-screen bg-[var(--paper)]">
       {/* ===== HERO ===== */}
       <section className="relative pt-16 pb-10 overflow-hidden">
         {/* Background gradient */}
-        <div className="absolute inset-0 bg-gradient-to-b from-orange-950/20 via-indigo-950/20 to-[#030712] pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-orange-950/20 via-indigo-950/20 to-[var(--paper)] pointer-events-none" />
         <div className="relative z-10 max-w-5xl mx-auto px-4 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full border border-orange-500/20 bg-orange-500/5 text-orange-400 text-sm font-medium">
             <Sunrise className="w-4 h-4" />
@@ -516,12 +516,12 @@ export default function SunriseSunsetPage() {
                 }}
                 onFocus={() => setShowDropdown(true)}
                 placeholder="Search for a city..."
-                className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#0F172A] border border-[#1E293B] text-[#E2E8F0] placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 font-inter text-sm transition-all"
+                className="w-full pl-11 pr-4 py-3 rounded-xl bg-[var(--dark)] border border-[var(--dark)] text-[var(--ink)] placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 font-inter text-sm transition-all"
               />
               <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
             </div>
             {showDropdown && filtered.length > 0 && (
-              <div className="absolute z-30 top-full mt-1 w-full max-h-64 overflow-y-auto rounded-xl bg-[#0F172A] border border-[#1E293B] shadow-2xl">
+              <div className="absolute z-30 top-full mt-1 w-full max-h-64 overflow-y-auto rounded-xl bg-[var(--dark)] border border-[var(--dark)] shadow-2xl">
                 {filtered.map((city) => (
                   <button
                     key={`${city.name}-${city.country}`}
@@ -529,7 +529,7 @@ export default function SunriseSunsetPage() {
                     className="w-full px-4 py-2.5 flex items-center gap-3 hover:bg-indigo-500/10 text-left transition-colors"
                   >
                     <MapPin className="w-4 h-4 text-indigo-400 shrink-0" />
-                    <span className="text-sm text-[#E2E8F0]">
+                    <span className="text-sm text-[var(--ink)]">
                       {city.name},{" "}
                       <span className="text-slate-500">{city.country}</span>
                     </span>
@@ -549,7 +549,7 @@ export default function SunriseSunsetPage() {
               type="date"
               value={selectedDate}
               onChange={(e) => setSelectedDate(e.target.value)}
-              className="pl-11 pr-4 py-3 rounded-xl bg-[#0F172A] border border-[#1E293B] text-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 font-inter text-sm transition-all w-full md:w-52 [color-scheme:dark]"
+              className="pl-11 pr-4 py-3 rounded-xl bg-[var(--dark)] border border-[var(--dark)] text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 font-inter text-sm transition-all w-full md:w-52 [color-scheme:dark]"
             />
           </div>
         </div>
@@ -589,34 +589,34 @@ export default function SunriseSunsetPage() {
           {/* Main cards row */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {/* Sunrise */}
-            <div className="rounded-2xl bg-[#0F172A] border border-[#1E293B] p-6 text-center space-y-2 hover:border-orange-500/30 transition-colors">
+            <div className="rounded-2xl bg-[var(--dark)] border border-[var(--dark)] p-6 text-center space-y-2 hover:border-orange-500/30 transition-colors">
               <div className="text-3xl">&#x1F305;</div>
               <div className="text-xs uppercase tracking-wider text-orange-400 font-medium">
                 Sunrise
               </div>
-              <div className="text-3xl font-bold text-[#E2E8F0] font-outfit">
+              <div className="text-3xl font-bold text-[var(--ink)] font-outfit">
                 {formatTime(sunData.sunrise)}
               </div>
             </div>
 
             {/* Sunset */}
-            <div className="rounded-2xl bg-[#0F172A] border border-[#1E293B] p-6 text-center space-y-2 hover:border-indigo-500/30 transition-colors">
+            <div className="rounded-2xl bg-[var(--dark)] border border-[var(--dark)] p-6 text-center space-y-2 hover:border-indigo-500/30 transition-colors">
               <div className="text-3xl">&#x1F307;</div>
               <div className="text-xs uppercase tracking-wider text-indigo-400 font-medium">
                 Sunset
               </div>
-              <div className="text-3xl font-bold text-[#E2E8F0] font-outfit">
+              <div className="text-3xl font-bold text-[var(--ink)] font-outfit">
                 {formatTime(sunData.sunset)}
               </div>
             </div>
 
             {/* Day Length */}
-            <div className="rounded-2xl bg-[#0F172A] border border-[#1E293B] p-6 text-center space-y-2 hover:border-cyan-500/30 transition-colors">
+            <div className="rounded-2xl bg-[var(--dark)] border border-[var(--dark)] p-6 text-center space-y-2 hover:border-cyan-500/30 transition-colors">
               <Clock className="w-8 h-8 mx-auto text-cyan-400" />
               <div className="text-xs uppercase tracking-wider text-cyan-400 font-medium">
                 Day Length
               </div>
-              <div className="text-3xl font-bold text-[#E2E8F0] font-outfit">
+              <div className="text-3xl font-bold text-[var(--ink)] font-outfit">
                 {formatDayLength(sunData.day_length)}
               </div>
             </div>
@@ -625,43 +625,43 @@ export default function SunriseSunsetPage() {
           <AdBanner />
 
           {/* Timeline */}
-          <div className="rounded-2xl bg-[#0F172A] border border-[#1E293B] p-6">
+          <div className="rounded-2xl bg-[var(--dark)] border border-[var(--dark)] p-6">
             <TimelineBar data={sunData} />
           </div>
 
           {/* Detail grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Solar Noon & Twilight */}
-            <div className="rounded-2xl bg-[#0F172A] border border-[#1E293B] p-6 space-y-4">
-              <h3 className="text-lg font-semibold text-[#E2E8F0] font-outfit flex items-center gap-2">
+            <div className="rounded-2xl bg-[var(--dark)] border border-[var(--dark)] p-6 space-y-4">
+              <h3 className="text-lg font-semibold text-[var(--ink)] font-outfit flex items-center gap-2">
                 <Sun className="w-5 h-5 text-amber-400" />
                 Solar Details
               </h3>
               <div className="space-y-3 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-[#94A3B8]">Solar Noon</span>
-                  <span className="text-[#E2E8F0] font-medium">
+                  <span className="text-[var(--muted)]">Solar Noon</span>
+                  <span className="text-[var(--ink)] font-medium">
                     {formatTime(sunData.solar_noon)}
                   </span>
                 </div>
-                <div className="h-px bg-[#1E293B]" />
+                <div className="h-px bg-[var(--dark)]" />
                 <div className="flex justify-between">
-                  <span className="text-[#94A3B8]">Civil Twilight</span>
-                  <span className="text-[#E2E8F0] font-medium">
+                  <span className="text-[var(--muted)]">Civil Twilight</span>
+                  <span className="text-[var(--ink)] font-medium">
                     {formatTime(sunData.civil_twilight_begin)} -{" "}
                     {formatTime(sunData.civil_twilight_end)}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#94A3B8]">Nautical Twilight</span>
-                  <span className="text-[#E2E8F0] font-medium">
+                  <span className="text-[var(--muted)]">Nautical Twilight</span>
+                  <span className="text-[var(--ink)] font-medium">
                     {formatTime(sunData.nautical_twilight_begin)} -{" "}
                     {formatTime(sunData.nautical_twilight_end)}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#94A3B8]">Astronomical Twilight</span>
-                  <span className="text-[#E2E8F0] font-medium">
+                  <span className="text-[var(--muted)]">Astronomical Twilight</span>
+                  <span className="text-[var(--ink)] font-medium">
                     {formatTime(sunData.astronomical_twilight_begin)} -{" "}
                     {formatTime(sunData.astronomical_twilight_end)}
                   </span>
@@ -671,7 +671,7 @@ export default function SunriseSunsetPage() {
 
             {/* Golden Hour */}
             <div className="rounded-2xl bg-gradient-to-br from-amber-500/5 to-orange-500/5 border border-amber-500/20 p-6 space-y-4">
-              <h3 className="text-lg font-semibold text-[#E2E8F0] font-outfit flex items-center gap-2">
+              <h3 className="text-lg font-semibold text-[var(--ink)] font-outfit flex items-center gap-2">
                 <Camera className="w-5 h-5 text-amber-400" />
                 Golden Hour
                 <span className="text-xs text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full">
@@ -680,21 +680,21 @@ export default function SunriseSunsetPage() {
               </h3>
               <div className="space-y-3 text-sm">
                 <div className="flex justify-between items-center">
-                  <span className="text-[#94A3B8] flex items-center gap-2">
+                  <span className="text-[var(--muted)] flex items-center gap-2">
                     <Sunrise className="w-4 h-4 text-orange-400" />
                     Morning Golden Hour
                   </span>
-                  <span className="text-[#E2E8F0] font-medium">
+                  <span className="text-[var(--ink)] font-medium">
                     {goldenHourMorning(sunData)}
                   </span>
                 </div>
                 <div className="h-px bg-amber-500/10" />
                 <div className="flex justify-between items-center">
-                  <span className="text-[#94A3B8] flex items-center gap-2">
+                  <span className="text-[var(--muted)] flex items-center gap-2">
                     <Sunset className="w-4 h-4 text-orange-400" />
                     Evening Golden Hour
                   </span>
-                  <span className="text-[#E2E8F0] font-medium">
+                  <span className="text-[var(--ink)] font-medium">
                     {goldenHourEvening(sunData)}
                   </span>
                 </div>
@@ -707,8 +707,8 @@ export default function SunriseSunsetPage() {
           </div>
 
           {/* ===== 7-DAY FORECAST ===== */}
-          <div className="rounded-2xl bg-[#0F172A] border border-[#1E293B] p-6 space-y-4">
-            <h3 className="text-lg font-semibold text-[#E2E8F0] font-outfit flex items-center gap-2">
+          <div className="rounded-2xl bg-[var(--dark)] border border-[var(--dark)] p-6 space-y-4">
+            <h3 className="text-lg font-semibold text-[var(--ink)] font-outfit flex items-center gap-2">
               <Calendar className="w-5 h-5 text-indigo-400" />
               7-Day Forecast
             </h3>
@@ -740,11 +740,11 @@ export default function SunriseSunsetPage() {
                     {forecast.map((day, i) => (
                       <tr
                         key={day.date}
-                        className={`border-t border-[#1E293B] ${
+                        className={`border-t border-[var(--dark)] ${
                           i === 0 ? "bg-indigo-500/5" : ""
                         } hover:bg-indigo-500/5 transition-colors`}
                       >
-                        <td className="py-3 pr-4 text-[#E2E8F0] font-medium whitespace-nowrap">
+                        <td className="py-3 pr-4 text-[var(--ink)] font-medium whitespace-nowrap">
                           {friendlyDate(day.date)}
                           {i === 0 && (
                             <span className="ml-2 text-xs text-indigo-400 bg-indigo-500/10 px-1.5 py-0.5 rounded">
@@ -758,12 +758,12 @@ export default function SunriseSunsetPage() {
                         <td className="py-3 px-2 text-center text-indigo-400">
                           {day.data ? formatTime(day.data.sunset) : "--"}
                         </td>
-                        <td className="py-3 px-2 text-center text-[#94A3B8]">
+                        <td className="py-3 px-2 text-center text-[var(--muted)]">
                           {day.data
                             ? formatDayLength(day.data.day_length)
                             : "--"}
                         </td>
-                        <td className="py-3 pl-2 text-center text-[#94A3B8]">
+                        <td className="py-3 pl-2 text-center text-[var(--muted)]">
                           {day.data
                             ? formatTime(day.data.solar_noon)
                             : "--"}
@@ -777,8 +777,8 @@ export default function SunriseSunsetPage() {
           </div>
 
           {/* ===== FUN FACTS ===== */}
-          <div className="rounded-2xl bg-[#0F172A] border border-[#1E293B] p-6 space-y-6">
-            <h3 className="text-lg font-semibold text-[#E2E8F0] font-outfit flex items-center gap-2">
+          <div className="rounded-2xl bg-[var(--dark)] border border-[var(--dark)] p-6 space-y-6">
+            <h3 className="text-lg font-semibold text-[var(--ink)] font-outfit flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-amber-400" />
               Sun Facts
             </h3>
@@ -787,11 +787,11 @@ export default function SunriseSunsetPage() {
               <div className="rounded-xl bg-gradient-to-br from-orange-500/5 to-amber-500/5 border border-orange-500/10 p-5 space-y-2">
                 <div className="flex items-center gap-2 mb-2">
                   <Sun className="w-5 h-5 text-orange-400" />
-                  <h4 className="font-semibold text-[#E2E8F0] font-outfit text-sm">
+                  <h4 className="font-semibold text-[var(--ink)] font-outfit text-sm">
                     Solstices
                   </h4>
                 </div>
-                <p className="text-xs text-[#94A3B8] leading-relaxed">
+                <p className="text-xs text-[var(--muted)] leading-relaxed">
                   The <strong className="text-orange-400">summer solstice</strong> (around
                   June 21 in the Northern Hemisphere) is the longest day of the year, with the
                   sun reaching its highest point. The{" "}
@@ -804,11 +804,11 @@ export default function SunriseSunsetPage() {
               <div className="rounded-xl bg-gradient-to-br from-indigo-500/5 to-cyan-500/5 border border-indigo-500/10 p-5 space-y-2">
                 <div className="flex items-center gap-2 mb-2">
                   <Globe className="w-5 h-5 text-indigo-400" />
-                  <h4 className="font-semibold text-[#E2E8F0] font-outfit text-sm">
+                  <h4 className="font-semibold text-[var(--ink)] font-outfit text-sm">
                     Midnight Sun & Polar Night
                   </h4>
                 </div>
-                <p className="text-xs text-[#94A3B8] leading-relaxed">
+                <p className="text-xs text-[var(--muted)] leading-relaxed">
                   Above the <strong className="text-cyan-400">Arctic Circle</strong> (66.5 N)
                   and below the Antarctic Circle, the sun can stay above the horizon for 24
                   hours (<strong className="text-amber-400">midnight sun</strong>) in summer,
@@ -821,11 +821,11 @@ export default function SunriseSunsetPage() {
               <div className="rounded-xl bg-gradient-to-br from-red-500/5 to-orange-500/5 border border-red-500/10 p-5 space-y-2">
                 <div className="flex items-center gap-2 mb-2">
                   <Sunset className="w-5 h-5 text-red-400" />
-                  <h4 className="font-semibold text-[#E2E8F0] font-outfit text-sm">
+                  <h4 className="font-semibold text-[var(--ink)] font-outfit text-sm">
                     Why Sunsets Are Red
                   </h4>
                 </div>
-                <p className="text-xs text-[#94A3B8] leading-relaxed">
+                <p className="text-xs text-[var(--muted)] leading-relaxed">
                   At sunset the sun&apos;s light travels through more of Earth&apos;s
                   atmosphere. Shorter blue wavelengths scatter away (
                   <strong className="text-cyan-400">Rayleigh scattering</strong>), leaving
@@ -841,12 +841,12 @@ export default function SunriseSunsetPage() {
       {/* Prompt if no city selected yet */}
       {!selectedCity && !loading && (
         <div className="max-w-5xl mx-auto px-4 pb-16 text-center">
-          <div className="rounded-2xl bg-[#0F172A] border border-[#1E293B] p-12 space-y-4">
+          <div className="rounded-2xl bg-[var(--dark)] border border-[var(--dark)] p-12 space-y-4">
             <MapPin className="w-12 h-12 mx-auto text-indigo-400 opacity-50" />
-            <h3 className="text-lg font-semibold text-[#E2E8F0] font-outfit">
+            <h3 className="text-lg font-semibold text-[var(--ink)] font-outfit">
               Select a City
             </h3>
-            <p className="text-sm text-[#94A3B8] max-w-md mx-auto">
+            <p className="text-sm text-[var(--muted)] max-w-md mx-auto">
               Search for a city above to see sunrise, sunset, twilight times,
               golden hour, and a 7-day forecast.
             </p>

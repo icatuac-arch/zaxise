@@ -221,22 +221,22 @@ export default function TravelPersonalityPage() {
     const experiences = result.experienceIds.map(findAttractionById).filter(Boolean);
 
     return (
-      <div className="min-h-screen" style={{ background: '#FAFBFC' }}>
+      <div className="min-h-screen" style={{ background: 'var(--paper)' }}>
         <div className="mx-auto max-w-3xl px-4 py-16">
           {/* header */}
           <div className="text-center mb-12">
             <div className="text-7xl mb-4">{result.emoji}</div>
-            <h1 className="font-serif text-4xl md:text-5xl font-bold mb-3" style={{ color: '#0F172A' }}>
+            <h1 className="font-serif text-4xl md:text-5xl font-bold mb-3" style={{ color: 'var(--dark)' }}>
               You&apos;re a {result.name}
             </h1>
-            <p className="text-lg leading-relaxed max-w-2xl mx-auto" style={{ color: '#475569' }}>
+            <p className="text-lg leading-relaxed max-w-2xl mx-auto" style={{ color: 'var(--muted)' }}>
               {result.description}
             </p>
           </div>
 
           {/* destinations */}
           <section className="mb-10">
-            <h2 className="font-serif text-2xl font-bold mb-4" style={{ color: '#0F172A' }}>
+            <h2 className="font-serif text-2xl font-bold mb-4" style={{ color: 'var(--dark)' }}>
               Your Perfect Destinations
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -245,13 +245,13 @@ export default function TravelPersonalityPage() {
                   <div
                     key={c.id}
                     className="rounded-2xl p-6 border transition-shadow hover:shadow-lg"
-                    style={{ background: '#fff', borderColor: '#E2E8F0' }}
+                    style={{ background: '#fff', borderColor: 'var(--ink)' }}
                   >
                     <span className="text-4xl">{c.flag}</span>
-                    <h3 className="font-serif text-xl font-bold mt-2" style={{ color: '#0F172A' }}>
+                    <h3 className="font-serif text-xl font-bold mt-2" style={{ color: 'var(--dark)' }}>
                       {c.name}
                     </h3>
-                    <p className="text-sm mt-1" style={{ color: '#64748B' }}>
+                    <p className="text-sm mt-1" style={{ color: 'var(--muted)' }}>
                       {c.tagline}
                     </p>
                   </div>
@@ -261,18 +261,18 @@ export default function TravelPersonalityPage() {
           </section>
 
           {/* itinerary style */}
-          <section className="mb-10 rounded-2xl p-6 border" style={{ background: '#fff', borderColor: '#E2E8F0' }}>
-            <h2 className="font-serif text-2xl font-bold mb-2" style={{ color: '#0F172A' }}>
+          <section className="mb-10 rounded-2xl p-6 border" style={{ background: '#fff', borderColor: 'var(--ink)' }}>
+            <h2 className="font-serif text-2xl font-bold mb-2" style={{ color: 'var(--dark)' }}>
               Your Ideal Itinerary Style
             </h2>
-            <p className="text-lg" style={{ color: '#475569' }}>
+            <p className="text-lg" style={{ color: 'var(--muted)' }}>
               {result.itineraryStyle}
             </p>
           </section>
 
           {/* experiences */}
           <section className="mb-12">
-            <h2 className="font-serif text-2xl font-bold mb-4" style={{ color: '#0F172A' }}>
+            <h2 className="font-serif text-2xl font-bold mb-4" style={{ color: 'var(--dark)' }}>
               You&apos;ll Love These Experiences
             </h2>
             <div className="space-y-4">
@@ -281,17 +281,17 @@ export default function TravelPersonalityPage() {
                   <div
                     key={exp.id}
                     className="rounded-2xl p-6 border transition-shadow hover:shadow-lg"
-                    style={{ background: '#fff', borderColor: '#E2E8F0' }}
+                    style={{ background: '#fff', borderColor: 'var(--ink)' }}
                   >
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <h3 className="font-serif text-lg font-bold" style={{ color: '#0F172A' }}>
+                        <h3 className="font-serif text-lg font-bold" style={{ color: 'var(--dark)' }}>
                           {exp.name}
                         </h3>
-                        <p className="text-sm mt-0.5" style={{ color: '#0EA5E9' }}>
+                        <p className="text-sm mt-0.5" style={{ color: 'var(--primary)' }}>
                           {exp.cityName}, {exp.countryName}
                         </p>
-                        <p className="text-sm mt-2 leading-relaxed" style={{ color: '#475569' }}>
+                        <p className="text-sm mt-2 leading-relaxed" style={{ color: 'var(--muted)' }}>
                           {exp.description}
                         </p>
                       </div>
@@ -313,14 +313,14 @@ export default function TravelPersonalityPage() {
             <button
               onClick={handleShare}
               className="rounded-full px-8 py-3 font-semibold text-white transition-transform hover:scale-105"
-              style={{ background: '#0EA5E9' }}
+              style={{ background: 'var(--primary)' }}
             >
               {copied ? 'Copied to clipboard!' : 'Share Your Result'}
             </button>
             <button
               onClick={handleRestart}
               className="rounded-full px-8 py-3 font-semibold border-2 transition-transform hover:scale-105"
-              style={{ borderColor: '#0EA5E9', color: '#0EA5E9' }}
+              style={{ borderColor: 'var(--primary)', color: 'var(--primary)' }}
             >
               Retake Quiz
             </button>
@@ -334,28 +334,28 @@ export default function TravelPersonalityPage() {
   const q = QUESTIONS[currentQ];
 
   return (
-    <div className="min-h-screen" style={{ background: '#FAFBFC' }}>
+    <div className="min-h-screen" style={{ background: 'var(--paper)' }}>
       <div className="mx-auto max-w-2xl px-4 py-16">
         {/* title */}
         <div className="text-center mb-12">
-          <h1 className="font-serif text-4xl md:text-5xl font-bold mb-3" style={{ color: '#0F172A' }}>
+          <h1 className="font-serif text-4xl md:text-5xl font-bold mb-3" style={{ color: 'var(--dark)' }}>
             What&apos;s Your Travel Personality?
           </h1>
-          <p className="text-lg" style={{ color: '#64748B' }}>
+          <p className="text-lg" style={{ color: 'var(--muted)' }}>
             8 questions. No wrong answers. Discover your travel DNA.
           </p>
         </div>
 
         {/* progress bar */}
         <div className="mb-8">
-          <div className="flex justify-between text-sm font-medium mb-2" style={{ color: '#64748B' }}>
+          <div className="flex justify-between text-sm font-medium mb-2" style={{ color: 'var(--muted)' }}>
             <span>Question {currentQ + 1} of 8</span>
             <span>{progress} answered</span>
           </div>
-          <div className="h-2 rounded-full" style={{ background: '#E2E8F0' }}>
+          <div className="h-2 rounded-full" style={{ background: 'var(--ink)' }}>
             <div
               className="h-2 rounded-full transition-all duration-500"
-              style={{ background: '#0EA5E9', width: `${(progress / 8) * 100}%` }}
+              style={{ background: 'var(--primary)', width: `${(progress / 8) * 100}%` }}
             />
           </div>
         </div>
@@ -368,8 +368,8 @@ export default function TravelPersonalityPage() {
               onClick={() => setCurrentQ(i)}
               className="w-9 h-9 rounded-full text-sm font-semibold transition-all"
               style={{
-                background: i === currentQ ? '#0EA5E9' : answers[i] !== null ? '#BAE6FD' : '#E2E8F0',
-                color: i === currentQ ? '#fff' : answers[i] !== null ? '#0369A1' : '#94A3B8',
+                background: i === currentQ ? 'var(--primary)' : answers[i] !== null ? '#BAE6FD' : 'var(--ink)',
+                color: i === currentQ ? '#fff' : answers[i] !== null ? 'var(--primary-hover)' : 'var(--muted)',
               }}
             >
               {i + 1}
@@ -378,7 +378,7 @@ export default function TravelPersonalityPage() {
         </div>
 
         {/* question */}
-        <h2 className="font-serif text-2xl md:text-3xl font-bold text-center mb-8" style={{ color: '#0F172A' }}>
+        <h2 className="font-serif text-2xl md:text-3xl font-bold text-center mb-8" style={{ color: 'var(--dark)' }}>
           {q.question}
         </h2>
 
@@ -393,11 +393,11 @@ export default function TravelPersonalityPage() {
                 className="rounded-2xl p-5 text-left border-2 transition-all hover:shadow-md"
                 style={{
                   background: selected ? '#F0F9FF' : '#fff',
-                  borderColor: selected ? '#0EA5E9' : '#E2E8F0',
+                  borderColor: selected ? 'var(--primary)' : 'var(--ink)',
                 }}
               >
                 <span className="text-3xl block mb-2">{c.emoji}</span>
-                <span className="text-base font-medium" style={{ color: '#0F172A' }}>
+                <span className="text-base font-medium" style={{ color: 'var(--dark)' }}>
                   {c.text}
                 </span>
               </button>
@@ -411,7 +411,7 @@ export default function TravelPersonalityPage() {
             disabled={currentQ === 0}
             onClick={() => setCurrentQ(currentQ - 1)}
             className="rounded-full px-6 py-2.5 font-semibold border-2 transition-opacity disabled:opacity-30"
-            style={{ borderColor: '#CBD5E1', color: '#475569' }}
+            style={{ borderColor: '#CBD5E1', color: 'var(--muted)' }}
           >
             Previous
           </button>
@@ -421,7 +421,7 @@ export default function TravelPersonalityPage() {
               disabled={answers[currentQ] === null}
               onClick={() => setCurrentQ(currentQ + 1)}
               className="rounded-full px-6 py-2.5 font-semibold text-white transition-opacity disabled:opacity-30"
-              style={{ background: '#0EA5E9' }}
+              style={{ background: 'var(--primary)' }}
             >
               Next
             </button>
@@ -430,7 +430,7 @@ export default function TravelPersonalityPage() {
               disabled={progress < 8}
               onClick={handleFinish}
               className="rounded-full px-8 py-2.5 font-bold text-white transition-all hover:scale-105 disabled:opacity-30"
-              style={{ background: progress >= 8 ? '#F59E0B' : '#CBD5E1' }}
+              style={{ background: progress >= 8 ? 'var(--accent)' : '#CBD5E1' }}
             >
               See My Personality
             </button>

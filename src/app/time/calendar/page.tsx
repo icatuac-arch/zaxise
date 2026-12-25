@@ -165,14 +165,14 @@ function MiniCalendar({ year, month, label }: { year: number; month: number; lab
   const firstDay = getFirstDayOfMonth(year, month)
 
   return (
-    <div className="bg-[#030712] border border-[#1E293B] rounded-xl p-3">
-      <p className="text-xs text-[#94A3B8] text-center mb-2 font-medium">{label}</p>
+    <div className="bg-[var(--paper)] border border-[var(--dark)] rounded-xl p-3">
+      <p className="text-xs text-[var(--muted)] text-center mb-2 font-medium">{label}</p>
       <p className="text-sm font-heading font-bold text-center mb-2">
         {MONTH_NAMES[month]} {year}
       </p>
       <div className="grid grid-cols-7 gap-0.5 text-center">
         {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => (
-          <span key={i} className="text-[10px] text-[#94A3B8]">{d}</span>
+          <span key={i} className="text-[10px] text-[var(--muted)]">{d}</span>
         ))}
         {Array.from({ length: firstDay }).map((_, i) => (
           <span key={`e-${i}`} />
@@ -187,7 +187,7 @@ function MiniCalendar({ year, month, label }: { year: number; month: number; lab
             <span
               key={day}
               className={`text-[10px] w-5 h-5 flex items-center justify-center rounded-full ${
-                isToday ? 'bg-[#4F46E5] text-white font-bold' : 'text-[#E2E8F0]'
+                isToday ? 'bg-[var(--primary)] text-white font-bold' : 'text-[var(--ink)]'
               }`}
             >
               {day}
@@ -278,18 +278,18 @@ export default function CalendarPage() {
   const nextMonthDate = month === 11 ? { year: year + 1, month: 0 } : { year, month: month + 1 }
 
   return (
-    <div className="min-h-screen bg-[#030712] text-[#E2E8F0]">
+    <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 sm:pt-12 pb-8">
         {/* Hero */}
         <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#4F46E5]/10 border border-[#4F46E5]/20 text-[#4F46E5] text-sm font-medium mb-4">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--primary)]/10 border border-[var(--primary)]/20 text-[var(--primary)] text-sm font-medium mb-4">
             <CalendarIcon className="w-4 h-4" />
             Calendar
           </div>
-          <h1 className="font-heading text-4xl sm:text-5xl font-bold mb-3 bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] bg-clip-text text-transparent">
+          <h1 className="font-heading text-4xl sm:text-5xl font-bold mb-3 bg-gradient-to-r from-[var(--primary)] to-[var(--accent)] bg-clip-text text-transparent">
             Monthly Calendar
           </h1>
-          <p className="text-[#94A3B8] text-lg max-w-2xl mx-auto">
+          <p className="text-[var(--muted)] text-lg max-w-2xl mx-auto">
             Navigate months, view moon phases, and track astronomical events like eclipses and meteor showers.
           </p>
         </div>
@@ -299,7 +299,7 @@ export default function CalendarPage() {
           <div className="flex items-center gap-3">
             <button
               onClick={prevMonth}
-              className="p-2 rounded-lg border border-[#1E293B] hover:border-[#4F46E5] hover:bg-[#4F46E5]/10 transition-colors"
+              className="p-2 rounded-lg border border-[var(--dark)] hover:border-[var(--primary)] hover:bg-[var(--primary)]/10 transition-colors"
               aria-label="Previous month"
             >
               <ChevronLeft className="w-5 h-5" />
@@ -309,7 +309,7 @@ export default function CalendarPage() {
               <select
                 value={month}
                 onChange={(e) => setMonth(Number(e.target.value))}
-                className="bg-[#0F172A] border border-[#1E293B] rounded-lg px-3 py-2 text-sm font-heading font-bold focus:outline-none focus:border-[#4F46E5] appearance-none cursor-pointer"
+                className="bg-[var(--dark)] border border-[var(--dark)] rounded-lg px-3 py-2 text-sm font-heading font-bold focus:outline-none focus:border-[var(--primary)] appearance-none cursor-pointer"
               >
                 {MONTH_NAMES.map((name, i) => (
                   <option key={i} value={i}>{name}</option>
@@ -318,7 +318,7 @@ export default function CalendarPage() {
               <select
                 value={year}
                 onChange={(e) => setYear(Number(e.target.value))}
-                className="bg-[#0F172A] border border-[#1E293B] rounded-lg px-3 py-2 text-sm font-heading font-bold focus:outline-none focus:border-[#4F46E5] appearance-none cursor-pointer"
+                className="bg-[var(--dark)] border border-[var(--dark)] rounded-lg px-3 py-2 text-sm font-heading font-bold focus:outline-none focus:border-[var(--primary)] appearance-none cursor-pointer"
               >
                 {Array.from({ length: 21 }, (_, i) => 2020 + i).map((y) => (
                   <option key={y} value={y}>{y}</option>
@@ -328,7 +328,7 @@ export default function CalendarPage() {
 
             <button
               onClick={nextMonth}
-              className="p-2 rounded-lg border border-[#1E293B] hover:border-[#4F46E5] hover:bg-[#4F46E5]/10 transition-colors"
+              className="p-2 rounded-lg border border-[var(--dark)] hover:border-[var(--primary)] hover:bg-[var(--primary)]/10 transition-colors"
               aria-label="Next month"
             >
               <ChevronRight className="w-5 h-5" />
@@ -337,7 +337,7 @@ export default function CalendarPage() {
 
           <button
             onClick={goToToday}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-medium transition-colors"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--primary)] hover:bg-[#4338CA] text-white text-sm font-medium transition-colors"
           >
             <RotateCcw className="w-4 h-4" />
             Go to Today
@@ -345,12 +345,12 @@ export default function CalendarPage() {
         </div>
 
         {/* Main Calendar Grid */}
-        <div className="bg-[#0F172A] border border-[#1E293B] rounded-2xl overflow-hidden mb-8">
+        <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-2xl overflow-hidden mb-8">
           {/* Day headers */}
-          <div className="grid grid-cols-[48px_repeat(7,1fr)] border-b border-[#1E293B]">
-            <div className="p-2 text-center text-xs text-[#94A3B8] font-medium">Wk</div>
+          <div className="grid grid-cols-[48px_repeat(7,1fr)] border-b border-[var(--dark)]">
+            <div className="p-2 text-center text-xs text-[var(--muted)] font-medium">Wk</div>
             {DAY_NAMES.map((day) => (
-              <div key={day} className="p-2 text-center text-xs text-[#94A3B8] font-medium border-l border-[#1E293B]">
+              <div key={day} className="p-2 text-center text-xs text-[var(--muted)] font-medium border-l border-[var(--dark)]">
                 {day}
               </div>
             ))}
@@ -360,13 +360,13 @@ export default function CalendarPage() {
           {calendarRows.map((row, rowIdx) => {
             const weekNum = row.find(c => c.weekNum !== null)?.weekNum
             return (
-              <div key={rowIdx} className="grid grid-cols-[48px_repeat(7,1fr)] border-b border-[#1E293B] last:border-b-0">
-                <div className="p-2 flex items-start justify-center text-xs text-[#94A3B8] font-mono">
+              <div key={rowIdx} className="grid grid-cols-[48px_repeat(7,1fr)] border-b border-[var(--dark)] last:border-b-0">
+                <div className="p-2 flex items-start justify-center text-xs text-[var(--muted)] font-mono">
                   {weekNum ?? ''}
                 </div>
                 {row.map((cell, cellIdx) => {
                   if (cell.day === null) {
-                    return <div key={cellIdx} className="min-h-[80px] sm:min-h-[100px] border-l border-[#1E293B] bg-[#030712]/30" />
+                    return <div key={cellIdx} className="min-h-[80px] sm:min-h-[100px] border-l border-[var(--dark)] bg-[var(--paper)]/30" />
                   }
 
                   const isToday =
@@ -379,14 +379,14 @@ export default function CalendarPage() {
                   return (
                     <div
                       key={cellIdx}
-                      className={`min-h-[80px] sm:min-h-[100px] border-l border-[#1E293B] p-1.5 transition-colors ${
-                        isToday ? 'bg-[#4F46E5]/10 ring-1 ring-inset ring-[#4F46E5]/30' : 'hover:bg-[#0F172A]/50'
+                      className={`min-h-[80px] sm:min-h-[100px] border-l border-[var(--dark)] p-1.5 transition-colors ${
+                        isToday ? 'bg-[var(--primary)]/10 ring-1 ring-inset ring-[var(--primary)]/30' : 'hover:bg-[var(--dark)]/50'
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1">
                         <span
                           className={`text-sm font-medium w-7 h-7 flex items-center justify-center rounded-full ${
-                            isToday ? 'bg-[#4F46E5] text-white font-bold' : ''
+                            isToday ? 'bg-[var(--primary)] text-white font-bold' : ''
                           }`}
                         >
                           {cell.day}
@@ -398,7 +398,7 @@ export default function CalendarPage() {
 
                       {events.map((event, eIdx) => {
                         const Icon = EVENT_ICONS[event.type] || Star
-                        const color = EVENT_COLORS[event.type] || 'text-[#94A3B8]'
+                        const color = EVENT_COLORS[event.type] || 'text-[var(--muted)]'
                         return (
                           <div
                             key={eIdx}
@@ -406,7 +406,7 @@ export default function CalendarPage() {
                             title={event.title}
                           >
                             <Icon className={`w-3 h-3 shrink-0 ${color}`} />
-                            <span className="text-[10px] sm:text-xs text-[#94A3B8] truncate leading-tight">
+                            <span className="text-[10px] sm:text-xs text-[var(--muted)] truncate leading-tight">
                               {event.title.length > 20 ? event.title.slice(0, 20) + '...' : event.title}
                             </span>
                           </div>
@@ -446,27 +446,27 @@ export default function CalendarPage() {
           if (monthEvents.length === 0) return null
 
           return (
-            <div className="bg-[#0F172A] border border-[#1E293B] rounded-2xl p-6">
+            <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-2xl p-6">
               <h2 className="font-heading text-xl font-bold mb-4">
                 Events in {MONTH_NAMES[month]} {year}
               </h2>
               <div className="space-y-3">
                 {monthEvents.map((event, i) => {
                   const Icon = EVENT_ICONS[event.type] || Star
-                  const color = EVENT_COLORS[event.type] || 'text-[#94A3B8]'
+                  const color = EVENT_COLORS[event.type] || 'text-[var(--muted)]'
                   const day = parseInt(event.date.split('-')[2], 10)
                   return (
-                    <div key={i} className="flex items-center gap-4 p-3 rounded-xl bg-[#030712] border border-[#1E293B]">
-                      <div className="w-10 h-10 rounded-lg bg-[#0F172A] border border-[#1E293B] flex items-center justify-center">
+                    <div key={i} className="flex items-center gap-4 p-3 rounded-xl bg-[var(--paper)] border border-[var(--dark)]">
+                      <div className="w-10 h-10 rounded-lg bg-[var(--dark)] border border-[var(--dark)] flex items-center justify-center">
                         <Icon className={`w-5 h-5 ${color}`} />
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="font-medium text-sm">{event.title}</p>
-                        <p className="text-xs text-[#94A3B8]">
+                        <p className="text-xs text-[var(--muted)]">
                           {MONTH_NAMES[month]} {day}, {year}
                         </p>
                       </div>
-                      <span className="text-xs text-[#94A3B8] capitalize px-2 py-1 rounded-md bg-[#0F172A] border border-[#1E293B]">
+                      <span className="text-xs text-[var(--muted)] capitalize px-2 py-1 rounded-md bg-[var(--dark)] border border-[var(--dark)]">
                         {event.type === 'fullmoon' ? 'Full Moon' : event.type}
                       </span>
                     </div>
@@ -478,12 +478,12 @@ export default function CalendarPage() {
         })()}
 
         {/* Legend */}
-        <div className="mt-6 flex flex-wrap items-center gap-4 text-xs text-[#94A3B8]">
+        <div className="mt-6 flex flex-wrap items-center gap-4 text-xs text-[var(--muted)]">
           <span className="flex items-center gap-1.5"><Eclipse className="w-3.5 h-3.5 text-amber-400" /> Eclipse</span>
           <span className="flex items-center gap-1.5"><Sparkles className="w-3.5 h-3.5 text-cyan-400" /> Meteor Shower</span>
           <span className="flex items-center gap-1.5"><Moon className="w-3.5 h-3.5 text-slate-300" /> Full Moon</span>
           <span className="flex items-center gap-1.5"><Sun className="w-3.5 h-3.5 text-orange-400" /> Solstice / Equinox</span>
-          <span className="flex items-center gap-1.5"><CircleDot className="w-3.5 h-3.5 text-[#4F46E5]" /> Today</span>
+          <span className="flex items-center gap-1.5"><CircleDot className="w-3.5 h-3.5 text-[var(--primary)]" /> Today</span>
         </div>
       </div>
     </div>

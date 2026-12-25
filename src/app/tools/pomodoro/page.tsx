@@ -125,39 +125,39 @@ export default function PomodoroPage() {
   const strokeDashoffset = circumference - (progress / 100) * circumference
 
   const sessionLabel = session === 'work' ? 'Working' : session === 'short' ? 'Short Break' : 'Long Break'
-  const sessionColor = session === 'work' ? '#E8970A' : session === 'short' ? '#4ADE80' : '#60A5FA'
+  const sessionColor = session === 'work' ? 'var(--primary)' : session === 'short' ? '#4ADE80' : '#60A5FA'
 
   return (
-    <div className={`min-h-screen flex flex-col bg-[#070510] text-white transition-all ${flash ? 'ring-4 ring-[#E8970A] ring-inset' : ''}`} style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className={`min-h-screen flex flex-col bg-[var(--paper)] text-white transition-all ${flash ? 'ring-4 ring-[var(--primary)] ring-inset' : ''}`} style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full flex flex-col items-center">
         <div className="mb-6 w-full flex items-start justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-[#E8970A] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+            <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
               <Timer size={28} /> Pomodoro Timer
             </h1>
             <p className="text-gray-400 mt-1 text-sm">Stay focused with the Pomodoro Technique.</p>
           </div>
-          <button onClick={() => setShowSettings(!showSettings)} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-gray-400 border border-[#1A1726] hover:bg-white/5 text-sm">
+          <button onClick={() => setShowSettings(!showSettings)} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-gray-400 border border-[var(--line)] hover:bg-white/5 text-sm">
             <Settings size={14} /> Settings
           </button>
         </div>
 
         {/* Intro Section */}
-        <div className="mb-8 w-full rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 w-full rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
             <div className="flex flex-col items-center gap-1">
-              <div className="w-16 h-16 rounded-full border-2 border-[#E8970A]/60 bg-[#E8970A]/10 flex items-center justify-center text-[#E8970A] text-sm font-bold">25:00</div>
+              <div className="w-16 h-16 rounded-full border-2 border-[var(--primary)]/60 bg-[var(--primary)]/10 flex items-center justify-center text-[var(--primary)] text-sm font-bold">25:00</div>
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Set work/break times</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Start timer</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Stay focused</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -167,22 +167,22 @@ export default function PomodoroPage() {
 
         {/* Settings panel */}
         {showSettings && (
-          <div className="w-full bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 mb-6 grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
+          <div className="w-full bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 mb-6 grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
             <label className="flex flex-col gap-1">
               <span className="text-gray-400">Work (min)</span>
-              <input type="number" min={5} max={60} value={workMin} onChange={e => { const v = Math.max(5, Math.min(60, +e.target.value)); setWorkMin(v); if (session === 'work' && !running) setTimeLeft(v * 60) }} className="bg-[#070510] border border-[#1A1726] rounded px-2 py-1 text-white" />
+              <input type="number" min={5} max={60} value={workMin} onChange={e => { const v = Math.max(5, Math.min(60, +e.target.value)); setWorkMin(v); if (session === 'work' && !running) setTimeLeft(v * 60) }} className="bg-[var(--paper)] border border-[var(--line)] rounded px-2 py-1 text-white" />
             </label>
             <label className="flex flex-col gap-1">
               <span className="text-gray-400">Short break (min)</span>
-              <input type="number" min={1} max={15} value={shortMin} onChange={e => { const v = Math.max(1, Math.min(15, +e.target.value)); setShortMin(v); if (session === 'short' && !running) setTimeLeft(v * 60) }} className="bg-[#070510] border border-[#1A1726] rounded px-2 py-1 text-white" />
+              <input type="number" min={1} max={15} value={shortMin} onChange={e => { const v = Math.max(1, Math.min(15, +e.target.value)); setShortMin(v); if (session === 'short' && !running) setTimeLeft(v * 60) }} className="bg-[var(--paper)] border border-[var(--line)] rounded px-2 py-1 text-white" />
             </label>
             <label className="flex flex-col gap-1">
               <span className="text-gray-400">Long break (min)</span>
-              <input type="number" min={5} max={30} value={longMin} onChange={e => { const v = Math.max(5, Math.min(30, +e.target.value)); setLongMin(v); if (session === 'long' && !running) setTimeLeft(v * 60) }} className="bg-[#070510] border border-[#1A1726] rounded px-2 py-1 text-white" />
+              <input type="number" min={5} max={30} value={longMin} onChange={e => { const v = Math.max(5, Math.min(30, +e.target.value)); setLongMin(v); if (session === 'long' && !running) setTimeLeft(v * 60) }} className="bg-[var(--paper)] border border-[var(--line)] rounded px-2 py-1 text-white" />
             </label>
             <label className="flex flex-col gap-1">
               <span className="text-gray-400">Long break after</span>
-              <input type="number" min={2} max={10} value={longAfter} onChange={e => setLongAfter(Math.max(2, Math.min(10, +e.target.value)))} className="bg-[#070510] border border-[#1A1726] rounded px-2 py-1 text-white" />
+              <input type="number" min={2} max={10} value={longAfter} onChange={e => setLongAfter(Math.max(2, Math.min(10, +e.target.value)))} className="bg-[var(--paper)] border border-[var(--line)] rounded px-2 py-1 text-white" />
             </label>
           </div>
         )}
@@ -197,7 +197,7 @@ export default function PomodoroPage() {
         {/* Circular timer */}
         <div className="relative w-64 h-64 mb-8">
           <svg className="w-full h-full -rotate-90" viewBox="0 0 256 256">
-            <circle cx="128" cy="128" r="120" stroke="#1A1726" strokeWidth="8" fill="none" />
+            <circle cx="128" cy="128" r="120" stroke="var(--line)" strokeWidth="8" fill="none" />
             <circle
               cx="128" cy="128" r="120"
               stroke={sessionColor}
@@ -220,14 +220,14 @@ export default function PomodoroPage() {
         <div className="flex gap-3 mb-8">
           <button
             onClick={() => setRunning(!running)}
-            className="flex items-center gap-2 px-6 py-3 rounded-xl text-black font-medium bg-[#E8970A] hover:bg-[#E8970A]/90"
+            className="flex items-center gap-2 px-6 py-3 rounded-xl text-black font-medium bg-[var(--primary)] hover:bg-[var(--primary)]/90"
           >
             {running ? <Pause size={18} /> : <Play size={18} />}
             {running ? 'Pause' : 'Start'}
           </button>
           <button
             onClick={reset}
-            className="flex items-center gap-2 px-4 py-3 rounded-xl border border-[#1A1726] text-gray-300 hover:bg-white/5"
+            className="flex items-center gap-2 px-4 py-3 rounded-xl border border-[var(--line)] text-gray-300 hover:bg-white/5"
           >
             <RotateCcw size={18} /> Reset
           </button>
@@ -236,26 +236,26 @@ export default function PomodoroPage() {
         {/* Sound toggle */}
         <div className="mb-4">
           <label className="flex items-center gap-2 text-sm text-gray-400 cursor-pointer">
-            <input type="checkbox" checked={soundEnabled} onChange={e => setSoundEnabled(e.target.checked)} className="accent-[#E8970A]" />
+            <input type="checkbox" checked={soundEnabled} onChange={e => setSoundEnabled(e.target.checked)} className="accent-[var(--primary)]" />
             Sound notifications
           </label>
         </div>
 
         {/* Pomodoro count */}
         <div className="flex gap-4 w-full max-w-md">
-          <div className="flex-1 bg-[#0F0D1A] border border-[#1A1726] rounded-xl px-6 py-4 text-center">
-            <div className="text-2xl font-bold text-[#E8970A]">{completedPomodoros}</div>
+          <div className="flex-1 bg-[var(--paper)] border border-[var(--line)] rounded-xl px-6 py-4 text-center">
+            <div className="text-2xl font-bold text-[var(--primary)]">{completedPomodoros}</div>
             <div className="text-sm text-gray-400">This Session</div>
           </div>
-          <div className="flex-1 bg-[#0F0D1A] border border-[#1A1726] rounded-xl px-6 py-4 text-center">
-            <div className="text-2xl font-bold text-[#E8970A]">{todayCount}</div>
+          <div className="flex-1 bg-[var(--paper)] border border-[var(--line)] rounded-xl px-6 py-4 text-center">
+            <div className="text-2xl font-bold text-[var(--primary)]">{todayCount}</div>
             <div className="text-sm text-gray-400">Today</div>
           </div>
         </div>
 
         {/* Weekly stats */}
         {Object.keys(dailyStats).length > 0 && (
-          <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl px-6 py-4 mt-4 w-full max-w-md">
+          <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl px-6 py-4 mt-4 w-full max-w-md">
             <h3 className="text-xs text-gray-400 uppercase tracking-wider mb-3">Last 7 Days</h3>
             <div className="flex items-end gap-1 h-16">
               {Array.from({ length: 7 }).map((_, i) => {
@@ -267,7 +267,7 @@ export default function PomodoroPage() {
                 const height = count > 0 ? Math.max(8, (count / maxCount) * 100) : 4
                 return (
                   <div key={i} className="flex-1 flex flex-col items-center gap-1">
-                    <div className="w-full rounded-t" style={{ height: `${height}%`, backgroundColor: count > 0 ? '#E8970A' : '#1A1726' }} />
+                    <div className="w-full rounded-t" style={{ height: `${height}%`, backgroundColor: count > 0 ? 'var(--primary)' : 'var(--line)' }} />
                     <span className="text-[8px] text-gray-500">{date.toLocaleDateString('en', { weekday: 'narrow' })}</span>
                   </div>
                 )

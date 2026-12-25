@@ -33,13 +33,13 @@ function HeroOrbitalSVG() {
     <svg viewBox="0 0 400 400" className="w-full max-w-md mx-auto" aria-label="Earth with LEO, MEO, and GEO orbital rings">
       <defs>
         <radialGradient id="earthGrad" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#06B6D4" stopOpacity="0.9" />
+          <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.9" />
           <stop offset="50%" stopColor="#3B82F6" stopOpacity="0.8" />
           <stop offset="100%" stopColor="#1E40AF" stopOpacity="1" />
         </radialGradient>
         <radialGradient id="earthGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#06B6D4" stopOpacity="0.15" />
-          <stop offset="100%" stopColor="#06B6D4" stopOpacity="0" />
+          <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.15" />
+          <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
         </radialGradient>
         <filter id="glow">
           <feGaussianBlur stdDeviation="3" result="blur" />
@@ -54,7 +54,7 @@ function HeroOrbitalSVG() {
       <circle cx="200" cy="200" r="120" fill="url(#earthGlow)" />
 
       {/* GEO orbit */}
-      <ellipse cx="200" cy="200" rx="180" ry="60" fill="none" stroke="#4F46E5" strokeWidth="1" strokeDasharray="6 4" opacity="0.5" transform="rotate(-15 200 200)">
+      <ellipse cx="200" cy="200" rx="180" ry="60" fill="none" stroke="var(--primary)" strokeWidth="1" strokeDasharray="6 4" opacity="0.5" transform="rotate(-15 200 200)">
         <animateTransform attributeName="transform" type="rotate" from="-15 200 200" to="345 200 200" dur="40s" repeatCount="indefinite" />
       </ellipse>
       <circle cx="380" cy="200" r="4" fill="#A78BFA" filter="url(#glow)">
@@ -62,7 +62,7 @@ function HeroOrbitalSVG() {
       </circle>
 
       {/* MEO orbit */}
-      <ellipse cx="200" cy="200" rx="140" ry="50" fill="none" stroke="#06B6D4" strokeWidth="1.2" strokeDasharray="4 3" opacity="0.6" transform="rotate(10 200 200)">
+      <ellipse cx="200" cy="200" rx="140" ry="50" fill="none" stroke="var(--accent)" strokeWidth="1.2" strokeDasharray="4 3" opacity="0.6" transform="rotate(10 200 200)">
         <animateTransform attributeName="transform" type="rotate" from="10 200 200" to="370 200 200" dur="24s" repeatCount="indefinite" />
       </ellipse>
       <circle cx="340" cy="200" r="3.5" fill="#22D3EE" filter="url(#glow)">
@@ -100,9 +100,9 @@ function HeroOrbitalSVG() {
 function OrbitDiagramSVG({ type }: { type: string }) {
   const configs: Record<string, { rx: number; ry: number; color: string; earthR: number; satR: number; dasharray: string }> = {
     LEO: { rx: 38, ry: 14, color: '#34D399', earthR: 18, satR: 2.5, dasharray: '3 2' },
-    MEO: { rx: 48, ry: 16, color: '#06B6D4', earthR: 14, satR: 2.5, dasharray: '4 3' },
+    MEO: { rx: 48, ry: 16, color: 'var(--accent)', earthR: 14, satR: 2.5, dasharray: '4 3' },
     GEO: { rx: 55, ry: 10, color: '#A78BFA', earthR: 12, satR: 2.5, dasharray: '5 3' },
-    HEO: { rx: 55, ry: 30, color: '#F59E0B', earthR: 12, satR: 2.5, dasharray: '6 4' },
+    HEO: { rx: 55, ry: 30, color: 'var(--accent)', earthR: 12, satR: 2.5, dasharray: '6 4' },
     Polar: { rx: 14, ry: 50, color: '#EC4899', earthR: 14, satR: 2.5, dasharray: '3 2' },
     'Sun-Sync': { rx: 16, ry: 48, color: '#F97316', earthR: 14, satR: 2.5, dasharray: '4 2' },
   };
@@ -168,7 +168,7 @@ const orbitTypes = [
     period: '~2 - 12 hours',
     uses: 'GPS, GLONASS, Galileo, navigation systems',
     activeSats: '~150',
-    color: '#06B6D4',
+    color: 'var(--accent)',
     icon: Navigation,
     description: 'The navigation belt. GPS, GLONASS, and Galileo satellites orbit here, providing precise positioning to billions of devices on Earth.',
   },
@@ -190,7 +190,7 @@ const orbitTypes = [
     period: '~12 hours (Molniya)',
     uses: 'High-latitude coverage, Russia\'s Molniya communications, Sirius XM',
     activeSats: '~30',
-    color: '#F59E0B',
+    color: 'var(--accent)',
     icon: Activity,
     description: 'Highly elongated orbits that spend most of their time far from Earth at apogee. Molniya orbits provide coverage to high-latitude regions that GEO cannot reach.',
   },
@@ -219,10 +219,10 @@ const orbitTypes = [
 ];
 
 const satelliteStats = [
-  { label: 'Active Satellites in Orbit', value: '~13,000', icon: Satellite, color: '#4F46E5' },
-  { label: 'Total Tracked Objects', value: '~36,500', icon: Eye, color: '#06B6D4' },
+  { label: 'Active Satellites in Orbit', value: '~13,000', icon: Satellite, color: 'var(--primary)' },
+  { label: 'Total Tracked Objects', value: '~36,500', icon: Eye, color: 'var(--accent)' },
   { label: 'SpaceX Starlink Constellation', value: '6,000+', icon: Wifi, color: '#34D399' },
-  { label: 'GPS Constellation', value: '31', icon: Navigation, color: '#F59E0B' },
+  { label: 'GPS Constellation', value: '31', icon: Navigation, color: 'var(--accent)' },
   { label: 'Countries with Satellites', value: '80+', icon: Globe, color: '#EC4899' },
   { label: 'Launches in 2025', value: '200+', icon: Rocket, color: '#A78BFA' },
 ];
@@ -243,7 +243,7 @@ const famousSatellites = [
     orbit: 'L2 Point',
     altitude: '1.5 million km',
     icon: Star,
-    color: '#F59E0B',
+    color: 'var(--accent)',
     description: 'The most powerful space telescope ever built. Orbits the Sun-Earth L2 Lagrange point, observing the universe in infrared to see the first galaxies ever formed.',
   },
   {
@@ -252,7 +252,7 @@ const famousSatellites = [
     orbit: 'MEO',
     altitude: '20,200 km',
     icon: Navigation,
-    color: '#06B6D4',
+    color: 'var(--accent)',
     description: '31 satellites maintained by the US Space Force providing global positioning to billions of devices. Accuracy within a few meters for civilian use.',
   },
   {
@@ -319,7 +319,7 @@ const spaceAgencies = [
     achievement: 'Rosetta comet landing, Galileo navigation',
     website: 'https://www.esa.int',
     flag: '🇪🇺',
-    color: '#4F46E5',
+    color: 'var(--primary)',
   },
   {
     name: 'Roscosmos',
@@ -364,7 +364,7 @@ const spaceAgencies = [
     achievement: 'Reusable rockets, Starlink, crewed Dragon missions',
     website: 'https://www.spacex.com',
     flag: '🚀',
-    color: '#06B6D4',
+    color: 'var(--accent)',
   },
   {
     name: 'Blue Origin',
@@ -404,7 +404,7 @@ export default function SatellitesPage() {
     <main
       className="min-h-screen"
       style={{
-        backgroundColor: '#030712',
+        backgroundColor: 'var(--paper)',
         fontFamily: 'Inter, sans-serif',
       }}
     >
@@ -414,23 +414,23 @@ export default function SatellitesPage() {
         <div
           className="absolute inset-0 opacity-[0.04]"
           style={{
-            backgroundImage: 'radial-gradient(circle, #4F46E5 1px, transparent 1px)',
+            backgroundImage: 'radial-gradient(circle, var(--primary) 1px, transparent 1px)',
             backgroundSize: '32px 32px',
           }}
         />
         <div className="relative max-w-5xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border mb-6" style={{ borderColor: '#1E293B', backgroundColor: '#0F172A' }}>
-            <Satellite className="w-4 h-4" style={{ color: '#06B6D4' }} />
-            <span className="text-sm font-medium" style={{ color: '#94A3B8' }}>Explore Earth&apos;s orbital neighborhood</span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border mb-6" style={{ borderColor: 'var(--dark)', backgroundColor: 'var(--dark)' }}>
+            <Satellite className="w-4 h-4" style={{ color: 'var(--accent)' }} />
+            <span className="text-sm font-medium" style={{ color: 'var(--muted)' }}>Explore Earth&apos;s orbital neighborhood</span>
           </div>
           <h1
             className="text-4xl sm:text-5xl md:text-6xl font-bold mb-4 tracking-tight"
-            style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}
+            style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}
           >
             Satellites &{' '}
-            <span style={{ color: '#4F46E5' }}>Space Orbits</span>
+            <span style={{ color: 'var(--primary)' }}>Space Orbits</span>
           </h1>
-          <p className="text-lg max-w-2xl mx-auto mb-10" style={{ color: '#94A3B8' }}>
+          <p className="text-lg max-w-2xl mx-auto mb-10" style={{ color: 'var(--muted)' }}>
             Over 13,000 active satellites circle our planet in carefully choreographed orbits — from communications and navigation to weather monitoring and deep-space exploration.
           </p>
 
@@ -439,7 +439,7 @@ export default function SatellitesPage() {
           <div className="flex flex-wrap justify-center gap-6 mt-8">
             {[
               { label: 'LEO', color: '#34D399' },
-              { label: 'MEO', color: '#06B6D4' },
+              { label: 'MEO', color: 'var(--accent)' },
               { label: 'GEO', color: '#A78BFA' },
             ].map((o) => (
               <div key={o.label} className="flex items-center gap-2">
@@ -455,10 +455,10 @@ export default function SatellitesPage() {
       <section className="py-12 sm:py-16 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-3" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
+            <h2 className="text-3xl sm:text-4xl font-bold mb-3" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
               Orbit Types Explained
             </h2>
-            <p className="text-base max-w-xl mx-auto" style={{ color: '#94A3B8' }}>
+            <p className="text-base max-w-xl mx-auto" style={{ color: 'var(--muted)' }}>
               Different missions require different orbits. Here are the six major orbital categories used by satellites today.
             </p>
           </div>
@@ -470,7 +470,7 @@ export default function SatellitesPage() {
                 <div
                   key={orbit.name}
                   className="rounded-xl p-6 border transition-all duration-300 hover:border-opacity-60 hover:-translate-y-1"
-                  style={{ backgroundColor: '#0F172A', borderColor: '#1E293B' }}
+                  style={{ backgroundColor: 'var(--dark)', borderColor: 'var(--dark)' }}
                 >
                   {/* SVG diagram */}
                   <OrbitDiagramSVG type={orbit.name} />
@@ -481,32 +481,32 @@ export default function SatellitesPage() {
                       <Icon className="w-5 h-5" style={{ color: orbit.color }} />
                     </div>
                     <div>
-                      <h3 className="text-lg font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
+                      <h3 className="text-lg font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
                         {orbit.name}
                       </h3>
-                      <p className="text-xs" style={{ color: '#94A3B8' }}>{orbit.fullName}</p>
+                      <p className="text-xs" style={{ color: 'var(--muted)' }}>{orbit.fullName}</p>
                     </div>
                   </div>
 
-                  <p className="text-sm mb-4 leading-relaxed" style={{ color: '#94A3B8' }}>{orbit.description}</p>
+                  <p className="text-sm mb-4 leading-relaxed" style={{ color: 'var(--muted)' }}>{orbit.description}</p>
 
                   {/* Stats grid */}
                   <div className="grid grid-cols-2 gap-3">
-                    <div className="rounded-lg p-2.5" style={{ backgroundColor: '#030712' }}>
-                      <p className="text-[10px] uppercase tracking-wider mb-0.5" style={{ color: '#64748B' }}>Altitude</p>
-                      <p className="text-xs font-semibold" style={{ color: '#E2E8F0' }}>{orbit.altitude}</p>
+                    <div className="rounded-lg p-2.5" style={{ backgroundColor: 'var(--paper)' }}>
+                      <p className="text-[10px] uppercase tracking-wider mb-0.5" style={{ color: 'var(--muted)' }}>Altitude</p>
+                      <p className="text-xs font-semibold" style={{ color: 'var(--ink)' }}>{orbit.altitude}</p>
                     </div>
-                    <div className="rounded-lg p-2.5" style={{ backgroundColor: '#030712' }}>
-                      <p className="text-[10px] uppercase tracking-wider mb-0.5" style={{ color: '#64748B' }}>Period</p>
-                      <p className="text-xs font-semibold" style={{ color: '#E2E8F0' }}>{orbit.period}</p>
+                    <div className="rounded-lg p-2.5" style={{ backgroundColor: 'var(--paper)' }}>
+                      <p className="text-[10px] uppercase tracking-wider mb-0.5" style={{ color: 'var(--muted)' }}>Period</p>
+                      <p className="text-xs font-semibold" style={{ color: 'var(--ink)' }}>{orbit.period}</p>
                     </div>
-                    <div className="rounded-lg p-2.5" style={{ backgroundColor: '#030712' }}>
-                      <p className="text-[10px] uppercase tracking-wider mb-0.5" style={{ color: '#64748B' }}>Active Sats</p>
+                    <div className="rounded-lg p-2.5" style={{ backgroundColor: 'var(--paper)' }}>
+                      <p className="text-[10px] uppercase tracking-wider mb-0.5" style={{ color: 'var(--muted)' }}>Active Sats</p>
                       <p className="text-xs font-semibold" style={{ color: orbit.color }}>{orbit.activeSats}</p>
                     </div>
-                    <div className="rounded-lg p-2.5" style={{ backgroundColor: '#030712' }}>
-                      <p className="text-[10px] uppercase tracking-wider mb-0.5" style={{ color: '#64748B' }}>Used For</p>
-                      <p className="text-xs font-semibold leading-snug" style={{ color: '#E2E8F0' }}>{orbit.uses.split(',')[0]}</p>
+                    <div className="rounded-lg p-2.5" style={{ backgroundColor: 'var(--paper)' }}>
+                      <p className="text-[10px] uppercase tracking-wider mb-0.5" style={{ color: 'var(--muted)' }}>Used For</p>
+                      <p className="text-xs font-semibold leading-snug" style={{ color: 'var(--ink)' }}>{orbit.uses.split(',')[0]}</p>
                     </div>
                   </div>
                 </div>
@@ -517,13 +517,13 @@ export default function SatellitesPage() {
       </section>
 
       {/* ====================== SATELLITE STATS ====================== */}
-      <section className="py-12 sm:py-16 px-4 sm:px-6" style={{ backgroundColor: '#0F172A' }}>
+      <section className="py-12 sm:py-16 px-4 sm:px-6" style={{ backgroundColor: 'var(--dark)' }}>
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-3" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
+            <h2 className="text-3xl sm:text-4xl font-bold mb-3" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
               Satellites by the Numbers
             </h2>
-            <p className="text-base max-w-xl mx-auto" style={{ color: '#94A3B8' }}>
+            <p className="text-base max-w-xl mx-auto" style={{ color: 'var(--muted)' }}>
               The scale of humanity&apos;s presence in orbit is staggering and growing fast.
             </p>
           </div>
@@ -535,7 +535,7 @@ export default function SatellitesPage() {
                 <div
                   key={stat.label}
                   className="rounded-xl p-6 border text-center"
-                  style={{ backgroundColor: '#030712', borderColor: '#1E293B' }}
+                  style={{ backgroundColor: 'var(--paper)', borderColor: 'var(--dark)' }}
                 >
                   <div className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: stat.color + '18' }}>
                     <Icon className="w-6 h-6" style={{ color: stat.color }} />
@@ -543,7 +543,7 @@ export default function SatellitesPage() {
                   <p className="text-3xl sm:text-4xl font-bold mb-2" style={{ fontFamily: 'Outfit, sans-serif', color: stat.color }}>
                     {stat.value}
                   </p>
-                  <p className="text-sm font-medium" style={{ color: '#94A3B8' }}>{stat.label}</p>
+                  <p className="text-sm font-medium" style={{ color: 'var(--muted)' }}>{stat.label}</p>
                 </div>
               );
             })}
@@ -557,10 +557,10 @@ export default function SatellitesPage() {
       <section className="py-12 sm:py-16 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-3" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
+            <h2 className="text-3xl sm:text-4xl font-bold mb-3" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
               Famous Satellites & Spacecraft
             </h2>
-            <p className="text-base max-w-xl mx-auto" style={{ color: '#94A3B8' }}>
+            <p className="text-base max-w-xl mx-auto" style={{ color: 'var(--muted)' }}>
               From the telescope that changed astronomy to the farthest object humans have ever sent into space.
             </p>
           </div>
@@ -572,7 +572,7 @@ export default function SatellitesPage() {
                 <div
                   key={sat.name}
                   className="rounded-xl p-6 border flex gap-5 transition-all duration-300 hover:-translate-y-1"
-                  style={{ backgroundColor: '#0F172A', borderColor: '#1E293B' }}
+                  style={{ backgroundColor: 'var(--dark)', borderColor: 'var(--dark)' }}
                 >
                   <div className="shrink-0">
                     <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ backgroundColor: sat.color + '18' }}>
@@ -581,14 +581,14 @@ export default function SatellitesPage() {
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-3 mb-1 flex-wrap">
-                      <h3 className="text-base font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
+                      <h3 className="text-base font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
                         {sat.name}
                       </h3>
                       <span className="text-xs px-2 py-0.5 rounded-full font-medium" style={{ backgroundColor: sat.color + '18', color: sat.color }}>
                         {sat.orbit}
                       </span>
                     </div>
-                    <div className="flex items-center gap-4 mb-2 text-xs" style={{ color: '#64748B' }}>
+                    <div className="flex items-center gap-4 mb-2 text-xs" style={{ color: 'var(--muted)' }}>
                       <span className="flex items-center gap-1">
                         <Clock className="w-3 h-3" />
                         {sat.year}
@@ -598,7 +598,7 @@ export default function SatellitesPage() {
                         {sat.altitude}
                       </span>
                     </div>
-                    <p className="text-sm leading-relaxed" style={{ color: '#94A3B8' }}>{sat.description}</p>
+                    <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>{sat.description}</p>
                   </div>
                 </div>
               );
@@ -608,13 +608,13 @@ export default function SatellitesPage() {
       </section>
 
       {/* ====================== SPACE AGENCIES ====================== */}
-      <section className="py-12 sm:py-16 px-4 sm:px-6" style={{ backgroundColor: '#0F172A' }}>
+      <section className="py-12 sm:py-16 px-4 sm:px-6" style={{ backgroundColor: 'var(--dark)' }}>
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-3" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
+            <h2 className="text-3xl sm:text-4xl font-bold mb-3" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
               Space Agencies & Organizations
             </h2>
-            <p className="text-base max-w-xl mx-auto" style={{ color: '#94A3B8' }}>
+            <p className="text-base max-w-xl mx-auto" style={{ color: 'var(--muted)' }}>
               The governmental and private organizations pushing the boundaries of space exploration.
             </p>
           </div>
@@ -627,17 +627,17 @@ export default function SatellitesPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rounded-xl p-5 border block transition-all duration-300 hover:-translate-y-1 group"
-                style={{ backgroundColor: '#030712', borderColor: '#1E293B' }}
+                style={{ backgroundColor: 'var(--paper)', borderColor: 'var(--dark)' }}
               >
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-2xl">{agency.flag}</span>
-                  <ExternalLink className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: '#64748B' }} />
+                  <ExternalLink className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: 'var(--muted)' }} />
                 </div>
                 <h3 className="text-lg font-bold mb-0.5" style={{ fontFamily: 'Outfit, sans-serif', color: agency.color }}>
                   {agency.name}
                 </h3>
-                <p className="text-xs mb-2" style={{ color: '#64748B' }}>{agency.country} &middot; Est. {agency.founded}</p>
-                <p className="text-xs leading-relaxed" style={{ color: '#94A3B8' }}>{agency.achievement}</p>
+                <p className="text-xs mb-2" style={{ color: 'var(--muted)' }}>{agency.country} &middot; Est. {agency.founded}</p>
+                <p className="text-xs leading-relaxed" style={{ color: 'var(--muted)' }}>{agency.achievement}</p>
               </a>
             ))}
           </div>
@@ -648,14 +648,14 @@ export default function SatellitesPage() {
       <section className="py-12 sm:py-16 px-4 sm:px-6">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border mb-6" style={{ borderColor: '#1E293B', backgroundColor: '#0F172A' }}>
-              <AlertTriangle className="w-4 h-4" style={{ color: '#F59E0B' }} />
-              <span className="text-sm font-medium" style={{ color: '#F59E0B' }}>Critical challenge</span>
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border mb-6" style={{ borderColor: 'var(--dark)', backgroundColor: 'var(--dark)' }}>
+              <AlertTriangle className="w-4 h-4" style={{ color: 'var(--accent)' }} />
+              <span className="text-sm font-medium" style={{ color: 'var(--accent)' }}>Critical challenge</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-bold mb-3" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
+            <h2 className="text-3xl sm:text-4xl font-bold mb-3" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
               Space Debris: The Growing Threat
             </h2>
-            <p className="text-base max-w-2xl mx-auto" style={{ color: '#94A3B8' }}>
+            <p className="text-base max-w-2xl mx-auto" style={{ color: 'var(--muted)' }}>
               Decades of space activity have left Earth&apos;s orbits littered with defunct satellites, spent rocket stages, and collision fragments.
             </p>
           </div>
@@ -664,71 +664,71 @@ export default function SatellitesPage() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-12">
             {[
               { value: '36,500+', label: 'Tracked objects > 10 cm', color: '#EF4444' },
-              { value: '1,000,000+', label: 'Objects 1-10 cm', color: '#F59E0B' },
+              { value: '1,000,000+', label: 'Objects 1-10 cm', color: 'var(--accent)' },
               { value: '130 million+', label: 'Particles < 1 cm', color: '#F97316' },
               { value: '28,000 km/h', label: 'Average debris speed', color: '#EC4899' },
             ].map((d) => (
-              <div key={d.label} className="rounded-xl p-4 border text-center" style={{ backgroundColor: '#0F172A', borderColor: '#1E293B' }}>
+              <div key={d.label} className="rounded-xl p-4 border text-center" style={{ backgroundColor: 'var(--dark)', borderColor: 'var(--dark)' }}>
                 <p className="text-xl sm:text-2xl font-bold mb-1" style={{ fontFamily: 'Outfit, sans-serif', color: d.color }}>{d.value}</p>
-                <p className="text-[11px] leading-tight" style={{ color: '#94A3B8' }}>{d.label}</p>
+                <p className="text-[11px] leading-tight" style={{ color: 'var(--muted)' }}>{d.label}</p>
               </div>
             ))}
           </div>
 
           {/* What is space debris */}
-          <div className="rounded-xl border p-6 sm:p-8 mb-8" style={{ backgroundColor: '#0F172A', borderColor: '#1E293B' }}>
-            <h3 className="text-xl font-bold mb-4 flex items-center gap-3" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
-              <Trash2 className="w-5 h-5" style={{ color: '#F59E0B' }} />
+          <div className="rounded-xl border p-6 sm:p-8 mb-8" style={{ backgroundColor: 'var(--dark)', borderColor: 'var(--dark)' }}>
+            <h3 className="text-xl font-bold mb-4 flex items-center gap-3" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
+              <Trash2 className="w-5 h-5" style={{ color: 'var(--accent)' }} />
               What Is Space Debris?
             </h3>
-            <p className="text-sm leading-relaxed mb-4" style={{ color: '#94A3B8' }}>
+            <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--muted)' }}>
               Space debris (also called space junk or orbital debris) consists of all non-functional, human-made objects in Earth orbit. This includes defunct satellites, spent upper stages of launch vehicles, mission-related debris, fragments from satellite breakups and collisions, and even tiny flecks of paint.
             </p>
-            <p className="text-sm leading-relaxed mb-4" style={{ color: '#94A3B8' }}>
+            <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--muted)' }}>
               At orbital velocities, even a 1 cm object carries the kinetic energy of a hand grenade. A 10 cm object can completely destroy a spacecraft. The International Space Station regularly performs debris avoidance maneuvers — sometimes with only hours of warning.
             </p>
-            <p className="text-sm leading-relaxed" style={{ color: '#94A3B8' }}>
+            <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
               The most densely populated zones are in LEO between 700-1,000 km altitude, which is particularly concerning because debris at these altitudes can persist for centuries before atmospheric drag pulls it down.
             </p>
           </div>
 
           {/* Kessler Syndrome */}
-          <div className="rounded-xl border p-6 sm:p-8 mb-8" style={{ backgroundColor: '#0F172A', borderColor: '#1E293B' }}>
-            <h3 className="text-xl font-bold mb-4 flex items-center gap-3" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
+          <div className="rounded-xl border p-6 sm:p-8 mb-8" style={{ backgroundColor: 'var(--dark)', borderColor: 'var(--dark)' }}>
+            <h3 className="text-xl font-bold mb-4 flex items-center gap-3" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
               <Zap className="w-5 h-5" style={{ color: '#EF4444' }} />
               Kessler Syndrome
             </h3>
-            <p className="text-sm leading-relaxed mb-4" style={{ color: '#94A3B8' }}>
+            <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--muted)' }}>
               Proposed by NASA scientist Donald Kessler in 1978, the Kessler Syndrome describes a catastrophic cascade scenario: as the density of objects in orbit increases, collisions produce more debris, which causes more collisions, creating an exponentially growing cloud of fragments.
             </p>
-            <p className="text-sm leading-relaxed mb-4" style={{ color: '#94A3B8' }}>
+            <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--muted)' }}>
               In the worst case, this runaway chain reaction could render entire orbital altitudes unusable for generations. Some scientists believe the cascade has already begun in the most congested regions of LEO.
             </p>
-            <div className="rounded-lg p-4" style={{ backgroundColor: '#030712', borderLeft: '3px solid #EF4444' }}>
-              <p className="text-sm font-medium" style={{ color: '#E2E8F0' }}>
+            <div className="rounded-lg p-4" style={{ backgroundColor: 'var(--paper)', borderLeft: '3px solid #EF4444' }}>
+              <p className="text-sm font-medium" style={{ color: 'var(--ink)' }}>
                 &ldquo;We&apos;re at the point where even if we stopped all launches today, the debris population would continue to grow due to collisions between existing objects.&rdquo;
               </p>
-              <p className="text-xs mt-2" style={{ color: '#64748B' }}>
+              <p className="text-xs mt-2" style={{ color: 'var(--muted)' }}>
                 — Donald Kessler, NASA (retired)
               </p>
             </div>
           </div>
 
           {/* Major collision events */}
-          <div className="rounded-xl border p-6 sm:p-8 mb-8" style={{ backgroundColor: '#0F172A', borderColor: '#1E293B' }}>
-            <h3 className="text-xl font-bold mb-6 flex items-center gap-3" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
-              <AlertTriangle className="w-5 h-5" style={{ color: '#F59E0B' }} />
+          <div className="rounded-xl border p-6 sm:p-8 mb-8" style={{ backgroundColor: 'var(--dark)', borderColor: 'var(--dark)' }}>
+            <h3 className="text-xl font-bold mb-6 flex items-center gap-3" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
+              <AlertTriangle className="w-5 h-5" style={{ color: 'var(--accent)' }} />
               Major Debris-Creating Events
             </h3>
             <div className="space-y-6">
               {debrisEvents.map((event) => (
                 <div key={event.year} className="flex gap-4">
-                  <div className="shrink-0 w-14 h-14 rounded-lg flex items-center justify-center" style={{ backgroundColor: '#030712' }}>
-                    <span className="text-sm font-bold" style={{ color: '#F59E0B' }}>{event.year}</span>
+                  <div className="shrink-0 w-14 h-14 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--paper)' }}>
+                    <span className="text-sm font-bold" style={{ color: 'var(--accent)' }}>{event.year}</span>
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold mb-1" style={{ color: '#E2E8F0' }}>{event.title}</h4>
-                    <p className="text-sm leading-relaxed" style={{ color: '#94A3B8' }}>{event.description}</p>
+                    <h4 className="text-sm font-bold mb-1" style={{ color: 'var(--ink)' }}>{event.title}</h4>
+                    <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>{event.description}</p>
                   </div>
                 </div>
               ))}
@@ -736,8 +736,8 @@ export default function SatellitesPage() {
           </div>
 
           {/* Cleanup efforts */}
-          <div className="rounded-xl border p-6 sm:p-8" style={{ backgroundColor: '#0F172A', borderColor: '#1E293B' }}>
-            <h3 className="text-xl font-bold mb-4 flex items-center gap-3" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
+          <div className="rounded-xl border p-6 sm:p-8" style={{ backgroundColor: 'var(--dark)', borderColor: 'var(--dark)' }}>
+            <h3 className="text-xl font-bold mb-4 flex items-center gap-3" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
               <Shield className="w-5 h-5" style={{ color: '#34D399' }} />
               Cleanup Efforts & Future Solutions
             </h3>
@@ -760,12 +760,12 @@ export default function SatellitesPage() {
                   desc: 'Ground-based lasers could nudge small debris to lower orbits. Electrodynamic tethers could use Earth\'s magnetic field for deorbiting.',
                 },
               ].map((item) => (
-                <div key={item.title} className="rounded-lg p-4" style={{ backgroundColor: '#030712' }}>
+                <div key={item.title} className="rounded-lg p-4" style={{ backgroundColor: 'var(--paper)' }}>
                   <div className="flex items-center gap-2 mb-2">
                     <ChevronRight className="w-4 h-4" style={{ color: '#34D399' }} />
-                    <h4 className="text-sm font-bold" style={{ color: '#E2E8F0' }}>{item.title}</h4>
+                    <h4 className="text-sm font-bold" style={{ color: 'var(--ink)' }}>{item.title}</h4>
                   </div>
-                  <p className="text-xs leading-relaxed" style={{ color: '#94A3B8' }}>{item.desc}</p>
+                  <p className="text-xs leading-relaxed" style={{ color: 'var(--muted)' }}>{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -774,12 +774,12 @@ export default function SatellitesPage() {
       </section>
 
       {/* ====================== BOTTOM CTA ====================== */}
-      <section className="py-16 px-4 sm:px-6" style={{ backgroundColor: '#0F172A' }}>
+      <section className="py-16 px-4 sm:px-6" style={{ backgroundColor: 'var(--dark)' }}>
         <div className="max-w-3xl mx-auto text-center">
-          <p className="text-sm mb-3" style={{ color: '#64748B' }}>
+          <p className="text-sm mb-3" style={{ color: 'var(--muted)' }}>
             Data sourced from UCS Satellite Database, ESA Space Debris Office, NASA Orbital Debris Program, and CelesTrak. Figures are approximate and updated periodically.
           </p>
-          <p className="text-xs" style={{ color: '#334155' }}>
+          <p className="text-xs" style={{ color: 'var(--muted)' }}>
             Last updated: April 2026
           </p>
         </div>

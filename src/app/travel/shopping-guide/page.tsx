@@ -248,9 +248,9 @@ export default function ShoppingGuidePage() {
   }, [selectedCountry])
 
   return (
-    <div className="min-h-screen bg-[#FAFBFC]">
+    <div className="min-h-screen bg-[var(--paper)]">
       {/* Hero */}
-      <section className="bg-gradient-to-br from-[#0EA5E9] to-[#0284C7] text-white py-16 px-4">
+      <section className="bg-gradient-to-br from-[var(--primary)] to-[var(--primary-hover)] text-white py-16 px-4">
         <div className="max-w-5xl mx-auto text-center">
           <h1 className="font-heading text-4xl md:text-5xl font-bold mb-4">Shopping Guide</h1>
           <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto">
@@ -265,7 +265,7 @@ export default function ShoppingGuidePage() {
           <select
             value={selectedCountry}
             onChange={(e) => setSelectedCountry(e.target.value)}
-            className="bg-white border border-[#E2E8F0] rounded-xl px-4 py-3 text-[#0F172A] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] focus:border-transparent"
+            className="bg-white border border-[var(--ink)] rounded-xl px-4 py-3 text-[var(--dark)] shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent"
           >
             <option value="">All Countries</option>
             {COUNTRY_SHOPPING.map((c) => (
@@ -279,18 +279,18 @@ export default function ShoppingGuidePage() {
         {/* Per-Country Sections */}
         {countriesToShow.map((country) => (
           <section key={country.id} className="space-y-8">
-            <h2 className="font-heading text-3xl font-bold text-[#0F172A]">
+            <h2 className="font-heading text-3xl font-bold text-[var(--dark)]">
               <span className="mr-2">{country.flag}</span>{country.name}
             </h2>
 
             {/* Specialties */}
             <div>
-              <h3 className="font-heading text-xl font-semibold text-[#0F172A] mb-3">What to Buy</h3>
+              <h3 className="font-heading text-xl font-semibold text-[var(--dark)] mb-3">What to Buy</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {country.specialties.map((s) => (
-                  <div key={s.item} className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm">
-                    <h4 className="font-heading font-semibold text-[#0F172A] mb-2">{s.item}</h4>
-                    <p className="text-sm text-[#0F172A]/70 leading-relaxed">{s.detail}</p>
+                  <div key={s.item} className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm">
+                    <h4 className="font-heading font-semibold text-[var(--dark)] mb-2">{s.item}</h4>
+                    <p className="text-sm text-[var(--dark)]/70 leading-relaxed">{s.detail}</p>
                   </div>
                 ))}
               </div>
@@ -298,22 +298,22 @@ export default function ShoppingGuidePage() {
 
             {/* Best Markets */}
             <div>
-              <h3 className="font-heading text-xl font-semibold text-[#0F172A] mb-3">Best Markets & Shopping Areas</h3>
+              <h3 className="font-heading text-xl font-semibold text-[var(--dark)] mb-3">Best Markets & Shopping Areas</h3>
               <div className="overflow-x-auto">
-                <table className="w-full bg-white rounded-xl border border-[#E2E8F0] shadow-sm overflow-hidden text-sm">
+                <table className="w-full bg-white rounded-xl border border-[var(--ink)] shadow-sm overflow-hidden text-sm">
                   <thead>
-                    <tr className="bg-[#0EA5E9]/5 border-b border-[#E2E8F0]">
-                      <th className="text-left px-4 py-3 font-semibold text-[#0F172A]">Market</th>
-                      <th className="text-left px-4 py-3 font-semibold text-[#0F172A]">Location</th>
-                      <th className="text-left px-4 py-3 font-semibold text-[#0F172A]">Known For</th>
+                    <tr className="bg-[var(--primary)]/5 border-b border-[var(--ink)]">
+                      <th className="text-left px-4 py-3 font-semibold text-[var(--dark)]">Market</th>
+                      <th className="text-left px-4 py-3 font-semibold text-[var(--dark)]">Location</th>
+                      <th className="text-left px-4 py-3 font-semibold text-[var(--dark)]">Known For</th>
                     </tr>
                   </thead>
                   <tbody>
                     {country.bestMarkets.map((m, i) => (
-                      <tr key={m.name} className={i % 2 === 1 ? 'bg-[#FAFBFC]' : ''}>
-                        <td className="px-4 py-3 font-medium text-[#0F172A]">{m.name}</td>
-                        <td className="px-4 py-3 text-[#0F172A]/70">{m.location}</td>
-                        <td className="px-4 py-3 text-[#0F172A]/70">{m.knownFor}</td>
+                      <tr key={m.name} className={i % 2 === 1 ? 'bg-[var(--paper)]' : ''}>
+                        <td className="px-4 py-3 font-medium text-[var(--dark)]">{m.name}</td>
+                        <td className="px-4 py-3 text-[var(--dark)]/70">{m.location}</td>
+                        <td className="px-4 py-3 text-[var(--dark)]/70">{m.knownFor}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -323,12 +323,12 @@ export default function ShoppingGuidePage() {
 
             {/* Authenticity Tips */}
             <div>
-              <h3 className="font-heading text-xl font-semibold text-[#0F172A] mb-3">Authenticity Tips</h3>
-              <div className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm">
+              <h3 className="font-heading text-xl font-semibold text-[var(--dark)] mb-3">Authenticity Tips</h3>
+              <div className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm">
                 <ul className="space-y-2">
                   {country.authenticityTips.map((tip, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-[#0F172A]/80">
-                      <span className="text-[#0EA5E9] font-bold mt-0.5 shrink-0">&bull;</span>
+                    <li key={i} className="flex items-start gap-2 text-sm text-[var(--dark)]/80">
+                      <span className="text-[var(--primary)] font-bold mt-0.5 shrink-0">&bull;</span>
                       <span>{tip}</span>
                     </li>
                   ))}
@@ -338,12 +338,12 @@ export default function ShoppingGuidePage() {
 
             {/* Bargaining Advice */}
             <div>
-              <h3 className="font-heading text-xl font-semibold text-[#0F172A] mb-3">Bargaining Advice</h3>
-              <div className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm">
+              <h3 className="font-heading text-xl font-semibold text-[var(--dark)] mb-3">Bargaining Advice</h3>
+              <div className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm">
                 <ul className="space-y-2">
                   {country.bargainingAdvice.map((tip, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-[#0F172A]/80">
-                      <span className="text-[#F59E0B] font-bold mt-0.5 shrink-0">&bull;</span>
+                    <li key={i} className="flex items-start gap-2 text-sm text-[var(--dark)]/80">
+                      <span className="text-[var(--accent)] font-bold mt-0.5 shrink-0">&bull;</span>
                       <span>{tip}</span>
                     </li>
                   ))}
@@ -353,20 +353,20 @@ export default function ShoppingGuidePage() {
 
             {/* Tax Refund */}
             <div>
-              <h3 className="font-heading text-xl font-semibold text-[#0F172A] mb-3">Tax Refund Info</h3>
-              <div className="bg-[#0EA5E9]/5 rounded-xl border border-[#0EA5E9]/20 p-5">
-                <p className="text-sm text-[#0F172A]/80 leading-relaxed">{country.taxRefund}</p>
+              <h3 className="font-heading text-xl font-semibold text-[var(--dark)] mb-3">Tax Refund Info</h3>
+              <div className="bg-[var(--primary)]/5 rounded-xl border border-[var(--primary)]/20 p-5">
+                <p className="text-sm text-[var(--dark)]/80 leading-relaxed">{country.taxRefund}</p>
               </div>
             </div>
 
             {/* Shipping Tips */}
             <div>
-              <h3 className="font-heading text-xl font-semibold text-[#0F172A] mb-3">Shipping Tips</h3>
-              <div className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm">
+              <h3 className="font-heading text-xl font-semibold text-[var(--dark)] mb-3">Shipping Tips</h3>
+              <div className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm">
                 <ul className="space-y-2">
                   {country.shippingTips.map((tip, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-[#0F172A]/80">
-                      <span className="text-[#0EA5E9] font-bold mt-0.5 shrink-0">&bull;</span>
+                    <li key={i} className="flex items-start gap-2 text-sm text-[var(--dark)]/80">
+                      <span className="text-[var(--primary)] font-bold mt-0.5 shrink-0">&bull;</span>
                       <span>{tip}</span>
                     </li>
                   ))}
@@ -378,15 +378,15 @@ export default function ShoppingGuidePage() {
 
         {/* General Tips */}
         <section className="space-y-8">
-          <h2 className="font-heading text-3xl font-bold text-[#0F172A]">General Shopping Tips</h2>
+          <h2 className="font-heading text-3xl font-bold text-[var(--dark)]">General Shopping Tips</h2>
 
           {/* How to Spot Fakes */}
           <div>
-            <h3 className="font-heading text-xl font-semibold text-[#0F172A] mb-3">How to Spot Fakes</h3>
-            <div className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm">
+            <h3 className="font-heading text-xl font-semibold text-[var(--dark)] mb-3">How to Spot Fakes</h3>
+            <div className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm">
               <ul className="space-y-2">
                 {GENERAL_TIPS.spotFakes.map((tip, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-[#0F172A]/80">
+                  <li key={i} className="flex items-start gap-2 text-sm text-[var(--dark)]/80">
                     <span className="text-red-500 font-bold mt-0.5 shrink-0">&bull;</span>
                     <span>{tip}</span>
                   </li>
@@ -397,12 +397,12 @@ export default function ShoppingGuidePage() {
 
           {/* Customs Limits */}
           <div>
-            <h3 className="font-heading text-xl font-semibold text-[#0F172A] mb-3">Customs Limits & Regulations</h3>
-            <div className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm">
+            <h3 className="font-heading text-xl font-semibold text-[var(--dark)] mb-3">Customs Limits & Regulations</h3>
+            <div className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm">
               <ul className="space-y-2">
                 {GENERAL_TIPS.customsLimits.map((tip, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-[#0F172A]/80">
-                    <span className="text-[#F59E0B] font-bold mt-0.5 shrink-0">&bull;</span>
+                  <li key={i} className="flex items-start gap-2 text-sm text-[var(--dark)]/80">
+                    <span className="text-[var(--accent)] font-bold mt-0.5 shrink-0">&bull;</span>
                     <span>{tip}</span>
                   </li>
                 ))}
@@ -412,12 +412,12 @@ export default function ShoppingGuidePage() {
 
           {/* Packing Fragile Items */}
           <div>
-            <h3 className="font-heading text-xl font-semibold text-[#0F172A] mb-3">Packing Fragile Items</h3>
-            <div className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm">
+            <h3 className="font-heading text-xl font-semibold text-[var(--dark)] mb-3">Packing Fragile Items</h3>
+            <div className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm">
               <ul className="space-y-2">
                 {GENERAL_TIPS.packingFragile.map((tip, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-[#0F172A]/80">
-                    <span className="text-[#0EA5E9] font-bold mt-0.5 shrink-0">&bull;</span>
+                  <li key={i} className="flex items-start gap-2 text-sm text-[var(--dark)]/80">
+                    <span className="text-[var(--primary)] font-bold mt-0.5 shrink-0">&bull;</span>
                     <span>{tip}</span>
                   </li>
                 ))}

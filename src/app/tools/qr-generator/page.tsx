@@ -238,14 +238,14 @@ function ColorInput({ value, onChange, label }: { value: string; onChange: (v: s
           type="color"
           value={value}
           onChange={e => onChange(e.target.value)}
-          className="w-10 h-10 rounded-lg border border-[#1A1726] cursor-pointer bg-transparent appearance-none [&::-webkit-color-swatch-wrapper]:p-0.5 [&::-webkit-color-swatch]:rounded-md [&::-webkit-color-swatch]:border-none"
+          className="w-10 h-10 rounded-lg border border-[var(--line)] cursor-pointer bg-transparent appearance-none [&::-webkit-color-swatch-wrapper]:p-0.5 [&::-webkit-color-swatch]:rounded-md [&::-webkit-color-swatch]:border-none"
         />
       </div>
       <input
         type="text"
         value={value}
         onChange={e => onChange(e.target.value)}
-        className="w-24 px-2 py-1.5 rounded-lg bg-[#070510] border border-[#1A1726] text-white text-sm font-mono"
+        className="w-24 px-2 py-1.5 rounded-lg bg-[var(--paper)] border border-[var(--line)] text-white text-sm font-mono"
       />
     </div>
   )
@@ -266,9 +266,9 @@ function Tooltip({ text }: { text: string }) {
         <Info size={14} />
       </button>
       {show && (
-        <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-2 text-xs bg-[#1A1726] text-gray-300 rounded-lg whitespace-nowrap shadow-xl z-50 border border-[#2A2736]">
+        <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-2 text-xs bg-[var(--line)] text-gray-300 rounded-lg whitespace-nowrap shadow-xl z-50 border border-[var(--tint)]">
           {text}
-          <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[#1A1726]" />
+          <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[var(--line)]" />
         </span>
       )}
     </span>
@@ -279,13 +279,13 @@ function Tooltip({ text }: { text: string }) {
 function Section({ title, icon, children, defaultOpen = true }: { title: string; icon: React.ReactNode; children: React.ReactNode; defaultOpen?: boolean }) {
   const [open, setOpen] = useState(defaultOpen)
   return (
-    <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl overflow-hidden transition-all duration-200">
+    <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl overflow-hidden transition-all duration-200">
       <button
         onClick={() => setOpen(o => !o)}
-        className="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-[#141020] transition-colors"
+        className="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-[var(--paper)] transition-colors"
       >
         <span className="flex items-center gap-2.5 text-sm font-semibold text-white">
-          <span className="text-[#E8970A]">{icon}</span>
+          <span className="text-[var(--primary)]">{icon}</span>
           {title}
         </span>
         <ChevronDown size={16} className={`text-gray-500 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
@@ -454,17 +454,17 @@ export default function QRGeneratorPage() {
   }, [])
 
   // ─── Input field helper ─────────────────────────────────────────────────
-  const inputClass = "w-full px-4 py-2.5 rounded-lg bg-[#070510] border border-[#1A1726] text-white text-sm placeholder-gray-600 focus:border-[#E8970A]/50 focus:outline-none focus:ring-1 focus:ring-[#E8970A]/20 transition-colors"
+  const inputClass = "w-full px-4 py-2.5 rounded-lg bg-[var(--paper)] border border-[var(--line)] text-white text-sm placeholder-gray-600 focus:border-[var(--primary)]/50 focus:outline-none focus:ring-1 focus:ring-[var(--primary)]/20 transition-colors"
   const labelClass = "text-xs font-medium text-gray-400 mb-1 block"
 
   // ─── Render ─────────────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-[#E8970A] flex items-center gap-3" style={{ fontFamily: 'Playfair Display, serif' }}>
+          <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-3" style={{ fontFamily: 'Playfair Display, serif' }}>
             <QrCode size={30} /> QR Code Generator
           </h1>
           <p className="text-gray-400 mt-2 text-sm max-w-2xl">
@@ -473,14 +473,14 @@ export default function QRGeneratorPage() {
         </div>
 
         {/* Intro Section */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-4 mb-4">
             <div className="flex flex-col items-center gap-1">
-              <div className="px-3 py-1.5 rounded-lg bg-[#070510] border border-[#1A1726] font-mono text-[10px] text-blue-400">
+              <div className="px-3 py-1.5 rounded-lg bg-[var(--paper)] border border-[var(--line)] font-mono text-[10px] text-blue-400">
                 https://example.com
               </div>
             </div>
-            <span className="text-[#E8970A] text-2xl">→</span>
+            <span className="text-[var(--primary)] text-2xl">→</span>
             <div className="flex flex-col items-center gap-1">
               <div className="w-16 h-16 rounded-lg bg-white p-1.5 flex items-center justify-center">
                 <div className="w-full h-full grid grid-cols-5 grid-rows-5 gap-[1px]">
@@ -492,13 +492,13 @@ export default function QRGeneratorPage() {
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Enter URL, text, or WiFi info</span>
             <span className="text-gray-600">→</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Customize colors & style</span>
             <span className="text-gray-600">→</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Download QR code</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -510,7 +510,7 @@ export default function QRGeneratorPage() {
           {/* ── Left Column: Settings ─────────────────────────────────── */}
           <div className="space-y-4">
             {/* Content Type Tabs */}
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4">
               <p className="text-xs font-medium text-gray-500 mb-3 uppercase tracking-wider">Content Type</p>
               <div className="grid grid-cols-4 sm:grid-cols-8 gap-1.5">
                 {TABS.map(tab => (
@@ -519,8 +519,8 @@ export default function QRGeneratorPage() {
                     onClick={() => setActiveTab(tab.id)}
                     className={`flex flex-col items-center gap-1.5 px-2 py-2.5 rounded-lg text-xs transition-all duration-150 ${
                       activeTab === tab.id
-                        ? 'bg-[#E8970A] text-black font-semibold shadow-lg shadow-[#E8970A]/20'
-                        : 'bg-[#070510] text-gray-400 hover:text-white hover:bg-[#141020] border border-[#1A1726]'
+                        ? 'bg-[var(--primary)] text-black font-semibold shadow-lg shadow-[var(--primary)]/20'
+                        : 'bg-[var(--paper)] text-gray-400 hover:text-white hover:bg-[var(--paper)] border border-[var(--line)]'
                     }`}
                   >
                     {tab.icon}
@@ -531,7 +531,7 @@ export default function QRGeneratorPage() {
             </div>
 
             {/* Content Input */}
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-5">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-5">
               <p className="text-xs font-medium text-gray-500 mb-4 uppercase tracking-wider">Content</p>
 
               {activeTab === 'url' && (
@@ -567,8 +567,8 @@ export default function QRGeneratorPage() {
                           onClick={() => setWifi(w => ({ ...w, encryption: enc }))}
                           className={`flex-1 py-2 rounded-lg text-sm transition-colors border ${
                             wifi.encryption === enc
-                              ? 'bg-[#E8970A]/15 text-[#E8970A] border-[#E8970A]/40 font-medium'
-                              : 'bg-[#070510] text-gray-400 border-[#1A1726] hover:text-white'
+                              ? 'bg-[var(--primary)]/15 text-[var(--primary)] border-[var(--primary)]/40 font-medium'
+                              : 'bg-[var(--paper)] text-gray-400 border-[var(--line)] hover:text-white'
                           }`}
                         >
                           {enc === 'nopass' ? 'None' : enc}
@@ -581,7 +581,7 @@ export default function QRGeneratorPage() {
                       type="checkbox"
                       checked={wifi.hidden}
                       onChange={e => setWifi(w => ({ ...w, hidden: e.target.checked }))}
-                      className="w-4 h-4 rounded border-[#1A1726] accent-[#E8970A]"
+                      className="w-4 h-4 rounded border-[var(--line)] accent-[var(--primary)]"
                     />
                     Hidden network
                   </label>
@@ -721,7 +721,7 @@ export default function QRGeneratorPage() {
                   <button
                     key={preset.label}
                     onClick={() => setQrSize(preset.size)}
-                    className={`px-3 py-1.5 rounded-lg text-xs transition-colors border ${qrSize === preset.size ? 'bg-[#E8970A]/15 text-[#E8970A] border-[#E8970A]/40' : 'bg-[#070510] text-gray-400 border-[#1A1726] hover:text-white'}`}
+                    className={`px-3 py-1.5 rounded-lg text-xs transition-colors border ${qrSize === preset.size ? 'bg-[var(--primary)]/15 text-[var(--primary)] border-[var(--primary)]/40' : 'bg-[var(--paper)] text-gray-400 border-[var(--line)] hover:text-white'}`}
                   >
                     {preset.label} ({preset.size}px)
                   </button>
@@ -735,7 +735,7 @@ export default function QRGeneratorPage() {
                 <input
                   type="range" min={200} max={1000} step={50} value={qrSize}
                   onChange={e => setQrSize(Number(e.target.value))}
-                  className="w-full accent-[#E8970A]"
+                  className="w-full accent-[var(--primary)]"
                 />
                 <div className="flex justify-between text-[10px] text-gray-600 mt-0.5">
                   <span>200px</span><span>1000px</span>
@@ -749,7 +749,7 @@ export default function QRGeneratorPage() {
                 <input
                   type="range" min={0} max={10} value={marginSize}
                   onChange={e => setMarginSize(Number(e.target.value))}
-                  className="w-full accent-[#E8970A]"
+                  className="w-full accent-[var(--primary)]"
                 />
                 <div className="flex justify-between text-[10px] text-gray-600 mt-0.5">
                   <span>0</span><span>10</span>
@@ -765,16 +765,16 @@ export default function QRGeneratorPage() {
                     onClick={() => setEcLevel(level)}
                     className={`relative py-3 rounded-lg text-sm font-medium transition-all border ${
                       ecLevel === level
-                        ? 'bg-[#E8970A]/15 text-[#E8970A] border-[#E8970A]/40'
-                        : 'bg-[#070510] text-gray-400 border-[#1A1726] hover:text-white hover:border-[#2A2736]'
+                        ? 'bg-[var(--primary)]/15 text-[var(--primary)] border-[var(--primary)]/40'
+                        : 'bg-[var(--paper)] text-gray-400 border-[var(--line)] hover:text-white hover:border-[var(--tint)]'
                     }`}
                   >
                     {level}
                   </button>
                 ))}
               </div>
-              <div className="flex items-start gap-2 p-3 rounded-lg bg-[#070510] border border-[#1A1726]">
-                <Info size={14} className="text-[#E8970A] mt-0.5 shrink-0" />
+              <div className="flex items-start gap-2 p-3 rounded-lg bg-[var(--paper)] border border-[var(--line)]">
+                <Info size={14} className="text-[var(--primary)] mt-0.5 shrink-0" />
                 <p className="text-xs text-gray-400">{EC_LABELS[ecLevel].desc}</p>
               </div>
             </Section>
@@ -791,8 +791,8 @@ export default function QRGeneratorPage() {
                     onClick={() => setDotStyle(style.id)}
                     className={`flex flex-col items-center gap-2 py-4 rounded-lg text-sm transition-all border ${
                       dotStyle === style.id
-                        ? 'bg-[#E8970A]/15 text-[#E8970A] border-[#E8970A]/40 font-medium'
-                        : 'bg-[#070510] text-gray-400 border-[#1A1726] hover:text-white hover:border-[#2A2736]'
+                        ? 'bg-[var(--primary)]/15 text-[var(--primary)] border-[var(--primary)]/40 font-medium'
+                        : 'bg-[var(--paper)] text-gray-400 border-[var(--line)] hover:text-white hover:border-[var(--tint)]'
                     }`}
                   >
                     {style.icon}
@@ -814,19 +814,19 @@ export default function QRGeneratorPage() {
                 {!logoFile ? (
                   <button
                     onClick={() => logoInputRef.current?.click()}
-                    className="w-full py-6 rounded-lg border-2 border-dashed border-[#1A1726] text-gray-500 hover:text-gray-300 hover:border-[#2A2736] transition-colors flex flex-col items-center gap-2"
+                    className="w-full py-6 rounded-lg border-2 border-dashed border-[var(--line)] text-gray-500 hover:text-gray-300 hover:border-[var(--tint)] transition-colors flex flex-col items-center gap-2"
                   >
                     <Upload size={24} />
                     <span className="text-sm">Click to upload a logo</span>
                     <span className="text-xs text-gray-600">PNG, JPG, SVG recommended</span>
                   </button>
                 ) : (
-                  <div className="flex items-center gap-3 p-3 rounded-lg bg-[#070510] border border-[#1A1726]">
-                    <ImageIcon size={18} className="text-[#E8970A]" />
+                  <div className="flex items-center gap-3 p-3 rounded-lg bg-[var(--paper)] border border-[var(--line)]">
+                    <ImageIcon size={18} className="text-[var(--primary)]" />
                     <span className="text-sm text-gray-300 flex-1 truncate">{logoFile.name}</span>
                     <button
                       onClick={() => { setLogoFile(null); if (logoInputRef.current) logoInputRef.current.value = '' }}
-                      className="p-1 rounded hover:bg-[#1A1726] text-gray-500 hover:text-white transition-colors"
+                      className="p-1 rounded hover:bg-[var(--line)] text-gray-500 hover:text-white transition-colors"
                     >
                       <X size={14} />
                     </button>
@@ -842,13 +842,13 @@ export default function QRGeneratorPage() {
                   <input
                     type="range" min={10} max={30} value={logoPct}
                     onChange={e => setLogoPct(Number(e.target.value))}
-                    className="w-full accent-[#E8970A]"
+                    className="w-full accent-[var(--primary)]"
                   />
                   <div className="flex justify-between text-[10px] text-gray-600 mt-0.5">
                     <span>10%</span><span>30%</span>
                   </div>
                   <p className="text-xs text-gray-600 mt-2 flex items-start gap-1.5">
-                    <Info size={12} className="text-[#E8970A] mt-0.5 shrink-0" />
+                    <Info size={12} className="text-[var(--primary)] mt-0.5 shrink-0" />
                     Tip: Use error correction level Q or H when adding a logo for best scan reliability.
                   </p>
                 </div>
@@ -877,7 +877,7 @@ export default function QRGeneratorPage() {
                     <input
                       type="range" min={10} max={36} value={frameFontSize}
                       onChange={e => setFrameFontSize(Number(e.target.value))}
-                      className="w-full accent-[#E8970A]"
+                      className="w-full accent-[var(--primary)]"
                     />
                   </div>
                 </>
@@ -888,9 +888,9 @@ export default function QRGeneratorPage() {
           {/* ── Right Column: Preview & Actions ─────────────────────── */}
           <div className="space-y-4 lg:sticky lg:top-6 lg:self-start">
             {/* Preview */}
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-5">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-5">
               <p className="text-xs font-medium text-gray-500 mb-4 uppercase tracking-wider">Preview</p>
-              <div className="flex items-center justify-center p-4 rounded-lg bg-[#070510] border border-[#1A1726] overflow-hidden">
+              <div className="flex items-center justify-center p-4 rounded-lg bg-[var(--paper)] border border-[var(--line)] overflow-hidden">
                 <canvas
                   ref={canvasRef}
                   className="max-w-full h-auto rounded"
@@ -900,26 +900,26 @@ export default function QRGeneratorPage() {
             </div>
 
             {/* Download Actions */}
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-5">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-5">
               <p className="text-xs font-medium text-gray-500 mb-3 uppercase tracking-wider">Export</p>
               <div className="grid grid-cols-3 gap-2 mb-3">
                 <button
                   onClick={downloadPNG}
-                  className="flex flex-col items-center gap-1.5 py-3 rounded-lg bg-[#E8970A] text-black font-semibold text-sm hover:bg-[#d4890a] transition-colors"
+                  className="flex flex-col items-center gap-1.5 py-3 rounded-lg bg-[var(--primary)] text-black font-semibold text-sm hover:bg-[#d4890a] transition-colors"
                 >
                   <Download size={16} />
                   PNG
                 </button>
                 <button
                   onClick={downloadSVG}
-                  className="flex flex-col items-center gap-1.5 py-3 rounded-lg bg-[#070510] border border-[#1A1726] text-gray-300 text-sm hover:text-white hover:border-[#2A2736] transition-colors"
+                  className="flex flex-col items-center gap-1.5 py-3 rounded-lg bg-[var(--paper)] border border-[var(--line)] text-gray-300 text-sm hover:text-white hover:border-[var(--tint)] transition-colors"
                 >
                   <Download size={16} />
                   SVG
                 </button>
                 <button
                   onClick={downloadJPG}
-                  className="flex flex-col items-center gap-1.5 py-3 rounded-lg bg-[#070510] border border-[#1A1726] text-gray-300 text-sm hover:text-white hover:border-[#2A2736] transition-colors"
+                  className="flex flex-col items-center gap-1.5 py-3 rounded-lg bg-[var(--paper)] border border-[var(--line)] text-gray-300 text-sm hover:text-white hover:border-[var(--tint)] transition-colors"
                 >
                   <Download size={16} />
                   JPG
@@ -928,14 +928,14 @@ export default function QRGeneratorPage() {
               <div className="grid grid-cols-2 gap-2">
                 <button
                   onClick={copyToClipboard}
-                  className="flex items-center justify-center gap-2 py-2.5 rounded-lg bg-[#070510] border border-[#1A1726] text-gray-300 text-sm hover:text-white hover:border-[#2A2736] transition-colors"
+                  className="flex items-center justify-center gap-2 py-2.5 rounded-lg bg-[var(--paper)] border border-[var(--line)] text-gray-300 text-sm hover:text-white hover:border-[var(--tint)] transition-colors"
                 >
                   {copied ? <Check size={15} className="text-green-400" /> : <Copy size={15} />}
                   {copied ? 'Copied!' : 'Copy'}
                 </button>
                 <button
                   onClick={printQR}
-                  className="flex items-center justify-center gap-2 py-2.5 rounded-lg bg-[#070510] border border-[#1A1726] text-gray-300 text-sm hover:text-white hover:border-[#2A2736] transition-colors"
+                  className="flex items-center justify-center gap-2 py-2.5 rounded-lg bg-[var(--paper)] border border-[var(--line)] text-gray-300 text-sm hover:text-white hover:border-[var(--tint)] transition-colors"
                 >
                   <Printer size={15} />
                   Print
@@ -944,9 +944,9 @@ export default function QRGeneratorPage() {
             </div>
 
             {/* Info */}
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4">
               <div className="flex items-start gap-2.5">
-                <Shield size={16} className="text-[#E8970A] mt-0.5 shrink-0" />
+                <Shield size={16} className="text-[var(--primary)] mt-0.5 shrink-0" />
                 <div>
                   <p className="text-xs font-medium text-gray-300 mb-1">100% Private</p>
                   <p className="text-xs text-gray-500 leading-relaxed">

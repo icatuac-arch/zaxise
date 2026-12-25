@@ -133,7 +133,7 @@ function AnimatedSun() {
         );
       })}
       {/* outer glow */}
-      <circle cx="100" cy="100" r="52" fill="none" stroke="#F59E0B" strokeWidth="2" opacity="0.3">
+      <circle cx="100" cy="100" r="52" fill="none" stroke="var(--accent)" strokeWidth="2" opacity="0.3">
         <animate attributeName="r" values="52;58;52" dur="3s" repeatCount="indefinite" />
         <animate attributeName="opacity" values="0.3;0.6;0.3" dur="3s" repeatCount="indefinite" />
       </circle>
@@ -150,7 +150,7 @@ function AnimatedSun() {
         <radialGradient id="sunGrad" cx="50%" cy="50%">
           <stop offset="0%" stopColor="#FDE68A" />
           <stop offset="60%" stopColor="#FBBF24" />
-          <stop offset="100%" stopColor="#F59E0B" />
+          <stop offset="100%" stopColor="var(--accent)" />
         </radialGradient>
       </defs>
     </svg>

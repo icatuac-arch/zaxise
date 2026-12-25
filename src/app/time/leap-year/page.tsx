@@ -97,7 +97,7 @@ export default function LeapYearPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-dark-bg text-[#E2E8F0]">
+    <main className="min-h-screen bg-dark-bg text-[var(--ink)]">
       <div className="mx-auto max-w-5xl px-4 pt-10 sm:pt-12 pb-8">
         {/* Header */}
         <div className="mb-12 text-center">
@@ -248,7 +248,7 @@ export default function LeapYearPage() {
                 className="flex items-start gap-3 rounded-xl border border-card-border bg-card-bg p-4"
               >
                 {f.icon}
-                <p className="text-[#E2E8F0]">{f.text}</p>
+                <p className="text-[var(--ink)]">{f.text}</p>
               </div>
             ))}
           </div>

@@ -134,32 +134,32 @@ export default function ImageConvertPage() {
   const doneCount = items.filter(i => i.status === 'done').length
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-[#E8970A] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+          <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
             <RefreshCw size={28} /> Image Converter
           </h1>
           <p className="text-gray-400 mt-1 text-sm">Convert images between PNG, JPG, WebP{avifSupported ? ', and AVIF' : ''} formats. Batch supported.</p>
         </div>
 
         {/* Intro Section */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
             <div className="flex flex-col items-center gap-1">
               <div className="w-12 h-14 rounded-lg border-2 border-blue-500/60 bg-blue-500/10 flex items-center justify-center text-blue-400 text-xs font-bold">JPG</div>
               <span className="text-[10px] text-gray-500">Input</span>
             </div>
             <div className="flex flex-col items-center">
-              <span className="text-[#E8970A] text-2xl">&rarr;</span>
+              <span className="text-[var(--primary)] text-2xl">&rarr;</span>
             </div>
             <div className="flex flex-col items-center gap-1">
               <div className="w-12 h-14 rounded-lg border-2 border-purple-500/60 bg-purple-500/10 flex items-center justify-center text-purple-400 text-xs font-bold">PNG</div>
               <span className="text-[10px] text-gray-500">Output</span>
             </div>
             <div className="flex flex-col items-center">
-              <span className="text-[#E8970A] text-2xl">&rarr;</span>
+              <span className="text-[var(--primary)] text-2xl">&rarr;</span>
             </div>
             <div className="flex flex-col items-center gap-1">
               <div className="w-12 h-14 rounded-lg border-2 border-green-500/60 bg-green-500/10 flex items-center justify-center text-green-400 text-xs font-bold">WebP</div>
@@ -167,13 +167,13 @@ export default function ImageConvertPage() {
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Upload</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Choose format</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Download</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -185,7 +185,7 @@ export default function ImageConvertPage() {
           onDragOver={(e) => { e.preventDefault(); setIsDragging(true) }}
           onDragLeave={() => setIsDragging(false)}
           onDrop={handleDrop}
-          className={`bg-[#0F0D1A] border-2 border-dashed rounded-xl p-8 mb-4 transition-colors ${isDragging ? 'border-[#E8970A] bg-[#E8970A]/5' : 'border-[#1A1726]'}`}
+          className={`bg-[var(--paper)] border-2 border-dashed rounded-xl p-8 mb-4 transition-colors ${isDragging ? 'border-[var(--primary)] bg-[var(--primary)]/5' : 'border-[var(--line)]'}`}
         >
           <label className="block text-center cursor-pointer">
             <input type="file" accept="image/*" multiple className="hidden" onChange={(e) => { if (e.target.files) addFiles(e.target.files) }} />
@@ -197,22 +197,22 @@ export default function ImageConvertPage() {
 
         {items.length > 0 && (
           <>
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-5 mb-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-5 mb-4 grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs text-gray-400 mb-2">Convert to</label>
-                <select value={targetFormat} onChange={(e) => setTargetFormat(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-[#070510] border border-[#1A1726] text-white text-sm">
+                <select value={targetFormat} onChange={(e) => setTargetFormat(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-[var(--paper)] border border-[var(--line)] text-white text-sm">
                   {availableFormats.map(f => <option key={f.value} value={f.value}>{f.label}</option>)}
                 </select>
               </div>
               <div>
                 <label className="block text-xs text-gray-400 mb-2">Quality: {Math.round(quality * 100)}%</label>
-                <input type="range" min="0.1" max="1" step="0.05" value={quality} onChange={(e) => setQuality(parseFloat(e.target.value))} className="w-full accent-[#E8970A]" />
+                <input type="range" min="0.1" max="1" step="0.05" value={quality} onChange={(e) => setQuality(parseFloat(e.target.value))} className="w-full accent-[var(--primary)]" />
               </div>
             </div>
 
             {/* Size Summary */}
             {doneCount > 0 && (
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 mb-4 grid grid-cols-3 gap-4">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 mb-4 grid grid-cols-3 gap-4">
                 <div>
                   <div className="text-xs text-gray-500 uppercase tracking-wider">Original Total</div>
                   <div className="text-lg font-bold text-white mt-1">{formatBytes(totalOriginal)}</div>
@@ -231,7 +231,7 @@ export default function ImageConvertPage() {
             )}
 
             <div className="flex gap-2 mb-4 flex-wrap">
-              <button onClick={convert} disabled={processing} className="px-5 py-2 rounded-lg bg-[#E8970A] text-black font-medium hover:opacity-90 disabled:opacity-50">
+              <button onClick={convert} disabled={processing} className="px-5 py-2 rounded-lg bg-[var(--primary)] text-black font-medium hover:opacity-90 disabled:opacity-50">
                 {processing ? 'Converting...' : `Convert ${items.length} image${items.length === 1 ? '' : 's'}`}
               </button>
               {items.some(i => i.converted) && (
@@ -240,15 +240,15 @@ export default function ImageConvertPage() {
                 </button>
               )}
               <label className="flex items-center gap-2 text-xs text-gray-400 ml-2">
-                <input type="checkbox" checked={showPreview} onChange={(e) => setShowPreview(e.target.checked)} className="accent-[#E8970A]" />
+                <input type="checkbox" checked={showPreview} onChange={(e) => setShowPreview(e.target.checked)} className="accent-[var(--primary)]" />
                 Show previews
               </label>
-              <button onClick={() => setItems([])} className="ml-auto px-5 py-2 rounded-lg text-gray-400 border border-[#1A1726]">Clear</button>
+              <button onClick={() => setItems([])} className="ml-auto px-5 py-2 rounded-lg text-gray-400 border border-[var(--line)]">Clear</button>
             </div>
 
             <div className="space-y-2">
               {items.map(item => (
-                <div key={item.id} className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-3">
+                <div key={item.id} className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-3">
                   <div className="flex items-center gap-3">
                     <img src={item.url} alt="" className="w-14 h-14 object-cover rounded" />
                     <div className="flex-1 min-w-0">
@@ -258,7 +258,7 @@ export default function ImageConvertPage() {
                         {' '}{formatBytes(item.file.size)}
                         {item.converted && (
                           <>
-                            {' '}<span className="text-[#E8970A]">&rarr;</span>{' '}
+                            {' '}<span className="text-[var(--primary)]">&rarr;</span>{' '}
                             <span className="text-gray-400">{FORMATS.find(f => f.value === targetFormat)?.label || ''}</span>
                             {' '}
                             <span className={item.converted.size < item.file.size ? 'text-green-400' : 'text-red-400'}>
@@ -289,11 +289,11 @@ export default function ImageConvertPage() {
                     <div className="mt-3 flex gap-3 items-end">
                       <div className="text-center">
                         <div className="text-[10px] text-gray-500 mb-1">Original</div>
-                        <img src={item.url} alt="original" className="w-24 h-24 object-contain rounded border border-[#1A1726] bg-[#070510]" />
+                        <img src={item.url} alt="original" className="w-24 h-24 object-contain rounded border border-[var(--line)] bg-[var(--paper)]" />
                       </div>
                       <div className="text-center">
                         <div className="text-[10px] text-gray-500 mb-1">Converted</div>
-                        <img src={item.convertedUrl} alt="converted" className="w-24 h-24 object-contain rounded border border-[#1A1726] bg-[#070510]" />
+                        <img src={item.convertedUrl} alt="converted" className="w-24 h-24 object-contain rounded border border-[var(--line)] bg-[var(--paper)]" />
                       </div>
                     </div>
                   )}

@@ -231,7 +231,7 @@ export default function ISSTrackerPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#030712]">
+    <div className="min-h-screen bg-[var(--paper)]">
       {/* Hero */}
       <section className="relative pt-10 sm:pt-12 pb-8 overflow-hidden">
         {/* Subtle grid bg */}
@@ -239,12 +239,12 @@ export default function ISSTrackerPage() {
           className="pointer-events-none absolute inset-0 opacity-[0.03]"
           style={{
             backgroundImage:
-              "linear-gradient(#4F46E5 1px, transparent 1px), linear-gradient(90deg, #4F46E5 1px, transparent 1px)",
+              "linear-gradient(var(--primary) 1px, transparent 1px), linear-gradient(90deg, var(--primary) 1px, transparent 1px)",
             backgroundSize: "60px 60px",
           }}
         />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#4F46E5]/10 border border-[#4F46E5]/20 text-[#4F46E5] text-sm font-medium mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--primary)]/10 border border-[var(--primary)]/20 text-[var(--primary)] text-sm font-medium mb-6">
             <Satellite className="w-4 h-4" />
             <span>Live Tracking</span>
             <span className="relative flex h-2 w-2">
@@ -254,16 +254,16 @@ export default function ISSTrackerPage() {
           </div>
           <h1
             className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-4"
-            style={{ fontFamily: "var(--font-outfit), Outfit, sans-serif", color: "#E2E8F0" }}
+            style={{ fontFamily: "var(--font-outfit), Outfit, sans-serif", color: "var(--ink)" }}
           >
             ISS{" "}
-            <span className="bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--primary)] to-[var(--accent)] bg-clip-text text-transparent">
               Live Tracker
             </span>
           </h1>
           <p
             className="text-lg max-w-2xl mx-auto"
-            style={{ fontFamily: "var(--font-inter), Inter, sans-serif", color: "#94A3B8" }}
+            style={{ fontFamily: "var(--font-inter), Inter, sans-serif", color: "var(--muted)" }}
           >
             Watch the International Space Station orbit Earth in real time at 27,600&nbsp;km/h.
           </p>
@@ -273,19 +273,19 @@ export default function ISSTrackerPage() {
       {/* Main Content */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-8">
         {/* ---- MAP ---- */}
-        <div className="rounded-2xl border border-[#1E293B] bg-[#0F172A] p-4 sm:p-6 overflow-hidden">
+        <div className="rounded-2xl border border-[var(--dark)] bg-[var(--dark)] p-4 sm:p-6 overflow-hidden">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <Globe className="w-5 h-5 text-[#06B6D4]" />
+              <Globe className="w-5 h-5 text-[var(--accent)]" />
               <h2
-                className="text-lg font-semibold text-[#E2E8F0]"
+                className="text-lg font-semibold text-[var(--ink)]"
                 style={{ fontFamily: "var(--font-outfit), Outfit, sans-serif" }}
               >
                 Live Position
               </h2>
             </div>
             {lastUpdated && (
-              <span className="text-xs text-[#94A3B8]">
+              <span className="text-xs text-[var(--muted)]">
                 Updated {lastUpdated.toLocaleTimeString()}
               </span>
             )}
@@ -298,7 +298,7 @@ export default function ISSTrackerPage() {
             </div>
           )}
 
-          <div className="relative rounded-xl overflow-hidden border border-[#1E293B]">
+          <div className="relative rounded-xl overflow-hidden border border-[var(--dark)]">
             <svg
               viewBox="0 0 1000 500"
               className="w-full h-auto"
@@ -312,7 +312,7 @@ export default function ISSTrackerPage() {
                   y1={(500 / 8) * (i + 1)}
                   x2={1000}
                   y2={(500 / 8) * (i + 1)}
-                  stroke="#1E293B"
+                  stroke="var(--dark)"
                   strokeWidth={0.3}
                   strokeDasharray="4 4"
                 />
@@ -324,7 +324,7 @@ export default function ISSTrackerPage() {
                   y1={0}
                   x2={(1000 / 12) * (i + 1)}
                   y2={500}
-                  stroke="#1E293B"
+                  stroke="var(--dark)"
                   strokeWidth={0.3}
                   strokeDasharray="4 4"
                 />
@@ -334,7 +334,7 @@ export default function ISSTrackerPage() {
               <path
                 d={MAP_PATH_DATA}
                 fill="#162035"
-                stroke="#1E293B"
+                stroke="var(--dark)"
                 strokeWidth={0.5}
               />
 
@@ -343,7 +343,7 @@ export default function ISSTrackerPage() {
                 <path
                   d={trailPath}
                   fill="none"
-                  stroke="#06B6D4"
+                  stroke="var(--accent)"
                   strokeWidth={2}
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -359,7 +359,7 @@ export default function ISSTrackerPage() {
                   cx={pt.x}
                   cy={pt.y}
                   r={1.5}
-                  fill="#06B6D4"
+                  fill="var(--accent)"
                   opacity={0.15 + (i / trailPoints.length) * 0.55}
                 />
               ))}
@@ -368,24 +368,24 @@ export default function ISSTrackerPage() {
               {issPoint && (
                 <g>
                   {/* Outer pulse ring */}
-                  <circle cx={issPoint.x} cy={issPoint.y} r={12} fill="none" stroke="#06B6D4" strokeWidth={1} opacity={0.3}>
+                  <circle cx={issPoint.x} cy={issPoint.y} r={12} fill="none" stroke="var(--accent)" strokeWidth={1} opacity={0.3}>
                     <animate attributeName="r" from="8" to="20" dur="2s" repeatCount="indefinite" />
                     <animate attributeName="opacity" from="0.5" to="0" dur="2s" repeatCount="indefinite" />
                   </circle>
                   {/* Second pulse */}
-                  <circle cx={issPoint.x} cy={issPoint.y} r={8} fill="none" stroke="#4F46E5" strokeWidth={1} opacity={0.4}>
+                  <circle cx={issPoint.x} cy={issPoint.y} r={8} fill="none" stroke="var(--primary)" strokeWidth={1} opacity={0.4}>
                     <animate attributeName="r" from="6" to="16" dur="2s" begin="0.5s" repeatCount="indefinite" />
                     <animate attributeName="opacity" from="0.6" to="0" dur="2s" begin="0.5s" repeatCount="indefinite" />
                   </circle>
                   {/* Glow */}
-                  <circle cx={issPoint.x} cy={issPoint.y} r={6} fill="#06B6D4" opacity={0.2} filter="url(#issGlow)" />
+                  <circle cx={issPoint.x} cy={issPoint.y} r={6} fill="var(--accent)" opacity={0.2} filter="url(#issGlow)" />
                   {/* Core dot */}
-                  <circle cx={issPoint.x} cy={issPoint.y} r={4} fill="#06B6D4" stroke="#fff" strokeWidth={1.5} />
+                  <circle cx={issPoint.x} cy={issPoint.y} r={4} fill="var(--accent)" stroke="#fff" strokeWidth={1.5} />
                   {/* ISS label */}
                   <text
                     x={issPoint.x + 10}
                     y={issPoint.y - 8}
-                    fill="#06B6D4"
+                    fill="var(--accent)"
                     fontSize="10"
                     fontWeight="600"
                     fontFamily="Inter, sans-serif"
@@ -408,11 +408,11 @@ export default function ISSTrackerPage() {
 
             {/* Coordinates overlay */}
             {position && (
-              <div className="absolute bottom-3 left-3 bg-[#030712]/80 backdrop-blur-sm border border-[#1E293B] rounded-lg px-3 py-2 text-xs font-mono text-[#06B6D4] flex items-center gap-3">
+              <div className="absolute bottom-3 left-3 bg-[var(--paper)]/80 backdrop-blur-sm border border-[var(--dark)] rounded-lg px-3 py-2 text-xs font-mono text-[var(--accent)] flex items-center gap-3">
                 <span>
                   LAT {position.latitude.toFixed(4)}
                 </span>
-                <span className="text-[#1E293B]">|</span>
+                <span className="text-[var(--dark)]">|</span>
                 <span>
                   LNG {position.longitude.toFixed(4)}
                 </span>
@@ -426,11 +426,11 @@ export default function ISSTrackerPage() {
         {/* ---- STATS + ASTRONAUTS ---- */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Stats Panel */}
-          <div className="lg:col-span-2 rounded-2xl border border-[#1E293B] bg-[#0F172A] p-6">
+          <div className="lg:col-span-2 rounded-2xl border border-[var(--dark)] bg-[var(--dark)] p-6">
             <div className="flex items-center gap-2 mb-6">
-              <Zap className="w-5 h-5 text-[#4F46E5]" />
+              <Zap className="w-5 h-5 text-[var(--primary)]" />
               <h2
-                className="text-lg font-semibold text-[#E2E8F0]"
+                className="text-lg font-semibold text-[var(--ink)]"
                 style={{ fontFamily: "var(--font-outfit), Outfit, sans-serif" }}
               >
                 ISS Stats
@@ -440,28 +440,28 @@ export default function ISSTrackerPage() {
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               {/* Speed */}
               <StatCard
-                icon={<Gauge className="w-5 h-5 text-[#06B6D4]" />}
+                icon={<Gauge className="w-5 h-5 text-[var(--accent)]" />}
                 label="Speed"
                 value="27,600 km/h"
                 sub="17,150 mph"
               />
               {/* Altitude */}
               <StatCard
-                icon={<Mountain className="w-5 h-5 text-[#06B6D4]" />}
+                icon={<Mountain className="w-5 h-5 text-[var(--accent)]" />}
                 label="Altitude"
                 value="~408 km"
                 sub="253 miles"
               />
               {/* Orbital period */}
               <StatCard
-                icon={<Clock className="w-5 h-5 text-[#06B6D4]" />}
+                icon={<Clock className="w-5 h-5 text-[var(--accent)]" />}
                 label="Orbital Period"
                 value="~92 min"
                 sub="16 orbits / day"
               />
               {/* Latitude */}
               <StatCard
-                icon={<MapPin className="w-5 h-5 text-[#4F46E5]" />}
+                icon={<MapPin className="w-5 h-5 text-[var(--primary)]" />}
                 label="Latitude"
                 value={position ? `${position.latitude.toFixed(4)}` : "—"}
                 sub="Live"
@@ -469,7 +469,7 @@ export default function ISSTrackerPage() {
               />
               {/* Longitude */}
               <StatCard
-                icon={<MapPin className="w-5 h-5 text-[#4F46E5]" />}
+                icon={<MapPin className="w-5 h-5 text-[var(--primary)]" />}
                 label="Longitude"
                 value={position ? `${position.longitude.toFixed(4)}` : "—"}
                 sub="Live"
@@ -477,7 +477,7 @@ export default function ISSTrackerPage() {
               />
               {/* Region */}
               <StatCard
-                icon={<Globe className="w-5 h-5 text-[#4F46E5]" />}
+                icon={<Globe className="w-5 h-5 text-[var(--primary)]" />}
                 label="Currently Over"
                 value={region}
                 sub="Approximate"
@@ -487,11 +487,11 @@ export default function ISSTrackerPage() {
           </div>
 
           {/* People in Space */}
-          <div className="rounded-2xl border border-[#1E293B] bg-[#0F172A] p-6 flex flex-col">
+          <div className="rounded-2xl border border-[var(--dark)] bg-[var(--dark)] p-6 flex flex-col">
             <div className="flex items-center gap-2 mb-4">
-              <Rocket className="w-5 h-5 text-[#4F46E5]" />
+              <Rocket className="w-5 h-5 text-[var(--primary)]" />
               <h2
-                className="text-lg font-semibold text-[#E2E8F0]"
+                className="text-lg font-semibold text-[var(--ink)]"
                 style={{ fontFamily: "var(--font-outfit), Outfit, sans-serif" }}
               >
                 People in Space
@@ -499,25 +499,25 @@ export default function ISSTrackerPage() {
             </div>
 
             <div className="flex items-center gap-3 mb-5">
-              <div className="flex items-center justify-center w-14 h-14 rounded-xl bg-gradient-to-br from-[#4F46E5]/20 to-[#06B6D4]/20 border border-[#4F46E5]/30">
-                <span className="text-2xl font-bold text-[#E2E8F0]">{astronautCount || "—"}</span>
+              <div className="flex items-center justify-center w-14 h-14 rounded-xl bg-gradient-to-br from-[var(--primary)]/20 to-[var(--accent)]/20 border border-[var(--primary)]/30">
+                <span className="text-2xl font-bold text-[var(--ink)]">{astronautCount || "—"}</span>
               </div>
-              <span className="text-sm text-[#94A3B8]">astronauts currently in orbit</span>
+              <span className="text-sm text-[var(--muted)]">astronauts currently in orbit</span>
             </div>
 
             <div className="flex-1 overflow-auto space-y-4 max-h-[340px] pr-1 scrollbar-thin">
               {Object.entries(craftMap).map(([craft, names]) => (
                 <div key={craft}>
                   <div className="flex items-center gap-2 mb-2">
-                    <Orbit className="w-3.5 h-3.5 text-[#06B6D4]" />
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#06B6D4]">
+                    <Orbit className="w-3.5 h-3.5 text-[var(--accent)]" />
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
                       {craft}
                     </span>
-                    <span className="text-xs text-[#94A3B8]">({names.length})</span>
+                    <span className="text-xs text-[var(--muted)]">({names.length})</span>
                   </div>
                   <ul className="space-y-1 ml-5">
                     {names.map((name) => (
-                      <li key={name} className="text-sm text-[#E2E8F0]">
+                      <li key={name} className="text-sm text-[var(--ink)]">
                         {name}
                       </li>
                     ))}
@@ -525,7 +525,7 @@ export default function ISSTrackerPage() {
                 </div>
               ))}
               {astronauts.length === 0 && (
-                <p className="text-sm text-[#94A3B8]">Loading crew data...</p>
+                <p className="text-sm text-[var(--muted)]">Loading crew data...</p>
               )}
             </div>
           </div>
@@ -534,9 +534,9 @@ export default function ISSTrackerPage() {
         {/* ---- ISS FACTS ---- */}
         <div>
           <div className="flex items-center gap-2 mb-6">
-            <Satellite className="w-5 h-5 text-[#06B6D4]" />
+            <Satellite className="w-5 h-5 text-[var(--accent)]" />
             <h2
-              className="text-2xl font-bold text-[#E2E8F0]"
+              className="text-2xl font-bold text-[var(--ink)]"
               style={{ fontFamily: "var(--font-outfit), Outfit, sans-serif" }}
             >
               ISS Facts
@@ -547,18 +547,18 @@ export default function ISSTrackerPage() {
             {issFacts.map((fact, idx) => (
               <div
                 key={idx}
-                className="group rounded-2xl border border-[#1E293B] bg-[#0F172A] p-6 hover:border-[#4F46E5]/40 transition-colors duration-300"
+                className="group rounded-2xl border border-[var(--dark)] bg-[var(--dark)] p-6 hover:border-[var(--primary)]/40 transition-colors duration-300"
               >
-                <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-br from-[#4F46E5]/15 to-[#06B6D4]/15 border border-[#1E293B] group-hover:border-[#4F46E5]/30 transition-colors mb-4">
-                  <fact.icon className="w-5 h-5 text-[#06B6D4]" />
+                <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-br from-[var(--primary)]/15 to-[var(--accent)]/15 border border-[var(--dark)] group-hover:border-[var(--primary)]/30 transition-colors mb-4">
+                  <fact.icon className="w-5 h-5 text-[var(--accent)]" />
                 </div>
                 <h3
-                  className="text-base font-semibold text-[#E2E8F0] mb-2"
+                  className="text-base font-semibold text-[var(--ink)] mb-2"
                   style={{ fontFamily: "var(--font-outfit), Outfit, sans-serif" }}
                 >
                   {fact.title}
                 </h3>
-                <p className="text-sm text-[#94A3B8] leading-relaxed">{fact.description}</p>
+                <p className="text-sm text-[var(--muted)] leading-relaxed">{fact.description}</p>
               </div>
             ))}
           </div>
@@ -586,10 +586,10 @@ function StatCard({
   live?: boolean;
 }) {
   return (
-    <div className="rounded-xl border border-[#1E293B] bg-[#030712]/50 p-4">
+    <div className="rounded-xl border border-[var(--dark)] bg-[var(--paper)]/50 p-4">
       <div className="flex items-center gap-2 mb-2">
         {icon}
-        <span className="text-xs text-[#94A3B8] uppercase tracking-wider font-medium">{label}</span>
+        <span className="text-xs text-[var(--muted)] uppercase tracking-wider font-medium">{label}</span>
         {live && (
           <span className="relative flex h-1.5 w-1.5 ml-auto">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
@@ -597,8 +597,8 @@ function StatCard({
           </span>
         )}
       </div>
-      <div className="text-lg font-bold text-[#E2E8F0] font-mono">{value}</div>
-      <div className="text-xs text-[#94A3B8] mt-0.5">{sub}</div>
+      <div className="text-lg font-bold text-[var(--ink)] font-mono">{value}</div>
+      <div className="text-xs text-[var(--muted)] mt-0.5">{sub}</div>
     </div>
   );
 }

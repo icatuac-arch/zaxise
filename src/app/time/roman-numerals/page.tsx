@@ -152,23 +152,23 @@ export default function RomanNumeralsPage() {
             <Hash className="w-4 h-4" />
             Number Systems
           </div>
-          <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-[#E2E8F0] mb-3">
+          <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-[var(--ink)] mb-3">
             Roman Numeral Converter
           </h1>
-          <p className="text-[#94A3B8] max-w-2xl mx-auto text-base sm:text-lg">
+          <p className="text-[var(--muted)] max-w-2xl mx-auto text-base sm:text-lg">
             Convert numbers to Roman numerals and back. Supports values from 1 to 3,999,999.
           </p>
         </div>
 
         {/* Current year prominent */}
         <div className="bg-gradient-to-r from-primary/10 to-secondary/10 border border-primary/20 rounded-2xl p-6 sm:p-8 text-center mb-8">
-          <p className="text-sm text-[#94A3B8] mb-2">Current Year</p>
-          <p className="font-heading text-4xl sm:text-5xl font-bold text-[#E2E8F0] tracking-wider">
+          <p className="text-sm text-[var(--muted)] mb-2">Current Year</p>
+          <p className="font-heading text-4xl sm:text-5xl font-bold text-[var(--ink)] tracking-wider">
             {currentYearRoman}
           </p>
-          <p className="text-[#94A3B8] mt-2 text-lg">{today.getFullYear()}</p>
-          <div className="mt-4 pt-4 border-t border-[#1E293B]">
-            <p className="text-sm text-[#94A3B8] mb-1">Today&apos;s Date in Roman Numerals</p>
+          <p className="text-[var(--muted)] mt-2 text-lg">{today.getFullYear()}</p>
+          <div className="mt-4 pt-4 border-t border-[var(--dark)]">
+            <p className="text-sm text-[var(--muted)] mb-1">Today&apos;s Date in Roman Numerals</p>
             <p className="font-heading text-xl sm:text-2xl font-semibold text-secondary tracking-wider">
               {todayRoman}
             </p>
@@ -178,8 +178,8 @@ export default function RomanNumeralsPage() {
         {/* Converters side by side */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
           {/* Number → Roman */}
-          <div className="bg-[#0F172A] border border-[#1E293B] rounded-xl p-5">
-            <h2 className="font-heading font-semibold text-[#E2E8F0] mb-4 flex items-center gap-2">
+          <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-xl p-5">
+            <h2 className="font-heading font-semibold text-[var(--ink)] mb-4 flex items-center gap-2">
               <ArrowRightLeft className="w-4 h-4 text-primary" />
               Number to Roman
             </h2>
@@ -190,7 +190,7 @@ export default function RomanNumeralsPage() {
               placeholder="Enter a number (1 - 3,999,999)"
               value={numberInput}
               onChange={(e) => setNumberInput(e.target.value)}
-              className="w-full bg-dark-bg border border-[#1E293B] rounded-lg px-4 py-3 text-[#E2E8F0] outline-none focus:border-primary/50 text-lg mb-3"
+              className="w-full bg-dark-bg border border-[var(--dark)] rounded-lg px-4 py-3 text-[var(--ink)] outline-none focus:border-primary/50 text-lg mb-3"
             />
             {numberToRomanResult ? (
               <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 text-center">
@@ -204,8 +204,8 @@ export default function RomanNumeralsPage() {
           </div>
 
           {/* Roman → Number */}
-          <div className="bg-[#0F172A] border border-[#1E293B] rounded-xl p-5">
-            <h2 className="font-heading font-semibold text-[#E2E8F0] mb-4 flex items-center gap-2">
+          <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-xl p-5">
+            <h2 className="font-heading font-semibold text-[var(--ink)] mb-4 flex items-center gap-2">
               <ArrowRightLeft className="w-4 h-4 text-secondary" />
               Roman to Number
             </h2>
@@ -214,7 +214,7 @@ export default function RomanNumeralsPage() {
               placeholder="Enter Roman numerals (e.g., MMXXVI)"
               value={romanInput}
               onChange={(e) => setRomanInput(e.target.value.toUpperCase())}
-              className="w-full bg-dark-bg border border-[#1E293B] rounded-lg px-4 py-3 text-[#E2E8F0] outline-none focus:border-secondary/50 text-lg mb-3 font-mono tracking-wider"
+              className="w-full bg-dark-bg border border-[var(--dark)] rounded-lg px-4 py-3 text-[var(--ink)] outline-none focus:border-secondary/50 text-lg mb-3 font-mono tracking-wider"
             />
             {romanToNumberResult !== null ? (
               <div className="bg-secondary/5 border border-secondary/20 rounded-lg p-4 text-center">
@@ -231,8 +231,8 @@ export default function RomanNumeralsPage() {
         <AdBanner />
 
         {/* Birth year */}
-        <div className="bg-[#0F172A] border border-[#1E293B] rounded-xl p-5 mb-8">
-          <h2 className="font-heading font-semibold text-[#E2E8F0] mb-4 flex items-center gap-2">
+        <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-xl p-5 mb-8">
+          <h2 className="font-heading font-semibold text-[var(--ink)] mb-4 flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-yellow-400" />
             Your Birth Year in Roman Numerals
           </h2>
@@ -240,11 +240,11 @@ export default function RomanNumeralsPage() {
             type="date"
             value={birthDate}
             onChange={(e) => setBirthDate(e.target.value)}
-            className="bg-dark-bg border border-[#1E293B] rounded-lg px-4 py-3 text-[#E2E8F0] outline-none focus:border-primary/50 mb-3"
+            className="bg-dark-bg border border-[var(--dark)] rounded-lg px-4 py-3 text-[var(--ink)] outline-none focus:border-primary/50 mb-3"
           />
           {birthYearRoman && (
             <div className="bg-yellow-500/5 border border-yellow-500/20 rounded-lg p-4 text-center mt-2">
-              <p className="text-sm text-[#94A3B8] mb-1">Born in {birthYearRoman.year}</p>
+              <p className="text-sm text-[var(--muted)] mb-1">Born in {birthYearRoman.year}</p>
               <p className="font-heading text-2xl sm:text-3xl font-bold text-yellow-400 tracking-wider">
                 {birthYearRoman.roman}
               </p>
@@ -253,8 +253,8 @@ export default function RomanNumeralsPage() {
         </div>
 
         {/* Rules */}
-        <div className="bg-[#0F172A] border border-[#1E293B] rounded-xl p-5 mb-8">
-          <h2 className="font-heading font-semibold text-[#E2E8F0] mb-4 flex items-center gap-2">
+        <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-xl p-5 mb-8">
+          <h2 className="font-heading font-semibold text-[var(--ink)] mb-4 flex items-center gap-2">
             <Info className="w-4 h-4 text-secondary" />
             Roman Numeral Rules
           </h2>
@@ -262,20 +262,20 @@ export default function RomanNumeralsPage() {
           {/* Basic symbols */}
           <div className="grid grid-cols-4 sm:grid-cols-7 gap-2 mb-5">
             {RULES.map((r) => (
-              <div key={r.symbol} className="bg-dark-bg rounded-lg p-3 text-center border border-[#1E293B]">
+              <div key={r.symbol} className="bg-dark-bg rounded-lg p-3 text-center border border-[var(--dark)]">
                 <p className="font-heading text-xl font-bold text-primary">{r.symbol}</p>
-                <p className="text-xs text-[#94A3B8] mt-1">{r.value.toLocaleString()}</p>
+                <p className="text-xs text-[var(--muted)] mt-1">{r.value.toLocaleString()}</p>
               </div>
             ))}
           </div>
 
-          <div className="text-sm text-[#94A3B8] space-y-2 leading-relaxed">
+          <div className="text-sm text-[var(--muted)] space-y-2 leading-relaxed">
             <p>
-              <span className="text-[#E2E8F0] font-medium">Additive principle:</span> Symbols are
+              <span className="text-[var(--ink)] font-medium">Additive principle:</span> Symbols are
               added together from left to right. <span className="text-primary font-mono">VII</span> = 5 + 1 + 1 = 7.
             </p>
             <p>
-              <span className="text-[#E2E8F0] font-medium">Subtractive notation:</span> A smaller
+              <span className="text-[var(--ink)] font-medium">Subtractive notation:</span> A smaller
               symbol before a larger one means subtraction.{' '}
               <span className="text-primary font-mono">IV</span> = 5 - 1 = 4,{' '}
               <span className="text-primary font-mono">IX</span> = 10 - 1 = 9,{' '}
@@ -285,38 +285,38 @@ export default function RomanNumeralsPage() {
               <span className="text-primary font-mono">CM</span> = 1000 - 100 = 900.
             </p>
             <p>
-              <span className="text-[#E2E8F0] font-medium">Repetition:</span> A symbol can be
+              <span className="text-[var(--ink)] font-medium">Repetition:</span> A symbol can be
               repeated up to 3 times. <span className="text-primary font-mono">III</span> = 3 but 4
               is written as <span className="text-primary font-mono">IV</span>, not IIII.
             </p>
             <p>
-              <span className="text-[#E2E8F0] font-medium">Extended notation:</span> For numbers
+              <span className="text-[var(--ink)] font-medium">Extended notation:</span> For numbers
               above 3,999, an overline (vinculum) multiplies by 1,000. <span className="text-primary font-mono">V&#x0305;</span> = 5,000.
             </p>
           </div>
         </div>
 
         {/* Common values table */}
-        <div className="bg-[#0F172A] border border-[#1E293B] rounded-xl overflow-hidden mb-8">
+        <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-xl overflow-hidden mb-8">
           <button
             onClick={() => setShowTable(!showTable)}
             className="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-white/[0.02] transition-colors"
           >
-            <h2 className="font-heading font-semibold text-[#E2E8F0] flex items-center gap-2">
+            <h2 className="font-heading font-semibold text-[var(--ink)] flex items-center gap-2">
               <Calendar className="w-4 h-4 text-primary" />
               Common Values Reference Table
             </h2>
             {showTable ? (
-              <ChevronUp className="w-4 h-4 text-[#94A3B8]" />
+              <ChevronUp className="w-4 h-4 text-[var(--muted)]" />
             ) : (
-              <ChevronDown className="w-4 h-4 text-[#94A3B8]" />
+              <ChevronDown className="w-4 h-4 text-[var(--muted)]" />
             )}
           </button>
           {showTable && (
-            <div className="border-t border-[#1E293B] overflow-x-auto">
+            <div className="border-t border-[var(--dark)] overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-[#1E293B] text-[#94A3B8]">
+                  <tr className="border-b border-[var(--dark)] text-[var(--muted)]">
                     <th className="px-4 py-2 text-left">Number</th>
                     <th className="px-4 py-2 text-left">Roman Numeral</th>
                     <th className="px-4 py-2 text-left">Number</th>
@@ -328,12 +328,12 @@ export default function RomanNumeralsPage() {
                     const left = COMMON_VALUES[i * 2];
                     const right = COMMON_VALUES[i * 2 + 1];
                     return (
-                      <tr key={i} className="border-b border-[#1E293B]/50 hover:bg-white/[0.02]">
-                        <td className="px-4 py-2 text-[#E2E8F0]">{left?.toLocaleString()}</td>
+                      <tr key={i} className="border-b border-[var(--dark)]/50 hover:bg-white/[0.02]">
+                        <td className="px-4 py-2 text-[var(--ink)]">{left?.toLocaleString()}</td>
                         <td className="px-4 py-2 text-primary font-mono tracking-wider">
                           {left ? toRoman(left) : ''}
                         </td>
-                        <td className="px-4 py-2 text-[#E2E8F0]">
+                        <td className="px-4 py-2 text-[var(--ink)]">
                           {right ? right.toLocaleString() : ''}
                         </td>
                         <td className="px-4 py-2 text-primary font-mono tracking-wider">

@@ -285,7 +285,7 @@ export default function SpaceGalleryPage() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-dark-bg text-[#E2E8F0]">
+    <div className="min-h-screen bg-dark-bg text-[var(--ink)]">
       {/* Hero / APOD */}
       <section className="max-w-7xl mx-auto px-4 pt-10 sm:pt-12 pb-8">
         <div className="text-center mb-8">
@@ -321,7 +321,7 @@ export default function SpaceGalleryPage() {
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search NASA's image library..."
-              className="w-full pl-12 pr-20 py-3 rounded-xl bg-card-bg border border-card-border focus:border-primary/50 focus:outline-none text-[#E2E8F0] placeholder:text-muted-dark transition-colors"
+              className="w-full pl-12 pr-20 py-3 rounded-xl bg-card-bg border border-card-border focus:border-primary/50 focus:outline-none text-[var(--ink)] placeholder:text-muted-dark transition-colors"
             />
             {searchQuery && (
               <button
@@ -351,7 +351,7 @@ export default function SpaceGalleryPage() {
                 className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
                   activeCategory.query === cat.query
                     ? 'bg-primary text-white shadow-lg shadow-primary/20'
-                    : 'bg-card-bg border border-card-border text-muted hover:text-[#E2E8F0] hover:border-primary/30'
+                    : 'bg-card-bg border border-card-border text-muted hover:text-[var(--ink)] hover:border-primary/30'
                 }`}
               >
                 {cat.label}

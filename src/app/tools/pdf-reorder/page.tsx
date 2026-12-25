@@ -239,26 +239,26 @@ export default function PdfReorderPage() {
   }, [pages, processing, pdfBytes, file])
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-[#E8970A] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+          <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
             <ListOrdered size={28} /> PDF Page Reorder
           </h1>
           <p className="text-gray-400 mt-1 text-sm">Drag and drop to reorder pages, or delete unwanted pages. Runs entirely in your browser.</p>
         </div>
 
         {/* Intro Section */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
             <div className="flex gap-1">
-              <div className="w-8 h-10 rounded border border-[#E8970A]/60 bg-[#E8970A]/10 flex items-center justify-center text-[#E8970A] text-[10px] font-bold">1</div>
-              <div className="w-8 h-10 rounded border border-[#E8970A]/60 bg-[#E8970A]/10 flex items-center justify-center text-[#E8970A] text-[10px] font-bold">2</div>
-              <div className="w-8 h-10 rounded border border-[#E8970A]/60 bg-[#E8970A]/10 flex items-center justify-center text-[#E8970A] text-[10px] font-bold">3</div>
+              <div className="w-8 h-10 rounded border border-[var(--primary)]/60 bg-[var(--primary)]/10 flex items-center justify-center text-[var(--primary)] text-[10px] font-bold">1</div>
+              <div className="w-8 h-10 rounded border border-[var(--primary)]/60 bg-[var(--primary)]/10 flex items-center justify-center text-[var(--primary)] text-[10px] font-bold">2</div>
+              <div className="w-8 h-10 rounded border border-[var(--primary)]/60 bg-[var(--primary)]/10 flex items-center justify-center text-[var(--primary)] text-[10px] font-bold">3</div>
             </div>
             <div className="flex flex-col items-center">
-              <span className="text-[#E8970A] text-2xl">&rarr;</span>
+              <span className="text-[var(--primary)] text-2xl">&rarr;</span>
             </div>
             <div className="flex gap-1">
               <div className="w-8 h-10 rounded border border-green-500/60 bg-green-500/10 flex items-center justify-center text-green-400 text-[10px] font-bold">2</div>
@@ -267,13 +267,13 @@ export default function PdfReorderPage() {
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Upload PDF</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Drag to reorder</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Download</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -283,7 +283,7 @@ export default function PdfReorderPage() {
 
         {!file && (
           <div
-            className="bg-[#0F0D1A] border-2 border-dashed border-[#1A1726] rounded-xl p-8"
+            className="bg-[var(--paper)] border-2 border-dashed border-[var(--line)] rounded-xl p-8"
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => { e.preventDefault(); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]) }}
           >
@@ -298,7 +298,7 @@ export default function PdfReorderPage() {
 
         {loading && (
           <div className="text-center py-10">
-            <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[#E8970A] border-r-transparent" />
+            <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[var(--primary)] border-r-transparent" />
             <p className="text-gray-400 mt-3">Loading pages...</p>
           </div>
         )}
@@ -310,7 +310,7 @@ export default function PdfReorderPage() {
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-sm text-gray-400">File: {file.name} ({pages.length} pages)</span>
                 {movedCount > 0 && (
-                  <span className="text-xs bg-[#E8970A]/15 text-[#E8970A] px-2 py-0.5 rounded-full">
+                  <span className="text-xs bg-[var(--primary)]/15 text-[var(--primary)] px-2 py-0.5 rounded-full">
                     {movedCount} page{movedCount !== 1 ? 's' : ''} moved
                   </span>
                 )}
@@ -324,31 +324,31 @@ export default function PdfReorderPage() {
             <div className="flex flex-wrap gap-2 mb-4">
               <button
                 onClick={reverseOrder}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#1A1726] text-gray-400 hover:text-[#E8970A] hover:border-[#E8970A]/50 transition-colors"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--line)] text-gray-400 hover:text-[var(--primary)] hover:border-[var(--primary)]/50 transition-colors"
               >
                 <RotateCcw size={12} /> Reverse Order
               </button>
               <button
                 onClick={resetOrder}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#1A1726] text-gray-400 hover:text-orange-400 hover:border-orange-500/50 transition-colors"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--line)] text-gray-400 hover:text-orange-400 hover:border-orange-500/50 transition-colors"
               >
                 <RotateCcw size={12} /> Reset Order
               </button>
-              <button onClick={() => setShowShortcuts(!showShortcuts)} className="ml-auto px-3 py-1.5 rounded-lg text-gray-500 border border-[#1A1726] hover:text-gray-300" title="Keyboard shortcuts">
+              <button onClick={() => setShowShortcuts(!showShortcuts)} className="ml-auto px-3 py-1.5 rounded-lg text-gray-500 border border-[var(--line)] hover:text-gray-300" title="Keyboard shortcuts">
                 <Keyboard size={12} />
               </button>
             </div>
 
             {showShortcuts && (
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 text-sm space-y-1 mb-4">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 text-sm space-y-1 mb-4">
                 <p className="text-gray-400 font-medium mb-2">Keyboard Shortcuts</p>
                 <div className="flex justify-between text-gray-500">
                   <span>Download reordered PDF</span>
-                  <kbd className="bg-[#070510] px-2 py-0.5 rounded text-xs border border-[#1A1726]">Ctrl/Cmd + Enter</kbd>
+                  <kbd className="bg-[var(--paper)] px-2 py-0.5 rounded text-xs border border-[var(--line)]">Ctrl/Cmd + Enter</kbd>
                 </div>
                 <div className="flex justify-between text-gray-500">
                   <span>Reverse page order</span>
-                  <kbd className="bg-[#070510] px-2 py-0.5 rounded text-xs border border-[#1A1726]">Ctrl/Cmd + Shift + R</kbd>
+                  <kbd className="bg-[var(--paper)] px-2 py-0.5 rounded text-xs border border-[var(--line)]">Ctrl/Cmd + Shift + R</kbd>
                 </div>
               </div>
             )}
@@ -363,24 +363,24 @@ export default function PdfReorderPage() {
                   onDragOver={(e) => onDragOverHTML(e, i)}
                   onDrop={(e) => onDropHTML(e, i)}
                   onDragEnd={onDragEndHTML}
-                  className={`flex items-center gap-3 bg-[#0F0D1A] border rounded-xl p-3 transition-all cursor-grab active:cursor-grabbing ${
+                  className={`flex items-center gap-3 bg-[var(--paper)] border rounded-xl p-3 transition-all cursor-grab active:cursor-grabbing ${
                     overIdx === i && dragIdx !== null && dragIdx !== i
-                      ? 'border-[#E8970A] bg-[#E8970A]/5'
+                      ? 'border-[var(--primary)] bg-[var(--primary)]/5'
                       : dragIdx === i
-                      ? 'border-[#E8970A]/50 opacity-50'
-                      : 'border-[#1A1726]'
+                      ? 'border-[var(--primary)]/50 opacity-50'
+                      : 'border-[var(--line)]'
                   }`}
                 >
                   <GripVertical size={18} className="text-gray-600 flex-shrink-0" />
                   {/* Page number badge */}
-                  <div className="w-8 h-8 rounded-lg bg-[#E8970A]/10 border border-[#E8970A]/30 flex items-center justify-center flex-shrink-0">
-                    <span className="text-[#E8970A] text-sm font-bold">{i + 1}</span>
+                  <div className="w-8 h-8 rounded-lg bg-[var(--primary)]/10 border border-[var(--primary)]/30 flex items-center justify-center flex-shrink-0">
+                    <span className="text-[var(--primary)] text-sm font-bold">{i + 1}</span>
                   </div>
-                  <div className="w-12 h-16 bg-[#070510] rounded flex items-center justify-center overflow-hidden flex-shrink-0">
+                  <div className="w-12 h-16 bg-[var(--paper)] rounded flex items-center justify-center overflow-hidden flex-shrink-0">
                     {p.thumbnail ? (
                       <img src={p.thumbnail} alt={`Page ${i + 1}`} className="max-w-full max-h-full object-contain" />
                     ) : (
-                      <div className="h-4 w-4 animate-spin rounded-full border-2 border-[#E8970A] border-r-transparent" />
+                      <div className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--primary)] border-r-transparent" />
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
@@ -388,25 +388,25 @@ export default function PdfReorderPage() {
                     <p className="text-xs text-gray-500">
                       Original page {p.originalIndex + 1}
                       {p.originalIndex !== i && (
-                        <span className="text-[#E8970A] ml-1">(moved)</span>
+                        <span className="text-[var(--primary)] ml-1">(moved)</span>
                       )}
                     </p>
                   </div>
                   <div className="flex items-center gap-1 flex-shrink-0">
-                    <button onClick={() => moveToStart(i)} disabled={i === 0} className="p-1.5 rounded border border-[#1A1726] hover:border-[#E8970A] text-gray-400 hover:text-[#E8970A] disabled:opacity-30 disabled:cursor-not-allowed transition-colors" title="Move to start">
+                    <button onClick={() => moveToStart(i)} disabled={i === 0} className="p-1.5 rounded border border-[var(--line)] hover:border-[var(--primary)] text-gray-400 hover:text-[var(--primary)] disabled:opacity-30 disabled:cursor-not-allowed transition-colors" title="Move to start">
                       <ArrowUpToLine size={14} />
                     </button>
-                    <button onClick={() => moveUp(i)} disabled={i === 0} className="p-1.5 rounded border border-[#1A1726] hover:border-[#E8970A] text-gray-400 hover:text-[#E8970A] disabled:opacity-30 disabled:cursor-not-allowed transition-colors" title="Move up">
+                    <button onClick={() => moveUp(i)} disabled={i === 0} className="p-1.5 rounded border border-[var(--line)] hover:border-[var(--primary)] text-gray-400 hover:text-[var(--primary)] disabled:opacity-30 disabled:cursor-not-allowed transition-colors" title="Move up">
                       <ArrowUp size={14} />
                     </button>
-                    <button onClick={() => moveDown(i)} disabled={i === pages.length - 1} className="p-1.5 rounded border border-[#1A1726] hover:border-[#E8970A] text-gray-400 hover:text-[#E8970A] disabled:opacity-30 disabled:cursor-not-allowed transition-colors" title="Move down">
+                    <button onClick={() => moveDown(i)} disabled={i === pages.length - 1} className="p-1.5 rounded border border-[var(--line)] hover:border-[var(--primary)] text-gray-400 hover:text-[var(--primary)] disabled:opacity-30 disabled:cursor-not-allowed transition-colors" title="Move down">
                       <ArrowDown size={14} />
                     </button>
-                    <button onClick={() => moveToEnd(i)} disabled={i === pages.length - 1} className="p-1.5 rounded border border-[#1A1726] hover:border-[#E8970A] text-gray-400 hover:text-[#E8970A] disabled:opacity-30 disabled:cursor-not-allowed transition-colors" title="Move to end">
+                    <button onClick={() => moveToEnd(i)} disabled={i === pages.length - 1} className="p-1.5 rounded border border-[var(--line)] hover:border-[var(--primary)] text-gray-400 hover:text-[var(--primary)] disabled:opacity-30 disabled:cursor-not-allowed transition-colors" title="Move to end">
                       <ArrowDownToLine size={14} />
                     </button>
-                    <div className="w-px h-6 bg-[#1A1726] mx-0.5" />
-                    <button onClick={() => deletePage(i)} disabled={pages.length <= 1} className="p-1.5 rounded border border-[#1A1726] hover:border-red-500 text-gray-400 hover:text-red-500 disabled:opacity-30 disabled:cursor-not-allowed transition-colors" title="Delete page">
+                    <div className="w-px h-6 bg-[var(--line)] mx-0.5" />
+                    <button onClick={() => deletePage(i)} disabled={pages.length <= 1} className="p-1.5 rounded border border-[var(--line)] hover:border-red-500 text-gray-400 hover:text-red-500 disabled:opacity-30 disabled:cursor-not-allowed transition-colors" title="Delete page">
                       <Trash2 size={14} />
                     </button>
                   </div>
@@ -417,7 +417,7 @@ export default function PdfReorderPage() {
             <button
               onClick={downloadReordered}
               disabled={processing}
-              className="w-full py-3 rounded-xl font-semibold text-sm bg-[#E8970A] text-black hover:bg-[#d18a09] disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-xl font-semibold text-sm bg-[var(--primary)] text-black hover:bg-[var(--primary-hover)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
             >
               <Download size={18} /> {processing ? 'Processing...' : 'Download Reordered PDF'}
             </button>
@@ -436,7 +436,7 @@ export default function PdfReorderPage() {
               <span className="text-xs">{showHistory ? '(hide)' : '(show)'}</span>
             </button>
             {showHistory && (
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl divide-y divide-[#1A1726]">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl divide-y divide-[var(--line)]">
                 {history.map((entry, i) => (
                   <div key={i} className="px-4 py-3 flex items-center justify-between text-sm">
                     <div>

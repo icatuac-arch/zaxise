@@ -206,9 +206,9 @@ export default function FamilyGuidePage() {
   }, [selectedCountry])
 
   return (
-    <div className="min-h-screen bg-[#FAFBFC]">
+    <div className="min-h-screen bg-[var(--paper)]">
       {/* Hero */}
-      <section className="bg-gradient-to-br from-[#0EA5E9] to-[#10B981] text-white py-16 px-4">
+      <section className="bg-gradient-to-br from-[var(--primary)] to-[var(--green)] text-white py-16 px-4">
         <div className="max-w-5xl mx-auto text-center">
           <h1 className="font-heading text-4xl md:text-5xl font-bold mb-4">Family Travel Guide</h1>
           <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto">
@@ -223,7 +223,7 @@ export default function FamilyGuidePage() {
           <select
             value={selectedCountry}
             onChange={(e) => setSelectedCountry(e.target.value)}
-            className="bg-white border border-[#E2E8F0] rounded-xl px-4 py-3 text-[#0F172A] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] focus:border-transparent"
+            className="bg-white border border-[var(--ink)] rounded-xl px-4 py-3 text-[var(--dark)] shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent"
           >
             <option value="">All Countries</option>
             {COUNTRIES.map((c) => (
@@ -244,30 +244,30 @@ export default function FamilyGuidePage() {
 
           return (
             <section key={country.id} className="space-y-8">
-              <h2 className="font-heading text-3xl font-bold text-[#0F172A]">
+              <h2 className="font-heading text-3xl font-bold text-[var(--dark)]">
                 <span className="mr-2">{country.flag}</span>{country.name}
               </h2>
 
               {/* Family-Friendly Attractions from Data */}
               {familyAttractions.length > 0 && (
                 <div>
-                  <h3 className="font-heading text-xl font-semibold text-[#0F172A] mb-3">
+                  <h3 className="font-heading text-xl font-semibold text-[var(--dark)] mb-3">
                     Family-Friendly Attractions
-                    <span className="ml-2 text-sm font-normal text-[#0F172A]/50">({familyAttractions.length} spots)</span>
+                    <span className="ml-2 text-sm font-normal text-[var(--dark)]/50">({familyAttractions.length} spots)</span>
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {familyAttractions.slice(0, 9).map((attr) => (
-                      <div key={attr.id} className="bg-white rounded-xl border border-[#E2E8F0] p-4 shadow-sm">
+                      <div key={attr.id} className="bg-white rounded-xl border border-[var(--ink)] p-4 shadow-sm">
                         <div className="flex items-start justify-between mb-1">
-                          <h4 className="font-heading font-semibold text-[#0F172A] text-sm">{attr.name}</h4>
+                          <h4 className="font-heading font-semibold text-[var(--dark)] text-sm">{attr.name}</h4>
                           <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-medium shrink-0 ml-2">
                             {attr.category}
                           </span>
                         </div>
-                        <p className="text-xs text-[#0F172A]/50 mb-2">{attr.cityName} &middot; {attr.visitDuration.noRush}</p>
-                        <p className="text-sm text-[#0F172A]/70 line-clamp-2">{attr.description}</p>
+                        <p className="text-xs text-[var(--dark)]/50 mb-2">{attr.cityName} &middot; {attr.visitDuration.noRush}</p>
+                        <p className="text-sm text-[var(--dark)]/70 line-clamp-2">{attr.description}</p>
                         {attr.entryFee && (
-                          <p className="text-xs text-[#0EA5E9] mt-2 font-medium">{attr.entryFee}</p>
+                          <p className="text-xs text-[var(--primary)] mt-2 font-medium">{attr.entryFee}</p>
                         )}
                       </div>
                     ))}
@@ -278,17 +278,17 @@ export default function FamilyGuidePage() {
               {/* Kid-Specific Activities */}
               {activities.length > 0 && (
                 <div>
-                  <h3 className="font-heading text-xl font-semibold text-[#0F172A] mb-3">Kid-Specific Activities</h3>
+                  <h3 className="font-heading text-xl font-semibold text-[var(--dark)] mb-3">Kid-Specific Activities</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {activities.map((act) => (
-                      <div key={act.activity} className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm">
+                      <div key={act.activity} className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm">
                         <div className="flex items-start justify-between mb-2">
-                          <h4 className="font-heading font-semibold text-[#0F172A]">{act.activity}</h4>
-                          <span className="text-xs px-2 py-0.5 rounded-full bg-[#0EA5E9]/10 text-[#0EA5E9] font-medium shrink-0 ml-2">
+                          <h4 className="font-heading font-semibold text-[var(--dark)]">{act.activity}</h4>
+                          <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--primary)]/10 text-[var(--primary)] font-medium shrink-0 ml-2">
                             {act.ageRange}
                           </span>
                         </div>
-                        <p className="text-sm text-[#0F172A]/70 leading-relaxed">{act.description}</p>
+                        <p className="text-sm text-[var(--dark)]/70 leading-relaxed">{act.description}</p>
                       </div>
                     ))}
                   </div>
@@ -298,12 +298,12 @@ export default function FamilyGuidePage() {
               {/* Age Suitability */}
               {ages.length > 0 && (
                 <div>
-                  <h3 className="font-heading text-xl font-semibold text-[#0F172A] mb-3">Age Suitability Guide</h3>
+                  <h3 className="font-heading text-xl font-semibold text-[var(--dark)] mb-3">Age Suitability Guide</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {ages.map((a) => (
-                      <div key={a.age} className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm">
-                        <h4 className="font-heading font-semibold text-[#0F172A] mb-2">{a.age}</h4>
-                        <p className="text-sm text-[#0F172A]/70 leading-relaxed">{a.tips}</p>
+                      <div key={a.age} className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm">
+                        <h4 className="font-heading font-semibold text-[var(--dark)] mb-2">{a.age}</h4>
+                        <p className="text-sm text-[var(--dark)]/70 leading-relaxed">{a.tips}</p>
                       </div>
                     ))}
                   </div>
@@ -313,24 +313,24 @@ export default function FamilyGuidePage() {
               {/* Family Budget */}
               {budget.length > 0 && (
                 <div>
-                  <h3 className="font-heading text-xl font-semibold text-[#0F172A] mb-3">Family Budget Guide</h3>
+                  <h3 className="font-heading text-xl font-semibold text-[var(--dark)] mb-3">Family Budget Guide</h3>
                   <div className="overflow-x-auto">
-                    <table className="w-full bg-white rounded-xl border border-[#E2E8F0] shadow-sm overflow-hidden text-sm">
+                    <table className="w-full bg-white rounded-xl border border-[var(--ink)] shadow-sm overflow-hidden text-sm">
                       <thead>
-                        <tr className="bg-[#0EA5E9]/5 border-b border-[#E2E8F0]">
-                          <th className="text-left px-4 py-3 font-semibold text-[#0F172A]">Category</th>
-                          <th className="text-left px-4 py-3 font-semibold text-[#0F172A]">Budget</th>
-                          <th className="text-left px-4 py-3 font-semibold text-[#0F172A]">Mid-Range</th>
-                          <th className="text-left px-4 py-3 font-semibold text-[#0F172A]">Comfort</th>
+                        <tr className="bg-[var(--primary)]/5 border-b border-[var(--ink)]">
+                          <th className="text-left px-4 py-3 font-semibold text-[var(--dark)]">Category</th>
+                          <th className="text-left px-4 py-3 font-semibold text-[var(--dark)]">Budget</th>
+                          <th className="text-left px-4 py-3 font-semibold text-[var(--dark)]">Mid-Range</th>
+                          <th className="text-left px-4 py-3 font-semibold text-[var(--dark)]">Comfort</th>
                         </tr>
                       </thead>
                       <tbody>
                         {budget.map((row, i) => (
-                          <tr key={row.category} className={i % 2 === 1 ? 'bg-[#FAFBFC]' : ''}>
-                            <td className="px-4 py-3 font-medium text-[#0F172A]">{row.category}</td>
-                            <td className="px-4 py-3 text-[#0F172A]/70">{row.budget}</td>
-                            <td className="px-4 py-3 text-[#0F172A]/70">{row.midRange}</td>
-                            <td className="px-4 py-3 text-[#0F172A]/70">{row.comfort}</td>
+                          <tr key={row.category} className={i % 2 === 1 ? 'bg-[var(--paper)]' : ''}>
+                            <td className="px-4 py-3 font-medium text-[var(--dark)]">{row.category}</td>
+                            <td className="px-4 py-3 text-[var(--dark)]/70">{row.budget}</td>
+                            <td className="px-4 py-3 text-[var(--dark)]/70">{row.midRange}</td>
+                            <td className="px-4 py-3 text-[var(--dark)]/70">{row.comfort}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -342,12 +342,12 @@ export default function FamilyGuidePage() {
               {/* Child Safety */}
               {safety.length > 0 && (
                 <div>
-                  <h3 className="font-heading text-xl font-semibold text-[#0F172A] mb-3">Child Safety Tips</h3>
-                  <div className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm">
+                  <h3 className="font-heading text-xl font-semibold text-[var(--dark)] mb-3">Child Safety Tips</h3>
+                  <div className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm">
                     <ul className="space-y-2">
                       {safety.map((tip, i) => (
-                        <li key={i} className="flex items-start gap-2 text-sm text-[#0F172A]/80">
-                          <span className="text-[#0EA5E9] font-bold mt-0.5 shrink-0">&bull;</span>
+                        <li key={i} className="flex items-start gap-2 text-sm text-[var(--dark)]/80">
+                          <span className="text-[var(--primary)] font-bold mt-0.5 shrink-0">&bull;</span>
                           <span>{tip}</span>
                         </li>
                       ))}
@@ -361,15 +361,15 @@ export default function FamilyGuidePage() {
 
         {/* Packing List */}
         <section className="space-y-4">
-          <h2 className="font-heading text-3xl font-bold text-[#0F172A]">Family Packing Checklist</h2>
+          <h2 className="font-heading text-3xl font-bold text-[var(--dark)]">Family Packing Checklist</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {PACKING_LIST.map((section) => (
-              <div key={section.category} className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-sm">
-                <h3 className="font-heading font-semibold text-[#0F172A] mb-3">{section.category}</h3>
+              <div key={section.category} className="bg-white rounded-xl border border-[var(--ink)] p-5 shadow-sm">
+                <h3 className="font-heading font-semibold text-[var(--dark)] mb-3">{section.category}</h3>
                 <ul className="space-y-2">
                   {section.items.map((item, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-[#0F172A]/70">
-                      <span className="text-[#0EA5E9] mt-0.5 shrink-0">&bull;</span>
+                    <li key={i} className="flex items-start gap-2 text-sm text-[var(--dark)]/70">
+                      <span className="text-[var(--primary)] mt-0.5 shrink-0">&bull;</span>
                       <span>{item}</span>
                     </li>
                   ))}

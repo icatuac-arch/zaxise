@@ -132,7 +132,7 @@ function daylightColor(hours: number): string {
   return `rgb(${r},${g},${b})`;
 }
 
-const COMPARE_COLORS = ["#4F46E5", "#06B6D4", "#F59E0B"];
+const COMPARE_COLORS = ["var(--primary)", "var(--accent)", "var(--accent)"];
 
 /* ------------------------------------------------------------------ */
 /*  COMPONENT                                                          */
@@ -169,7 +169,7 @@ export default function DaylightHoursPage() {
   // const barMaxW = 260;
 
   return (
-    <main className="min-h-screen bg-dark-bg text-[#E2E8F0]">
+    <main className="min-h-screen bg-dark-bg text-[var(--ink)]">
       {/* ── Hero ──────────────────────────────────────────────────── */}
       <section className="max-w-5xl mx-auto px-4 pt-10 sm:pt-12 pb-8 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary/10 border border-secondary/30 text-secondary text-sm mb-6">

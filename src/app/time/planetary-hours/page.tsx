@@ -191,10 +191,10 @@ export default function PlanetaryHoursPage() {
             <Sparkles className="w-4 h-4" />
             Ancient Time System
           </div>
-          <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-[#E2E8F0] mb-3">
+          <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-[var(--ink)] mb-3">
             Planetary Hours Calculator
           </h1>
-          <p className="text-[#94A3B8] max-w-2xl mx-auto text-base sm:text-lg">
+          <p className="text-[var(--muted)] max-w-2xl mx-auto text-base sm:text-lg">
             Discover which planet rules each hour of the day using the ancient Chaldean order from
             Babylonian and Hellenistic astrology.
           </p>
@@ -202,25 +202,25 @@ export default function PlanetaryHoursPage() {
 
         {/* City selector */}
         <div className="max-w-md mx-auto mb-8">
-          <label className="block text-sm text-[#94A3B8] mb-2 flex items-center gap-1.5">
+          <label className="block text-sm text-[var(--muted)] mb-2 flex items-center gap-1.5">
             <MapPin className="w-4 h-4" /> Select your location
           </label>
           <div className="relative">
             <button
               onClick={() => setDropdownOpen(!dropdownOpen)}
-              className="w-full flex items-center justify-between bg-[#0F172A] border border-[#1E293B] rounded-lg px-4 py-3 text-[#E2E8F0] hover:border-primary/50 transition-colors"
+              className="w-full flex items-center justify-between bg-[var(--dark)] border border-[var(--dark)] rounded-lg px-4 py-3 text-[var(--ink)] hover:border-primary/50 transition-colors"
             >
               <span>{city.name}</span>
-              <ChevronDown className={`w-4 h-4 text-[#94A3B8] transition-transform ${dropdownOpen ? 'rotate-180' : ''}`} />
+              <ChevronDown className={`w-4 h-4 text-[var(--muted)] transition-transform ${dropdownOpen ? 'rotate-180' : ''}`} />
             </button>
             {dropdownOpen && (
-              <div className="absolute z-50 top-full mt-1 w-full bg-[#0F172A] border border-[#1E293B] rounded-lg shadow-2xl max-h-64 overflow-y-auto">
+              <div className="absolute z-50 top-full mt-1 w-full bg-[var(--dark)] border border-[var(--dark)] rounded-lg shadow-2xl max-h-64 overflow-y-auto">
                 {CITIES.map((c, i) => (
                   <button
                     key={c.name}
                     onClick={() => { setSelectedCity(i); setDropdownOpen(false); }}
                     className={`w-full text-left px-4 py-2.5 hover:bg-primary/10 text-sm transition-colors ${
-                      i === selectedCity ? 'text-primary bg-primary/5' : 'text-[#E2E8F0]'
+                      i === selectedCity ? 'text-primary bg-primary/5' : 'text-[var(--ink)]'
                     }`}
                   >
                     {c.name}
@@ -234,10 +234,10 @@ export default function PlanetaryHoursPage() {
         {/* Current info */}
         {currentHour && sunrise && sunset && (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-            <div className="bg-[#0F172A] border border-[#1E293B] rounded-xl p-4 text-center">
+            <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-xl p-4 text-center">
               <Sun className="w-5 h-5 text-yellow-400 mx-auto mb-1" />
-              <p className="text-xs text-[#94A3B8] mb-1">Sunrise</p>
-              <p className="text-[#E2E8F0] font-medium">{formatTime(sunrise, city.tz)}</p>
+              <p className="text-xs text-[var(--muted)] mb-1">Sunrise</p>
+              <p className="text-[var(--ink)] font-medium">{formatTime(sunrise, city.tz)}</p>
             </div>
             <div
               className="border-2 rounded-xl p-4 text-center"
@@ -246,18 +246,18 @@ export default function PlanetaryHoursPage() {
               <span className="text-2xl" style={{ color: PLANET_META[currentHour.planet].color }}>
                 {PLANET_META[currentHour.planet].symbol}
               </span>
-              <p className="text-xs text-[#94A3B8] mt-1">Current Ruler</p>
+              <p className="text-xs text-[var(--muted)] mt-1">Current Ruler</p>
               <p className="font-heading font-semibold" style={{ color: PLANET_META[currentHour.planet].color }}>
                 {currentHour.planet}
               </p>
-              <p className="text-xs text-[#94A3B8]">
+              <p className="text-xs text-[var(--muted)]">
                 {currentHour.isDay ? 'Day' : 'Night'} Hour {currentHour.index}
               </p>
             </div>
-            <div className="bg-[#0F172A] border border-[#1E293B] rounded-xl p-4 text-center">
+            <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-xl p-4 text-center">
               <Moon className="w-5 h-5 text-blue-300 mx-auto mb-1" />
-              <p className="text-xs text-[#94A3B8] mb-1">Sunset</p>
-              <p className="text-[#E2E8F0] font-medium">{formatTime(sunset, city.tz)}</p>
+              <p className="text-xs text-[var(--muted)] mb-1">Sunset</p>
+              <p className="text-[var(--ink)] font-medium">{formatTime(sunset, city.tz)}</p>
             </div>
           </div>
         )}
@@ -265,7 +265,7 @@ export default function PlanetaryHoursPage() {
         {loading && (
           <div className="text-center py-12">
             <div className="inline-block w-8 h-8 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
-            <p className="text-[#94A3B8] mt-3">Calculating planetary hours...</p>
+            <p className="text-[var(--muted)] mt-3">Calculating planetary hours...</p>
           </div>
         )}
 
@@ -279,17 +279,17 @@ export default function PlanetaryHoursPage() {
         {!loading && hours.length > 0 && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
             {/* Day hours */}
-            <div className="bg-[#0F172A] border border-[#1E293B] rounded-xl overflow-hidden">
-              <div className="px-4 py-3 border-b border-[#1E293B] flex items-center gap-2">
+            <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-xl overflow-hidden">
+              <div className="px-4 py-3 border-b border-[var(--dark)] flex items-center gap-2">
                 <Sun className="w-4 h-4 text-yellow-400" />
-                <h2 className="font-heading font-semibold text-[#E2E8F0]">
+                <h2 className="font-heading font-semibold text-[var(--ink)]">
                   Day Hours ({dayName})
                 </h2>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-[#1E293B] text-[#94A3B8]">
+                    <tr className="border-b border-[var(--dark)] text-[var(--muted)]">
                       <th className="px-3 py-2 text-left">#</th>
                       <th className="px-3 py-2 text-left">Start</th>
                       <th className="px-3 py-2 text-left">End</th>
@@ -303,13 +303,13 @@ export default function PlanetaryHoursPage() {
                       return (
                         <tr
                           key={`day-${h.index}`}
-                          className={`border-b border-[#1E293B]/50 transition-colors ${
+                          className={`border-b border-[var(--dark)]/50 transition-colors ${
                             isCurrent ? 'bg-primary/10' : 'hover:bg-white/[0.02]'
                           }`}
                         >
-                          <td className="px-3 py-2 text-[#94A3B8]">{h.index}</td>
-                          <td className="px-3 py-2 text-[#E2E8F0]">{formatTime(h.start, city.tz)}</td>
-                          <td className="px-3 py-2 text-[#E2E8F0]">{formatTime(h.end, city.tz)}</td>
+                          <td className="px-3 py-2 text-[var(--muted)]">{h.index}</td>
+                          <td className="px-3 py-2 text-[var(--ink)]">{formatTime(h.start, city.tz)}</td>
+                          <td className="px-3 py-2 text-[var(--ink)]">{formatTime(h.end, city.tz)}</td>
                           <td className="px-3 py-2">
                             <span className="inline-flex items-center gap-1.5">
                               <span className="text-lg" style={{ color: meta.color }}>{meta.symbol}</span>
@@ -330,15 +330,15 @@ export default function PlanetaryHoursPage() {
             </div>
 
             {/* Night hours */}
-            <div className="bg-[#0F172A] border border-[#1E293B] rounded-xl overflow-hidden">
-              <div className="px-4 py-3 border-b border-[#1E293B] flex items-center gap-2">
+            <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-xl overflow-hidden">
+              <div className="px-4 py-3 border-b border-[var(--dark)] flex items-center gap-2">
                 <Moon className="w-4 h-4 text-blue-300" />
-                <h2 className="font-heading font-semibold text-[#E2E8F0]">Night Hours</h2>
+                <h2 className="font-heading font-semibold text-[var(--ink)]">Night Hours</h2>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-[#1E293B] text-[#94A3B8]">
+                    <tr className="border-b border-[var(--dark)] text-[var(--muted)]">
                       <th className="px-3 py-2 text-left">#</th>
                       <th className="px-3 py-2 text-left">Start</th>
                       <th className="px-3 py-2 text-left">End</th>
@@ -352,13 +352,13 @@ export default function PlanetaryHoursPage() {
                       return (
                         <tr
                           key={`night-${h.index}`}
-                          className={`border-b border-[#1E293B]/50 transition-colors ${
+                          className={`border-b border-[var(--dark)]/50 transition-colors ${
                             isCurrent ? 'bg-primary/10' : 'hover:bg-white/[0.02]'
                           }`}
                         >
-                          <td className="px-3 py-2 text-[#94A3B8]">{h.index}</td>
-                          <td className="px-3 py-2 text-[#E2E8F0]">{formatTime(h.start, city.tz)}</td>
-                          <td className="px-3 py-2 text-[#E2E8F0]">{formatTime(h.end, city.tz)}</td>
+                          <td className="px-3 py-2 text-[var(--muted)]">{h.index}</td>
+                          <td className="px-3 py-2 text-[var(--ink)]">{formatTime(h.start, city.tz)}</td>
+                          <td className="px-3 py-2 text-[var(--ink)]">{formatTime(h.end, city.tz)}</td>
                           <td className="px-3 py-2">
                             <span className="inline-flex items-center gap-1.5">
                               <span className="text-lg" style={{ color: meta.color }}>{meta.symbol}</span>
@@ -383,13 +383,13 @@ export default function PlanetaryHoursPage() {
         <AdBanner />
 
         {/* Planet Legend */}
-        <div className="bg-[#0F172A] border border-[#1E293B] rounded-xl p-5 mb-8">
-          <h3 className="font-heading font-semibold text-[#E2E8F0] mb-3 flex items-center gap-2">
+        <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-xl p-5 mb-8">
+          <h3 className="font-heading font-semibold text-[var(--ink)] mb-3 flex items-center gap-2">
             <Clock className="w-4 h-4 text-secondary" /> The Seven Classical Planets
           </h3>
           <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-3">
             {CHALDEAN_ORDER.map((p) => (
-              <div key={p} className="bg-dark-bg rounded-lg p-3 text-center border border-[#1E293B]">
+              <div key={p} className="bg-dark-bg rounded-lg p-3 text-center border border-[var(--dark)]">
                 <span className="text-2xl block mb-1" style={{ color: PLANET_META[p].color }}>
                   {PLANET_META[p].symbol}
                 </span>
@@ -402,32 +402,32 @@ export default function PlanetaryHoursPage() {
         </div>
 
         {/* Explanation */}
-        <div className="bg-[#0F172A] border border-[#1E293B] rounded-xl p-5 mb-8">
-          <h3 className="font-heading font-semibold text-[#E2E8F0] mb-3 flex items-center gap-2">
+        <div className="bg-[var(--dark)] border border-[var(--dark)] rounded-xl p-5 mb-8">
+          <h3 className="font-heading font-semibold text-[var(--ink)] mb-3 flex items-center gap-2">
             <Info className="w-4 h-4 text-secondary" /> What Are Planetary Hours?
           </h3>
-          <div className="text-sm text-[#94A3B8] space-y-3 leading-relaxed">
+          <div className="text-sm text-[var(--muted)] space-y-3 leading-relaxed">
             <p>
               Planetary hours are an ancient time-division system dating back to{' '}
-              <span className="text-[#E2E8F0]">Babylonian astrology</span> (circa 7th century BCE)
+              <span className="text-[var(--ink)]">Babylonian astrology</span> (circa 7th century BCE)
               and later refined in{' '}
-              <span className="text-[#E2E8F0]">Hellenistic astrology</span>. Unlike our modern
+              <span className="text-[var(--ink)]">Hellenistic astrology</span>. Unlike our modern
               60-minute hours, planetary hours divide the period of daylight into 12 equal segments
               and the period of darkness into another 12 segments.
             </p>
             <p>
               Each hour is ruled by one of the seven classical &ldquo;planets&rdquo; visible to the naked eye:{' '}
-              <span className="text-[#E2E8F0]">Saturn, Jupiter, Mars, the Sun, Venus, Mercury, and the Moon</span>.
-              They cycle in the <span className="text-[#E2E8F0]">Chaldean order</span> &mdash; from the
+              <span className="text-[var(--ink)]">Saturn, Jupiter, Mars, the Sun, Venus, Mercury, and the Moon</span>.
+              They cycle in the <span className="text-[var(--ink)]">Chaldean order</span> &mdash; from the
               slowest-moving celestial body (Saturn) to the fastest (Moon).
             </p>
             <p>
               The first hour after sunrise is ruled by the planet that governs that day of the week &mdash;
-              which is why <span className="text-[#E2E8F0]">Sunday</span> begins with the{' '}
+              which is why <span className="text-[var(--ink)]">Sunday</span> begins with the{' '}
               <span style={{ color: '#FFD700' }}>Sun</span>,{' '}
-              <span className="text-[#E2E8F0]">Monday</span> with the{' '}
+              <span className="text-[var(--ink)]">Monday</span> with the{' '}
               <span style={{ color: '#C0C0C0' }}>Moon</span>,{' '}
-              <span className="text-[#E2E8F0]">Tuesday</span> with{' '}
+              <span className="text-[var(--ink)]">Tuesday</span> with{' '}
               <span style={{ color: '#FF4500' }}>Mars</span> (Mardi in French), and so on. This
               system is preserved in the names of weekdays across many languages.
             </p>

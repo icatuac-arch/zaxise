@@ -115,18 +115,18 @@ function StepIndicator({ current, steps }: { current: number; steps: string[] })
           <div className="flex flex-col items-center">
             <div className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300 ${
               i < current ? 'bg-emerald-500 text-white' :
-              i === current ? 'bg-[#E8970A] text-black ring-4 ring-[#E8970A]/20' :
-              'bg-[#1A1726] text-gray-500'
+              i === current ? 'bg-[var(--primary)] text-black ring-4 ring-[var(--primary)]/20' :
+              'bg-[var(--line)] text-gray-500'
             }`}>
               {i < current ? <Check size={16} /> : i + 1}
             </div>
             <span className={`text-[10px] mt-1.5 whitespace-nowrap ${
-              i === current ? 'text-[#E8970A] font-semibold' : i < current ? 'text-emerald-400' : 'text-gray-600'
+              i === current ? 'text-[var(--primary)] font-semibold' : i < current ? 'text-emerald-400' : 'text-gray-600'
             }`}>{step}</span>
           </div>
           {i < steps.length - 1 && (
             <div className={`w-8 sm:w-14 h-0.5 mx-1 mb-5 transition-colors ${
-              i < current ? 'bg-emerald-500' : 'bg-[#1A1726]'
+              i < current ? 'bg-emerald-500' : 'bg-[var(--line)]'
             }`} />
           )}
         </div>
@@ -200,7 +200,7 @@ function BeforeAfterSlider({ before, after }: { before: string; after: string })
   return (
     <div
       ref={containerRef}
-      className="relative w-full aspect-[3/4] max-w-[300px] mx-auto rounded-xl overflow-hidden cursor-col-resize select-none border border-[#1A1726]"
+      className="relative w-full aspect-[3/4] max-w-[300px] mx-auto rounded-xl overflow-hidden cursor-col-resize select-none border border-[var(--line)]"
       onMouseDown={(e) => { isDraggingRef.current = true; updatePosition(e.clientX) }}
       onTouchStart={(e) => { isDraggingRef.current = true; updatePosition(e.touches[0].clientX) }}
     >
@@ -856,14 +856,14 @@ export default function PassportPhotoPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
 
       <main className="flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
         {/* Header */}
         <div className="mb-6 text-center">
           <h1 className="text-3xl md:text-4xl font-bold text-white flex items-center justify-center gap-3" style={{ fontFamily: 'Playfair Display, serif' }}>
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#E8970A] to-amber-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--primary)] to-amber-600 flex items-center justify-center">
               <IdCard size={22} className="text-white" />
             </div>
             Passport Photo Maker
@@ -879,9 +879,9 @@ export default function PassportPhotoPage() {
         {/* ═══════════ STEP 0: Select Document ═══════════ */}
         {step === 0 && (
           <div className="max-w-3xl mx-auto">
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-2xl p-6">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-2xl p-6">
               <h2 className="text-lg font-bold text-white mb-1 flex items-center gap-2">
-                <Globe size={18} className="text-[#E8970A]" />
+                <Globe size={18} className="text-[var(--primary)]" />
                 Select Your Document Type
               </h2>
               <p className="text-gray-500 text-sm mb-5">Choose the country and document to get the exact photo specifications</p>
@@ -893,7 +893,7 @@ export default function PassportPhotoPage() {
                   value={countrySearch}
                   onChange={(e) => setCountrySearch(e.target.value)}
                   placeholder="Search countries..."
-                  className="w-full px-4 py-3 rounded-xl bg-[#070510] border border-[#1A1726] text-white text-sm placeholder:text-gray-600 focus:border-[#E8970A]/50 focus:ring-1 focus:ring-[#E8970A]/20 focus:outline-none"
+                  className="w-full px-4 py-3 rounded-xl bg-[var(--paper)] border border-[var(--line)] text-white text-sm placeholder:text-gray-600 focus:border-[var(--primary)]/50 focus:ring-1 focus:ring-[var(--primary)]/20 focus:outline-none"
                 />
               </div>
 
@@ -903,7 +903,7 @@ export default function PassportPhotoPage() {
                   const specs = PHOTO_SPECS.filter(s => s.country === country)
                   return (
                     <div key={country} className={`rounded-xl border transition-all ${
-                      selectedCountry === country ? 'border-[#E8970A]/50 bg-[#E8970A]/5' : 'border-[#1A1726] hover:border-[#1A1726]/80'
+                      selectedCountry === country ? 'border-[var(--primary)]/50 bg-[var(--primary)]/5' : 'border-[var(--line)] hover:border-[var(--line)]/80'
                     }`}>
                       <button
                         onClick={() => setSelectedCountry(country)}
@@ -926,8 +926,8 @@ export default function PassportPhotoPage() {
                               }}
                               className={`text-left px-4 py-3 rounded-lg border transition-all ${
                                 selectedSpec.key === spec.key
-                                  ? 'border-[#E8970A] bg-[#E8970A]/10'
-                                  : 'border-[#1A1726] hover:bg-white/[0.02]'
+                                  ? 'border-[var(--primary)] bg-[var(--primary)]/10'
+                                  : 'border-[var(--line)] hover:bg-white/[0.02]'
                               }`}
                             >
                               <div className="flex items-center justify-between">
@@ -938,7 +938,7 @@ export default function PassportPhotoPage() {
                                   </div>
                                 </div>
                                 {selectedSpec.key === spec.key && (
-                                  <div className="w-5 h-5 rounded-full bg-[#E8970A] flex items-center justify-center flex-shrink-0">
+                                  <div className="w-5 h-5 rounded-full bg-[var(--primary)] flex items-center justify-center flex-shrink-0">
                                     <Check size={12} className="text-black" />
                                   </div>
                                 )}
@@ -959,7 +959,7 @@ export default function PassportPhotoPage() {
               </div>
 
               {/* Selected summary */}
-              <div className="mt-5 p-4 rounded-xl bg-[#070510] border border-[#1A1726]">
+              <div className="mt-5 p-4 rounded-xl bg-[var(--paper)] border border-[var(--line)]">
                 <div className="flex items-center justify-between">
                   <div>
                     <div className="text-xs text-gray-500">Selected</div>
@@ -970,7 +970,7 @@ export default function PassportPhotoPage() {
                   </div>
                   <button
                     onClick={() => setStep(1)}
-                    className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E8970A] text-black font-semibold text-sm hover:bg-[#E8970A]/90 transition-colors"
+                    className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--primary)] text-black font-semibold text-sm hover:bg-[var(--primary)]/90 transition-colors"
                   >
                     Continue
                     <ChevronRight size={16} />
@@ -985,22 +985,22 @@ export default function PassportPhotoPage() {
         {step === 1 && (
           <div className="max-w-3xl mx-auto space-y-6">
             {/* Selected spec banner */}
-            <div className="flex items-center justify-between bg-[#0F0D1A] border border-[#1A1726] rounded-xl px-4 py-3">
+            <div className="flex items-center justify-between bg-[var(--paper)] border border-[var(--line)] rounded-xl px-4 py-3">
               <div className="flex items-center gap-2 text-sm">
                 <span className="text-lg">{selectedSpec.flag}</span>
                 <span className="text-white font-medium">{selectedSpec.label}</span>
                 <span className="text-gray-500">•</span>
                 <span className="text-gray-500">{selectedSpec.widthMm}×{selectedSpec.heightMm}mm</span>
               </div>
-              <button onClick={() => setStep(0)} className="text-xs text-[#E8970A] hover:underline">Change</button>
+              <button onClick={() => setStep(0)} className="text-xs text-[var(--primary)] hover:underline">Change</button>
             </div>
 
             {/* Upload or Webcam */}
             <div className="grid md:grid-cols-2 gap-4">
               {/* File Upload */}
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-2xl p-6">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-2xl p-6">
                 <h3 className="text-sm font-semibold text-white mb-4 flex items-center gap-2">
-                  <Upload size={16} className="text-[#E8970A]" />
+                  <Upload size={16} className="text-[var(--primary)]" />
                   Upload Photo
                 </h3>
                 <label className="block cursor-pointer">
@@ -1010,7 +1010,7 @@ export default function PassportPhotoPage() {
                     onDragLeave={() => setIsDragging(false)}
                     onDrop={handleDrop}
                     className={`border-2 border-dashed rounded-xl p-10 text-center transition-all ${
-                      isDragging ? 'border-[#E8970A] bg-[#E8970A]/5 scale-[1.02]' : 'border-[#1A1726] hover:border-[#E8970A]/50'
+                      isDragging ? 'border-[var(--primary)] bg-[var(--primary)]/5 scale-[1.02]' : 'border-[var(--line)] hover:border-[var(--primary)]/50'
                     }`}
                   >
                     <ImageIcon size={40} className="mx-auto text-gray-600 mb-3" />
@@ -1021,15 +1021,15 @@ export default function PassportPhotoPage() {
               </div>
 
               {/* Webcam Capture */}
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-2xl p-6">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-2xl p-6">
                 <h3 className="text-sm font-semibold text-white mb-4 flex items-center gap-2">
-                  <Camera size={16} className="text-[#E8970A]" />
+                  <Camera size={16} className="text-[var(--primary)]" />
                   Take Photo
                 </h3>
                 {!webcamActive ? (
                   <div
                     onClick={startWebcam}
-                    className="border-2 border-dashed border-[#1A1726] hover:border-[#E8970A]/50 rounded-xl p-10 text-center cursor-pointer transition-all"
+                    className="border-2 border-dashed border-[var(--line)] hover:border-[var(--primary)]/50 rounded-xl p-10 text-center cursor-pointer transition-all"
                   >
                     <Video size={40} className="mx-auto text-gray-600 mb-3" />
                     <p className="text-white font-medium text-sm mb-1">Open Camera</p>
@@ -1041,7 +1041,7 @@ export default function PassportPhotoPage() {
                       <video ref={videoRef} autoPlay playsInline muted className="w-full h-full object-cover" />
                       {/* Face guide overlay */}
                       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                        <div className="w-[45%] h-[65%] border-2 border-dashed border-[#E8970A]/40 rounded-[50%] -translate-y-[5%]" />
+                        <div className="w-[45%] h-[65%] border-2 border-dashed border-[var(--primary)]/40 rounded-[50%] -translate-y-[5%]" />
                       </div>
                       {/* Countdown */}
                       {countdown !== null && (
@@ -1051,14 +1051,14 @@ export default function PassportPhotoPage() {
                       )}
                     </div>
                     <div className="flex gap-2">
-                      <button onClick={capturePhoto} className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#E8970A] text-black font-semibold text-sm hover:bg-[#E8970A]/90">
+                      <button onClick={capturePhoto} className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--primary)] text-black font-semibold text-sm hover:bg-[var(--primary)]/90">
                         <CircleDot size={16} />
                         Capture
                       </button>
-                      <button onClick={switchCamera} className="px-3 py-2.5 rounded-xl bg-[#1A1726] text-gray-400 hover:text-white text-sm">
+                      <button onClick={switchCamera} className="px-3 py-2.5 rounded-xl bg-[var(--line)] text-gray-400 hover:text-white text-sm">
                         <RefreshCw size={16} />
                       </button>
-                      <button onClick={stopWebcam} className="px-3 py-2.5 rounded-xl bg-[#1A1726] text-gray-400 hover:text-white text-sm">
+                      <button onClick={stopWebcam} className="px-3 py-2.5 rounded-xl bg-[var(--line)] text-gray-400 hover:text-white text-sm">
                         <X size={16} />
                       </button>
                     </div>
@@ -1068,9 +1068,9 @@ export default function PassportPhotoPage() {
             </div>
 
             {/* Photo Guidelines */}
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-2xl p-6">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-2xl p-6">
               <h3 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
-                <UserCheck size={16} className="text-[#E8970A]" />
+                <UserCheck size={16} className="text-[var(--primary)]" />
                 Photo Guidelines for {selectedSpec.country} {selectedSpec.document}
               </h3>
               <div className="grid sm:grid-cols-2 gap-x-6 gap-y-2">
@@ -1103,11 +1103,11 @@ export default function PassportPhotoPage() {
         {/* ═══════════ STEP 2: AI Processing ═══════════ */}
         {step === 2 && (
           <div className="max-w-2xl mx-auto">
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-2xl p-8 text-center">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-2xl p-8 text-center">
               {isProcessing ? (
                 <div className="space-y-6">
-                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#E8970A]/20 to-purple-500/20 flex items-center justify-center mx-auto">
-                    <Wand2 size={32} className="text-[#E8970A] animate-pulse" />
+                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[var(--primary)]/20 to-purple-500/20 flex items-center justify-center mx-auto">
+                    <Wand2 size={32} className="text-[var(--primary)] animate-pulse" />
                   </div>
                   <div>
                     <h3 className="text-lg font-bold text-white mb-2">AI is Processing Your Photo</h3>
@@ -1115,9 +1115,9 @@ export default function PassportPhotoPage() {
                   </div>
                   {/* Progress bar */}
                   <div className="max-w-sm mx-auto">
-                    <div className="h-2 rounded-full bg-[#1A1726] overflow-hidden">
+                    <div className="h-2 rounded-full bg-[var(--line)] overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-[#E8970A] to-amber-500 transition-all duration-500"
+                        className="h-full rounded-full bg-gradient-to-r from-[var(--primary)] to-amber-500 transition-all duration-500"
                         style={{ width: `${processingProgress}%` }}
                       />
                     </div>
@@ -1133,7 +1133,7 @@ export default function PassportPhotoPage() {
                 <div className="space-y-6">
                   {/* Preview thumbnail */}
                   {originalSrc && (
-                    <div className="w-32 h-40 mx-auto rounded-xl overflow-hidden border border-[#1A1726]">
+                    <div className="w-32 h-40 mx-auto rounded-xl overflow-hidden border border-[var(--line)]">
                       <img src={originalSrc} alt="Uploaded" className="w-full h-full object-cover" />
                     </div>
                   )}
@@ -1144,14 +1144,14 @@ export default function PassportPhotoPage() {
                   <div className="flex flex-col sm:flex-row gap-3 justify-center">
                     <button
                       onClick={removeBackground}
-                      className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#E8970A] to-amber-600 text-black font-bold text-sm hover:opacity-90 transition-opacity"
+                      className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[var(--primary)] to-amber-600 text-black font-bold text-sm hover:opacity-90 transition-opacity"
                     >
                       <Wand2 size={16} />
                       Remove Background & Optimize
                     </button>
                     <button
                       onClick={skipProcessing}
-                      className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-[#1A1726] text-gray-400 text-sm hover:bg-white/5 transition-colors"
+                      className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-[var(--line)] text-gray-400 text-sm hover:bg-white/5 transition-colors"
                     >
                       Skip — Use Original Photo
                       <ChevronRight size={14} />
@@ -1172,9 +1172,9 @@ export default function PassportPhotoPage() {
           <div className="space-y-6">
             {/* Before/After (if bg was removed) */}
             {bgRemoved && originalSrc && processedSrc && (
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-2xl p-6">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-2xl p-6">
                 <h3 className="text-sm font-semibold text-white mb-4 flex items-center gap-2">
-                  <Sparkles size={16} className="text-[#E8970A]" />
+                  <Sparkles size={16} className="text-[var(--primary)]" />
                   Before & After — Drag to Compare
                 </h3>
                 <BeforeAfterSlider before={originalSrc} after={processedSrc} />
@@ -1185,13 +1185,13 @@ export default function PassportPhotoPage() {
               {/* Controls Panel */}
               <div className="lg:col-span-1 space-y-4">
                 {/* Document info */}
-                <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4">
+                <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4">
                   <div className="flex items-center justify-between mb-2">
                     <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-                      <Globe size={14} className="text-[#E8970A]" />
+                      <Globe size={14} className="text-[var(--primary)]" />
                       {selectedSpec.flag} {selectedSpec.document}
                     </h3>
-                    <button onClick={() => { setStep(0); reset() }} className="text-[10px] text-[#E8970A] hover:underline">Change</button>
+                    <button onClick={() => { setStep(0); reset() }} className="text-[10px] text-[var(--primary)] hover:underline">Change</button>
                   </div>
                   <div className="text-xs text-gray-500 space-y-0.5">
                     <div>{selectedSpec.widthMm}×{selectedSpec.heightMm}mm ({mmToIn(selectedSpec.widthMm)}×{mmToIn(selectedSpec.heightMm)} in)</div>
@@ -1200,9 +1200,9 @@ export default function PassportPhotoPage() {
                 </div>
 
                 {/* Background Color */}
-                <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4">
+                <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4">
                   <h3 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
-                    <Droplets size={14} className="text-[#E8970A]" />
+                    <Droplets size={14} className="text-[var(--primary)]" />
                     Background
                   </h3>
                   <div className="grid grid-cols-3 gap-2">
@@ -1211,7 +1211,7 @@ export default function PassportPhotoPage() {
                         key={b.key}
                         onClick={() => setBgColor(b)}
                         className={`relative h-10 rounded-lg text-[10px] font-medium transition-all ${
-                          bgColor.key === b.key ? 'ring-2 ring-[#E8970A] ring-offset-2 ring-offset-[#0F0D1A]' : 'hover:ring-1 hover:ring-gray-600'
+                          bgColor.key === b.key ? 'ring-2 ring-[var(--primary)] ring-offset-2 ring-offset-[var(--paper)]' : 'hover:ring-1 hover:ring-gray-600'
                         }`}
                         style={{ backgroundColor: b.color, color: b.key === 'red' || b.key === 'blue' ? '#fff' : '#333' }}
                       >
@@ -1223,8 +1223,8 @@ export default function PassportPhotoPage() {
                   <div className="mt-3 flex items-center gap-2">
                     <button
                       onClick={() => setBgColor({ key: 'custom', label: 'Custom', color: customBg })}
-                      className={`flex-1 h-10 rounded-lg text-[10px] font-medium border border-[#1A1726] transition-all ${
-                        bgColor.key === 'custom' ? 'ring-2 ring-[#E8970A] ring-offset-2 ring-offset-[#0F0D1A]' : ''
+                      className={`flex-1 h-10 rounded-lg text-[10px] font-medium border border-[var(--line)] transition-all ${
+                        bgColor.key === 'custom' ? 'ring-2 ring-[var(--primary)] ring-offset-2 ring-offset-[var(--paper)]' : ''
                       }`}
                       style={{ backgroundColor: customBg, color: '#333' }}
                     >
@@ -1243,7 +1243,7 @@ export default function PassportPhotoPage() {
                   {!bgRemoved && (
                     <button
                       onClick={() => { setStep(2) }}
-                      className="mt-3 w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-[#E8970A]/10 text-[#E8970A] text-xs font-medium hover:bg-[#E8970A]/20 transition-colors"
+                      className="mt-3 w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-[var(--primary)]/10 text-[var(--primary)] text-xs font-medium hover:bg-[var(--primary)]/20 transition-colors"
                     >
                       <Wand2 size={12} />
                       Remove Background with AI
@@ -1252,86 +1252,86 @@ export default function PassportPhotoPage() {
                 </div>
 
                 {/* Position & Zoom */}
-                <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 space-y-3">
+                <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 space-y-3">
                   <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-                    <Move size={14} className="text-[#E8970A]" />
+                    <Move size={14} className="text-[var(--primary)]" />
                     Position & Zoom
                   </h3>
                   <p className="text-[10px] text-gray-600">Drag the preview to reposition, or use sliders below</p>
                   <div>
                     <div className="flex items-center justify-between text-xs text-gray-400 mb-1">
                       <span className="flex items-center gap-1"><ZoomIn size={12} /> Zoom</span>
-                      <span className="text-[#E8970A] font-mono">{zoom.toFixed(2)}x</span>
+                      <span className="text-[var(--primary)] font-mono">{zoom.toFixed(2)}x</span>
                     </div>
-                    <input type="range" min="0.3" max="4" step="0.02" value={zoom} onChange={(e) => setZoom(parseFloat(e.target.value))} className="w-full accent-[#E8970A]" />
+                    <input type="range" min="0.3" max="4" step="0.02" value={zoom} onChange={(e) => setZoom(parseFloat(e.target.value))} className="w-full accent-[var(--primary)]" />
                   </div>
                   <div>
                     <div className="flex items-center justify-between text-xs text-gray-400 mb-1">
                       <span>Horizontal</span>
-                      <span className="text-[#E8970A] font-mono">{offsetX}px</span>
+                      <span className="text-[var(--primary)] font-mono">{offsetX}px</span>
                     </div>
-                    <input type="range" min="-500" max="500" value={offsetX} onChange={(e) => setOffsetX(parseInt(e.target.value))} className="w-full accent-[#E8970A]" />
+                    <input type="range" min="-500" max="500" value={offsetX} onChange={(e) => setOffsetX(parseInt(e.target.value))} className="w-full accent-[var(--primary)]" />
                   </div>
                   <div>
                     <div className="flex items-center justify-between text-xs text-gray-400 mb-1">
                       <span>Vertical</span>
-                      <span className="text-[#E8970A] font-mono">{offsetY}px</span>
+                      <span className="text-[var(--primary)] font-mono">{offsetY}px</span>
                     </div>
-                    <input type="range" min="-500" max="500" value={offsetY} onChange={(e) => setOffsetY(parseInt(e.target.value))} className="w-full accent-[#E8970A]" />
+                    <input type="range" min="-500" max="500" value={offsetY} onChange={(e) => setOffsetY(parseInt(e.target.value))} className="w-full accent-[var(--primary)]" />
                   </div>
                   <div className="flex gap-2">
-                    <button onClick={() => setFlipH(!flipH)} className={`flex-1 flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-lg text-xs transition-colors ${flipH ? 'bg-[#E8970A]/15 text-[#E8970A]' : 'bg-[#070510] text-gray-400 hover:text-white'} border border-[#1A1726]`}>
+                    <button onClick={() => setFlipH(!flipH)} className={`flex-1 flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-lg text-xs transition-colors ${flipH ? 'bg-[var(--primary)]/15 text-[var(--primary)]' : 'bg-[var(--paper)] text-gray-400 hover:text-white'} border border-[var(--line)]`}>
                       <FlipHorizontal size={12} /> Flip
                     </button>
-                    <button onClick={() => { setZoom(1); setOffsetX(0); setOffsetY(0); setFlipH(false) }} className="flex-1 flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-lg text-xs bg-[#070510] text-gray-400 hover:text-white border border-[#1A1726] transition-colors">
+                    <button onClick={() => { setZoom(1); setOffsetX(0); setOffsetY(0); setFlipH(false) }} className="flex-1 flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-lg text-xs bg-[var(--paper)] text-gray-400 hover:text-white border border-[var(--line)] transition-colors">
                       <RotateCw size={12} /> Reset
                     </button>
                   </div>
                 </div>
 
                 {/* Photo Adjustments */}
-                <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 space-y-3">
+                <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 space-y-3">
                   <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-                    <Sun size={14} className="text-[#E8970A]" />
+                    <Sun size={14} className="text-[var(--primary)]" />
                     Photo Adjustments
                   </h3>
                   <div>
                     <div className="flex items-center justify-between text-xs text-gray-400 mb-1">
                       <span className="flex items-center gap-1"><Sun size={12} /> Brightness</span>
-                      <span className="text-[#E8970A] font-mono">{brightness}%</span>
+                      <span className="text-[var(--primary)] font-mono">{brightness}%</span>
                     </div>
-                    <input type="range" min="50" max="150" value={brightness} onChange={(e) => setBrightness(parseInt(e.target.value))} className="w-full accent-[#E8970A]" />
+                    <input type="range" min="50" max="150" value={brightness} onChange={(e) => setBrightness(parseInt(e.target.value))} className="w-full accent-[var(--primary)]" />
                   </div>
                   <div>
                     <div className="flex items-center justify-between text-xs text-gray-400 mb-1">
                       <span className="flex items-center gap-1"><Contrast size={12} /> Contrast</span>
-                      <span className="text-[#E8970A] font-mono">{contrast}%</span>
+                      <span className="text-[var(--primary)] font-mono">{contrast}%</span>
                     </div>
-                    <input type="range" min="50" max="150" value={contrast} onChange={(e) => setContrast(parseInt(e.target.value))} className="w-full accent-[#E8970A]" />
+                    <input type="range" min="50" max="150" value={contrast} onChange={(e) => setContrast(parseInt(e.target.value))} className="w-full accent-[var(--primary)]" />
                   </div>
                   <div>
                     <div className="flex items-center justify-between text-xs text-gray-400 mb-1">
                       <span className="flex items-center gap-1"><Droplets size={12} /> Saturation</span>
-                      <span className="text-[#E8970A] font-mono">{saturation}%</span>
+                      <span className="text-[var(--primary)] font-mono">{saturation}%</span>
                     </div>
-                    <input type="range" min="0" max="200" value={saturation} onChange={(e) => setSaturation(parseInt(e.target.value))} className="w-full accent-[#E8970A]" />
+                    <input type="range" min="0" max="200" value={saturation} onChange={(e) => setSaturation(parseInt(e.target.value))} className="w-full accent-[var(--primary)]" />
                   </div>
                   <button
                     onClick={() => { setBrightness(100); setContrast(100); setSaturation(100) }}
-                    className="w-full flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-lg text-xs bg-[#070510] text-gray-400 hover:text-white border border-[#1A1726] transition-colors"
+                    className="w-full flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-lg text-xs bg-[var(--paper)] text-gray-400 hover:text-white border border-[var(--line)] transition-colors"
                   >
                     <RotateCw size={12} /> Reset Adjustments
                   </button>
                 </div>
 
                 {/* Guides toggle */}
-                <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4">
+                <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4">
                   <label className="flex items-center justify-between cursor-pointer">
                     <span className="text-sm text-white flex items-center gap-2">
-                      <Eye size={14} className="text-[#E8970A]" />
+                      <Eye size={14} className="text-[var(--primary)]" />
                       Face Placement Guides
                     </span>
-                    <div className={`w-10 h-5 rounded-full transition-colors ${showGuides ? 'bg-[#E8970A]' : 'bg-[#1A1726]'} relative`}>
+                    <div className={`w-10 h-5 rounded-full transition-colors ${showGuides ? 'bg-[var(--primary)]' : 'bg-[var(--line)]'} relative`}>
                       <div className={`w-4 h-4 rounded-full bg-white absolute top-0.5 transition-transform ${showGuides ? 'translate-x-5' : 'translate-x-0.5'}`} />
                     </div>
                     <input type="checkbox" checked={showGuides} onChange={(e) => setShowGuides(e.target.checked)} className="sr-only" />
@@ -1343,7 +1343,7 @@ export default function PassportPhotoPage() {
               {/* Preview + Compliance */}
               <div className="lg:col-span-2 space-y-4">
                 {/* Canvas Preview */}
-                <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-2xl p-6">
+                <div className="bg-[var(--paper)] border border-[var(--line)] rounded-2xl p-6">
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="text-sm font-semibold text-white">Preview</h3>
                     <span className="text-xs text-gray-500">{pxWidth}×{pxHeight}px • {selectedSpec.dpi} DPI</span>
@@ -1351,7 +1351,7 @@ export default function PassportPhotoPage() {
                   <div className="flex justify-center">
                     <canvas
                       ref={canvasRefCallback}
-                      className="border border-[#1A1726] rounded-xl shadow-2xl cursor-grab active:cursor-grabbing"
+                      className="border border-[var(--line)] rounded-xl shadow-2xl cursor-grab active:cursor-grabbing"
                       style={{ maxHeight: '480px', width: 'auto', height: 'auto' }}
                       onMouseDown={handleCanvasMouseDown}
                     />
@@ -1365,7 +1365,7 @@ export default function PassportPhotoPage() {
                 <CompliancePanel result={compliance} />
 
                 {/* Output Info */}
-                <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4">
+                <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4">
                   <h3 className="text-sm font-semibold text-white mb-3">Output Details</h3>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {[
@@ -1374,9 +1374,9 @@ export default function PassportPhotoPage() {
                       { label: 'DPI', value: `${selectedSpec.dpi}` },
                       { label: 'File Size', value: formatBytes(outputFileSize) },
                     ].map(item => (
-                      <div key={item.label} className="text-center p-2 rounded-lg bg-[#070510]">
+                      <div key={item.label} className="text-center p-2 rounded-lg bg-[var(--paper)]">
                         <div className="text-[10px] text-gray-500">{item.label}</div>
-                        <div className="text-sm font-mono text-[#E8970A] mt-0.5">{item.value}</div>
+                        <div className="text-sm font-mono text-[var(--primary)] mt-0.5">{item.value}</div>
                       </div>
                     ))}
                   </div>
@@ -1386,12 +1386,12 @@ export default function PassportPhotoPage() {
                 <div className="flex flex-wrap gap-2">
                   <button
                     onClick={() => setStep(4)}
-                    className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#E8970A] to-amber-600 text-black font-bold text-sm hover:opacity-90 transition-opacity"
+                    className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[var(--primary)] to-amber-600 text-black font-bold text-sm hover:opacity-90 transition-opacity"
                   >
                     Continue to Download
                     <ChevronRight size={16} />
                   </button>
-                  <button onClick={reset} className="flex items-center gap-2 px-4 py-3 rounded-xl text-gray-400 border border-[#1A1726] hover:bg-white/5 text-sm transition-colors">
+                  <button onClick={reset} className="flex items-center gap-2 px-4 py-3 rounded-xl text-gray-400 border border-[var(--line)] hover:bg-white/5 text-sm transition-colors">
                     <RefreshCw size={14} />
                     Start Over
                   </button>
@@ -1405,7 +1405,7 @@ export default function PassportPhotoPage() {
         {step === 4 && (
           <div className="max-w-3xl mx-auto space-y-6">
             {/* Final Preview */}
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-2xl p-8 text-center">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-2xl p-8 text-center">
               <div className="w-16 h-16 rounded-full bg-emerald-500/10 flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 size={32} className="text-emerald-400" />
               </div>
@@ -1416,7 +1416,7 @@ export default function PassportPhotoPage() {
               <div className="inline-block">
                 <canvas
                   ref={canvasRef2Callback}
-                  className="rounded-xl shadow-2xl border border-[#1A1726]"
+                  className="rounded-xl shadow-2xl border border-[var(--line)]"
                   style={{ maxHeight: '300px', width: 'auto', height: 'auto' }}
                 />
               </div>
@@ -1425,18 +1425,18 @@ export default function PassportPhotoPage() {
             {/* Download Options */}
             <div className="grid sm:grid-cols-2 gap-4">
               {/* Single Photo Downloads */}
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-2xl p-6">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-2xl p-6">
                 <h3 className="text-sm font-semibold text-white mb-1 flex items-center gap-2">
-                  <FileImage size={16} className="text-[#E8970A]" />
+                  <FileImage size={16} className="text-[var(--primary)]" />
                   Single Photo
                 </h3>
                 <p className="text-xs text-gray-500 mb-4">Download one passport photo</p>
                 <div className="space-y-2">
-                  <button onClick={() => download('jpeg')} className="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-[#E8970A] text-black font-semibold text-sm hover:bg-[#E8970A]/90 transition-colors">
+                  <button onClick={() => download('jpeg')} className="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-[var(--primary)] text-black font-semibold text-sm hover:bg-[var(--primary)]/90 transition-colors">
                     <span className="flex items-center gap-2"><Download size={14} /> Download JPG</span>
                     <span className="text-xs opacity-70">Recommended</span>
                   </button>
-                  <button onClick={() => download('png')} className="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-[#E8970A]/10 text-[#E8970A] border border-[#E8970A]/30 text-sm hover:bg-[#E8970A]/20 transition-colors">
+                  <button onClick={() => download('png')} className="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/30 text-sm hover:bg-[var(--primary)]/20 transition-colors">
                     <span className="flex items-center gap-2"><Download size={14} /> Download PNG</span>
                     <span className="text-xs opacity-70">Lossless</span>
                   </button>
@@ -1444,9 +1444,9 @@ export default function PassportPhotoPage() {
               </div>
 
               {/* Print Sheet Downloads */}
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-2xl p-6">
+              <div className="bg-[var(--paper)] border border-[var(--line)] rounded-2xl p-6">
                 <h3 className="text-sm font-semibold text-white mb-1 flex items-center gap-2">
-                  <Printer size={16} className="text-[#E8970A]" />
+                  <Printer size={16} className="text-[var(--primary)]" />
                   Print Sheets
                 </h3>
                 <p className="text-xs text-gray-500 mb-4">Multiple photos on one page, ready to cut</p>
@@ -1468,9 +1468,9 @@ export default function PassportPhotoPage() {
             </div>
 
             {/* Tips */}
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-2xl p-6">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-2xl p-6">
               <h3 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
-                <Info size={16} className="text-[#E8970A]" />
+                <Info size={16} className="text-[var(--primary)]" />
                 Printing Tips
               </h3>
               <div className="grid sm:grid-cols-2 gap-3">
@@ -1493,7 +1493,7 @@ export default function PassportPhotoPage() {
               <button onClick={() => setStep(3)} className="flex items-center gap-1 text-sm text-gray-500 hover:text-gray-300">
                 <ChevronLeft size={14} /> Back to Adjust
               </button>
-              <button onClick={reset} className="flex items-center gap-2 px-4 py-2 rounded-xl text-gray-400 border border-[#1A1726] hover:bg-white/5 text-sm transition-colors ml-auto">
+              <button onClick={reset} className="flex items-center gap-2 px-4 py-2 rounded-xl text-gray-400 border border-[var(--line)] hover:bg-white/5 text-sm transition-colors ml-auto">
                 <RefreshCw size={14} />
                 Make Another Photo
               </button>
@@ -1503,7 +1503,7 @@ export default function PassportPhotoPage() {
 
         {/* ═══════════ SEO Content ═══════════ */}
         <section className="mt-16 max-w-3xl mx-auto">
-          <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-2xl p-8">
+          <div className="bg-[var(--paper)] border border-[var(--line)] rounded-2xl p-8">
             <h2 className="text-xl font-bold text-white mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
               Free AI Passport Photo Maker — No Upload Required
             </h2>

@@ -5,11 +5,11 @@ import React, { useState } from 'react';
 /* ─── colour tokens ─── */
 const C = {
   primary: '#D97706',
-  secondary: '#10B981',
-  dark: '#0F172A',
-  bg: '#FAFBFC',
+  secondary: 'var(--green)',
+  dark: 'var(--dark)',
+  bg: 'var(--paper)',
   card: '#FFFFFF',
-  border: '#E2E8F0',
+  border: 'var(--ink)',
 };
 
 /* ─── tiny reusable bits ─── */
@@ -21,7 +21,7 @@ const SectionTitle = ({ children, sub }: { children: React.ReactNode; sub?: stri
     >
       {children}
     </h2>
-    {sub && <p className="text-lg max-w-3xl mx-auto" style={{ color: '#64748B' }}>{sub}</p>}
+    {sub && <p className="text-lg max-w-3xl mx-auto" style={{ color: 'var(--muted)' }}>{sub}</p>}
   </div>
 );
 
@@ -101,7 +101,7 @@ const routes: {
     title: 'North Africa Explorer',
     days: 10,
     tag: 'Culture & History',
-    tagColor: '#8B5CF6',
+    tagColor: 'var(--primary-light)',
     overview: 'Ancient civilizations, vibrant souks, vast deserts, and Mediterranean coastlines across Morocco, Tunisia, and Egypt.',
     cities: [
       { name: 'Marrakech', country: 'Morocco', stay: 'Days 1-2', highlights: ['Jemaa el-Fnaa square', 'Bahia Palace', 'Majorelle Garden', 'Souk shopping', 'Hammam experience'] },
@@ -194,10 +194,10 @@ export default function AfricaGuidePage() {
 
         <Card className="mb-6">
           <h3 className="font-serif text-2xl font-bold mb-4" style={{ color: C.dark }}>Visa Overview</h3>
-          <p className="leading-relaxed mb-4" style={{ color: '#475569' }}>
+          <p className="leading-relaxed mb-4" style={{ color: 'var(--muted)' }}>
             Unlike Europe&apos;s Schengen system, Africa has no unified visa zone. Each country has its own entry requirements, and these can differ drastically. Some countries are visa-free for many nationalities, while others require advance applications with supporting documents.
           </p>
-          <p className="leading-relaxed" style={{ color: '#475569' }}>
+          <p className="leading-relaxed" style={{ color: 'var(--muted)' }}>
             Always check the latest requirements with the relevant embassy before travel, as visa policies change frequently across the continent.
           </p>
         </Card>
@@ -211,7 +211,7 @@ export default function AfricaGuidePage() {
             <div>
               <h4 className="font-bold text-lg mb-1" style={{ color: C.dark }}>East Africa Tourist Visa</h4>
               <Badge color={C.secondary}>Multi-Country</Badge>
-              <div className="mt-3 space-y-2 text-sm leading-relaxed" style={{ color: '#475569' }}>
+              <div className="mt-3 space-y-2 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
                 <p><strong>Countries:</strong> Kenya, Uganda, and Rwanda share a joint tourist visa.</p>
                 <p><strong>Cost:</strong> $100 for a single visa that covers all three countries.</p>
                 <p><strong>Duration:</strong> 90 days total. Multiple entries between the three countries allowed.</p>
@@ -225,13 +225,13 @@ export default function AfricaGuidePage() {
         {/* South Africa */}
         <Card className="mb-6">
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center text-xl" style={{ backgroundColor: '#10B98120' }}>
+            <div className="w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center text-xl" style={{ backgroundColor: 'var(--green)20' }}>
               &#10003;
             </div>
             <div>
               <h4 className="font-bold text-lg mb-1" style={{ color: C.dark }}>South Africa</h4>
-              <Badge color="#10B981">Visa-Free for US/UK</Badge>
-              <div className="mt-3 space-y-2 text-sm leading-relaxed" style={{ color: '#475569' }}>
+              <Badge color="var(--green)">Visa-Free for US/UK</Badge>
+              <div className="mt-3 space-y-2 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
                 <p><strong>US &amp; UK citizens:</strong> Visa-free for up to 90 days for tourism. Passport must be valid for 30+ days beyond departure and have 2 blank pages.</p>
                 <p><strong>EU citizens:</strong> Most EU nationalities are visa-free for 90 days.</p>
                 <p><strong>India:</strong> Visa required. Apply at the South African embassy/consulate. Processing takes 5-10 business days.</p>
@@ -249,7 +249,7 @@ export default function AfricaGuidePage() {
             <div>
               <h4 className="font-bold text-lg mb-1" style={{ color: C.dark }}>Egypt</h4>
               <Badge color={C.primary}>e-Visa Available</Badge>
-              <div className="mt-3 space-y-2 text-sm leading-relaxed" style={{ color: '#475569' }}>
+              <div className="mt-3 space-y-2 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
                 <p><strong>e-Visa:</strong> Available for US, UK, EU, Australia, Canada, and many other nationalities. Apply at visa2egypt.gov.eg.</p>
                 <p><strong>Cost:</strong> $25 (single entry, 30 days) or $60 (multiple entry, 180 days).</p>
                 <p><strong>Processing:</strong> Usually approved within 5-7 business days.</p>
@@ -262,13 +262,13 @@ export default function AfricaGuidePage() {
         {/* Morocco */}
         <Card className="mb-8">
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center text-xl" style={{ backgroundColor: '#10B98120' }}>
+            <div className="w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center text-xl" style={{ backgroundColor: 'var(--green)20' }}>
               &#10003;
             </div>
             <div>
               <h4 className="font-bold text-lg mb-1" style={{ color: C.dark }}>Morocco</h4>
-              <Badge color="#10B981">Visa-Free 90 Days</Badge>
-              <div className="mt-3 space-y-2 text-sm leading-relaxed" style={{ color: '#475569' }}>
+              <Badge color="var(--green)">Visa-Free 90 Days</Badge>
+              <div className="mt-3 space-y-2 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
                 <p><strong>US, UK &amp; EU citizens:</strong> Visa-free for up to 90 days. No advance application needed.</p>
                 <p><strong>What you need:</strong> Valid passport (6+ months validity), proof of accommodation, return ticket.</p>
                 <p><strong>India:</strong> Visa required. Apply at the Moroccan embassy. Processing takes 7-15 business days.</p>
@@ -291,7 +291,7 @@ export default function AfricaGuidePage() {
             ].map((c) => (
               <div key={c.country} className="p-4 rounded-xl" style={{ backgroundColor: C.bg }}>
                 <p className="font-bold text-sm mb-1" style={{ color: C.dark }}>{c.country}</p>
-                <p className="text-sm" style={{ color: '#475569' }}>{c.info}</p>
+                <p className="text-sm" style={{ color: 'var(--muted)' }}>{c.info}</p>
               </div>
             ))}
           </div>
@@ -331,11 +331,11 @@ export default function AfricaGuidePage() {
                   <div>
                     <Badge color={route.tagColor}>{route.tag}</Badge>
                     <h3 className="font-serif text-2xl md:text-3xl font-bold mt-2" style={{ color: C.dark }}>{route.title}</h3>
-                    <p className="mt-2" style={{ color: '#64748B' }}>{route.overview}</p>
+                    <p className="mt-2" style={{ color: 'var(--muted)' }}>{route.overview}</p>
                   </div>
                   <div className="text-right">
                     <div className="text-3xl font-bold" style={{ color: C.primary }}>{route.days}</div>
-                    <div className="text-sm" style={{ color: '#64748B' }}>days</div>
+                    <div className="text-sm" style={{ color: 'var(--muted)' }}>days</div>
                   </div>
                 </div>
 
@@ -347,7 +347,7 @@ export default function AfricaGuidePage() {
                   ].map((b) => (
                     <div key={b.label} className="text-center p-3 rounded-xl" style={{ backgroundColor: C.bg }}>
                       <div className="text-xl mb-1" dangerouslySetInnerHTML={{ __html: b.icon }} />
-                      <div className="text-xs font-medium mb-1" style={{ color: '#64748B' }}>{b.label}</div>
+                      <div className="text-xs font-medium mb-1" style={{ color: 'var(--muted)' }}>{b.label}</div>
                       <div className="text-sm font-bold" style={{ color: C.dark }}>{b.value}</div>
                     </div>
                   ))}
@@ -383,7 +383,7 @@ export default function AfricaGuidePage() {
 
                         <div className="flex flex-wrap gap-2">
                           {city.highlights.map((h) => (
-                            <span key={h} className="text-xs px-3 py-1 rounded-full" style={{ backgroundColor: `${C.primary}08`, color: '#475569', border: `1px solid ${C.border}` }}>
+                            <span key={h} className="text-xs px-3 py-1 rounded-full" style={{ backgroundColor: `${C.primary}08`, color: 'var(--muted)', border: `1px solid ${C.border}` }}>
                               {h}
                             </span>
                           ))}
@@ -412,7 +412,7 @@ export default function AfricaGuidePage() {
               </div>
               <h3 className="font-serif text-xl font-bold" style={{ color: C.dark }}>Safari Vehicles</h3>
             </div>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <p><strong>What to expect:</strong> Most safaris use modified 4x4 Land Cruisers or Land Rovers with pop-up roofs for game viewing and photography.</p>
               <p><strong>Self-drive safaris:</strong> Possible in South Africa (Kruger), Namibia, and Botswana. Rent a 4x4 from major agencies. International license required.</p>
               <p><strong>Guided safaris:</strong> Essential in East Africa (Kenya, Tanzania). Your driver-guide knows animal behavior, tracks, and the best viewing spots.</p>
@@ -427,7 +427,7 @@ export default function AfricaGuidePage() {
               </div>
               <h3 className="font-serif text-xl font-bold" style={{ color: C.dark }}>Domestic Flights</h3>
             </div>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <div className="grid grid-cols-2 gap-2 mb-3">
                 {['Kenya Airways', 'Ethiopian Airlines', 'South African Airways', 'RwandAir'].map((a) => (
                   <div key={a} className="px-3 py-2 rounded-lg text-center font-medium text-xs" style={{ backgroundColor: C.bg, border: `1px solid ${C.border}` }}>{a}</div>
@@ -441,12 +441,12 @@ export default function AfricaGuidePage() {
 
           <Card>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: '#8B5CF615' }}>
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'var(--primary-light)15' }}>
                 <span className="text-xl">&#128656;</span>
               </div>
               <h3 className="font-serif text-xl font-bold" style={{ color: C.dark }}>Local Transport</h3>
             </div>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <p><strong>Matatus (Kenya):</strong> Minibuses that are the backbone of local transport. Cheap and frequent but can be crowded. Negotiate fares or pay standard rates.</p>
               <p><strong>Dalla-dallas (Tanzania):</strong> Similar to matatus. Cover urban and intercity routes. Very affordable but slow.</p>
               <p><strong>Ride-hailing apps:</strong> Uber works in South Africa, Kenya, Tanzania, Ghana, and Egypt. Bolt (formerly Taxify) has wider African coverage.</p>
@@ -461,7 +461,7 @@ export default function AfricaGuidePage() {
               </div>
               <h3 className="font-serif text-xl font-bold" style={{ color: C.dark }}>Bush Planes &amp; Overland</h3>
             </div>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <p><strong>Bush planes:</strong> The only way to reach many remote safari camps. Operators like SafariLink (Kenya) and Coastal Aviation (Tanzania) run scheduled bush flights.</p>
               <p><strong>Overland trucks:</strong> Companies like Nomad Africa and Dragoman run multi-week overland camping tours across the continent. A great budget way to cover huge distances.</p>
               <p><strong>Long-distance buses:</strong> Companies like Intercape (Southern Africa) and Modern Coast (East Africa) connect major cities. Comfortable and affordable.</p>
@@ -481,7 +481,7 @@ export default function AfricaGuidePage() {
           <div className="grid md:grid-cols-2 gap-6">
             <Card>
               <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>Required &amp; Recommended Vaccinations</h3>
-              <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+              <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
                 <div className="p-4 rounded-xl" style={{ backgroundColor: '#FEF2F2' }}>
                   <p className="font-bold mb-2" style={{ color: '#DC2626' }}>Yellow Fever (Required)</p>
                   <p>Required for entry to many African countries including Kenya, Tanzania, Uganda, Rwanda, Ethiopia, Ghana, and Senegal. You must carry your International Certificate of Vaccination (yellow card). Get vaccinated at least 10 days before travel. One dose provides lifetime protection.</p>
@@ -496,7 +496,7 @@ export default function AfricaGuidePage() {
 
             <Card>
               <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>Malaria Prevention</h3>
-              <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+              <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
                 <div className="p-4 rounded-xl" style={{ backgroundColor: `${C.primary}08` }}>
                   <p className="font-bold mb-2" style={{ color: C.primary }}>Essential Precaution</p>
                   <p>Malaria is present in most of sub-Saharan Africa. Take antimalarial medication (Malarone, Doxycycline, or Mefloquine) as prescribed by your doctor. Start taking medication before arrival as directed.</p>
@@ -514,7 +514,7 @@ export default function AfricaGuidePage() {
 
             <Card>
               <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>Water &amp; Food Safety</h3>
-              <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+              <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
                 <p><strong>Drinking water:</strong> Do not drink tap water in most African countries. Use bottled water (check the seal is intact), or bring a water purifier/SteriPen.</p>
                 <p><strong>Ice:</strong> Avoid ice in drinks unless at upscale hotels and restaurants that use purified water.</p>
                 <p><strong>Street food:</strong> Choose busy stalls where food is cooked fresh in front of you. Avoid pre-prepared salads and unpeeled fruits from street vendors.</p>
@@ -524,7 +524,7 @@ export default function AfricaGuidePage() {
 
             <Card>
               <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>Wildlife Safety</h3>
-              <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+              <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
                 <p><strong>On safari:</strong> Stay inside the vehicle unless your guide says otherwise. Never approach or feed wildlife. Keep noise to a minimum.</p>
                 <p><strong>Walking safaris:</strong> Only with armed, trained rangers. Follow their instructions exactly. Walk in single file.</p>
                 <p><strong>Distance rules:</strong> Keep at least 100m from elephants, 200m from hippos, and never get between a hippo and water.</p>
@@ -548,8 +548,8 @@ export default function AfricaGuidePage() {
                 <h4 className="font-bold text-lg" style={{ color: C.dark }}>{op.name}</h4>
                 <span className="text-xs font-bold px-2 py-1 rounded-full" style={{ backgroundColor: `${C.secondary}15`, color: C.secondary }}>{op.price}</span>
               </div>
-              <p className="text-sm mb-2" style={{ color: '#475569' }}>{op.desc}</p>
-              <p className="text-xs mb-3" style={{ color: '#94A3B8' }}>Best for: {op.who}</p>
+              <p className="text-sm mb-2" style={{ color: 'var(--muted)' }}>{op.desc}</p>
+              <p className="text-xs mb-3" style={{ color: 'var(--muted)' }}>Best for: {op.who}</p>
               <div className="px-3 py-2 rounded-lg text-sm font-medium text-center" style={{ backgroundColor: C.bg, color: C.primary, border: `1px solid ${C.border}` }}>
                 {op.url}
               </div>
@@ -567,7 +567,7 @@ export default function AfricaGuidePage() {
 
           <Card className="mb-8">
             <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>Average Daily Costs by Region</h3>
-            <p className="text-sm mb-4" style={{ color: '#64748B' }}>Approximate daily cost including accommodation, food, transport, and activities.</p>
+            <p className="text-sm mb-4" style={{ color: 'var(--muted)' }}>Approximate daily cost including accommodation, food, transport, and activities.</p>
             <div className="space-y-2">
               {[
                 { region: 'Morocco', cost: '$30-80/day', bar: 15, note: 'Very affordable, excellent riads for $20-60' },
@@ -600,7 +600,7 @@ export default function AfricaGuidePage() {
           <div className="grid md:grid-cols-3 gap-6">
             <Card>
               <h3 className="font-serif text-lg font-bold mb-3" style={{ color: C.dark }}>Money-Saving Tips</h3>
-              <ul className="space-y-2 text-sm" style={{ color: '#475569' }}>
+              <ul className="space-y-2 text-sm" style={{ color: 'var(--muted)' }}>
                 {[
                   'Travel in shoulder season (Nov-Dec, Mar-May) for lower safari rates',
                   'Join group safaris to split vehicle and guide costs',
@@ -619,7 +619,7 @@ export default function AfricaGuidePage() {
 
             <Card>
               <h3 className="font-serif text-lg font-bold mb-3" style={{ color: C.dark }}>Safari Costs Breakdown</h3>
-              <ul className="space-y-2 text-sm" style={{ color: '#475569' }}>
+              <ul className="space-y-2 text-sm" style={{ color: 'var(--muted)' }}>
                 {[
                   'Park entry fees: $30-80/day per person',
                   'Safari vehicle + driver-guide: $150-300/day',
@@ -638,7 +638,7 @@ export default function AfricaGuidePage() {
 
             <Card>
               <h3 className="font-serif text-lg font-bold mb-3" style={{ color: C.dark }}>Currency &amp; Payments</h3>
-              <ul className="space-y-2 text-sm" style={{ color: '#475569' }}>
+              <ul className="space-y-2 text-sm" style={{ color: 'var(--muted)' }}>
                 {[
                   'US Dollars widely accepted in East Africa safari zones',
                   'South African Rand (ZAR) used in South Africa, Namibia, Lesotho, Eswatini',
@@ -667,7 +667,7 @@ export default function AfricaGuidePage() {
         <div className="grid md:grid-cols-2 gap-6">
           <Card>
             <h3 className="font-serif text-xl font-bold mb-4" style={{ color: C.dark }}>General Safety</h3>
-            <div className="space-y-3 text-sm" style={{ color: '#475569' }}>
+            <div className="space-y-3 text-sm" style={{ color: 'var(--muted)' }}>
               <p>Africa is a vast continent with 54 countries, and safety levels vary enormously. Popular tourist destinations like <strong>Morocco, South Africa, Kenya, Tanzania, Namibia, and Egypt</strong> are well-set-up for tourism with established safety infrastructure.</p>
               <p>Most crime affecting tourists is opportunistic theft. Violent crime against tourists is uncommon in tourist areas.</p>
               <div className="p-4 rounded-xl mt-3" style={{ backgroundColor: `${C.primary}08` }}>
@@ -688,7 +688,7 @@ export default function AfricaGuidePage() {
               ].map((c) => (
                 <div key={c.country} className="p-3 rounded-lg" style={{ backgroundColor: C.bg }}>
                   <p className="font-bold text-sm mb-1" style={{ color: C.dark }}>{c.country}</p>
-                  <p className="text-xs" style={{ color: '#64748B' }}>{c.tip}</p>
+                  <p className="text-xs" style={{ color: 'var(--muted)' }}>{c.tip}</p>
                 </div>
               ))}
             </div>
@@ -699,10 +699,10 @@ export default function AfricaGuidePage() {
       {/* ════════ FOOTER-ISH ════════ */}
       <section className="text-center py-16 px-4">
         <p className="font-serif text-2xl font-bold mb-3" style={{ color: C.dark }}>Ready to Explore Africa?</p>
-        <p className="text-sm max-w-xl mx-auto" style={{ color: '#64748B' }}>
+        <p className="text-sm max-w-xl mx-auto" style={{ color: 'var(--muted)' }}>
           This guide covers the essentials for planning your African adventure. From Saharan sunrises to Serengeti sunsets, Africa will change the way you see the world. Safe travels!
         </p>
-        <p className="text-xs mt-6" style={{ color: '#94A3B8' }}>
+        <p className="text-xs mt-6" style={{ color: 'var(--muted)' }}>
           Last updated: April 2026. Information is subject to change — always verify visa and health requirements with official sources before traveling.
         </p>
       </section>

@@ -140,37 +140,37 @@ export default function NotesPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-[#E8970A] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+          <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
             <StickyNote size={28} /> Scratchpad / Notes
           </h1>
           <p className="text-gray-400 mt-1 text-sm">Quick notes that auto-save to your browser.</p>
         </div>
 
         {/* Intro Section */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
             <div className="flex flex-col items-center gap-1">
-              <div className="w-20 h-16 rounded-lg border-2 border-[#E8970A]/60 bg-[#E8970A]/10 flex flex-col items-start justify-center gap-1 p-2">
-                <div className="w-14 h-[2px] bg-[#E8970A]/40 rounded"></div>
-                <div className="w-12 h-[2px] bg-[#E8970A]/40 rounded"></div>
-                <div className="w-14 h-[2px] bg-[#E8970A]/40 rounded"></div>
-                <div className="w-8 h-[2px] bg-[#E8970A]/40 rounded"></div>
+              <div className="w-20 h-16 rounded-lg border-2 border-[var(--primary)]/60 bg-[var(--primary)]/10 flex flex-col items-start justify-center gap-1 p-2">
+                <div className="w-14 h-[2px] bg-[var(--primary)]/40 rounded"></div>
+                <div className="w-12 h-[2px] bg-[var(--primary)]/40 rounded"></div>
+                <div className="w-14 h-[2px] bg-[var(--primary)]/40 rounded"></div>
+                <div className="w-8 h-[2px] bg-[var(--primary)]/40 rounded"></div>
               </div>
               <span className="text-[10px] text-gray-500">Notepad</span>
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Type notes</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Auto-saves locally</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Download anytime</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -181,7 +181,7 @@ export default function NotesPage() {
         <div className="flex gap-4 flex-col md:flex-row">
           {/* Sidebar */}
           <div className="w-full md:w-64 shrink-0">
-            <button onClick={addNote} className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#E8970A] text-black font-medium hover:bg-[#E8970A]/90 mb-3">
+            <button onClick={addNote} className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--primary)] text-black font-medium hover:bg-[var(--primary)]/90 mb-3">
               <Plus size={16} /> New Note
             </button>
             {/* Search */}
@@ -191,16 +191,16 @@ export default function NotesPage() {
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder="Search notes..."
-                className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#070510] border border-[#1A1726] text-white text-sm placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-[#E8970A]/50"
+                className="w-full pl-9 pr-3 py-2 rounded-lg bg-[var(--paper)] border border-[var(--line)] text-white text-sm placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-[var(--primary)]/50"
               />
             </div>
             {/* Export/Import */}
             <div className="flex gap-2 mb-3">
-              <button onClick={exportAllNotes} className="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-xs text-gray-400 border border-[#1A1726] hover:bg-white/5">
+              <button onClick={exportAllNotes} className="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-xs text-gray-400 border border-[var(--line)] hover:bg-white/5">
                 <Download size={12} /> Export
               </button>
               <input ref={importRef} type="file" accept=".json" className="hidden" onChange={importNotes} />
-              <button onClick={() => importRef.current?.click()} className="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-xs text-gray-400 border border-[#1A1726] hover:bg-white/5">
+              <button onClick={() => importRef.current?.click()} className="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-xs text-gray-400 border border-[var(--line)] hover:bg-white/5">
                 <Upload size={12} /> Import
               </button>
             </div>
@@ -210,7 +210,7 @@ export default function NotesPage() {
                   key={n.id}
                   onClick={() => { setActiveId(n.id); setEditingTitle(false) }}
                   className={`flex items-center justify-between px-3 py-2 rounded-lg cursor-pointer text-sm group ${
-                    activeId === n.id ? 'bg-[#E8970A]/10 border border-[#E8970A]/30 text-[#E8970A]' : 'hover:bg-white/5 text-gray-400'
+                    activeId === n.id ? 'bg-[var(--primary)]/10 border border-[var(--primary)]/30 text-[var(--primary)]' : 'hover:bg-white/5 text-gray-400'
                   }`}
                 >
                   <span className="truncate flex-1">{n.title || 'Untitled'}</span>
@@ -238,18 +238,18 @@ export default function NotesPage() {
                       onChange={e => updateNote(activeNote.id, { title: e.target.value })}
                       onBlur={() => setEditingTitle(false)}
                       onKeyDown={e => { if (e.key === 'Enter') setEditingTitle(false) }}
-                      className="flex-1 bg-[#0F0D1A] border border-[#1A1726] rounded-lg px-3 py-1.5 text-white text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-[#E8970A]/50"
+                      className="flex-1 bg-[var(--paper)] border border-[var(--line)] rounded-lg px-3 py-1.5 text-white text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/50"
                     />
                   ) : (
                     <h2
                       onClick={() => setEditingTitle(true)}
-                      className="flex-1 text-lg font-semibold text-white cursor-pointer hover:text-[#E8970A] flex items-center gap-2"
+                      className="flex-1 text-lg font-semibold text-white cursor-pointer hover:text-[var(--primary)] flex items-center gap-2"
                     >
                       {activeNote.title || 'Untitled'}
                       <Pencil size={14} className="text-gray-500" />
                     </h2>
                   )}
-                  <button onClick={downloadNote} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm border border-[#1A1726] hover:bg-white/10 text-gray-300">
+                  <button onClick={downloadNote} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm border border-[var(--line)] hover:bg-white/10 text-gray-300">
                     <Download size={14} /> .txt
                   </button>
                 </div>
@@ -258,7 +258,7 @@ export default function NotesPage() {
                   value={activeNote.content}
                   onChange={e => updateNote(activeNote.id, { content: e.target.value })}
                   placeholder="Start writing..."
-                  className="w-full h-[50vh] bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#E8970A]/50 resize-none"
+                  className="w-full h-[50vh] bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/50 resize-none"
                 />
 
                 {/* Footer stats */}

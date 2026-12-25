@@ -97,13 +97,13 @@ function typeColor(type: EclipseKind): string {
     case "Annular Solar":
       return "#F97316";
     case "Partial Solar":
-      return "#CBD5E1";
+      return "var(--line)";
     case "Total Lunar":
       return "#EF4444";
     case "Partial Lunar":
       return "#F87171";
     case "Penumbral Lunar":
-      return "#64748B";
+      return "var(--muted)";
   }
 }
 
@@ -152,7 +152,7 @@ function EclipseTypeIcon({ type, size = 40 }: { type: EclipseKind; size?: number
         </defs>
         <circle cx={cx} cy={cy} r={r + 2} fill="url(#corona)" />
         <circle cx={cx} cy={cy} r={r * 0.85} fill="#EAB308" opacity="0.15" filter="url(#glow-gold)" />
-        <circle cx={cx} cy={cy} r={r * 0.6} fill="#030712" />
+        <circle cx={cx} cy={cy} r={r * 0.6} fill="var(--paper)" />
       </svg>
     );
   }
@@ -170,7 +170,7 @@ function EclipseTypeIcon({ type, size = 40 }: { type: EclipseKind; size?: number
           </filter>
         </defs>
         <circle cx={cx} cy={cy} r={r * 0.75} fill="none" stroke="#F97316" strokeWidth="3" filter="url(#glow-orange)" />
-        <circle cx={cx} cy={cy} r={r * 0.5} fill="#030712" />
+        <circle cx={cx} cy={cy} r={r * 0.5} fill="var(--paper)" />
       </svg>
     );
   }
@@ -178,8 +178,8 @@ function EclipseTypeIcon({ type, size = 40 }: { type: EclipseKind; size?: number
   if (type === "Partial Solar") {
     return (
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
-        <circle cx={cx} cy={cy} r={r * 0.65} fill="#CBD5E1" opacity="0.4" />
-        <circle cx={cx + r * 0.25} cy={cy} r={r * 0.6} fill="#030712" />
+        <circle cx={cx} cy={cy} r={r * 0.65} fill="var(--line)" opacity="0.4" />
+        <circle cx={cx + r * 0.25} cy={cy} r={r * 0.6} fill="var(--paper)" />
       </svg>
     );
   }
@@ -208,7 +208,7 @@ function EclipseTypeIcon({ type, size = 40 }: { type: EclipseKind; size?: number
   if (type === "Partial Lunar") {
     return (
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
-        <circle cx={cx} cy={cy} r={r * 0.65} fill="#94A3B8" opacity="0.5" />
+        <circle cx={cx} cy={cy} r={r * 0.65} fill="var(--muted)" opacity="0.5" />
         <circle cx={cx - r * 0.2} cy={cy} r={r * 0.6} fill="#7F1D1D" opacity="0.7" />
       </svg>
     );
@@ -218,7 +218,7 @@ function EclipseTypeIcon({ type, size = 40 }: { type: EclipseKind; size?: number
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
       <circle cx={cx} cy={cy} r={r * 0.65} fill="#475569" opacity="0.5" />
-      <circle cx={cx} cy={cy} r={r * 0.65} fill="#64748B" opacity="0.2" />
+      <circle cx={cx} cy={cy} r={r * 0.65} fill="var(--muted)" opacity="0.2" />
     </svg>
   );
 }
@@ -247,8 +247,8 @@ function HeroEclipseSVG() {
         <radialGradient id="hero-corona-inner" cx="50%" cy="50%" r="50%">
           <stop offset="50%" stopColor="#FBBF24" stopOpacity="0" />
           <stop offset="72%" stopColor="#FBBF24" stopOpacity="0.25" />
-          <stop offset="80%" stopColor="#F59E0B" stopOpacity="0.15" />
-          <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
+          <stop offset="80%" stopColor="var(--accent)" stopOpacity="0.15" />
+          <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
         </radialGradient>
         <filter id="hero-glow">
           <feGaussianBlur stdDeviation="8" result="blur" />
@@ -287,7 +287,7 @@ function HeroEclipseSVG() {
       <circle cx="160" cy="160" r="63" fill="none" stroke="#FDE68A" strokeWidth="0.5" opacity="0.4" />
 
       {/* the dark moon disk */}
-      <circle cx="160" cy="160" r="60" fill="#030712" />
+      <circle cx="160" cy="160" r="60" fill="var(--paper)" />
 
       {/* subtle corona streamers */}
       {[0, 45, 90, 135, 180, 225, 270, 315].map((angle, i) => {
@@ -355,7 +355,7 @@ function AlignmentDiagram({ type }: { type: string }) {
   return (
     <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} className="mx-auto">
       {/* connecting line */}
-      <line x1={sunX + sunR} y1={cy} x2={earthX - earthR} y2={cy} stroke="#1E293B" strokeWidth="1" strokeDasharray="4 3" />
+      <line x1={sunX + sunR} y1={cy} x2={earthX - earthR} y2={cy} stroke="var(--dark)" strokeWidth="1" strokeDasharray="4 3" />
 
       {/* sun */}
       <circle cx={sunX} cy={cy} r={sunR} fill="#FBBF24" opacity="0.9" />
@@ -363,27 +363,27 @@ function AlignmentDiagram({ type }: { type: string }) {
 
       {/* moon */}
       {type === "total-solar" && (
-        <circle cx={moonX} cy={cy} r={moonR + 1} fill="#1E293B" stroke="#FBBF24" strokeWidth="1" opacity="0.9" />
+        <circle cx={moonX} cy={cy} r={moonR + 1} fill="var(--dark)" stroke="#FBBF24" strokeWidth="1" opacity="0.9" />
       )}
       {type === "annular-solar" && (
         <>
-          <circle cx={moonX} cy={cy} r={moonR - 2} fill="#1E293B" />
+          <circle cx={moonX} cy={cy} r={moonR - 2} fill="var(--dark)" />
           <circle cx={moonX} cy={cy} r={moonR - 2} fill="none" stroke="#F97316" strokeWidth="1" />
         </>
       )}
       {type === "partial-solar" && (
         <>
-          <circle cx={moonX} cy={cy} r={moonR} fill="#94A3B8" opacity="0.3" />
-          <circle cx={moonX + 5} cy={cy} r={moonR} fill="#1E293B" />
+          <circle cx={moonX} cy={cy} r={moonR} fill="var(--muted)" opacity="0.3" />
+          <circle cx={moonX + 5} cy={cy} r={moonR} fill="var(--dark)" />
         </>
       )}
       {(type === "total-lunar" || type === "partial-lunar" || type === "penumbral-lunar") && (
-        <circle cx={moonX} cy={cy} r={moonR} fill="#94A3B8" opacity="0.5" />
+        <circle cx={moonX} cy={cy} r={moonR} fill="var(--muted)" opacity="0.5" />
       )}
       <text x={moonX} y={h - 2} textAnchor="middle" className="fill-muted text-[9px]">Moon</text>
 
       {/* earth */}
-      <circle cx={earthX} cy={cy} r={earthR} fill="#06B6D4" opacity="0.7" />
+      <circle cx={earthX} cy={cy} r={earthR} fill="var(--accent)" opacity="0.7" />
       {type === "total-lunar" && (
         <>
           {/* earth shadow cone toward moon */}
@@ -607,7 +607,7 @@ export default function EclipsesPage() {
                     className="absolute left-3 top-5 h-4 w-4 rounded-full border-2 sm:left-6"
                     style={{
                       borderColor: color,
-                      backgroundColor: isNext ? color : "#0F172A",
+                      backgroundColor: isNext ? color : "var(--dark)",
                       boxShadow: isNext ? `0 0 12px ${color}60` : "none",
                     }}
                   />
@@ -655,7 +655,7 @@ export default function EclipsesPage() {
                         <span
                           className="text-xs font-semibold"
                           style={{
-                            color: d === 0 ? "#22C55E" : d > 0 ? "#94A3B8" : "#64748B",
+                            color: d === 0 ? "#22C55E" : d > 0 ? "var(--muted)" : "var(--muted)",
                           }}
                         >
                           {d === 0

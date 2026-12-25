@@ -255,17 +255,17 @@ export default function HiddenGemsPage() {
   }
 
   return (
-    <div className="min-h-screen" style={{ background: '#FAFBFC' }}>
+    <div className="min-h-screen" style={{ background: 'var(--paper)' }}>
       <div className="mx-auto max-w-4xl px-4 py-16">
         {/* header */}
         <div className="text-center mb-12">
           <div className="inline-block rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-widest mb-4" style={{ background: '#FEF3C7', color: '#92400E' }}>
             Off the Beaten Path
           </div>
-          <h1 className="font-serif text-4xl md:text-5xl font-bold mb-3" style={{ color: '#0F172A' }}>
+          <h1 className="font-serif text-4xl md:text-5xl font-bold mb-3" style={{ color: 'var(--dark)' }}>
             Hidden Gems
           </h1>
-          <p className="text-lg max-w-2xl mx-auto" style={{ color: '#64748B' }}>
+          <p className="text-lg max-w-2xl mx-auto" style={{ color: 'var(--muted)' }}>
             Spots tourists don&apos;t know about. These are the places your well-traveled friend whispers about over drinks — the ones that make you immediately open a new browser tab.
           </p>
         </div>
@@ -278,9 +278,9 @@ export default function HiddenGemsPage() {
               onClick={() => setFilter(cf.id)}
               className="rounded-full px-5 py-2 text-sm font-semibold border-2 transition-all"
               style={{
-                borderColor: filter === cf.id ? '#0EA5E9' : '#E2E8F0',
+                borderColor: filter === cf.id ? 'var(--primary)' : 'var(--ink)',
                 background: filter === cf.id ? '#F0F9FF' : '#fff',
-                color: filter === cf.id ? '#0369A1' : '#64748B',
+                color: filter === cf.id ? 'var(--primary-hover)' : 'var(--muted)',
               }}
             >
               {cf.flag} {cf.label}
@@ -296,11 +296,11 @@ export default function HiddenGemsPage() {
               <article
                 key={gem.name}
                 className="rounded-2xl border overflow-hidden transition-shadow hover:shadow-lg"
-                style={{ background: '#fff', borderColor: '#E2E8F0' }}
+                style={{ background: '#fff', borderColor: 'var(--ink)' }}
               >
                 {/* top bar */}
                 <div className="flex items-center justify-between px-6 py-3 border-b" style={{ background: '#F8FAFC', borderColor: '#F1F5F9' }}>
-                  <span className="text-sm font-semibold" style={{ color: '#64748B' }}>
+                  <span className="text-sm font-semibold" style={{ color: 'var(--muted)' }}>
                     {gem.countryFlag} {gem.country}
                   </span>
                   <span
@@ -313,39 +313,39 @@ export default function HiddenGemsPage() {
 
                 {/* content */}
                 <div className="p-6 md:p-8">
-                  <h2 className="font-serif text-2xl md:text-3xl font-bold mb-3" style={{ color: '#0F172A' }}>
+                  <h2 className="font-serif text-2xl md:text-3xl font-bold mb-3" style={{ color: 'var(--dark)' }}>
                     {gem.name}
                   </h2>
 
-                  <p className="text-base leading-relaxed mb-6" style={{ color: '#475569' }}>
+                  <p className="text-base leading-relaxed mb-6" style={{ color: 'var(--muted)' }}>
                     {gem.whySpecial}
                   </p>
 
                   {/* details grid */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                     <div className="rounded-xl p-4" style={{ background: '#F0F9FF' }}>
-                      <p className="text-xs font-bold uppercase tracking-wider mb-1" style={{ color: '#0EA5E9' }}>
+                      <p className="text-xs font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--primary)' }}>
                         Best Time to Visit
                       </p>
-                      <p className="text-sm font-medium" style={{ color: '#0F172A' }}>{gem.bestTime}</p>
+                      <p className="text-sm font-medium" style={{ color: 'var(--dark)' }}>{gem.bestTime}</p>
                     </div>
                     <div className="rounded-xl p-4" style={{ background: '#FFFBEB' }}>
-                      <p className="text-xs font-bold uppercase tracking-wider mb-1" style={{ color: '#F59E0B' }}>
+                      <p className="text-xs font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--accent)' }}>
                         Estimated Cost
                       </p>
-                      <p className="text-sm font-medium" style={{ color: '#0F172A' }}>{gem.estimatedCost}</p>
+                      <p className="text-sm font-medium" style={{ color: 'var(--dark)' }}>{gem.estimatedCost}</p>
                     </div>
                     <div className="rounded-xl p-4" style={{ background: '#F0FDF4' }}>
-                      <p className="text-xs font-bold uppercase tracking-wider mb-1" style={{ color: '#10B981' }}>
+                      <p className="text-xs font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--green)' }}>
                         How to Get There
                       </p>
-                      <p className="text-sm font-medium" style={{ color: '#0F172A' }}>{gem.howToGetThere}</p>
+                      <p className="text-sm font-medium" style={{ color: 'var(--dark)' }}>{gem.howToGetThere}</p>
                     </div>
                     <div className="rounded-xl p-4" style={{ background: '#FDF2F8' }}>
                       <p className="text-xs font-bold uppercase tracking-wider mb-1" style={{ color: '#EC4899' }}>
                         Why Tourists Miss It
                       </p>
-                      <p className="text-sm font-medium" style={{ color: '#0F172A' }}>{gem.whyTouristsMissIt}</p>
+                      <p className="text-sm font-medium" style={{ color: 'var(--dark)' }}>{gem.whyTouristsMissIt}</p>
                     </div>
                   </div>
 
@@ -354,7 +354,7 @@ export default function HiddenGemsPage() {
                     onClick={() => handleShare(gem, idx)}
                     className="rounded-full px-5 py-2 text-sm font-semibold transition-all hover:scale-105"
                     style={{
-                      background: copiedIdx === idx ? '#10B981' : '#0EA5E9',
+                      background: copiedIdx === idx ? 'var(--green)' : 'var(--primary)',
                       color: '#fff',
                     }}
                   >
@@ -367,12 +367,12 @@ export default function HiddenGemsPage() {
         </div>
 
         {/* bottom note */}
-        <div className="mt-12 text-center rounded-2xl p-8 border" style={{ background: '#fff', borderColor: '#E2E8F0' }}>
+        <div className="mt-12 text-center rounded-2xl p-8 border" style={{ background: '#fff', borderColor: 'var(--ink)' }}>
           <span className="text-4xl block mb-3">🤫</span>
-          <p className="font-serif text-xl font-bold mb-2" style={{ color: '#0F172A' }}>
+          <p className="font-serif text-xl font-bold mb-2" style={{ color: 'var(--dark)' }}>
             Know a hidden gem we missed?
           </p>
-          <p className="text-sm" style={{ color: '#64748B' }}>
+          <p className="text-sm" style={{ color: 'var(--muted)' }}>
             We&apos;re always looking for places the guidebooks haven&apos;t found yet. These 15 gems are just the beginning.
           </p>
         </div>

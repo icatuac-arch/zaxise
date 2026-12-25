@@ -232,12 +232,12 @@ export default function ImageResizePage() {
   const completedCount = items.filter(i => i.status === 'done').length
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
 
       <main className="flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-[#E8970A] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+          <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
             <Minimize2 size={28} />
             Image Resizer & Optimizer
           </h1>
@@ -245,17 +245,17 @@ export default function ImageResizePage() {
         </div>
 
         {/* Intro Section */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
             <div className="flex flex-col items-center gap-1">
-              <div className="w-20 h-16 rounded-lg border-2 border-[#E8970A]/40 bg-[#E8970A]/5 flex items-center justify-center">
+              <div className="w-20 h-16 rounded-lg border-2 border-[var(--primary)]/40 bg-[var(--primary)]/5 flex items-center justify-center">
                 <div className="w-14 h-10 rounded bg-gradient-to-br from-purple-400/40 to-blue-400/40 flex items-center justify-center">
                   <span className="text-[10px] text-gray-300">3000x2000</span>
                 </div>
               </div>
               <span className="text-[10px] text-gray-500">Original</span>
             </div>
-            <span className="text-[#E8970A] text-2xl">&rarr;</span>
+            <span className="text-[var(--primary)] text-2xl">&rarr;</span>
             <div className="flex flex-col items-center gap-1">
               <div className="w-20 h-16 rounded-lg border-2 border-green-500/40 bg-green-500/5 flex items-center justify-center">
                 <div className="w-8 h-6 rounded bg-gradient-to-br from-purple-400/40 to-blue-400/40 flex items-center justify-center">
@@ -266,13 +266,13 @@ export default function ImageResizePage() {
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Upload</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Set dimensions</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Download resized image</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -289,7 +289,7 @@ export default function ImageResizePage() {
             setDragOver(false)
             if (e.dataTransfer.files.length > 0) addFiles(e.dataTransfer.files)
           }}
-          className={`bg-[#0F0D1A] border-2 border-dashed rounded-xl p-8 mb-6 transition-colors ${dragOver ? 'border-[#E8970A] bg-[#E8970A]/5' : 'border-[#1A1726]'}`}
+          className={`bg-[var(--paper)] border-2 border-dashed rounded-xl p-8 mb-6 transition-colors ${dragOver ? 'border-[var(--primary)] bg-[var(--primary)]/5' : 'border-[var(--line)]'}`}
         >
           <label className="block cursor-pointer text-center">
             <input
@@ -309,7 +309,7 @@ export default function ImageResizePage() {
         {items.length > 0 && (
           <>
             {/* Settings */}
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-5 mb-6 space-y-4">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-5 mb-6 space-y-4">
               {/* Resize mode tabs */}
               <div className="flex gap-2">
                 {[
@@ -320,7 +320,7 @@ export default function ImageResizePage() {
                   <button
                     key={tab.key}
                     onClick={() => setResizeMode(tab.key)}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium ${resizeMode === tab.key ? 'bg-[#E8970A] text-black' : 'bg-[#070510] border border-[#1A1726] text-gray-300'}`}
+                    className={`px-4 py-2 rounded-lg text-sm font-medium ${resizeMode === tab.key ? 'bg-[var(--primary)] text-black' : 'bg-[var(--paper)] border border-[var(--line)] text-gray-300'}`}
                   >
                     {tab.label}
                   </button>
@@ -336,7 +336,7 @@ export default function ImageResizePage() {
                       type="number" value={targetWidth}
                       onChange={(e) => handleWidthChange(e.target.value ? parseInt(e.target.value) : '')}
                       placeholder={firstItem ? `${firstItem.originalWidth}` : 'Width'}
-                      className="w-full px-3 py-2 rounded-lg bg-[#070510] border border-[#1A1726] text-white text-sm"
+                      className="w-full px-3 py-2 rounded-lg bg-[var(--paper)] border border-[var(--line)] text-white text-sm"
                     />
                   </div>
                   <div>
@@ -345,7 +345,7 @@ export default function ImageResizePage() {
                       type="number" value={targetHeight}
                       onChange={(e) => handleHeightChange(e.target.value ? parseInt(e.target.value) : '')}
                       placeholder={firstItem ? `${firstItem.originalHeight}` : 'Height'}
-                      className="w-full px-3 py-2 rounded-lg bg-[#070510] border border-[#1A1726] text-white text-sm"
+                      className="w-full px-3 py-2 rounded-lg bg-[var(--paper)] border border-[var(--line)] text-white text-sm"
                     />
                   </div>
                   <div className="flex items-end">
@@ -353,8 +353,8 @@ export default function ImageResizePage() {
                       onClick={() => setMaintainAspect(!maintainAspect)}
                       className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border transition-colors ${
                         maintainAspect
-                          ? 'bg-[#E8970A]/15 text-[#E8970A] border-[#E8970A]/30'
-                          : 'bg-[#070510] text-gray-400 border-[#1A1726]'
+                          ? 'bg-[var(--primary)]/15 text-[var(--primary)] border-[var(--primary)]/30'
+                          : 'bg-[var(--paper)] text-gray-400 border-[var(--line)]'
                       }`}
                     >
                       {maintainAspect ? <Lock size={14} /> : <Unlock size={14} />}
@@ -375,8 +375,8 @@ export default function ImageResizePage() {
                         onClick={() => applyPreset(p.w, p.h)}
                         className={`px-3 py-2 rounded-lg text-xs text-left border transition-colors ${
                           targetWidth === p.w && targetHeight === p.h
-                            ? 'bg-[#E8970A]/15 text-[#E8970A] border-[#E8970A]/30'
-                            : 'bg-[#070510] text-gray-300 border-[#1A1726] hover:bg-white/5'
+                            ? 'bg-[var(--primary)]/15 text-[var(--primary)] border-[var(--primary)]/30'
+                            : 'bg-[var(--paper)] text-gray-300 border-[var(--line)] hover:bg-white/5'
                         }`}
                       >
                         <div className="font-medium">{p.label}</div>
@@ -394,14 +394,14 @@ export default function ImageResizePage() {
                   <input
                     type="range" min={10} max={300} value={percentage}
                     onChange={(e) => setPercentage(parseInt(e.target.value))}
-                    className="w-full accent-[#E8970A] mb-2"
+                    className="w-full accent-[var(--primary)] mb-2"
                   />
                   <div className="flex flex-wrap gap-2">
                     {PERCENTAGE_PRESETS.map(p => (
                       <button
                         key={p.value}
                         onClick={() => setPercentage(p.value)}
-                        className={`px-3 py-1.5 rounded-lg text-xs ${percentage === p.value ? 'bg-[#E8970A] text-black' : 'bg-[#070510] border border-[#1A1726] text-gray-300'}`}
+                        className={`px-3 py-1.5 rounded-lg text-xs ${percentage === p.value ? 'bg-[var(--primary)] text-black' : 'bg-[var(--paper)] border border-[var(--line)] text-gray-300'}`}
                       >
                         {p.label}
                       </button>
@@ -414,27 +414,27 @@ export default function ImageResizePage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs text-gray-400 mb-2">Output format</label>
-                  <select value={outputFormat} onChange={(e) => setOutputFormat(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-[#070510] border border-[#1A1726] text-white text-sm">
+                  <select value={outputFormat} onChange={(e) => setOutputFormat(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-[var(--paper)] border border-[var(--line)] text-white text-sm">
                     {OUTPUT_FORMATS.map(f => <option key={f.value} value={f.value}>{f.label}</option>)}
                   </select>
                 </div>
                 <div>
                   <label className="block text-xs text-gray-400 mb-2">Quality: {quality}%</label>
-                  <input type="range" min={10} max={100} value={quality} onChange={(e) => setQuality(parseInt(e.target.value))} className="w-full accent-[#E8970A]" />
+                  <input type="range" min={10} max={100} value={quality} onChange={(e) => setQuality(parseInt(e.target.value))} className="w-full accent-[var(--primary)]" />
                 </div>
               </div>
 
               {/* Before/After dimensions preview */}
               {firstItem && (
-                <div className="bg-[#070510] border border-[#1A1726] rounded-lg p-3 flex items-center gap-4 flex-wrap">
+                <div className="bg-[var(--paper)] border border-[var(--line)] rounded-lg p-3 flex items-center gap-4 flex-wrap">
                   <div className="text-xs">
                     <span className="text-gray-500">Original: </span>
                     <span className="text-white font-mono">{firstItem.originalWidth} x {firstItem.originalHeight}</span>
                   </div>
-                  <span className="text-[#E8970A]">&rarr;</span>
+                  <span className="text-[var(--primary)]">&rarr;</span>
                   <div className="text-xs">
                     <span className="text-gray-500">Output: </span>
-                    <span className="text-[#E8970A] font-mono font-bold">
+                    <span className="text-[var(--primary)] font-mono font-bold">
                       {(() => {
                         const dims = getOutputDims(firstItem)
                         return `${dims.w} x ${dims.h}`
@@ -455,7 +455,7 @@ export default function ImageResizePage() {
               <button
                 onClick={resizeAll}
                 disabled={processing || items.length === 0}
-                className="px-5 py-2 rounded-lg bg-[#E8970A] text-black font-medium hover:opacity-90 disabled:opacity-50"
+                className="px-5 py-2 rounded-lg bg-[var(--primary)] text-black font-medium hover:opacity-90 disabled:opacity-50"
               >
                 {processing ? `Resizing... (${completedCount}/${items.length})` : `Resize ${items.length} image${items.length === 1 ? '' : 's'}`}
               </button>
@@ -465,7 +465,7 @@ export default function ImageResizePage() {
                   Download All
                 </button>
               )}
-              <button onClick={clearAll} className="ml-auto flex items-center gap-2 px-5 py-2 rounded-lg text-gray-400 border border-[#1A1726] hover:bg-white/5">
+              <button onClick={clearAll} className="ml-auto flex items-center gap-2 px-5 py-2 rounded-lg text-gray-400 border border-[var(--line)] hover:bg-white/5">
                 <RefreshCw size={14} />
                 Clear All
               </button>
@@ -499,7 +499,7 @@ export default function ImageResizePage() {
             {/* Image list */}
             <div className="space-y-2">
               {items.map(item => (
-                <div key={item.id} className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-3 flex items-center gap-3">
+                <div key={item.id} className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-3 flex items-center gap-3">
                   <img src={item.originalUrl} alt="" className="w-16 h-16 object-cover rounded-lg flex-shrink-0" />
                   <div className="flex-1 min-w-0">
                     <div className="text-sm text-white truncate">{item.file.name}</div>
@@ -507,11 +507,11 @@ export default function ImageResizePage() {
                       <span>{item.originalWidth}x{item.originalHeight} ({formatBytes(item.originalSize)})</span>
                       {item.status === 'done' && item.resizedWidth && item.resizedHeight && item.resizedSize !== undefined && (
                         <>
-                          <span className="text-[#E8970A]">&rarr;</span>
+                          <span className="text-[var(--primary)]">&rarr;</span>
                           <span className="text-green-400">{item.resizedWidth}x{item.resizedHeight} ({formatBytes(item.resizedSize)})</span>
                         </>
                       )}
-                      {item.status === 'processing' && <span className="text-[#E8970A]">resizing...</span>}
+                      {item.status === 'processing' && <span className="text-[var(--primary)]">resizing...</span>}
                       {item.status === 'error' && <span className="text-red-400">{item.error}</span>}
                     </div>
                   </div>

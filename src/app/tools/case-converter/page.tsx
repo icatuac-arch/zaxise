@@ -110,28 +110,28 @@ export default function CaseConverterPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         <div className="mb-6 flex items-start justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-[#E8970A] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+            <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
               <CaseSensitive size={28} /> Case Converter
             </h1>
             <p className="text-gray-400 mt-1 text-sm">Convert text between different cases instantly.</p>
           </div>
           {text && (
-            <button onClick={() => setText('')} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-gray-400 border border-[#1A1726] hover:bg-white/5 text-sm">
+            <button onClick={() => setText('')} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-gray-400 border border-[var(--line)] hover:bg-white/5 text-sm">
               <Trash2 size={14} /> Clear
             </button>
           )}
         </div>
 
         {/* Intro */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
-            <div className="px-4 py-2 rounded-lg border-2 border-[#E8970A]/60 bg-[#E8970A]/10 text-[#E8970A] text-sm font-mono font-bold">hello world</div>
-            <span className="text-[#E8970A] text-2xl">&rarr;</span>
+            <div className="px-4 py-2 rounded-lg border-2 border-[var(--primary)]/60 bg-[var(--primary)]/10 text-[var(--primary)] text-sm font-mono font-bold">hello world</div>
+            <span className="text-[var(--primary)] text-2xl">&rarr;</span>
             <div className="flex flex-col gap-1">
               <span className="text-green-400 text-xs font-mono font-bold">HELLO WORLD</span>
               <span className="text-green-400 text-xs font-mono font-bold">Hello World</span>
@@ -139,16 +139,16 @@ export default function CaseConverterPage() {
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Paste text</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Choose case</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Copy result</span>
           </div>
-          <p className="text-center text-xs text-gray-500">&#128161; <strong>Tip:</strong> Supports 10 case types including camelCase and snake_case.</p>
+          <p className="text-center text-xs text-gray-500">&var(--green); <strong>Tip:</strong> Supports 10 case types including camelCase and snake_case.</p>
         </div>
 
         {/* Input */}
@@ -156,7 +156,7 @@ export default function CaseConverterPage() {
           value={text}
           onChange={e => setText(e.target.value)}
           placeholder="Type or paste your text here..."
-          className="w-full h-40 bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#E8970A]/50 resize-none mb-4"
+          className="w-full h-40 bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/50 resize-none mb-4"
         />
 
         {/* Stats */}
@@ -173,8 +173,8 @@ export default function CaseConverterPage() {
               onClick={() => setSelectedCase(c.value)}
               className={`px-3 py-1.5 rounded-lg text-sm font-medium border transition-colors ${
                 selectedCase === c.value
-                  ? 'bg-[#E8970A] text-black border-[#E8970A]'
-                  : 'border-[#1A1726] text-gray-300 hover:bg-white/5'
+                  ? 'bg-[var(--primary)] text-black border-[var(--primary)]'
+                  : 'border-[var(--line)] text-gray-300 hover:bg-white/5'
               }`}
             >
               {c.label}
@@ -187,13 +187,13 @@ export default function CaseConverterPage() {
           <textarea
             readOnly
             value={result}
-            className="w-full h-40 bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-4 text-white resize-none"
+            className="w-full h-40 bg-[var(--paper)] border border-[var(--line)] rounded-xl p-4 text-white resize-none"
             placeholder="Result will appear here..."
           />
           {result && (
             <button
               onClick={handleCopy}
-              className="absolute top-3 right-3 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm border border-[#1A1726] hover:bg-white/10 text-gray-300"
+              className="absolute top-3 right-3 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm border border-[var(--line)] hover:bg-white/10 text-gray-300"
             >
               {copied ? <Check size={14} className="text-green-400" /> : <Copy size={14} />}
               {copied ? 'Copied' : 'Copy'}

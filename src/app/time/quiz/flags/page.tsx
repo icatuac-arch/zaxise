@@ -503,7 +503,7 @@ export default function FlagsQuizPage() {
   // ─── Menu ───────────────────────────────────────────────
   if (gameState === 'menu') {
     return (
-      <div className="min-h-screen bg-dark-bg text-[#E2E8F0]">
+      <div className="min-h-screen bg-dark-bg text-[var(--ink)]">
         <div className="max-w-2xl mx-auto px-4 pt-10 sm:pt-12 pb-8">
           <div className="text-center mb-12">
             <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-green-500/20 border border-green-500/30 mb-6">
@@ -578,7 +578,7 @@ export default function FlagsQuizPage() {
             </ul>
           </div>
 
-          <Link href="/time/quiz" className="flex items-center justify-center gap-2 mt-6 text-muted hover:text-[#E2E8F0] transition-colors font-heading font-semibold">
+          <Link href="/time/quiz" className="flex items-center justify-center gap-2 mt-6 text-muted hover:text-[var(--ink)] transition-colors font-heading font-semibold">
             <ArrowLeft className="w-4 h-4" />Back to Quizzes
           </Link>
         </div>
@@ -591,7 +591,7 @@ export default function FlagsQuizPage() {
     const q = questions[currentQ]
 
     return (
-      <div className="min-h-screen bg-dark-bg text-[#E2E8F0]">
+      <div className="min-h-screen bg-dark-bg text-[var(--ink)]">
         <div className="max-w-2xl mx-auto px-4 py-8">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-4">
@@ -670,7 +670,7 @@ export default function FlagsQuizPage() {
                     <Brain className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
                     <div>
                       <div className="text-secondary font-heading font-semibold text-sm mb-1">Bonus Info</div>
-                      <p className="text-muted text-sm">Capital: <span className="text-[#E2E8F0] font-medium">{q.capital}</span> &middot; Timezone: <span className="text-[#E2E8F0] font-medium">{q.timezone}</span></p>
+                      <p className="text-muted text-sm">Capital: <span className="text-[var(--ink)] font-medium">{q.capital}</span> &middot; Timezone: <span className="text-[var(--ink)] font-medium">{q.timezone}</span></p>
                     </div>
                   </div>
                 </div>
@@ -701,7 +701,7 @@ export default function FlagsQuizPage() {
   const isNewBest = score >= bestScore && score > 0
 
   return (
-    <div className="min-h-screen bg-dark-bg text-[#E2E8F0]">
+    <div className="min-h-screen bg-dark-bg text-[var(--ink)]">
       <div className="max-w-2xl mx-auto px-4 py-12">
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-green-500 to-emerald-400 mb-6">
@@ -757,7 +757,7 @@ export default function FlagsQuizPage() {
           </button>
         </div>
 
-        <Link href="/time/quiz" className="flex items-center justify-center gap-2 mt-4 text-muted hover:text-[#E2E8F0] transition-colors font-heading font-semibold py-3">
+        <Link href="/time/quiz" className="flex items-center justify-center gap-2 mt-4 text-muted hover:text-[var(--ink)] transition-colors font-heading font-semibold py-3">
           <ArrowLeft className="w-4 h-4" />Back to Quizzes
         </Link>
       </div>

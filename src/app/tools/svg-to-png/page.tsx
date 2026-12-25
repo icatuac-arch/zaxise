@@ -151,7 +151,7 @@ export default function SvgToPngPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
       <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-10">
         <h1 className="text-3xl md:text-4xl font-bold text-white mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>
@@ -160,14 +160,14 @@ export default function SvgToPngPage() {
         <p className="text-gray-400 mb-4">Convert SVG files to PNG with custom scale and background. All processing in your browser.</p>
 
         {/* Intro Section */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
             <div className="flex flex-col items-center gap-1">
               <div className="w-12 h-14 rounded-lg border-2 border-purple-500/60 bg-purple-500/10 flex items-center justify-center text-purple-400 text-[10px] font-mono">&lt;svg&gt;</div>
               <span className="text-[10px] text-gray-500">SVG</span>
             </div>
             <div className="flex flex-col items-center">
-              <span className="text-[#E8970A] text-2xl">&rarr;</span>
+              <span className="text-[var(--primary)] text-2xl">&rarr;</span>
             </div>
             <div className="flex flex-col items-center gap-1">
               <div className="w-14 h-16 rounded-lg border-2 border-green-500/60 bg-green-500/10 flex items-center justify-center text-green-400 text-xs font-bold">PNG</div>
@@ -175,13 +175,13 @@ export default function SvgToPngPage() {
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
             <span>Upload SVG</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
             <span>Set scale</span>
             <span className="text-gray-600">&rarr;</span>
-            <span className="bg-[#E8970A]/15 text-[#E8970A] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+            <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Download PNG</span>
           </div>
           <p className="text-center text-xs text-gray-500">
@@ -191,9 +191,9 @@ export default function SvgToPngPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Controls */}
-          <div className="space-y-5 rounded-2xl p-6 border border-[#1A1726]" style={{ background: '#0F0D1A' }}>
+          <div className="space-y-5 rounded-2xl p-6 border border-[var(--line)]" style={{ background: 'var(--paper)' }}>
             <h2 className="text-white text-lg font-semibold flex items-center gap-2">
-              <Code size={18} className="text-[#E8970A]" /> SVG Input
+              <Code size={18} className="text-[var(--primary)]" /> SVG Input
             </h2>
 
             {/* Source toggle */}
@@ -202,7 +202,7 @@ export default function SvgToPngPage() {
                 <button
                   key={s}
                   onClick={() => setSvgSource(s)}
-                  className={`flex-1 py-1.5 rounded text-sm font-medium transition-colors ${svgSource === s ? 'bg-[#E8970A] text-black' : 'bg-[#070510] text-gray-400 hover:text-white border border-[#1A1726]'}`}
+                  className={`flex-1 py-1.5 rounded text-sm font-medium transition-colors ${svgSource === s ? 'bg-[var(--primary)] text-black' : 'bg-[var(--paper)] text-gray-400 hover:text-white border border-[var(--line)]'}`}
                 >
                   {s === 'file' ? 'Upload File' : 'Paste Code'}
                 </button>
@@ -211,13 +211,13 @@ export default function SvgToPngPage() {
 
             {svgSource === 'file' ? (
               <div
-                className={`border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-colors ${isDragging ? 'border-[#E8970A] bg-[#E8970A]/10' : 'border-[#1A1726] hover:border-[#E8970A]/50'}`}
+                className={`border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-colors ${isDragging ? 'border-[var(--primary)] bg-[var(--primary)]/10' : 'border-[var(--line)] hover:border-[var(--primary)]/50'}`}
                 onDragOver={(e) => { e.preventDefault(); setIsDragging(true) }}
                 onDragLeave={() => setIsDragging(false)}
                 onDrop={handleDrop}
                 onClick={() => fileInputRef.current?.click()}
               >
-                <Upload className="mx-auto mb-2 text-[#E8970A]" size={28} />
+                <Upload className="mx-auto mb-2 text-[var(--primary)]" size={28} />
                 <p className="text-gray-400 text-sm">{svgFile ? svgFile.name : 'Drop SVG file or click'}</p>
                 <input ref={fileInputRef} type="file" accept=".svg,image/svg+xml" className="hidden" onChange={handleFileChange} />
               </div>
@@ -226,7 +226,7 @@ export default function SvgToPngPage() {
                 value={svgCode}
                 onChange={(e) => setSvgCode(e.target.value)}
                 placeholder="Paste SVG code here..."
-                className="w-full h-40 bg-[#070510] border border-[#1A1726] rounded-lg px-3 py-2 text-white text-sm font-mono focus:outline-none focus:border-[#E8970A] resize-none"
+                className="w-full h-40 bg-[var(--paper)] border border-[var(--line)] rounded-lg px-3 py-2 text-white text-sm font-mono focus:outline-none focus:border-[var(--primary)] resize-none"
               />
             )}
 
@@ -237,7 +237,7 @@ export default function SvgToPngPage() {
                   <button
                     key={s}
                     onClick={() => { setScale(s); setUseCustomSize(false) }}
-                    className={`flex-1 py-1.5 rounded text-sm font-medium transition-colors ${!useCustomSize && scale === s ? 'bg-[#E8970A] text-black' : 'bg-[#070510] text-gray-400 hover:text-white border border-[#1A1726]'}`}
+                    className={`flex-1 py-1.5 rounded text-sm font-medium transition-colors ${!useCustomSize && scale === s ? 'bg-[var(--primary)] text-black' : 'bg-[var(--paper)] text-gray-400 hover:text-white border border-[var(--line)]'}`}
                   >
                     {s}x
                   </button>
@@ -251,7 +251,7 @@ export default function SvgToPngPage() {
                   type="checkbox"
                   checked={useCustomSize}
                   onChange={(e) => setUseCustomSize(e.target.checked)}
-                  className="accent-[#E8970A] w-4 h-4"
+                  className="accent-[var(--primary)] w-4 h-4"
                 />
                 <span className="text-gray-300 text-sm">Custom size</span>
               </label>
@@ -261,13 +261,13 @@ export default function SvgToPngPage() {
                     type="number" min={1} placeholder="Width"
                     value={customW}
                     onChange={(e) => setCustomW(e.target.value ? Number(e.target.value) : '')}
-                    className="flex-1 bg-[#070510] border border-[#1A1726] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-[#E8970A]"
+                    className="flex-1 bg-[var(--paper)] border border-[var(--line)] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-[var(--primary)]"
                   />
                   <input
                     type="number" min={1} placeholder="Height"
                     value={customH}
                     onChange={(e) => setCustomH(e.target.value ? Number(e.target.value) : '')}
-                    className="flex-1 bg-[#070510] border border-[#1A1726] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-[#E8970A]"
+                    className="flex-1 bg-[var(--paper)] border border-[var(--line)] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-[var(--primary)]"
                   />
                 </div>
               )}
@@ -280,7 +280,7 @@ export default function SvgToPngPage() {
                   <input
                     type="radio" name="bg" checked={bgTransparent}
                     onChange={() => setBgTransparent(true)}
-                    className="accent-[#E8970A]"
+                    className="accent-[var(--primary)]"
                   />
                   <span className="text-gray-300 text-sm">Transparent</span>
                 </label>
@@ -288,7 +288,7 @@ export default function SvgToPngPage() {
                   <input
                     type="radio" name="bg" checked={!bgTransparent}
                     onChange={() => setBgTransparent(false)}
-                    className="accent-[#E8970A]"
+                    className="accent-[var(--primary)]"
                   />
                   <span className="text-gray-300 text-sm">Color</span>
                 </label>
@@ -296,7 +296,7 @@ export default function SvgToPngPage() {
                   <input
                     type="color" value={bgColor}
                     onChange={(e) => setBgColor(e.target.value)}
-                    className="w-8 h-8 rounded cursor-pointer border border-[#1A1726] bg-transparent"
+                    className="w-8 h-8 rounded cursor-pointer border border-[var(--line)] bg-transparent"
                   />
                 )}
               </div>
@@ -307,14 +307,14 @@ export default function SvgToPngPage() {
             <button
               onClick={handleDownload}
               disabled={!previewUrl}
-              className="w-full flex items-center justify-center gap-2 bg-[#E8970A] hover:bg-[#d68a09] disabled:opacity-40 disabled:cursor-not-allowed text-black font-semibold py-2.5 rounded-lg transition-colors"
+              className="w-full flex items-center justify-center gap-2 bg-[var(--primary)] hover:bg-[var(--primary-hover)] disabled:opacity-40 disabled:cursor-not-allowed text-black font-semibold py-2.5 rounded-lg transition-colors"
             >
               <Download size={16} /> Download PNG
             </button>
           </div>
 
           {/* Preview */}
-          <div className="lg:col-span-2 rounded-2xl p-4 border border-[#1A1726] flex items-center justify-center min-h-[400px]" style={{ background: '#0F0D1A' }}>
+          <div className="lg:col-span-2 rounded-2xl p-4 border border-[var(--line)] flex items-center justify-center min-h-[400px]" style={{ background: 'var(--paper)' }}>
             <canvas ref={canvasRef} className="hidden" />
             {previewUrl ? (
               <div className="text-center">
@@ -324,11 +324,11 @@ export default function SvgToPngPage() {
                 {canvasRef.current && (
                   <div className="mt-3 flex items-center justify-center gap-4 text-sm">
                     <span className="text-gray-500">
-                      <span className="text-[#E8970A] font-mono font-bold">{canvasRef.current.width} x {canvasRef.current.height}</span> px
+                      <span className="text-[var(--primary)] font-mono font-bold">{canvasRef.current.width} x {canvasRef.current.height}</span> px
                     </span>
                     {estimatedSize > 0 && (
                       <span className="text-gray-500">
-                        Est. size: <span className="text-[#E8970A] font-mono">
+                        Est. size: <span className="text-[var(--primary)] font-mono">
                           {estimatedSize < 1024 ? `${estimatedSize} B` : estimatedSize < 1024 * 1024 ? `${(estimatedSize / 1024).toFixed(1)} KB` : `${(estimatedSize / 1024 / 1024).toFixed(2)} MB`}
                         </span>
                       </span>
