@@ -346,6 +346,16 @@ const SEARCH_INDEX: SearchItem[] = [
   { title: 'Indian Groceries', description: 'Find Indian grocery stores — Patel Brothers, online options, essentials', href: '/near-me/groceries', section: 'Local', keywords: 'grocery Patel Brothers spices dal rice' },
   { title: 'Temples & Spiritual Centers', description: 'Hindu temples, Jain derasars, Sikh gurdwaras in America', href: '/near-me/temples', section: 'Local', keywords: 'temple gurdwara derasar BAPS ISKCON mandir' },
   { title: 'Vegetarian & Jain Food', description: 'Guide to finding veg and Jain food in America', href: '/near-me/veg-food', section: 'Local', keywords: 'vegetarian Jain vegan food restaurant dining' },
+  { title: 'Music, Dance & Classes', description: 'Indian classical music, Bollywood dance, language classes', href: '/near-me/classes', section: 'Local', keywords: 'music dance tabla sitar bharatanatyam kathak Hindi Telugu class' },
+  { title: 'Indian Associations', description: 'Community organizations and regional groups', href: '/near-me/associations', section: 'Local', keywords: 'association community TANA FIA GOPIO Telugu Gujarati' },
+  { title: 'Professional Services', description: 'Immigration attorneys, CPAs, realtors, doctors', href: '/near-me/professionals', section: 'Local', keywords: 'lawyer CPA accountant realtor doctor attorney immigration' },
+  { title: 'India Trip Checklist', description: 'Personalized checklist by document type — Indian passport, US passport, OCI', href: '/travel/india-checklist', section: 'Travel', keywords: 'India trip checklist passport OCI visa travel' },
+  { title: 'Tipping Guide', description: 'When and how much to tip in America', href: '/life/tipping', section: 'Guides', keywords: 'tip tipping restaurant delivery service' },
+  { title: 'Cultural Differences', description: '12 key India vs America cultural differences', href: '/life/cultural-differences', section: 'Guides', keywords: 'culture difference India America etiquette' },
+  { title: 'Insurance Guide', description: 'Health, auto, renters, life insurance explained', href: '/life/insurance', section: 'Guides', keywords: 'insurance health auto renters life visitor HMO PPO' },
+  { title: 'Setting Up Utilities', description: 'Electricity, internet, gas, water, phone', href: '/life/utilities', section: 'Guides', keywords: 'utilities electricity internet gas phone cell' },
+  { title: 'Finding Housing', description: 'Apartment search, lease terms, renter tips', href: '/life/housing', section: 'Guides', keywords: 'apartment rent lease housing Zillow move' },
+  { title: 'Credit Cards', description: 'Best credit cards for newcomers from India', href: '/life/credit-cards', section: 'Guides', keywords: 'credit card secured Discover Capital One FICO' },
 ];
 
 /* ═══════════════════════════════════════════════════════════════════════════ */

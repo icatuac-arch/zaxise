@@ -10,7 +10,7 @@ const CATEGORIES = [
   { icon: "🛒", label: "Groceries", desc: "Indian grocery stores near you", href: "/near-me/groceries" },
   { icon: "🍽️", label: "Restaurants", desc: "Indian dining & vegetarian options", href: "/near-me/veg-food" },
   { icon: "🕉️", label: "Temples", desc: "Temples and spiritual centers", href: "/near-me/temples" },
-  { icon: "🎵", label: "Classes", desc: "Music, dance & language classes" },
+  { icon: "🎵", label: "Classes", desc: "Music, dance & language classes", href: "/near-me/classes" },
   { icon: "🔧", label: "Services", desc: "Immigration, tax & professional services", href: "/near-me/professionals" },
   { icon: "👥", label: "Community", desc: "Associations & cultural organizations", href: "/near-me/associations" },
 ];

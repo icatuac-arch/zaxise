@@ -13,7 +13,7 @@ import TravelFeedWidget from "./TravelFeedWidget";
 import DiscoverSection from "./DiscoverSection";
 import InternshipsWidget from "./InternshipsWidget";
 
-export default function JayotiHome() {
+export default function JayotiHomeClassic() {
   const [currentDate, setCurrentDate] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
 
