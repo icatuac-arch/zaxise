@@ -17,15 +17,32 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Jayoti — Life. Simplified.",
+  title: {
+    default: "Jayoti — Life. Simplified.",
+    template: "%s | Jayoti",
+  },
   description:
     "Discover Indian events across America, stay connected to home, find useful tools and make everyday life a little easier.",
+  metadataBase: new URL("https://jayoti.com"),
   openGraph: {
     title: "Jayoti — Life. Simplified.",
     description:
       "Events, deals, tools, time zones, travel, and more — all in one place for the Indian-American community.",
     type: "website",
     url: "https://jayoti.com",
+    siteName: "Jayoti",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Jayoti — Life. Simplified.",
+    description: "The everyday digital companion for Indian-Americans.",
+  },
+  alternates: {
+    canonical: "https://jayoti.com",
+  },
+  other: {
+    "application-name": "Jayoti",
   },
 };
 
@@ -46,6 +63,25 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem("jayoti-theme");if(t&&/^(luminous-blue|cherry-burgundy|ocean-blue)$/.test(t)){document.documentElement.setAttribute("data-theme",t)}}catch(e){}})()`,
+          }}
+        />
+        {/* Structured data */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "Jayoti",
+              alternateName: "Life. Simplified.",
+              url: "https://jayoti.com",
+              description: "The everyday digital companion for Indian-Americans. Events, deals, tools, travel, immigration guides, and more.",
+              potentialAction: {
+                "@type": "SearchAction",
+                target: "https://jayoti.com/search?q={search_term_string}",
+                "query-input": "required name=search_term_string",
+              },
+            }),
           }}
         />
       </head>
