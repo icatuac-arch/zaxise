@@ -20,6 +20,7 @@ const TOPICS = [
     title: "NRE & NRO accounts",
     desc: "Understand the difference between NRE (repatriable) and NRO (non-repatriable) accounts, tax implications, and which banks offer them.",
     links: [
+      { label: "NRE vs NRO guide", href: "/life/nre-nro" },
       { label: "RBI guidelines", href: "https://rbi.org.in/", external: true },
     ],
   },

@@ -43,6 +43,18 @@ const GUIDES = [
     href: "/life/emergency",
     icon: "🚨",
   },
+  {
+    title: "NRE vs NRO accounts",
+    desc: "Complete comparison of NRE and NRO accounts — repatriation, tax, FBAR, and which banks offer them.",
+    href: "/life/nre-nro",
+    icon: "🏦",
+  },
+  {
+    title: "Immigration timelines",
+    desc: "Step-by-step timelines for H-1B, Green Card, H-4 EAD, and OCI with official source links.",
+    href: "/life/immigration",
+    icon: "📋",
+  },
 ];
 
 export default function LifePage() {
