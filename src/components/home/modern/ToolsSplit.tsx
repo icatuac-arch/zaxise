@@ -14,6 +14,19 @@ const CALCS = [
   { icon: "↔", label: "Length", href: "/calc/length" },
 ];
 
+const ESSENTIALS = [
+  { label: "World clocks", href: "/tools/world-clock" },
+  { label: "Time conversion", href: "/calc/time-converter" },
+  { label: "Merge PDFs", href: "/tools/pdf-merge" },
+  { label: "Tip calculator", href: "/calc/tip" },
+  { label: "Unit conversion", href: "/calc/length" },
+  { label: "BMI calculator", href: "/calc/bmi" },
+  { label: "JSON formatter", href: "/tools/json-formatter" },
+  { label: "Color picker", href: "/tools/color-picker" },
+  { label: "Age calculator", href: "/calc/age" },
+  { label: "Rent vs. Buy", href: "/rent-or-buy" },
+];
+
 export default function ToolsSplit() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
@@ -66,6 +79,26 @@ export default function ToolsSplit() {
             All calculators ↗
           </a>
         </p>
+      </section>
+
+      {/* Everyday Essentials */}
+      <section className="lg:col-span-2 rounded-[22px] p-[26px]" style={{ background: "var(--tint)" }}>
+        <h2 className="text-[20px] font-[650] mb-3" style={{ letterSpacing: "-0.8px" }}>Everyday essentials</h2>
+        <div className="flex flex-wrap gap-x-6 gap-y-1">
+          {ESSENTIALS.map((e) => (
+            <Link
+              key={e.href}
+              href={e.href}
+              className="border-b py-2 text-[14px] font-[500] transition-colors"
+              style={{ borderColor: "var(--line)" }}
+            >
+              {e.label}
+            </Link>
+          ))}
+          <Link href="/tools-savings" className="py-2 text-[13px] font-[600]" style={{ color: "var(--primary)" }}>
+            All tools & calculators →
+          </Link>
+        </div>
       </section>
     </div>
   );
