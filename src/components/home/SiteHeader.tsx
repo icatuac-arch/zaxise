@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import JayotiLogo from "@/components/JayotiLogo";
+import MetroPicker from "@/components/MetroPicker";
 
 interface Props {
   searchQuery: string;
@@ -18,7 +19,7 @@ const NAV_LINKS = [
   { href: "/life", label: "Life in America" },
   { href: "/internships", label: "Internships" },
   { href: "/tools", label: "Tools & savings" },
-  { href: "/time", label: "Explore" },
+  { href: "/explore", label: "Explore" },
 ];
 
 export default function SiteHeader({ searchQuery, onSearch }: Props) {
@@ -76,10 +77,13 @@ export default function SiteHeader({ searchQuery, onSearch }: Props) {
           )}
         </nav>
 
-        {/* Search */}
+        {/* Metro + Search */}
+        <div className="ml-auto hidden items-center gap-3 lg:flex">
+          <MetroPicker compact />
+        </div>
         <Link
           href="/search"
-          className="ml-auto hidden shrink-0 items-center gap-2 rounded-full px-[18px] py-[11px] text-[14px] lg:flex"
+          className="hidden shrink-0 items-center gap-2 rounded-full px-[18px] py-[11px] text-[14px] lg:flex"
           style={{ background: "var(--tint)", color: "var(--muted)" }}
         >
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>

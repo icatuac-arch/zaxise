@@ -12,7 +12,7 @@ const NAV_LINKS = [
   { href: "/life", label: "Life in America" },
   { href: "/internships", label: "Internships" },
   { href: "/tools", label: "Tools & savings" },
-  { href: "/time", label: "Explore" },
+  { href: "/explore", label: "Explore" },
   { href: "/deals", label: "Deals" },
   { href: "/calc", label: "Calculators" },
   { href: "/facts", label: "Did You Know" },

@@ -304,9 +304,27 @@ const SEARCH_INDEX: SearchItem[] = [
   { title: 'Deals', description: 'Latest deals, discounts, and offers curated for you', href: '/deals', section: 'Deals', keywords: 'discount coupon sale offer' },
   { title: 'Deals Community', description: 'Community-sourced deals and discussions', href: '/deals-community', section: 'Deals' },
 
+  /* ─── Life in America ─── */
+  { title: 'Life in America', description: 'Practical guides for settling in, managing documents and supporting family', href: '/life', section: 'Guides', keywords: 'immigration newcomer settling' },
+  { title: 'OCI & Passport Resources', description: 'Official instructions for OCI, passport, visa and more', href: '/life/documents', section: 'Guides', keywords: 'OCI passport visa green card immigration H1B H4 EAD consulate apostille notary Indian' },
+  { title: 'New to America', description: 'First 90 days checklist — SSN, driving license, banking, housing', href: '/life/newcomers', section: 'Guides', keywords: 'newcomer immigrant SSN ITIN DMV driving license bank account first days settling' },
+  { title: 'Money Across Borders', description: 'Remittance, NRE/NRO accounts, cross-border tax resources', href: '/life/money', section: 'Guides', keywords: 'remittance NRE NRO bank wire transfer USD INR rupee tax FBAR FATCA' },
+  { title: 'Family & Healthcare', description: 'Schools, childcare, visiting parents, elder resources', href: '/life/family', section: 'Guides', keywords: 'school childcare parents visiting B2 visa healthcare insurance senior elder' },
+
+  /* ─── Near Me / Local ─── */
+  { title: 'Near Me', description: 'Discover Indian businesses, groceries, temples and services in your metro', href: '/near-me', section: 'Local', keywords: 'nearby local Indian grocery restaurant temple service business Jain veg vegetarian' },
+  { title: 'Indian Classifieds', description: 'Indian businesses and services directory by metro', href: '/classifieds', section: 'Local', keywords: 'directory listing business service classifieds' },
+
+  /* ─── Internships ─── */
+  { title: 'Internships', description: 'Find internship opportunities for students', href: '/internships', section: 'Careers', keywords: 'jobs career student OPT CPT intern summer' },
+
   /* ─── Other ─── */
-  { title: 'Internships', description: 'Find internship opportunities', href: '/internships', section: 'Other', keywords: 'jobs career student' },
-  { title: 'Products', description: 'Product listings and reviews', href: '/products', section: 'Other' },
+  { title: 'Products', description: 'Jayoti ecosystem products', href: '/products', section: 'Other' },
+  { title: 'About Jayoti', description: 'About our mission and team', href: '/about', section: 'Other' },
+  { title: 'Contact', description: 'Get in touch with us', href: '/contact', section: 'Other' },
+  { title: 'Privacy Policy', description: 'How we handle your data', href: '/privacy', section: 'Other' },
+  { title: 'Terms of Service', description: 'Terms and conditions', href: '/terms', section: 'Other' },
+  { title: 'Report a Correction', description: 'Submit a correction for any content', href: '/corrections', section: 'Other', keywords: 'report error mistake fix' },
 ];
 
 /* ═══════════════════════════════════════════════════════════════════════════ */
@@ -322,6 +340,9 @@ const SECTION_STYLES: Record<string, { bg: string; text: string; border: string 
   'Rent or Buy':  { bg: '#E8F8FD', text: '#1C6A80', border: '#B8DEE9' },
   'Travel':       { bg: '#FDE8E8', text: '#801C1C', border: '#E9B8B8' },
   'Deals':        { bg: '#F5FDE8', text: '#5C801C', border: '#D2E9B8' },
+  'Guides':       { bg: '#E8F5E9', text: '#2E7D32', border: '#A5D6A7' },
+  'Local':        { bg: '#FFF3E0', text: '#E65100', border: '#FFCC80' },
+  'Careers':      { bg: '#E3F2FD', text: '#1565C0', border: '#90CAF9' },
   'Other':        { bg: 'var(--tint)', text: 'var(--primary)', border: 'var(--line)' },
 };
 
@@ -337,6 +358,8 @@ export default function SearchPage() {
   const initialQuery = searchParams.get('q') || '';
   const [query, setQuery] = useState(initialQuery);
   const [inputValue, setInputValue] = useState(initialQuery);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const [selectedSuggestion, setSelectedSuggestion] = useState(-1);
 
   /* Sync URL param changes */
   useEffect(() => {
@@ -406,8 +429,49 @@ export default function SearchPage() {
     handleSearch(inputValue);
   };
 
+  /* ── Autocomplete suggestions (max 8, debounced by input) ── */
+  const suggestions = useMemo(() => {
+    const q = inputValue.toLowerCase().trim();
+    if (q.length < 2) return [];
+    const terms = q.split(/\s+/).filter(Boolean);
+    return SEARCH_INDEX
+      .map((item) => {
+        const haystack = `${item.title} ${item.description} ${item.keywords || ''}`.toLowerCase();
+        let score = 0;
+        for (const term of terms) {
+          if (haystack.includes(term)) {
+            score += 1;
+            if (item.title.toLowerCase().includes(term)) score += 3;
+            if (item.title.toLowerCase().startsWith(term)) score += 2;
+          }
+        }
+        return { ...item, score };
+      })
+      .filter((item) => item.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 8);
+  }, [inputValue]);
+
+  const handleSuggestionKey = (e: React.KeyboardEvent) => {
+    if (!showSuggestions || !suggestions.length) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setSelectedSuggestion((s) => Math.min(s + 1, suggestions.length - 1));
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setSelectedSuggestion((s) => Math.max(s - 1, -1));
+    } else if (e.key === 'Enter' && selectedSuggestion >= 0) {
+      e.preventDefault();
+      const item = suggestions[selectedSuggestion];
+      router.push(item.href);
+      setShowSuggestions(false);
+    } else if (e.key === 'Escape') {
+      setShowSuggestions(false);
+    }
+  };
+
   /* ── Popular searches ── */
-  const POPULAR = ['PDF tools', 'BMI calculator', 'world clock', 'ISS tracker', 'mortgage', 'travel quiz', 'facts', 'password generator'];
+  const POPULAR = ['PDF tools', 'OCI passport', 'BMI calculator', 'world clock', 'ISS tracker', 'rent or buy', 'Indian groceries', 'internships'];
 
   return (
     <div className="min-h-screen bg-paper text-ink">
@@ -427,10 +491,17 @@ export default function SearchPage() {
               ref={inputRef}
               type="text"
               value={inputValue}
-              onChange={(e) => handleSearch(e.target.value)}
+              onChange={(e) => { handleSearch(e.target.value); setShowSuggestions(true); setSelectedSuggestion(-1); }}
+              onFocus={() => setShowSuggestions(true)}
+              onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
+              onKeyDown={handleSuggestionKey}
               placeholder="Search tools, calculators, travel, facts..."
               className="w-full pl-12 pr-12 py-4 rounded-2xl border border-line bg-white text-[16px] outline-none focus:ring-2 focus:ring-[var(--focus-ring)] focus:border-transparent shadow-sm transition-shadow focus:shadow-md"
               aria-label="Search the site"
+              role="combobox"
+              aria-expanded={showSuggestions && suggestions.length > 0}
+              aria-autocomplete="list"
+              aria-controls="search-suggestions"
             />
             {inputValue && (
               <button
@@ -441,6 +512,41 @@ export default function SearchPage() {
               >
                 <X className="w-3.5 h-3.5 text-muted" />
               </button>
+            )}
+            {/* Autocomplete dropdown */}
+            {showSuggestions && suggestions.length > 0 && (
+              <ul
+                id="search-suggestions"
+                role="listbox"
+                className="absolute left-0 right-0 top-full z-50 mt-2 max-h-[380px] overflow-y-auto rounded-xl border bg-white shadow-lg"
+                style={{ borderColor: 'var(--line)' }}
+              >
+                {suggestions.map((s, i) => {
+                  const style = SECTION_STYLES[s.section] || SECTION_STYLES['Other'];
+                  return (
+                    <li key={s.href} role="option" aria-selected={i === selectedSuggestion}>
+                      <Link
+                        href={s.href}
+                        className="flex items-center gap-3 px-4 py-3 text-[14px] transition-colors"
+                        style={{ background: i === selectedSuggestion ? 'var(--tint)' : undefined }}
+                        onClick={() => setShowSuggestions(false)}
+                        onMouseEnter={() => setSelectedSuggestion(i)}
+                      >
+                        <div className="min-w-0 flex-1">
+                          <span className="font-[600]">{s.title}</span>
+                          <span className="ml-2 text-[12px]" style={{ color: 'var(--muted)' }}>{s.description}</span>
+                        </div>
+                        <span
+                          className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-[600]"
+                          style={{ background: style.bg, color: style.text }}
+                        >
+                          {s.section}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
             )}
           </form>
 
