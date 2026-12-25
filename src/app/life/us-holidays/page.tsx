@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "US Federal Holidays | Life in America | Jayoti",
+  title: "US Federal Holidays | Life in America",
   description: "All 11 US federal holidays with 2027 dates, what closes, shopping deals, and tips for Indian families.",
 };
 

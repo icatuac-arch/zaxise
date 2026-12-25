@@ -7,7 +7,7 @@ import { MapPin, ArrowLeft } from "lucide-react";
 import { canonicalizeLocation } from "@/lib/internships-extractors";
 
 export const metadata: Metadata = {
-  title: "Internships by City | Jayoti",
+  title: "Internships by City",
   description: "Browse internship opportunities by city. Find positions in New York, Houston, San Francisco, and more.",
 };
 

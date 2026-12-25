@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Indian Music, Dance & Language Classes | Near Me | Jayoti",
+  title: "Indian Music, Dance & Language Classes | Near Me",
   description: "Find Indian classical music, Bollywood dance, language classes, yoga, and cultural enrichment programs near you.",
 };
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Money Across Borders | Life in America | Jayoti",
+  title: "Money Across Borders | Life in America",
   description: "Understand remittance, banking, NRE/NRO accounts and housing decisions without sharing account details.",
 };
 

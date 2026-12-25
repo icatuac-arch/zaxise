@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Indian Grocery Stores in America | Near Me | Jayoti",
+  title: "Indian Grocery Stores in America | Near Me",
   description: "Find Indian grocery stores near you — Patel Brothers, India Bazaar, local shops, and online alternatives.",
 };
 

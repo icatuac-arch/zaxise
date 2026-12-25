@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "School Enrollment Guide | Life in America | Jayoti",
+  title: "School Enrollment Guide | Life in America",
   description: "A practical guide to enrolling your child in US schools, understanding school types, ESL programs, and Indian enrichment options.",
 };
 

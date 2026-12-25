@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Tax Resources for NRIs | Life in America | Jayoti",
+  title: "Tax Resources for NRIs | Life in America",
   description: "Understand US and India tax obligations, key IRS forms, FBAR, FATCA, and DTAA benefits for Non-Resident Indians.",
 };
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Best Credit Cards for New Arrivals | Life in America | Jayoti",
+  title: "Best Credit Cards for New Arrivals | Life in America",
   description: "Credit cards for Indians new to America — secured cards, no-SSN options, building credit from zero.",
 };
 

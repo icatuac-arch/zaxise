@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Near Me — Indian Businesses & Services | Jayoti",
+  title: "Near Me — Indian Businesses & Services",
   description: "Discover Indian businesses, cultural groups, food and events in your metro area.",
 };
 

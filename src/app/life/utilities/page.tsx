@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Setting Up Utilities | Life in America | Jayoti",
+  title: "Setting Up Utilities | Life in America",
   description: "How to set up electricity, internet, gas, water, and other utilities in your new US home.",
 };
 

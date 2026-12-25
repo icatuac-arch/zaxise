@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Vegetarian & Jain Food Guide | Near Me | Jayoti",
+  title: "Vegetarian & Jain Food Guide | Near Me",
   description:
     "A practical guide to finding vegetarian and Jain food in America — grocery stores, restaurant tips, terminology, and useful apps.",
 };

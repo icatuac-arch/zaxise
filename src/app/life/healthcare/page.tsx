@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Healthcare Navigation | Life in America | Jayoti",
+  title: "Healthcare Navigation | Life in America",
   description: "Understanding US healthcare: insurance types, finding care, preventive services, and resources for visiting parents.",
 };
 

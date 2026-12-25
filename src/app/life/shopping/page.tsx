@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Shopping in America | Life in America | Jayoti",
+  title: "Shopping in America | Life in America",
   description: "Complete shopping guide for Indians new to America — retailers, deals, return policies, sales tax, and where to buy Indian clothes and gold.",
 };
 

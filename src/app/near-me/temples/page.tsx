@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Indian Temples & Spiritual Centers in America | Near Me | Jayoti",
+  title: "Indian Temples & Spiritual Centers in America | Near Me",
   description: "Find Hindu temples, Jain derasars, Sikh gurdwaras, and other Indian spiritual centers near you.",
 };
 

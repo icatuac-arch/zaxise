@@ -41,7 +41,7 @@ const WORK_MODE_COLORS: Record<string, string> = { onsite: "bg-blue-50 text-blue
 /* ---------- metadata ---------- */
 
 export const metadata: Metadata = {
-  title: "Internships by Location | Jayoti",
+  title: "Internships by Location",
   description: "Browse internship opportunities by city. Apply directly with verified links.",
 };
 

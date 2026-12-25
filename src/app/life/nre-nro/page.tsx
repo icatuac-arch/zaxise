@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "NRE vs NRO Accounts — A Complete Guide | Jayoti",
+  title: "NRE vs NRO Accounts — A Complete Guide",
   description: "Understand the difference between NRE and NRO accounts, tax implications, repatriation rules, and which Indian banks offer them for NRIs.",
 };
 

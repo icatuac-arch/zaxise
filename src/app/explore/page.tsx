@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Explore — Culture, Science & Discovery | Jayoti",
+  title: "Explore — Culture, Science & Discovery",
   description: "Discover culture, knowledge and useful resources beyond the everyday.",
 };
 

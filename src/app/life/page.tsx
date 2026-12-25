@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Life in America — Practical Guides | Jayoti",
+  title: "Life in America — Practical Guides",
   description: "Practical guides for settling in, managing documents and supporting family in America.",
 };
 

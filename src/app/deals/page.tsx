@@ -5,7 +5,7 @@ import DealsBoard from "@/components/deals/DealsBoard";
 import { type TechDeal, type GiftBundle, normalizeAllCategories } from "@/lib/deals";
 
 export const metadata: Metadata = {
-  title: "Tech Deals — Verified Daily Deals on Electronics | Jayoti",
+  title: "Tech Deals — Verified Daily Deals on Electronics",
   description:
     "Verified tech deals updated daily. Phones, TVs, laptops, audio, gaming, and more — every price checked on the retailer's own page.",
 };

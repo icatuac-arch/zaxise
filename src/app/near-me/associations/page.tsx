@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Indian Associations & Community Organizations | Near Me | Jayoti",
+  title: "Indian Associations & Community Organizations | Near Me",
   description: "Find Indian community organizations, cultural associations, and regional groups across America.",
 };
 

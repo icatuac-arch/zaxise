@@ -65,7 +65,7 @@ const WORK_MODE_COLORS: Record<string, string> = {
 /* ---------- metadata ---------- */
 
 export const metadata: Metadata = {
-  title: "Company Internships | Jayoti",
+  title: "Company Internships",
   description: "Browse internship opportunities at this company. Apply directly with verified links.",
 };
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Housing Guide for New Arrivals | Life in America | Jayoti",
+  title: "Housing Guide for New Arrivals | Life in America",
   description: "Finding housing in America — apartment search, lease terms, renter rights, and tips for first-time renters from India.",
 };
 

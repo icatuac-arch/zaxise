@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Tipping Guide for Indians in America | Jayoti",
+  title: "Tipping Guide for Indians in America",
   description: "When and how much to tip in America — restaurants, delivery, services, and situations where tipping is not expected.",
 };
 

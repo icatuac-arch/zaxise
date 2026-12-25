@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Indian Professional Services | Near Me | Jayoti",
+  title: "Indian Professional Services | Near Me",
   description: "Find Indian immigration attorneys, CPAs, insurance agents, realtors, and other professional services.",
 };
 

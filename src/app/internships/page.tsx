@@ -8,7 +8,7 @@ import InternshipsBoard from "@/components/internships/InternshipsBoard";
 import { companyToSlug } from "@/lib/internships";
 
 export const metadata: Metadata = {
-  title: "Internships — Find Your Next Opportunity | Jayoti",
+  title: "Internships — Find Your Next Opportunity",
   description: "Verified internship postings across tech, engineering, finance, and more. Direct apply links, updated daily.",
 };
 

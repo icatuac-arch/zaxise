@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Indian Festival Calendar | Life in America | Jayoti",
+  title: "Indian Festival Calendar | Life in America",
   description: "Major Indian festivals in 2027 — dates, regional significance, and how they are celebrated in America.",
 };
 
