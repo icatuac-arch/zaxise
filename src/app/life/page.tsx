@@ -55,6 +55,42 @@ const GUIDES = [
     href: "/life/immigration",
     icon: "📋",
   },
+  {
+    title: "Tax resources for NRIs",
+    desc: "W-2, 1099, FBAR, FATCA, DTAA — key forms and deadlines for US-India tax compliance.",
+    href: "/life/taxes",
+    icon: "📊",
+  },
+  {
+    title: "Getting your driving license",
+    desc: "Step-by-step DMV guide — documents, written test, road test, and tips for Indian drivers.",
+    href: "/life/driving",
+    icon: "🚗",
+  },
+  {
+    title: "Banking & credit",
+    desc: "Open a US bank account, build credit from scratch, understand FICO scores.",
+    href: "/life/banking",
+    icon: "💳",
+  },
+  {
+    title: "School enrollment",
+    desc: "Public schools, enrollment requirements, ESL programs, and Indian enrichment options.",
+    href: "/life/schools",
+    icon: "🏫",
+  },
+  {
+    title: "Healthcare navigation",
+    desc: "Insurance types, finding care, urgent vs ER, and tips for visiting parents.",
+    href: "/life/healthcare",
+    icon: "🏥",
+  },
+  {
+    title: "Indian festival calendar",
+    desc: "Major Indian festivals with 2027 dates, descriptions, and how they're celebrated in America.",
+    href: "/life/festivals",
+    icon: "🪔",
+  },
 ];
 
 export default function LifePage() {

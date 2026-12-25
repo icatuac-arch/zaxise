@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 const CATEGORIES = [
   { icon: "🛒", label: "Groceries", desc: "Indian grocery stores near you" },
   { icon: "🍽️", label: "Restaurants", desc: "Indian dining & vegetarian options" },
-  { icon: "🕉️", label: "Temples", desc: "Temples and spiritual centers" },
+  { icon: "🕉️", label: "Temples", desc: "Temples and spiritual centers", href: "/near-me/temples" },
   { icon: "🎵", label: "Classes", desc: "Music, dance & language classes" },
   { icon: "🔧", label: "Services", desc: "Immigration, tax & professional services" },
   { icon: "👥", label: "Community", desc: "Associations & cultural organizations" },
