@@ -329,6 +329,8 @@ const SEARCH_INDEX: SearchItem[] = [
   { title: 'Parents Visiting from India', description: 'Checklist for hosting parents — visa, insurance, accessibility', href: '/life/parents', section: 'Guides', keywords: 'parents visiting B2 visa senior elder mother father' },
   { title: 'Explore Jayoti', description: 'All Jayoti features — facts, tools, travel, social, calculators', href: '/explore', section: 'Other', keywords: 'features directory everything all' },
   { title: 'Tools & Savings', description: '47 tools + 36 calculators + deals in one place', href: '/tools-savings', section: 'Tools', keywords: 'directory all tools calculators' },
+  { title: 'Emergency Resources', description: '911, poison control, Indian consulates, crisis hotlines', href: '/life/emergency', section: 'Guides', keywords: 'emergency 911 consulate crisis poison hospital' },
+  { title: 'Remittance Calculator', description: 'Compare delivered amounts after fees and exchange margins', href: '/life/remittance', section: 'Guides', keywords: 'money transfer INR USD rupee wire send' },
 ];
 
 /* ═══════════════════════════════════════════════════════════════════════════ */
