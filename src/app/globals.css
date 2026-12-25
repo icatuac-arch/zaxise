@@ -270,6 +270,74 @@ select:focus-visible {
   color: var(--ink);
 }
 
+/* Override tool dark-mode inline styles — force Jayoti light theme */
+/* Tools use a dark theme: #0F0D1A/#070510/#1A1726/#141020 backgrounds, #E8970A accent */
+.tools-section [style*="background"][style*="#0F0D1A"],
+.tools-section [style*="background"][style*="#070510"],
+.tools-section [style*="background"][style*="#141020"],
+.tools-section [style*="background"][style*="#1a1a2e"],
+.tools-section [style*="background"][style*="#1a1a1a"] {
+  background: var(--paper) !important;
+}
+.tools-section [style*="border"][style*="#1A1726"],
+.tools-section [style*="border-color"][style*="#1A1726"],
+.tools-section [style*="border"][style*="#2A2736"] {
+  border-color: var(--line) !important;
+}
+.tools-section [style*="color: #E8970A"],
+.tools-section [style*="color:#E8970A"],
+.tools-section [style*="color: #d68a09"],
+.tools-section [style*="color:#d68a09"],
+.tools-section [style*="color: #d18a09"],
+.tools-section [style*="color:#d18a09"] {
+  color: var(--primary) !important;
+}
+.tools-section [style*="background"][style*="#E8970A"],
+.tools-section [style*="background-color"][style*="#E8970A"] {
+  background-color: var(--primary) !important;
+}
+.tools-section [style*="color: #8B8A90"],
+.tools-section [style*="color:#8B8A90"] {
+  color: var(--muted) !important;
+}
+.tools-section [style*="color: #E0DFE3"],
+.tools-section [style*="color:#E0DFE3"] {
+  color: var(--ink) !important;
+}
+/* Gradient overrides — dark gradients → light */
+.tools-section [style*="gradient"][style*="#0F0D1A"],
+.tools-section [style*="gradient"][style*="#070510"],
+.tools-section [style*="gradient"][style*="#141020"] {
+  background: var(--tint) !important;
+}
+/* Force light bg on tool cards with dark backgrounds */
+.tools-section [class*="bg-\\[#0F0D1A\\]"],
+.tools-section [class*="bg-\\[#070510\\]"],
+.tools-section [class*="bg-\\[#141020\\]"],
+.tools-section [class*="bg-\\[#1A1726\\]"] {
+  background-color: var(--paper) !important;
+}
+.tools-section [class*="border-\\[#1A1726\\]"],
+.tools-section [class*="border-\\[#2A2736\\]"] {
+  border-color: var(--line) !important;
+}
+.tools-section [class*="text-\\[#E8970A\\]"],
+.tools-section [class*="text-\\[#d68a09\\]"] {
+  color: var(--primary) !important;
+}
+.tools-section [class*="bg-\\[#E8970A\\]"] {
+  background-color: var(--primary) !important;
+}
+.tools-section [class*="text-\\[#8B8A90\\]"] {
+  color: var(--muted) !important;
+}
+.tools-section [class*="text-\\[#E0DFE3\\]"] {
+  color: var(--ink) !important;
+}
+.tools-section [class*="text-blue-400"] {
+  color: var(--primary) !important;
+}
+
 /* Override Tailwind utility classes used in tools */
 .tools-section [class*="bg-indigo"] { background-color: var(--primary) !important; }
 .tools-section [class*="text-indigo"] { color: var(--primary) !important; }
