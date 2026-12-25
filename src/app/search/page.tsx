@@ -325,6 +325,10 @@ const SEARCH_INDEX: SearchItem[] = [
   { title: 'Privacy Policy', description: 'How we handle your data', href: '/privacy', section: 'Other' },
   { title: 'Terms of Service', description: 'Terms and conditions', href: '/terms', section: 'Other' },
   { title: 'Report a Correction', description: 'Submit a correction for any content', href: '/corrections', section: 'Other', keywords: 'report error mistake fix' },
+  { title: 'Trip Planner', description: 'Plan your trip with personalized day-by-day itinerary', href: '/travel/planner', section: 'Travel', keywords: 'plan itinerary vacation trip days' },
+  { title: 'Parents Visiting from India', description: 'Checklist for hosting parents — visa, insurance, accessibility', href: '/life/parents', section: 'Guides', keywords: 'parents visiting B2 visa senior elder mother father' },
+  { title: 'Explore Jayoti', description: 'All Jayoti features — facts, tools, travel, social, calculators', href: '/explore', section: 'Other', keywords: 'features directory everything all' },
+  { title: 'Tools & Savings', description: '47 tools + 36 calculators + deals in one place', href: '/tools-savings', section: 'Tools', keywords: 'directory all tools calculators' },
 ];
 
 /* ═══════════════════════════════════════════════════════════════════════════ */
