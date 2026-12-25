@@ -17,7 +17,6 @@ export async function GET(request: NextRequest) {
     const { data, error } = await sb
       .from("internships")
       .select("id, company, title, location, work_mode, application_deadline, apply_url")
-      .eq("status", "active")
       .order("created_at", { ascending: false })
       .limit(3);
     sections.internships = { status: error ? "error" : "ok", data: data ?? [], error: error?.message };
@@ -29,7 +28,7 @@ export async function GET(request: NextRequest) {
   try {
     const { data, error } = await sb
       .from("tech_deals")
-      .select("id, title, category, current_price, currency, retailer, deal_url")
+      .select("id, product_name, category, price_current, retailer, product_url")
       .order("created_at", { ascending: false })
       .limit(5);
     sections.deals = { status: error ? "error" : "ok", data: data ?? [], error: error?.message };
@@ -41,8 +40,7 @@ export async function GET(request: NextRequest) {
   try {
     const { data, error } = await sb
       .from("travel_entities")
-      .select("id, name, type, country, description, image_url")
-      .eq("status", "published")
+      .select("id, name, entity_type, description, image_url")
       .limit(6);
     sections.travel = { status: error ? "error" : "ok", data: data ?? [], error: error?.message };
   } catch (e) {
@@ -54,7 +52,6 @@ export async function GET(request: NextRequest) {
     let query = sb
       .from("classifieds")
       .select("id, business_name, category, metro, phone, website")
-      .eq("status", "active")
       .limit(6);
     if (metro) query = query.eq("metro", metro);
     const { data, error } = await query;

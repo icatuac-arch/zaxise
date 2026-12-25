@@ -24,8 +24,7 @@ export async function GET(request: NextRequest) {
   const sb = getSupabaseAdmin();
   let query = sb
     .from("classifieds")
-    .select("id, business_name, category, metro, address, phone, website, description, status")
-    .eq("status", "active")
+    .select("id, business_name, category, metro, address, phone, website, description")
     .eq("metro", metro)
     .order("business_name")
     .limit(limit);

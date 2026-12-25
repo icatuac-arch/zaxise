@@ -53,7 +53,6 @@ export async function GET(request: NextRequest) {
       let query = sb
         .from("classifieds")
         .select("id, business_name, category, metro")
-        .eq("status", "active")
         .ilike("business_name", `%${q}%`)
         .limit(limit);
       if (metro) query = query.eq("metro", metro);
@@ -78,15 +77,15 @@ export async function GET(request: NextRequest) {
     try {
       const { data } = await sb
         .from("tech_deals")
-        .select("id, title, category")
-        .ilike("title", `%${q}%`)
+        .select("id, product_name, category")
+        .ilike("product_name", `%${q}%`)
         .limit(limit);
       if (data) {
         for (const d of data) {
           results.push({
             type: "deal",
             id: d.id,
-            title: d.title,
+            title: d.product_name,
             description: d.category || undefined,
             href: "/deals",
             score: 1,
@@ -101,8 +100,7 @@ export async function GET(request: NextRequest) {
     try {
       const { data } = await sb
         .from("travel_entities")
-        .select("id, name, type, country")
-        .eq("status", "published")
+        .select("id, name, entity_type")
         .ilike("name", `%${q}%`)
         .limit(limit);
       if (data) {
@@ -111,7 +109,7 @@ export async function GET(request: NextRequest) {
             type: "travel",
             id: d.id,
             title: d.name,
-            description: `${d.type} · ${d.country}`,
+            description: d.entity_type || undefined,
             href: "/travel",
             score: 1,
           });
