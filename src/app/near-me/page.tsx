@@ -7,8 +7,8 @@ export const metadata: Metadata = {
 };
 
 const CATEGORIES = [
-  { icon: "🛒", label: "Groceries", desc: "Indian grocery stores near you" },
-  { icon: "🍽️", label: "Restaurants", desc: "Indian dining & vegetarian options" },
+  { icon: "🛒", label: "Groceries", desc: "Indian grocery stores near you", href: "/near-me/groceries" },
+  { icon: "🍽️", label: "Restaurants", desc: "Indian dining & vegetarian options", href: "/near-me/veg-food" },
   { icon: "🕉️", label: "Temples", desc: "Temples and spiritual centers", href: "/near-me/temples" },
   { icon: "🎵", label: "Classes", desc: "Music, dance & language classes" },
   { icon: "🔧", label: "Services", desc: "Immigration, tax & professional services" },
@@ -29,7 +29,7 @@ export default function NearMePage() {
         {CATEGORIES.map((c) => (
           <Link
             key={c.label}
-            href={`/classifieds`}
+            href={c.href || "/classifieds"}
             className="flex items-start gap-4 rounded-[18px] border p-5 transition-all hover:shadow-md"
             style={{ borderColor: "var(--line)", background: "var(--surface)" }}
           >

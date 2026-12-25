@@ -91,6 +91,12 @@ const GUIDES = [
     href: "/life/festivals",
     icon: "🪔",
   },
+  {
+    title: "Finding housing",
+    desc: "Apartment search, lease terms, renter rights, and tips for first-time renters from India.",
+    href: "/life/housing",
+    icon: "🏘️",
+  },
 ];
 
 export default function LifePage() {
