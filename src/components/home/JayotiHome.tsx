@@ -15,6 +15,7 @@ import LifeBand from "./modern/LifeBand";
 import ToolsSplit from "./modern/ToolsSplit";
 import CommunityBand from "./modern/CommunityBand";
 import TravelInspiration from "./modern/TravelInspiration";
+import ToolDirectory from "./modern/ToolDirectory";
 
 export default function JayotiHome() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -102,6 +103,9 @@ export default function JayotiHome() {
         {/* Travel */}
         <SectionHead title="Travel inspiration" linkText="Explore travel →" linkHref="/travel" />
         <TravelInspiration />
+
+        {/* Full tool + calculator directory */}
+        <ToolDirectory />
 
         <p className="mt-10 text-[12px]" style={{ color: "var(--muted)" }}>
           All existing tools, calculators and destination routes remain in scope. Sample content is illustrative where live data is pending.

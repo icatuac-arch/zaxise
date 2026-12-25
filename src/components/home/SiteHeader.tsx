@@ -18,7 +18,7 @@ const NAV_LINKS = [
   { href: "/travel", label: "Travel" },
   { href: "/life", label: "Life in America" },
   { href: "/internships", label: "Internships" },
-  { href: "/tools", label: "Tools & savings" },
+  { href: "/tools-savings", label: "Tools & savings" },
   { href: "/explore", label: "Explore" },
 ];
 
