@@ -121,6 +121,24 @@ const GUIDES = [
     href: "/life/cultural-differences",
     icon: "🌍",
   },
+  {
+    title: "US federal holidays",
+    desc: "All 11 federal holidays with 2027 dates, what's open/closed, and PTO culture.",
+    href: "/life/us-holidays",
+    icon: "🎆",
+  },
+  {
+    title: "Pet ownership",
+    desc: "Adopting vs buying, costs, apartment policies, and American pet culture.",
+    href: "/life/pets",
+    icon: "🐕",
+  },
+  {
+    title: "Shopping in America",
+    desc: "Major retailers, outlet malls, sales tax, return policies, and best times to shop.",
+    href: "/life/shopping",
+    icon: "🛍️",
+  },
 ];
 
 export default function LifePage() {
