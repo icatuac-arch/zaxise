@@ -109,6 +109,18 @@ const GUIDES = [
     href: "/life/utilities",
     icon: "⚡",
   },
+  {
+    title: "Tipping in America",
+    desc: "When and how much to tip — restaurants, delivery, services, and when NOT to tip.",
+    href: "/life/tipping",
+    icon: "💵",
+  },
+  {
+    title: "Cultural differences",
+    desc: "12 key differences between India and America — personal space, punctuality, small talk, and more.",
+    href: "/life/cultural-differences",
+    icon: "🌍",
+  },
 ];
 
 export default function LifePage() {
