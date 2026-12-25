@@ -97,6 +97,18 @@ const GUIDES = [
     href: "/life/housing",
     icon: "🏘️",
   },
+  {
+    title: "Insurance in America",
+    desc: "Health, auto, renters, life, and visitor insurance — what you need and what it costs.",
+    href: "/life/insurance",
+    icon: "🛡️",
+  },
+  {
+    title: "Setting up utilities",
+    desc: "Electricity, internet, gas, water, phone — how to set up and monthly cost estimates.",
+    href: "/life/utilities",
+    icon: "⚡",
+  },
 ];
 
 export default function LifePage() {
