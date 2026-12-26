@@ -229,15 +229,15 @@ function NearMePageInner() {
         </p>
       )}
 
-      {/* Search bar — hidden in category view */}
-      {!selectedCategory && <div className="mt-6">
+      {/* Search bar — always visible, sticky */}
+      <div className="mt-6">
         <div
-          className="flex items-center gap-3 rounded-[14px] border px-4 py-3"
-          style={{ borderColor: "var(--line)", background: "var(--surface)" }}
+          className="flex items-center gap-3 rounded-[12px] border px-4 py-2.5"
+          style={{ borderColor: "var(--line)", background: "var(--surface)", boxShadow: "0 1px 3px rgba(0,0,0,0.06)" }}
         >
           <svg
-            width="18"
-            height="18"
+            width="16"
+            height="16"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -251,8 +251,8 @@ function NearMePageInner() {
           </svg>
           <input
             type="text"
-            placeholder="Try: pandit, OCI photo, tabla classes, tiffin..."
-            className="w-full bg-transparent text-[15px] outline-none placeholder:text-[var(--muted)]"
+            placeholder="Search pandit, tiffin, tabla, grocery near Fremont&#8230;"
+            className="w-full bg-transparent text-[14px] outline-none placeholder:text-[var(--muted)]"
             style={{ color: "var(--ink)" }}
             onKeyDown={(e) => {
               if (e.key === "Enter") {
@@ -264,7 +264,7 @@ function NearMePageInner() {
             }}
           />
         </div>
-      </div>}
+      </div>
 
       {/* Intent chips — hidden in category view */}
       {!selectedCategory && (
@@ -379,28 +379,44 @@ function NearMePageInner() {
               ← All categories
             </Link>
           </div>
-          {/* Quick category switcher */}
-          <div className="mb-6 flex flex-wrap gap-2">
-            {CATEGORIES.filter(c => !metro || (cardCounts[c.slug] ?? 0) > 0).map(cat => (
-              <Link
-                key={cat.slug}
-                href={`/near-me?category=${cat.slug}${metro ? `&metro=${metro}` : ""}`}
-                className="flex-none rounded-full px-3 py-1.5 text-[12px] font-[600] transition-colors"
-                style={{
-                  background: cat.slug === selectedCategory ? "var(--primary)" : "var(--tint)",
-                  color: cat.slug === selectedCategory ? "white" : "var(--ink)",
-                  border: `1px solid ${cat.slug === selectedCategory ? "var(--primary)" : "var(--line)"}`,
-                }}
-              >
-                {cat.icon} {cat.display}
-              </Link>
-            ))}
+          {/* Quick category switcher — compact pills with counts */}
+          <div className="mb-5 flex flex-wrap gap-1.5">
+            {CATEGORIES.filter(c => !metro || (cardCounts[c.slug] ?? 0) > 0).map(cat => {
+              const isActive = cat.slug === selectedCategory;
+              const count = cardCounts[cat.slug] ?? 0;
+              return (
+                <Link
+                  key={cat.slug}
+                  href={`/near-me?category=${cat.slug}${metro ? `&metro=${metro}` : ""}`}
+                  className="flex-none inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-[600] transition-colors"
+                  style={{
+                    background: isActive ? "var(--primary)" : "var(--tint)",
+                    color: isActive ? "white" : "var(--ink)",
+                    border: `1px solid ${isActive ? "var(--primary)" : "var(--line)"}`,
+                  }}
+                >
+                  {cat.icon} {cat.display}
+                  {metro && count > 0 && (
+                    <span
+                      className="rounded-full px-1.5 py-0 text-[9px] font-[700] leading-[16px]"
+                      style={{
+                        background: isActive ? "rgba(255,255,255,0.25)" : "var(--line)",
+                        color: isActive ? "white" : "var(--muted)",
+                      }}
+                    >
+                      {count}
+                    </span>
+                  )}
+                </Link>
+              );
+            })}
           </div>
           <NearMeListings
             category={selectedCategory}
             heading={selectedCatDef?.display || selectedCategory}
             subtitle={`Browse ${selectedCatDef?.display || selectedCategory} listings`}
             compact
+            searchPlaceholder={`Search ${selectedCatDef?.display || selectedCategory} near ${metroLabel || "you"}\u2026`}
           />
         </div>
       )}

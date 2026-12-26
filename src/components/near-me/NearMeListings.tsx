@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback, useRef } from "react";
+import { useEffect, useState, useCallback, useRef, useMemo } from "react";
 import { useMetro } from "@/lib/MetroContext";
 import { stripPipelineTags } from "@/data/classifieds";
 import Link from "next/link";
@@ -75,6 +75,18 @@ function formatVerifiedDate(iso: string): string {
   }
 }
 
+/** Score a listing for "Start here" shelf — higher = more complete */
+function completenessScore(p: Place): number {
+  let score = 0;
+  if (p.image_url || p.logo_url) score += 3;
+  if (p.phone) score += 2;
+  if (p.verified) score += 2;
+  if (p.website) score += 1;
+  if (p.description) score += 1;
+  if (p.languages_spoken && p.languages_spoken.length > 0) score += 1;
+  return score;
+}
+
 interface ApiResponse {
   data: Place[];
   meta: {
@@ -106,9 +118,11 @@ interface NearMeListingsProps {
 /*  Component                                                          */
 /* ------------------------------------------------------------------ */
 
+const PAGE_SIZE = 12;
+
 export default function NearMeListings({
   category,
-  searchPlaceholder = "Search businesses...",
+  searchPlaceholder = "Search pandit, tiffin, tabla, grocery near Fremont\u2026",
   subcategoryHint,
   heading,
   subtitle,
@@ -131,7 +145,7 @@ export default function NearMeListings({
       setLoading(true);
       setError(null);
       try {
-        const params = new URLSearchParams({ metro, category, limit: "50" });
+        const params = new URLSearchParams({ metro, category, limit: String(PAGE_SIZE) });
         if (q) params.set("q", q);
         if (append && nextCursor) params.set("cursor", nextCursor);
 
@@ -191,6 +205,15 @@ export default function NearMeListings({
     };
   }, [search]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  /* Compute "Start here" shelf — top 6 most complete listings */
+  const startHereItems = useMemo(() => {
+    if (places.length === 0 || search) return [];
+    return [...places]
+      .sort((a, b) => completenessScore(b) - completenessScore(a))
+      .filter((p) => completenessScore(p) >= 4)
+      .slice(0, 6);
+  }, [places, search]);
+
   /* ---------------------------------------------------------------- */
   /*  Render                                                           */
   /* ---------------------------------------------------------------- */
@@ -246,40 +269,58 @@ export default function NearMeListings({
       {/* Search + listings */}
       {metro && (
         <>
-          {/* Search bar — hidden in compact mode */}
-          {!compact && <div className="mt-6 relative">
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={searchPlaceholder}
-              className="w-full rounded-[14px] border px-4 py-3 pl-10 text-[14px] outline-none transition-colors focus:ring-2"
-              style={{
-                borderColor: "var(--line)",
-                background: "var(--surface)",
-                color: "var(--ink)",
-              }}
-            />
-            <svg
-              className="absolute left-3.5 top-1/2 -translate-y-1/2"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="var(--muted)"
-              strokeWidth="2"
-              strokeLinecap="round"
-            >
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.3-4.3" />
-            </svg>
-          </div>}
+          {/* Sticky search bar — always visible */}
+          <div
+            className="sticky top-0 z-20 -mx-4 px-4 pb-3 pt-3 sm:-mx-6 sm:px-6"
+            style={{ background: "var(--paper)" }}
+          >
+            <div className="relative">
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder={searchPlaceholder}
+                className="w-full rounded-[12px] border px-4 py-2.5 pl-10 text-[14px] outline-none transition-colors focus:ring-2"
+                style={{
+                  borderColor: "var(--line)",
+                  background: "var(--surface)",
+                  color: "var(--ink)",
+                  boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
+                }}
+              />
+              <svg
+                className="absolute left-3.5 top-1/2 -translate-y-1/2"
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="var(--muted)"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              {search && (
+                <button
+                  onClick={() => setSearch("")}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-0.5"
+                  style={{ color: "var(--muted)" }}
+                  aria-label="Clear search"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                    <path d="M18 6 6 18M6 6l12 12" />
+                  </svg>
+                </button>
+              )}
+            </div>
+          </div>
 
-          {/* Count — single line in compact, full in normal */}
+          {/* Count line */}
           {total !== null && !loading && (
-            <p className={compact ? "mt-1 text-[12px]" : "mt-3 text-[13px]"} style={{ color: "var(--muted)" }}>
+            <p className="mt-1 text-[12px]" style={{ color: "var(--muted)" }}>
               {places.length} of {total} listings
-              {search ? ` matching "${search}"` : ""}
+              {search ? ` matching \u201c${search}\u201d` : ""}
             </p>
           )}
 
@@ -299,20 +340,36 @@ export default function NearMeListings({
               {[...Array(6)].map((_, i) => (
                 <div
                   key={i}
-                  className="rounded-[14px] border p-5 animate-pulse"
+                  className="flex gap-3 rounded-[12px] border p-4 animate-pulse"
                   style={{ borderColor: "var(--line)", background: "var(--surface)" }}
                 >
-                  <div className="h-5 w-48 rounded" style={{ background: "var(--line)" }} />
-                  <div className="mt-2 h-3 w-32 rounded" style={{ background: "var(--line)" }} />
-                  <div className="mt-2 h-3 w-64 rounded" style={{ background: "var(--line)" }} />
+                  <div className="h-12 w-12 shrink-0 rounded-[10px]" style={{ background: "var(--line)" }} />
+                  <div className="flex-1">
+                    <div className="h-4 w-40 rounded" style={{ background: "var(--line)" }} />
+                    <div className="mt-2 h-3 w-28 rounded" style={{ background: "var(--line)" }} />
+                  </div>
                 </div>
               ))}
             </div>
           )}
 
+          {/* "Start here" shelf — only when not searching and we have good listings */}
+          {startHereItems.length >= 3 && (
+            <div className="mt-5">
+              <h3 className="text-[13px] font-[650] uppercase tracking-wide mb-3" style={{ color: "var(--muted)" }}>
+                Start here
+              </h3>
+              <div className="flex gap-3 overflow-x-auto pb-3 scrollbar-hide">
+                {startHereItems.map((p) => (
+                  <StartHereCard key={p.id} place={p} />
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Listings */}
           {places.length > 0 && (
-            <div className="mt-6 space-y-3">
+            <div className="mt-5 space-y-2">
               {places.map((place) => (
                 <PlaceCard key={place.id} place={place} />
               ))}
@@ -330,8 +387,8 @@ export default function NearMeListings({
               </p>
               <p className="mt-1 text-[14px]" style={{ color: "var(--muted)" }}>
                 {search
-                  ? `No results for "${search}" in ${metroLabel}. Try a different search.`
-                  : `We don't have listings in this category for ${metroLabel} yet.`}
+                  ? `No results for \u201c${search}\u201d in ${metroLabel}. Try a different search.`
+                  : `We don\u2019t have listings in this category for ${metroLabel} yet.`}
               </p>
               <Link
                 href="/classifieds"
@@ -351,7 +408,7 @@ export default function NearMeListings({
                 className="rounded-full border px-6 py-2.5 text-[13px] font-[650] transition-all hover:shadow-sm"
                 style={{ borderColor: "var(--line)", color: "var(--ink)", background: "var(--surface)" }}
               >
-                Load more
+                Load more listings
               </button>
             </div>
           )}
@@ -368,14 +425,74 @@ export default function NearMeListings({
 }
 
 /* ------------------------------------------------------------------ */
-/*  Place Card                                                         */
+/*  "Start here" mini card for horizontal shelf                       */
+/* ------------------------------------------------------------------ */
+
+function StartHereCard({ place }: { place: Place }) {
+  const imageUrl = place.image_url || place.logo_url;
+  const catColor = getCategoryColor(place.category);
+
+  return (
+    <div
+      className="flex-none w-[160px] rounded-[12px] border p-3 transition-all hover:shadow-md"
+      style={{ borderColor: "var(--line)", background: "var(--surface)" }}
+    >
+      {/* Photo or initial */}
+      <div className="mb-2">
+        {imageUrl ? (
+          <img
+            src={imageUrl}
+            alt={place.business_name}
+            className="h-20 w-full rounded-[8px] object-cover"
+            style={{ border: "1px solid var(--line)" }}
+          />
+        ) : (
+          <div
+            className="flex h-20 w-full items-center justify-center rounded-[8px] text-[28px] font-[700] text-white"
+            style={{ background: catColor }}
+          >
+            {place.business_name.charAt(0).toUpperCase()}
+          </div>
+        )}
+      </div>
+      <p className="text-[13px] font-[650] leading-tight line-clamp-2" style={{ color: "var(--ink)" }}>
+        {place.business_name}
+      </p>
+      <p className="mt-0.5 text-[11px] line-clamp-1" style={{ color: "var(--muted)" }}>
+        {place.city}{place.subcategory ? ` \u00b7 ${humanizeSlug(place.subcategory)}` : ""}
+      </p>
+      {place.verified && (
+        <span
+          className="mt-1 inline-flex items-center gap-0.5 text-[10px] font-[600]"
+          style={{ color: "#059669" }}
+        >
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          Verified
+        </span>
+      )}
+      {place.phone && (
+        <a
+          href={`tel:${place.phone}`}
+          className="mt-2 flex items-center justify-center gap-1.5 rounded-[8px] py-1.5 text-[11px] font-[650] text-white"
+          style={{ background: "var(--primary)" }}
+        >
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          Call
+        </a>
+      )}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Place Card — rich layout with photo left, info right, call button */
 /* ------------------------------------------------------------------ */
 
 function PlaceCard({ place }: { place: Place }) {
-  const services =
-    place.services_offered && place.services_offered.length > 0
-      ? place.services_offered.slice(0, 5)
-      : null;
   const languages =
     place.languages_spoken && place.languages_spoken.length > 0
       ? place.languages_spoken
@@ -386,22 +503,22 @@ function PlaceCard({ place }: { place: Place }) {
 
   return (
     <div
-      className="rounded-[14px] border p-5 transition-all hover:shadow-md"
+      className="rounded-[12px] border px-4 py-3 transition-all hover:shadow-md"
       style={{ borderColor: "var(--line)", background: "var(--surface)" }}
     >
-      <div className="flex items-start gap-4">
+      <div className="flex items-start gap-3">
         {/* Image / placeholder */}
         <div className="shrink-0">
           {imageUrl ? (
             <img
               src={imageUrl}
               alt={place.business_name}
-              className="h-14 w-14 rounded-[10px] object-cover"
+              className="h-12 w-12 rounded-[10px] object-cover"
               style={{ border: "1px solid var(--line)" }}
             />
           ) : (
             <div
-              className="flex h-14 w-14 items-center justify-center rounded-[10px] text-[22px] font-[700] text-white"
+              className="flex h-12 w-12 items-center justify-center rounded-[10px] text-[20px] font-[700] text-white"
               style={{ background: catColor }}
               aria-hidden="true"
             >
@@ -412,96 +529,81 @@ function PlaceCard({ place }: { place: Place }) {
 
         {/* Main content */}
         <div className="min-w-0 flex-1">
-          {/* Title row */}
-          <div className="flex items-start justify-between gap-3">
+          {/* Title + badges row */}
+          <div className="flex items-start justify-between gap-2">
             <div className="min-w-0 flex-1">
-              <h3 className="text-[17px] font-[650] leading-tight" style={{ color: "var(--ink)" }}>
+              <h3 className="text-[15px] font-[650] leading-tight" style={{ color: "var(--ink)" }}>
                 {place.business_name}
               </h3>
-              <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]" style={{ color: "var(--muted)" }}>
-                {locationParts && <span>{locationParts}</span>}
+              <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px]" style={{ color: "var(--muted)" }}>
                 {place.subcategory && (
-                  <span
-                    className="rounded-full px-2 py-0.5 text-[11px] font-[600]"
-                    style={{ background: `${catColor}18`, color: catColor }}
-                  >
-                    {humanizeSlug(place.subcategory)}
-                  </span>
+                  <span>{humanizeSlug(place.subcategory)}</span>
                 )}
-                {place.verified && (
-                  <span
-                    className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-[600]"
-                    style={{ background: "#05966918", color: "#059669" }}
-                  >
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                    Verified{place.last_verified_at ? ` ${formatVerifiedDate(place.last_verified_at)}` : ""}
-                  </span>
+                {locationParts && (
+                  <span>{place.subcategory ? `\u00b7 ${locationParts}` : locationParts}</span>
                 )}
               </div>
             </div>
 
+            {/* Call button */}
             {place.phone && (
               <a
                 href={`tel:${place.phone}`}
-                className="shrink-0 rounded-full border px-3 py-1.5 text-[12px] font-[600] transition-colors hover:shadow-sm"
-                style={{ borderColor: "var(--line)", color: "var(--primary)" }}
+                className="shrink-0 flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-[650] text-white transition-shadow hover:shadow-md"
+                style={{ background: "var(--primary)" }}
                 title={`Call ${place.phone}`}
               >
-                {place.phone}
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                Call
               </a>
             )}
           </div>
 
-          {place.address && (
-            <p className="mt-2 text-[13px]" style={{ color: "var(--muted)" }}>
-              {place.address}
-            </p>
-          )}
+          {/* Badges row */}
+          <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+            {place.verified && (
+              <span
+                className="inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[10px] font-[650]"
+                style={{ background: "#05966918", color: "#059669" }}
+              >
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                Verified
+              </span>
+            )}
+            {languages && languages.map((lang) => (
+              <span
+                key={lang}
+                className="rounded-full px-2 py-0.5 text-[10px] font-[550]"
+                style={{ background: "var(--tint)", color: "var(--muted)" }}
+              >
+                {lang}
+              </span>
+            ))}
+            {place.phone && !place.verified && (
+              <span
+                className="rounded-full px-2 py-0.5 text-[10px] font-[550]"
+                style={{ background: "var(--tint)", color: "var(--muted)" }}
+              >
+                Has phone
+              </span>
+            )}
+          </div>
 
+          {/* Description — compact, 1 line */}
           {place.description && (
-            <p className="mt-2 text-[14px] line-clamp-2" style={{ color: "var(--ink)" }}>
+            <p className="mt-1.5 text-[13px] line-clamp-1" style={{ color: "var(--ink)", opacity: 0.8 }}>
               {stripPipelineTags(place.description)}
             </p>
           )}
 
-          {/* Services chips */}
-          {services && (
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {services.map((s) => (
-                <span
-                  key={s}
-                  className="rounded-full px-2.5 py-1 text-[11px] font-[500]"
-                  style={{ background: "var(--tint)", color: "var(--ink)" }}
-                >
-                  {s}
-                </span>
-              ))}
-              {place.services_offered && place.services_offered.length > 5 && (
-                <span
-                  className="rounded-full px-2.5 py-1 text-[11px] font-[500]"
-                  style={{ color: "var(--muted)" }}
-                >
-                  +{place.services_offered.length - 5} more
-                </span>
-              )}
-            </div>
-          )}
-
-          {/* Languages + contact row */}
-          <div className="mt-3 flex flex-wrap items-center gap-3 text-[12px]" style={{ color: "var(--muted)" }}>
-            {languages && (
-              <span>
-                <strong style={{ fontWeight: 600 }}>Speaks:</strong> {languages.join(", ")}
-              </span>
-            )}
+          {/* Contact links */}
+          <div className="mt-1.5 flex flex-wrap items-center gap-3 text-[11px]" style={{ color: "var(--muted)" }}>
             {place.email && (
-              <a
-                href={`mailto:${place.email}`}
-                className="font-[600]"
-                style={{ color: "var(--primary)" }}
-              >
+              <a href={`mailto:${place.email}`} className="font-[600]" style={{ color: "var(--primary)" }}>
                 Email
               </a>
             )}
