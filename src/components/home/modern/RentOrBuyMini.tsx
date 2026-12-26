@@ -95,6 +95,40 @@ export default function RentOrBuyMini() {
       <p className="mt-3 text-[12px]" style={{ color: "var(--muted)" }}>
         30-year loan; adds illustrative 1.2% annual property tax and 1% maintenance. Excludes insurance, HOA, closing costs and investment returns.
       </p>
+
+      {/* Housing market snapshot */}
+      <div className="mt-5 rounded-[14px] border p-4" style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
+        <h3 className="text-[14px] font-[650] mb-2" style={{ color: "var(--ink)" }}>📊 Housing market snapshot</h3>
+        <div className="grid grid-cols-2 gap-3 text-[12px]">
+          <div>
+            <span style={{ color: "var(--muted)" }}>Median home price</span>
+            <div className="text-[15px] font-[700]" style={{ color: "var(--ink)" }}>$412,000</div>
+          </div>
+          <div>
+            <span style={{ color: "var(--muted)" }}>Avg. mortgage rate</span>
+            <div className="text-[15px] font-[700]" style={{ color: "var(--ink)" }}>6.85%</div>
+          </div>
+          <div>
+            <span style={{ color: "var(--muted)" }}>Avg. rent (2BR)</span>
+            <div className="text-[15px] font-[700]" style={{ color: "var(--ink)" }}>$1,850/mo</div>
+          </div>
+          <div>
+            <span style={{ color: "var(--muted)" }}>Price-to-rent ratio</span>
+            <div className="text-[15px] font-[700]" style={{ color: "var(--ink)" }}>18.6x</div>
+          </div>
+        </div>
+        <p className="mt-2 text-[11px]" style={{ color: "var(--muted)" }}>
+          National averages, Dec 2026. &lt;16x favors buying, &gt;20x favors renting.
+        </p>
+        <div className="mt-2 flex gap-3">
+          <Link href="/life/housing" className="text-[12px] font-[600]" style={{ color: "var(--primary)" }}>
+            Housing guide →
+          </Link>
+          <Link href="/calc/mortgage" className="text-[12px] font-[600]" style={{ color: "var(--primary)" }}>
+            Mortgage calc →
+          </Link>
+        </div>
+      </div>
     </section>
   );
 }
