@@ -1,14 +1,35 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useMetro } from "@/lib/MetroContext";
+
+interface HousingData {
+  median_home_price: number;
+  avg_mortgage_rate: number;
+  avg_rent_2br: number;
+  price_to_rent_ratio: number;
+  yoy_price_change?: number;
+  updated_at?: string;
+  source?: string;
+}
 
 export default function RentOrBuyMini() {
+  const { metro } = useMetro();
   const [rent, setRent] = useState(3000);
   const [price, setPrice] = useState(750000);
   const [down, setDown] = useState(20);
   const [rate, setRate] = useState(6);
   const [result, setResult] = useState<string | null>(null);
+  const [housing, setHousing] = useState<HousingData | null>(null);
+
+  useEffect(() => {
+    const url = metro ? `/api/v1/housing?metro=${metro}` : `/api/v1/housing`;
+    fetch(url)
+      .then(r => r.json())
+      .then(d => { if (d.data) setHousing(d.data); })
+      .catch(() => {});
+  }, [metro]);
 
   const calculate = (e?: React.FormEvent) => {
     e?.preventDefault();
@@ -96,39 +117,41 @@ export default function RentOrBuyMini() {
         30-year loan; adds illustrative 1.2% annual property tax and 1% maintenance. Excludes insurance, HOA, closing costs and investment returns.
       </p>
 
-      {/* Housing market snapshot */}
-      <div className="mt-5 rounded-[14px] border p-4" style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
-        <h3 className="text-[14px] font-[650] mb-2" style={{ color: "var(--ink)" }}>📊 Housing market snapshot</h3>
-        <div className="grid grid-cols-2 gap-3 text-[12px]">
-          <div>
-            <span style={{ color: "var(--muted)" }}>Median home price</span>
-            <div className="text-[15px] font-[700]" style={{ color: "var(--ink)" }}>$412,000</div>
+      {/* Housing market snapshot — dynamic from API */}
+      {housing && (
+        <div className="mt-5 rounded-[14px] border p-4" style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
+          <h3 className="text-[14px] font-[650] mb-2" style={{ color: "var(--ink)" }}>📊 Housing market snapshot</h3>
+          <div className="grid grid-cols-2 gap-3 text-[12px]">
+            <div>
+              <span style={{ color: "var(--muted)" }}>Median home price</span>
+              <div className="text-[15px] font-[700]" style={{ color: "var(--ink)" }}>${housing.median_home_price.toLocaleString()}</div>
+            </div>
+            <div>
+              <span style={{ color: "var(--muted)" }}>Avg. mortgage rate</span>
+              <div className="text-[15px] font-[700]" style={{ color: "var(--ink)" }}>{housing.avg_mortgage_rate}%</div>
+            </div>
+            <div>
+              <span style={{ color: "var(--muted)" }}>Avg. rent (2BR)</span>
+              <div className="text-[15px] font-[700]" style={{ color: "var(--ink)" }}>${housing.avg_rent_2br.toLocaleString()}/mo</div>
+            </div>
+            <div>
+              <span style={{ color: "var(--muted)" }}>Price-to-rent ratio</span>
+              <div className="text-[15px] font-[700]" style={{ color: "var(--ink)" }}>{housing.price_to_rent_ratio}x</div>
+            </div>
           </div>
-          <div>
-            <span style={{ color: "var(--muted)" }}>Avg. mortgage rate</span>
-            <div className="text-[15px] font-[700]" style={{ color: "var(--ink)" }}>6.85%</div>
-          </div>
-          <div>
-            <span style={{ color: "var(--muted)" }}>Avg. rent (2BR)</span>
-            <div className="text-[15px] font-[700]" style={{ color: "var(--ink)" }}>$1,850/mo</div>
-          </div>
-          <div>
-            <span style={{ color: "var(--muted)" }}>Price-to-rent ratio</span>
-            <div className="text-[15px] font-[700]" style={{ color: "var(--ink)" }}>18.6x</div>
+          <p className="mt-2 text-[11px]" style={{ color: "var(--muted)" }}>
+            {housing.source || "National averages"}. &lt;16x favors buying, &gt;20x favors renting.
+          </p>
+          <div className="mt-2 flex gap-3">
+            <Link href="/life/housing" className="text-[12px] font-[600]" style={{ color: "var(--primary)" }}>
+              Housing guide →
+            </Link>
+            <Link href="/calc/mortgage" className="text-[12px] font-[600]" style={{ color: "var(--primary)" }}>
+              Mortgage calc →
+            </Link>
           </div>
         </div>
-        <p className="mt-2 text-[11px]" style={{ color: "var(--muted)" }}>
-          National averages, Dec 2026. &lt;16x favors buying, &gt;20x favors renting.
-        </p>
-        <div className="mt-2 flex gap-3">
-          <Link href="/life/housing" className="text-[12px] font-[600]" style={{ color: "var(--primary)" }}>
-            Housing guide →
-          </Link>
-          <Link href="/calc/mortgage" className="text-[12px] font-[600]" style={{ color: "var(--primary)" }}>
-            Mortgage calc →
-          </Link>
-        </div>
-      </div>
+      )}
     </section>
   );
 }
