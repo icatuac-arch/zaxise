@@ -18,7 +18,7 @@ export async function GET(request: NextRequest) {
       .from("internships")
       .select("id, company, title, location, work_mode, application_deadline, apply_url")
       .order("created_at", { ascending: false })
-      .limit(3);
+      .limit(8);
     sections.internships = { status: error ? "error" : "ok", data: data ?? [], error: error?.message };
   } catch (e) {
     sections.internships = { status: "error", data: [], error: String(e) };
@@ -51,8 +51,8 @@ export async function GET(request: NextRequest) {
   try {
     let query = sb
       .from("classifieds")
-      .select("id, business_name, category, metro, phone, website")
-      .limit(6);
+      .select("id, business_name, category, subcategory, metro, city, phone, website")
+      .limit(8);
     if (metro) query = query.eq("metro", metro);
     const { data, error } = await query;
     sections.classifieds = { status: error ? "error" : "ok", data: data ?? [], error: error?.message };

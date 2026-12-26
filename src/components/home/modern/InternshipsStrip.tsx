@@ -19,7 +19,7 @@ export default function InternshipsStrip({ internships: propData }: { internship
   useEffect(() => {
     // Use prop data from /api/v1/home if available
     if (propData && propData.length > 0) {
-      setPostings(propData.slice(0, 3));
+      setPostings(propData.slice(0, 8));
       return;
     }
     // Fallback: fetch from supabase directly
@@ -28,7 +28,7 @@ export default function InternshipsStrip({ internships: propData }: { internship
       sb.from("internships")
         .select("id, company, title, location, work_mode, application_deadline, apply_url")
         .order("created_at", { ascending: false })
-        .limit(3)
+        .limit(8)
         .then(({ data }) => {
           if (data?.length) setPostings(data);
         });
@@ -61,7 +61,7 @@ export default function InternshipsStrip({ internships: propData }: { internship
       <p className="mb-3 text-[14px]" style={{ color: "var(--muted)" }}>
         Help a student find their next opportunity.
       </p>
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {postings.map((p) => (
           <article
             key={p.id}

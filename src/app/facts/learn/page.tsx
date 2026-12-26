@@ -63,7 +63,7 @@ function PathCard({ path, progress }: {
 
   return (
     <Link
-      href={`/learn/${path.id}`}
+      href={`/facts/learn/${path.id}`}
       className={`group relative flex flex-col gap-3 p-5 border transition-all duration-200 hover:shadow-md ${
         completed
           ? "border-[var(--accent)] bg-[var(--surface)]"

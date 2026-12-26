@@ -394,8 +394,8 @@ export default function ChallengePage() {
   if (phase === 'setup') {
     return (
       <div className="max-w-2xl mx-auto px-6 py-12">
-        <Link href="/" className="font-mono text-xs uppercase tracking-wide text-[var(--muted)] hover:text-[var(--accent)] transition-colors mb-8 inline-flex items-center gap-1">
-          <ChevronLeft size={14} /> Back
+        <Link href="/facts" className="font-mono text-xs uppercase tracking-wide text-[var(--muted)] hover:text-[var(--accent)] transition-colors mb-8 inline-flex items-center gap-1">
+          <ChevronLeft size={14} /> Back to Facts
         </Link>
 
         <div className="text-center mb-12">
@@ -478,6 +478,31 @@ export default function ChallengePage() {
 
         <style jsx>{`
           @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+          .btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 10px 22px; border-radius: 8px; font-weight: 600; font-size: 14px;
+            border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+            cursor: pointer; transition: all .15s; text-decoration: none;
+          }
+          .btn:hover { background: var(--tint); }
+          .btn-primary, .btn.btn-primary {
+            background: var(--primary); color: #fff; border-color: var(--primary);
+          }
+          .btn-primary:hover, .btn.btn-primary:hover { opacity: .9; }
+          .pill {
+            display: inline-block; padding: 6px 14px; border-radius: 999px;
+            font-size: 13px; font-weight: 500; border: 1.5px solid var(--line);
+            background: transparent; color: var(--ink); cursor: pointer; transition: all .15s;
+          }
+          .pill:hover { border-color: var(--muted); }
+          .pill.active {
+            background: var(--ink); color: var(--surface); border-color: var(--ink);
+          }
+          .stamp {
+            display: inline-block; padding: 4px 10px; border-radius: 6px;
+            font-size: 11px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: .05em; border: 1px solid var(--line); color: var(--muted);
+          }
         `}</style>
       </div>
     )
@@ -618,6 +643,17 @@ export default function ChallengePage() {
             from { opacity: 0; transform: scale(0.7) translateY(20px); }
             to { opacity: 1; transform: scale(1) translateY(0); }
           }
+          .btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 10px 22px; border-radius: 8px; font-weight: 600; font-size: 14px;
+            border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+            cursor: pointer; transition: all .15s; text-decoration: none;
+          }
+          .btn:hover { background: var(--tint); }
+          .btn-primary, .btn.btn-primary {
+            background: var(--primary); color: #fff; border-color: var(--primary);
+          }
+          .btn-primary:hover, .btn.btn-primary:hover { opacity: .9; }
         `}</style>
       </div>
     )

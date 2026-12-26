@@ -19,6 +19,7 @@ import TravelInspiration from "./modern/TravelInspiration";
 import ToolDirectory from "./modern/ToolDirectory";
 import FestiveBanner from "./modern/FestiveBanner";
 import PopularServices from "./modern/PopularServices";
+import ClassifiedsStrip from "./modern/ClassifiedsStrip";
 
 interface HomeData {
   internships: { data: any[] };
@@ -103,6 +104,10 @@ export default function JayotiHome() {
         <div className="mt-10">
           <PopularServices />
         </div>
+
+        {/* Local Businesses */}
+        <SectionHead title="Local businesses near you" linkText="Browse directory ↗" linkHref="/near-me" />
+        <ClassifiedsStrip />
 
         {/* Rent or Buy + Deals */}
         <SectionHead title="Make smarter everyday decisions" />
