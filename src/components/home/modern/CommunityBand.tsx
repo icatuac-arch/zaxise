@@ -1,31 +1,36 @@
 "use client";
 
 import Link from "next/link";
-
-const TOPICS = [
-  {
-    title: "Local essentials",
-    items: ["Indian groceries & dining", "Local services & classifieds"],
-    href: "/near-me",
-  },
-  {
-    title: "Community & culture",
-    items: ["Temples & associations", "Volunteering & classes"],
-    href: "/classifieds",
-  },
-  {
-    title: "Money & India",
-    items: ["Remittance & banking", "Property & inheritance"],
-    href: "/life/money",
-  },
-  {
-    title: "Science & discovery",
-    items: ["Astronomy & NASA", "Moon phases & eclipses"],
-    href: "/time",
-  },
-];
+import { useMetro } from "@/lib/MetroContext";
 
 export default function CommunityBand() {
+  const { metro, metroLabel } = useMetro();
+
+  const classifiedsHref = metro ? `/classifieds/${metro}` : "/classifieds";
+
+  const TOPICS = [
+    {
+      title: "Local essentials",
+      items: ["Indian groceries & dining", "Local services & classifieds"],
+      href: "/near-me",
+    },
+    {
+      title: metro ? `Community in ${metroLabel}` : "Community & culture",
+      items: ["Temples & associations", "Volunteering & classes"],
+      href: classifiedsHref,
+    },
+    {
+      title: "Money & India",
+      items: ["Remittance & banking", "Property & inheritance"],
+      href: "/life/money",
+    },
+    {
+      title: "Science & discovery",
+      items: ["Astronomy & NASA", "Moon phases & eclipses"],
+      href: "/time",
+    },
+  ];
+
   return (
     <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
       {TOPICS.map((t) => (

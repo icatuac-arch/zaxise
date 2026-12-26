@@ -1,17 +1,25 @@
 "use client";
 
 import Link from "next/link";
-
-const SHORTCUTS = [
-  { label: "Events this weekend", href: "https://indianprograms.com/", external: true },
-  { label: "Indian groceries", href: "/near-me" },
-  { label: "Veg / Jain food", href: "/near-me" },
-  { label: "OCI & passport", href: "/life/documents" },
-  { label: "India time", href: "/time" },
-  { label: "Send money to India", href: "/life/money" },
-];
+import { useMetro } from "@/lib/MetroContext";
 
 export default function QuickShortcuts() {
+  const { metro, metroLabel } = useMetro();
+
+  // Build metro-aware shortcuts
+  const eventsUrl = metro
+    ? `https://indianprograms.com/?metro=${encodeURIComponent(metroLabel)}`
+    : "https://indianprograms.com/";
+
+  const SHORTCUTS = [
+    { label: metro ? `Events in ${metroLabel}` : "Events this weekend", href: eventsUrl, external: true },
+    { label: "Indian groceries", href: "/near-me/groceries" },
+    { label: "Veg / Jain food", href: "/near-me/veg-food" },
+    { label: "OCI & passport", href: "/life/documents" },
+    { label: "India time", href: "/time" },
+    { label: "Send money to India", href: "/life/money" },
+  ];
+
   return (
     <div className="mb-7 flex gap-[9px] overflow-x-auto pb-1">
       {SHORTCUTS.map((s, i) =>
