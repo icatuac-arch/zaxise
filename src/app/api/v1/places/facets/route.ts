@@ -6,26 +6,46 @@ import { getSupabaseAdmin } from "@/lib/supabase/admin";
  * Duplicated from ../route.ts to avoid cross-route imports in Next.js App Router.
  */
 const METRO_ALIASES: Record<string, string> = {
+  // Actual DB values are the targets
   "los-angeles": "la",
   "los angeles": "la",
+  "los_angeles": "la",
   "bay-area": "bay-area",
   "bay area": "bay-area",
+  "bay_area": "bay-area",
   "san-francisco": "bay-area",
   "san francisco": "bay-area",
-  "new-york": "nyc",
-  "new york": "nyc",
+  "new-york": "new-york",
+  "new york": "new-york",
+  "new_york": "new-york",
+  "ny": "new-york",
+  "nyc": "new-york",
   "washington-dc": "dc",
   "washington dc": "dc",
+  "washington_dc": "dc",
   "san-diego": "san-diego",
   "san diego": "san-diego",
+  "san_diego": "san-diego",
+  "new-jersey": "new-jersey",
+  "new jersey": "new-jersey",
+  "new_jersey": "new-jersey",
+  "nj": "new-jersey",
+  "south-florida": "south-florida",
+  "south florida": "south-florida",
+  "south_florida": "south-florida",
+  "miami": "south-florida",
 };
 
 function normalizeMetro(raw: string): string {
   const key = raw.trim().toLowerCase();
   if (METRO_ALIASES[key]) return METRO_ALIASES[key];
-  const slugged = key.replace(/\s+/g, "-");
-  if (METRO_ALIASES[slugged]) return METRO_ALIASES[slugged];
-  return slugged;
+  // Try hyphen form
+  const hyphenated = key.replace(/[\s_]+/g, "-");
+  if (METRO_ALIASES[hyphenated]) return METRO_ALIASES[hyphenated];
+  // Try underscore form
+  const underscored = key.replace(/[\s-]+/g, "_");
+  if (METRO_ALIASES[underscored]) return METRO_ALIASES[underscored];
+  return hyphenated;
 }
 
 const PAGE_SIZE = 1000;

@@ -6,18 +6,15 @@ import { getSupabaseAdmin } from "@/lib/supabase/admin";
  * The classifieds table stores short slugs like "la", "bay-area", etc.
  */
 const METRO_ALIASES: Record<string, string> = {
-  "los-angeles": "la",
-  "los angeles": "la",
-  "bay-area": "bay-area",
-  "bay area": "bay-area",
-  "san-francisco": "bay-area",
-  "san francisco": "bay-area",
-  "new-york": "nyc",
-  "new york": "nyc",
-  "washington-dc": "dc",
-  "washington dc": "dc",
-  "san-diego": "san-diego",
-  "san diego": "san-diego",
+  "los-angeles": "la", "los angeles": "la", "los_angeles": "la",
+  "bay-area": "bay-area", "bay area": "bay-area", "bay_area": "bay-area",
+  "san-francisco": "bay-area", "san francisco": "bay-area",
+  "new-york": "new-york", "new york": "new-york", "new_york": "new-york",
+  "ny": "new-york", "nyc": "new-york",
+  "washington-dc": "dc", "washington dc": "dc", "washington_dc": "dc",
+  "san-diego": "san-diego", "san diego": "san-diego", "san_diego": "san-diego",
+  "new-jersey": "new-jersey", "new jersey": "new-jersey", "new_jersey": "new-jersey", "nj": "new-jersey",
+  "south-florida": "south-florida", "south florida": "south-florida", "south_florida": "south-florida", "miami": "south-florida",
 };
 
 function normalizeMetro(raw: string): string {
