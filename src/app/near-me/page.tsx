@@ -140,11 +140,19 @@ interface FacetsData {
 /* ------------------------------------------------------------------ */
 
 function NearMePageInner() {
-  const { metro, metroLabel } = useMetro();
+  const { metro, metroLabel, setMetro } = useMetro();
   const [facets, setFacets] = useState<FacetsData | null>(null);
   const [loading, setLoading] = useState(false);
   const searchParams = useSearchParams();
   const selectedCategory = searchParams.get("category");
+  const urlMetro = searchParams.get("metro");
+
+  // Sync URL metro param to MetroContext if set and different
+  useEffect(() => {
+    if (urlMetro && urlMetro !== metro) {
+      setMetro(urlMetro);
+    }
+  }, [urlMetro]);
 
   // Find the display name for the selected category
   const selectedCatDef = selectedCategory ? CATEGORIES.find(c => c.slug === selectedCategory) : null;
