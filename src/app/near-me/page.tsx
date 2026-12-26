@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useMetro } from "@/lib/MetroContext";
-import { useEffect, useState, useMemo } from "react";
+import { Suspense, useEffect, useState, useMemo } from "react";
+import { useSearchParams } from "next/navigation";
+import NearMeListings from "@/components/near-me/NearMeListings";
 
 /* ------------------------------------------------------------------ */
 /*  Category definitions                                              */
@@ -137,10 +139,15 @@ interface FacetsData {
 /*  Page component                                                    */
 /* ------------------------------------------------------------------ */
 
-export default function NearMePage() {
+function NearMePageInner() {
   const { metro, metroLabel } = useMetro();
   const [facets, setFacets] = useState<FacetsData | null>(null);
   const [loading, setLoading] = useState(false);
+  const searchParams = useSearchParams();
+  const selectedCategory = searchParams.get("category");
+
+  // Find the display name for the selected category
+  const selectedCatDef = selectedCategory ? CATEGORIES.find(c => c.slug === selectedCategory) : null;
 
   /* Fetch facets whenever metro changes — fetch all if no metro */
   useEffect(() => {
@@ -336,6 +343,22 @@ export default function NearMePage() {
         </div>
       )}
 
+      {/* Show listings when a category is selected */}
+      {selectedCategory && (
+        <div className="mt-8">
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-[22px] font-[650]" style={{ letterSpacing: "-0.5px", color: "var(--ink)" }}>
+              {selectedCatDef?.icon} {selectedCatDef?.display || selectedCategory}
+              {metro ? ` in ${metroLabel}` : ""}
+            </h2>
+            <Link href="/near-me" className="text-[13px] font-[600]" style={{ color: "var(--primary)" }}>
+              ← All categories
+            </Link>
+          </div>
+          <NearMeListings category={selectedCategory} />
+        </div>
+      )}
+
       {/* Empty state when metro selected but nothing found */}
       {metro && !loading && visibleCategories.length === 0 && (
         <div
@@ -394,5 +417,13 @@ export default function NearMePage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function NearMePage() {
+  return (
+    <Suspense fallback={<div className="mx-auto max-w-[1512px] px-5 py-16 text-center" style={{ color: "var(--muted)" }}>Loading...</div>}>
+      <NearMePageInner />
+    </Suspense>
   );
 }
