@@ -41,7 +41,7 @@ export default function SiteHeader({ searchQuery, onSearch }: Props) {
     >
       <div className="mx-auto flex max-w-[1512px] items-center gap-6 px-5 py-0 sm:px-10" style={{ height: 72 }}>
         <Link href="/" aria-label="Jayoti home">
-          <JayotiLogo size="lg" />
+          <JayotiLogo size="lg" showTagline />
         </Link>
 
         <nav
