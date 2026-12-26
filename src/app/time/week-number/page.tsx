@@ -96,7 +96,9 @@ export default function WeekNumberPage() {
   const reverseResult = useMemo(() => {
     const w = parseInt(reverseWeek);
     const y = parseInt(reverseYear);
-    if (!w || !y || w < 1 || w > 53) return null;
+    if (!w || !y || w < 1 || y < 1) return null;
+    const maxWeeks = isoWeeksInYear(y);
+    if (w > maxWeeks) return null;
     const d = getWeekStartISO(w, y);
     const end = new Date(d);
     end.setDate(end.getDate() + 6);
@@ -228,7 +230,7 @@ export default function WeekNumberPage() {
                 <input
                   type="number"
                   min={1}
-                  max={53}
+                  max={reverseYear ? isoWeeksInYear(parseInt(reverseYear) || new Date().getFullYear()) : 53}
                   value={reverseWeek}
                   onChange={(e) => setReverseWeek(e.target.value)}
                   className="w-full bg-dark-bg border border-card-border rounded-lg px-4 py-3 text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-primary/50"
@@ -246,13 +248,17 @@ export default function WeekNumberPage() {
                 />
               </div>
             </div>
-            {reverseResult && (
+            {reverseResult ? (
               <p className="text-[var(--ink)]">
                 <span className="font-semibold">{fmtDate(reverseResult.start)}</span>
                 <span className="text-muted"> &mdash; </span>
                 <span className="font-semibold">{fmtDate(reverseResult.end)}</span>
               </p>
-            )}
+            ) : reverseWeek && reverseYear && parseInt(reverseWeek) > 0 && parseInt(reverseYear) > 0 && parseInt(reverseWeek) > isoWeeksInYear(parseInt(reverseYear)) ? (
+              <p className="text-sm text-red-600">
+                {`${reverseYear} only has ${isoWeeksInYear(parseInt(reverseYear))} ISO weeks. Please enter a valid week number.`}
+              </p>
+            ) : null}
           </div>
         </div>
 

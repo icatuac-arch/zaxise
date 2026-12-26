@@ -25,13 +25,13 @@ export const metadata: Metadata = {
     title: "Full Moon Calendar 2026 — Dates, Names & Lunar Guide",
     description:
       "Track every full moon of 2026 with traditional names, countdowns, supermoon info, moon phases, and cultural significance.",
-    url: "https://www.dateandtimezone.com/full-moon",
+    url: "https://jayoti.com/time/full-moon",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone Full Moon Calendar 2026",
+        alt: "Jayoti Full Moon Calendar 2026",
       },
     ],
   },

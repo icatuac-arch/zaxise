@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title:
     "Space Industry & Jobs — Companies, Careers & Resources in Aerospace",
   description:
-    "Explore the global space industry: top companies like SpaceX, NASA, Blue Origin, and more. Find space careers, job boards, industry stats, and resources. A free guide on DateAndTimezone.",
+    "Explore the global space industry: top companies like SpaceX, NASA, Blue Origin, and more. Find space careers, job boards, industry stats, and resources. A free guide on Jayoti.",
   keywords: [
     "space industry",
     "space jobs",
@@ -29,14 +29,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Space Industry & Jobs — Companies, Careers & Resources",
     description:
-      "Directory of space companies, agencies, career links, and industry resources. From launch providers to satellite operators. Free on DateAndTimezone.",
-    url: "https://www.dateandtimezone.com/space-industry",
+      "Directory of space companies, agencies, career links, and industry resources. From launch providers to satellite operators. Free on Jayoti.",
+    url: "https://jayoti.com/time/space-industry",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone Space Industry & Jobs",
+        alt: "Jayoti Space Industry & Jobs",
       },
     ],
   },

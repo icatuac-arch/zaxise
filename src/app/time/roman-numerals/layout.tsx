@@ -18,13 +18,13 @@ export const metadata: Metadata = {
     title: "Roman Numeral Converter — Numbers to Roman Numerals & Back",
     description:
       "Convert any number to Roman numerals and back. See dates, years, and custom numbers in Roman notation.",
-    url: "https://www.dateandtimezone.com/roman-numerals",
+    url: "https://jayoti.com/time/roman-numerals",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone Roman Numeral Converter",
+        alt: "Jayoti Roman Numeral Converter",
       },
     ],
   },

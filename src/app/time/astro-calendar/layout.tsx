@@ -21,13 +21,13 @@ export const metadata: Metadata = {
     title: "2026 Astronomical Calendar — All Celestial Events",
     description:
       "Every eclipse, meteor shower, full moon, solstice, and planet event of 2026 in one page. Add events to your calendar.",
-    url: "https://www.dateandtimezone.com/astro-calendar",
+    url: "https://jayoti.com/time/astro-calendar",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone 2026 Astronomical Calendar",
+        alt: "Jayoti 2026 Astronomical Calendar",
       },
     ],
   },

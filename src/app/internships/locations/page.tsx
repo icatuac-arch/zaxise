@@ -124,7 +124,7 @@ async function LocationsContent() {
                   >
                     <span className="text-sm font-semibold" style={{ color: "var(--ink)" }}>{city.canonical}</span>
                     <span className="text-xs" style={{ color: "var(--muted)" }}>
-                      {city.count} internship{city.count !== 1 ? "s" : ""} · {city.companies} compan{city.companies !== 1 ? "ies" : "y"}
+                      {`${city.count} ${city.count !== 1 ? "internships" : "internship"} · ${city.companies} ${city.companies !== 1 ? "companies" : "company"}`}
                     </span>
                   </Link>
                 ))}
@@ -144,7 +144,7 @@ async function LocationsContent() {
               >
                 <span className="text-sm font-semibold" style={{ color: "var(--ink)" }}>Multiple Locations</span>
                 <span className="text-xs" style={{ color: "var(--muted)" }}>
-                  {multipleCount} internship{multipleCount !== 1 ? "s" : ""}
+                  {`${multipleCount} ${multipleCount !== 1 ? "internships" : "internship"}`}
                 </span>
               </Link>
             )}
@@ -156,7 +156,7 @@ async function LocationsContent() {
               >
                 <span className="text-sm font-semibold" style={{ color: "var(--ink)" }}>Remote</span>
                 <span className="text-xs" style={{ color: "var(--muted)" }}>
-                  {remoteCount} internship{remoteCount !== 1 ? "s" : ""}
+                  {`${remoteCount} ${remoteCount !== 1 ? "internships" : "internship"}`}
                 </span>
               </Link>
             )}

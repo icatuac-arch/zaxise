@@ -20,13 +20,13 @@ export const metadata: Metadata = {
     title: "Online Stopwatch — Precise Lap Timer & Split Times",
     description:
       "Free online stopwatch with millisecond precision, lap times, and keyboard shortcuts. No downloads required.",
-    url: "https://www.dateandtimezone.com/stopwatch",
+    url: "https://jayoti.com/time/stopwatch",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone Online Stopwatch",
+        alt: "Jayoti Online Stopwatch",
       },
     ],
   },

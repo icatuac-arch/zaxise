@@ -47,7 +47,7 @@ export default function JayotiHome() {
       <SiteHeader searchQuery={searchQuery} onSearch={setSearchQuery} />
       <FestiveBanner />
 
-      <main className="mx-auto max-w-[1512px] px-5 pb-16 pt-6 sm:px-10">
+      <div className="mx-auto max-w-[1512px] px-5 pb-16 pt-6 sm:px-10">
         {/* Intro */}
         <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -141,7 +141,7 @@ export default function JayotiHome() {
 
         {/* Footer spacing */}
         <div className="mt-10" />
-      </main>
+      </div>
 
       <SiteFooter />
     </div>

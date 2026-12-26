@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title:
     "Satellites & Space Orbits — LEO, MEO, GEO, Famous Satellites & Space Agencies",
   description:
-    "Explore satellite orbits from LEO to GEO, famous satellites like Hubble and JWST, space agencies worldwide, satellite stats, and space debris. A free educational resource on DateAndTimezone.",
+    "Explore satellite orbits from LEO to GEO, famous satellites like Hubble and JWST, space agencies worldwide, satellite stats, and space debris. A free educational resource on Jayoti.",
   keywords: [
     "satellites",
     "space orbits",
@@ -35,14 +35,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Satellites & Space Orbits — Explore Earth's Orbital Neighborhood",
     description:
-      "Learn about satellite orbits, famous satellites, space agencies, and the growing challenge of space debris. Free on DateAndTimezone.",
-    url: "https://www.dateandtimezone.com/satellites",
+      "Learn about satellite orbits, famous satellites, space agencies, and the growing challenge of space debris. Free on Jayoti.",
+    url: "https://jayoti.com/time/satellites",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone Satellites & Space Orbits",
+        alt: "Jayoti Satellites & Space Orbits",
       },
     ],
   },

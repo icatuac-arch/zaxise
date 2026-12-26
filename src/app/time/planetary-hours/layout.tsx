@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     title: "Planetary Hours Calculator — Ancient Time Division System",
     description:
       "Calculate planetary hours for any location. See which planet rules each hour of the day and night.",
-    url: "https://www.dateandtimezone.com/planetary-hours",
+    url: "https://jayoti.com/time/planetary-hours",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone Planetary Hours Calculator",
+        alt: "Jayoti Planetary Hours Calculator",
       },
     ],
   },

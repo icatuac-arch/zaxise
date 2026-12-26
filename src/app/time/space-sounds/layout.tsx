@@ -20,13 +20,13 @@ export const metadata: Metadata = {
     title: "Sounds of Space — Hear the Universe",
     description:
       "Explore the sounds of space captured by NASA spacecraft. Discover what the universe sounds like.",
-    url: "https://www.dateandtimezone.com/space-sounds",
+    url: "https://jayoti.com/time/space-sounds",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone — Sounds of Space",
+        alt: "Jayoti — Sounds of Space",
       },
     ],
   },

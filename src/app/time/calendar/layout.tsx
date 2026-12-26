@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Monthly Calendar with Moon Phases & Astronomical Events | DateAndTimezone',
+  title: 'Monthly Calendar with Moon Phases & Astronomical Events | Jayoti',
   description:
     'Beautiful monthly calendar with moon phase icons, astronomical events, week numbers, and mini 3-month navigation. Track eclipses, meteor showers, and full moons.',
   keywords: [
@@ -11,10 +11,10 @@ export const metadata: Metadata = {
     'week numbers',
     'eclipse calendar',
     'meteor shower dates',
-    'DateAndTimezone',
+    'Jayoti',
   ],
   openGraph: {
-    title: 'Monthly Calendar — DateAndTimezone',
+    title: 'Monthly Calendar — Jayoti',
     description:
       'Monthly calendar with moon phases, astronomical events, week numbers, and mini 3-month view.',
     type: 'website',

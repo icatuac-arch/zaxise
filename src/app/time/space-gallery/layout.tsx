@@ -20,13 +20,13 @@ export const metadata: Metadata = {
     title: "Space Photo Gallery — NASA Astronomy Pictures",
     description:
       "Browse stunning space photography from NASA. APOD, nebulae, galaxies, planets, and more.",
-    url: "https://www.dateandtimezone.com/space-gallery",
+    url: "https://jayoti.com/time/space-gallery",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone — Space Photo Gallery",
+        alt: "Jayoti — Space Photo Gallery",
       },
     ],
   },

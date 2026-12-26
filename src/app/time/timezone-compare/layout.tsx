@@ -20,13 +20,13 @@ export const metadata: Metadata = {
     title: "Time Zone Comparison — Side-by-Side Hourly Planner",
     description:
       "Compare time zones, find overlapping working hours, and plan the best meeting times across multiple cities.",
-    url: "https://www.dateandtimezone.com/timezone-compare",
+    url: "https://jayoti.com/time/timezone-compare",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone Time Zone Comparison Tool",
+        alt: "Jayoti Time Zone Comparison Tool",
       },
     ],
   },

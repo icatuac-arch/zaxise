@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title:
     "Space Missions History — Timeline of Human Space Exploration & Milestones",
   description:
-    "Explore the complete history of space missions from Sputnik to the James Webb Space Telescope. Moon landings, Mars rovers, space stations, notable astronauts, and space debris tracking. A free educational resource on DateAndTimezone.",
+    "Explore the complete history of space missions from Sputnik to the James Webb Space Telescope. Moon landings, Mars rovers, space stations, notable astronauts, and space debris tracking. A free educational resource on Jayoti.",
   keywords: [
     "space missions",
     "space exploration timeline",
@@ -30,14 +30,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Space Missions History — Timeline of Human Space Exploration",
     description:
-      "Complete timeline of space missions, moon landings, Mars rovers, space stations, notable astronauts, and space debris. Free on DateAndTimezone.",
-    url: "https://www.dateandtimezone.com/space-missions",
+      "Complete timeline of space missions, moon landings, Mars rovers, space stations, notable astronauts, and space debris. Free on Jayoti.",
+    url: "https://jayoti.com/time/space-missions",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone Space Missions History",
+        alt: "Jayoti Space Missions History",
       },
     ],
   },

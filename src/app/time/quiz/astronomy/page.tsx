@@ -1986,7 +1986,7 @@ export default function AstronomyQuizPage() {
 
   const shareResult = () => {
     const correctCount = results.filter(r => r.correct).length
-    const text = `I scored ${correctCount}/10 on the DateAndTimezone Astronomy Basics quiz! Can you beat me? https://www.dateandtimezone.com/quiz/astronomy`
+    const text = `I scored ${correctCount}/10 on the Jayoti Astronomy Basics quiz! Can you beat me? https://jayoti.com/time/quiz/astronomy`
     if (navigator.share) {
       navigator.share({ text })
     } else {

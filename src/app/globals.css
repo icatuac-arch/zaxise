@@ -65,17 +65,17 @@
 
 [data-theme="ocean-blue"] {
   --dark: #123D65;
-  --primary: #007DB6;
-  --primary-hover: #006A9A;
+  --primary: #006899;
+  --primary-hover: #005780;
   --primary-light: #2A9AD0;
-  --accent: #FFB526;
+  --accent: #D99700;
   --tint: #EDF7FC;
   --surface: #FFFFFF;
   --paper: #F5FAFD;
   --ink: #0E2D4A;
   --line: #C8DDE9;
   --muted: #4E7490;
-  --focus-ring: #6BB4D6;
+  --focus-ring: #3A8AB5;
   --hero-bg-start: #EDF7FC;
   --hero-bg-mid: #E0F0F8;
   --hero-bg-end: #EDF7FC;

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "ISS Live Tracker — Real-Time International Space Station Position",
   description:
-    "Track the International Space Station in real time. See its live position on a world map, current speed, altitude, orbital path, people in space, and fascinating ISS facts. Free ISS tracker on DateAndTimezone.",
+    "Track the International Space Station in real time. See its live position on a world map, current speed, altitude, orbital path, people in space, and fascinating ISS facts. Free ISS tracker on Jayoti.",
   keywords: [
     "ISS tracker",
     "International Space Station",
@@ -22,13 +22,13 @@ export const metadata: Metadata = {
     title: "ISS Live Tracker — Real-Time Space Station Position",
     description:
       "Track the International Space Station in real time. See its live position, speed, altitude, who is in space, and more.",
-    url: "https://www.dateandtimezone.com/iss-tracker",
+    url: "https://jayoti.com/time/iss-tracker",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone ISS Live Tracker",
+        alt: "Jayoti ISS Live Tracker",
       },
     ],
   },

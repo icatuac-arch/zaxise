@@ -680,7 +680,7 @@ export default function TimezoneQuizPage() {
 
   const shareResult = () => {
     const correctCount = results.filter(r => r.correct).length
-    const text = `I scored ${correctCount}/10 on the DateAndTimezone Timezone Challenge! (${difficulty} mode) Can you beat me? https://www.dateandtimezone.com/timezone-quiz`
+    const text = `I scored ${correctCount}/10 on the Jayoti Timezone Challenge! (${difficulty} mode) Can you beat me? https://jayoti.com/time/timezone-quiz`
     if (navigator.share) {
       navigator.share({ text })
     } else {

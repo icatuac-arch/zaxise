@@ -19,14 +19,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Age Calculator — How Old Am I Exactly?",
     description:
-      "Find your exact age down to the second. Life stats, birthday countdown, and more on DateAndTimezone.",
-    url: "https://www.dateandtimezone.com/age-calculator",
+      "Find your exact age down to the second. Life stats, birthday countdown, and more on Jayoti.",
+    url: "https://jayoti.com/time/age-calculator",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone Age Calculator",
+        alt: "Jayoti Age Calculator",
       },
     ],
   },

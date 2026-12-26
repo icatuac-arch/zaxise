@@ -127,7 +127,7 @@ async function LocationContent({ slug }: { slug: string }) {
                 Internships in {locationName}
               </h1>
               <p style={{ color: "var(--muted)" }}>
-                {postings.length} internship{postings.length !== 1 ? "s" : ""} · {companiesSet.size} compan{companiesSet.size !== 1 ? "ies" : "y"}
+                {`${postings.length} ${postings.length !== 1 ? "internships" : "internship"} · ${companiesSet.size} ${companiesSet.size !== 1 ? "companies" : "company"}`}
               </p>
             </div>
           </div>

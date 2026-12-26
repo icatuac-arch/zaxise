@@ -20,13 +20,13 @@ export const metadata: Metadata = {
     title: "Zodiac & Cosmic Birthday Calculator — Western & Chinese Zodiac",
     description:
       "Discover your Western zodiac sign, Chinese zodiac animal, birth moon phase, and cosmic birthday facts.",
-    url: "https://www.dateandtimezone.com/zodiac",
+    url: "https://jayoti.com/time/zodiac",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone — Zodiac & Cosmic Birthday Calculator",
+        alt: "Jayoti — Zodiac & Cosmic Birthday Calculator",
       },
     ],
   },
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Zodiac & Cosmic Birthday Calculator",
     description:
-      "Find your Western zodiac, Chinese zodiac, birth moon phase, and cosmic birthday stats. Fun and free on DateAndTimezone.",
+      "Find your Western zodiac, Chinese zodiac, birth moon phase, and cosmic birthday stats. Fun and free on Jayoti.",
   },
 };
 

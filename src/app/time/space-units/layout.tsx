@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Space Unit Converter — Astronomical Distance, Mass, Speed & Temperature",
   description:
-    "Convert between astronomical units: light-years, parsecs, AU, solar masses, Earth masses, speed of light, and more. Interactive space unit converter with fun comparisons. Free on DateAndTimezone.",
+    "Convert between astronomical units: light-years, parsecs, AU, solar masses, Earth masses, speed of light, and more. Interactive space unit converter with fun comparisons. Free on Jayoti.",
   keywords: [
     "space unit converter",
     "astronomical unit converter",
@@ -20,13 +20,13 @@ export const metadata: Metadata = {
     title: "Space Unit Converter — Astronomical Units Made Easy",
     description:
       "Convert between light-years, parsecs, AU, solar masses, speed of light, and more. Interactive space unit converter with fun comparisons.",
-    url: "https://www.dateandtimezone.com/space-units",
+    url: "https://jayoti.com/time/space-units",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone Space Unit Converter",
+        alt: "Jayoti Space Unit Converter",
       },
     ],
   },

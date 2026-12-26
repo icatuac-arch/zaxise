@@ -15,22 +15,22 @@ export const metadata: Metadata = {
     "knowledge test",
   ],
   openGraph: {
-    title: "Quiz Hub — Test Your Knowledge | DateAndTimezone",
+    title: "Quiz Hub — Test Your Knowledge | Jayoti",
     description:
       "Challenge yourself with fun quizzes about timezones, space, flags, the moon, and astronomy.",
-    url: "https://www.dateandtimezone.com/quiz",
+    url: "https://jayoti.com/time/quiz",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone — Quiz Hub",
+        alt: "Jayoti — Quiz Hub",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Quiz Hub — Test Your Knowledge | DateAndTimezone",
+    title: "Quiz Hub — Test Your Knowledge | Jayoti",
     description:
       "Challenge yourself with fun quizzes about timezones, space, flags, the moon, and astronomy.",
   },

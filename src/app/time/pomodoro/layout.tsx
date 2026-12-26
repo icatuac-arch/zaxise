@@ -20,13 +20,13 @@ export const metadata: Metadata = {
     title: "Pomodoro Timer — Focus & Productivity Tool",
     description:
       "Free online Pomodoro timer with configurable sessions, progress ring, and daily stats. Boost productivity with the Pomodoro Technique.",
-    url: "https://www.dateandtimezone.com/pomodoro",
+    url: "https://jayoti.com/time/pomodoro",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone Pomodoro Timer",
+        alt: "Jayoti Pomodoro Timer",
       },
     ],
   },

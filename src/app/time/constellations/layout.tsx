@@ -22,14 +22,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Constellation Guide — What's in the Sky Tonight",
     description:
-      "Seasonal constellation guide with mythology, brightest stars, notable deep-sky objects, and stargazing tips. Free on DateAndTimezone.",
-    url: "https://www.dateandtimezone.com/constellations",
+      "Seasonal constellation guide with mythology, brightest stars, notable deep-sky objects, and stargazing tips. Free on Jayoti.",
+    url: "https://jayoti.com/time/constellations",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone Constellation Guide",
+        alt: "Jayoti Constellation Guide",
       },
     ],
   },

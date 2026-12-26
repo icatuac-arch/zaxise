@@ -18,13 +18,13 @@ export const metadata: Metadata = {
     title: "What Week Is It? — Week Number Calculator",
     description:
       "Instantly see the current week number and look up week numbers for any date. ISO vs US week numbering explained.",
-    url: "https://www.dateandtimezone.com/week-number",
+    url: "https://jayoti.com/time/week-number",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone Week Number Calculator",
+        alt: "Jayoti Week Number Calculator",
       },
     ],
   },

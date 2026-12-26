@@ -60,8 +60,9 @@ export default function SiteHeader({ searchQuery, onSearch }: Props) {
                 style={{ color: "var(--muted)" }}
                 onMouseEnter={(e) => (e.currentTarget.style.color = "var(--primary)")}
                 onMouseLeave={(e) => (e.currentTarget.style.color = "var(--muted)")}
+                aria-label={`${link.label} (opens indianprograms.com)`}
               >
-                {link.label}
+                {link.label} <span aria-hidden="true">↗</span>
               </a>
             ) : (
               <Link
@@ -120,8 +121,9 @@ export default function SiteHeader({ searchQuery, onSearch }: Props) {
                 rel="noopener noreferrer"
                 className="block py-2.5 text-[15px] font-[550]"
                 onClick={() => setMenuOpen(false)}
+                aria-label={`${link.label} (opens indianprograms.com)`}
               >
-                {link.label}
+                {link.label} <span aria-hidden="true">↗</span>
               </a>
             ) : (
               <Link

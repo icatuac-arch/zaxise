@@ -14,12 +14,25 @@ export default function AdminIndex() {
   const [key, setKey] = useState("");
   const [auth, setAuth] = useState(false);
   const [checking, setChecking] = useState(false);
+  const [error, setError] = useState("");
 
-  const login = async () => {
+  const login = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    if (!key) return;
     setChecking(true);
-    const res = await fetch("/api/v1/admin/appearance", { headers: { "x-admin-key": key } });
-    if (res.ok) setAuth(true);
-    setChecking(false);
+    setError("");
+    try {
+      const res = await fetch("/api/v1/admin/appearance", { headers: { "x-admin-key": key } });
+      if (res.ok) {
+        setAuth(true);
+      } else {
+        setError("Invalid admin key. Please try again.");
+      }
+    } catch {
+      setError("Network error. Please check your connection.");
+    } finally {
+      setChecking(false);
+    }
   };
 
   if (!auth) {
@@ -28,12 +41,16 @@ export default function AdminIndex() {
         <div className="w-full max-w-sm rounded-2xl border p-8" style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
           <div className="mb-6 text-center"><JayotiLogo size="lg" showTagline /></div>
           <h1 className="text-xl font-bold mb-4" style={{ color: "var(--ink)" }}>Admin</h1>
-          <input type="password" autoComplete="off" value={key} onChange={(e) => setKey(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && login()} placeholder="Admin key" autoFocus
-            className="w-full rounded-lg border px-4 py-3 text-sm outline-none mb-3" style={{ borderColor: "var(--line)" }} />
-          <button onClick={login} disabled={checking || !key}
-            className="w-full rounded-lg px-4 py-3 text-sm font-bold text-white disabled:opacity-50"
-            style={{ background: "var(--primary)" }}>Sign in</button>
+          <form onSubmit={login}>
+            <label htmlFor="admin-key" className="block text-sm font-medium mb-1.5" style={{ color: "var(--muted)" }}>Admin key</label>
+            <input id="admin-key" type="password" autoComplete="off" value={key} onChange={(e) => { setKey(e.target.value); setError(""); }}
+              placeholder="Enter admin key" autoFocus
+              className="w-full rounded-lg border px-4 py-3 text-sm mb-3 focus:outline-none focus:ring-2" style={{ borderColor: error ? "#ef4444" : "var(--line)", "--tw-ring-color": "var(--focus-ring)" } as React.CSSProperties} />
+            {error && <p className="text-sm text-red-600 mb-3" role="alert">{error}</p>}
+            <button type="submit" disabled={checking || !key}
+              className="w-full rounded-lg px-4 py-3 text-sm font-bold text-white disabled:opacity-50"
+              style={{ background: "var(--primary)" }}>{checking ? "Checking..." : "Sign in"}</button>
+          </form>
         </div>
       </div>
     );

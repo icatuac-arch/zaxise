@@ -86,8 +86,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const appDir = path.join(process.cwd(), 'src', 'app')
 
   // 1. Discover all static routes from the filesystem
+  // Exclude admin, api, form/submit, alerts, and search utility pages
+  const EXCLUDED_ROUTES = new Set(['/search', '/deals-community/submit', '/deals-community/alerts', '/facts/submit'])
   const staticRoutes = discoverStaticRoutes(appDir).filter(
-    (route) => !route.startsWith('/admin') && !route.includes('/admin') && !route.startsWith('/api')
+    (route) => !route.startsWith('/admin') && !route.includes('/admin') && !route.startsWith('/api') && !EXCLUDED_ROUTES.has(route)
   )
 
   // 2. Build entries for static routes (omit lastModified — no real dates available)

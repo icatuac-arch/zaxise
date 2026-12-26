@@ -18,13 +18,13 @@ export const metadata: Metadata = {
     title: "Meeting Planner — Find the Best Time Across Time Zones",
     description:
       "Plan meetings across time zones with a visual grid. Find the best time for everyone.",
-    url: "https://www.dateandtimezone.com/meeting-planner",
+    url: "https://jayoti.com/time/meeting-planner",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone Meeting Planner",
+        alt: "Jayoti Meeting Planner",
       },
     ],
   },

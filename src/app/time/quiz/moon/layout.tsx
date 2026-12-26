@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: "Moon & Eclipse Quiz — Test Your Lunar Knowledge",
     description:
       "Test your knowledge about the Moon, eclipses, and tides!",
-    url: "https://www.dateandtimezone.com/quiz/moon",
+    url: "https://jayoti.com/time/quiz/moon",
   },
 };
 

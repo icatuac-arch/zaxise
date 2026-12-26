@@ -308,7 +308,7 @@ async function ClassifiedsContent() {
                 </h3>
                 {metro.count > 0 && (
                   <p className="text-xs text-muted mt-1 font-medium">
-                    {metro.count} listing{metro.count !== 1 ? 's' : ''}
+                    {`${metro.count} ${metro.count !== 1 ? 'listings' : 'listing'}`}
                   </p>
                 )}
               </div>
@@ -336,7 +336,7 @@ async function ClassifiedsContent() {
                       {metro.name}
                     </p>
                     {count > 0 && (
-                      <p className="text-[10px] text-muted mt-0.5">{count} listing{count !== 1 ? 's' : ''}</p>
+                      <p className="text-[10px] text-muted mt-0.5">{`${count} ${count !== 1 ? 'listings' : 'listing'}`}</p>
                     )}
                   </Link>
                 )
@@ -383,7 +383,7 @@ async function ClassifiedsContent() {
                   {cat.description}
                 </p>
                 {count > 0 && (
-                  <p className="text-xs font-semibold text-[var(--accent)]/70 mt-2">{count} listing{count !== 1 ? 's' : ''}</p>
+                  <p className="text-xs font-semibold text-[var(--accent)]/70 mt-2">{`${count} ${count !== 1 ? 'listings' : 'listing'}`}</p>
                 )}
               </Link>
             )

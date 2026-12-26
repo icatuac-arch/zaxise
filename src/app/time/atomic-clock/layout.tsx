@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Atomic Clock — Exact Current Time with Milliseconds | DateAndTimezone',
+  title: 'Atomic Clock — Exact Current Time with Milliseconds | Jayoti',
   description:
     'See the exact current time with milliseconds. Learn how atomic clocks work, the history of timekeeping, and the difference between UTC, TAI, and GPS time.',
   keywords: [
@@ -12,10 +12,10 @@ export const metadata: Metadata = {
     'NTP',
     'cesium clock',
     'timekeeping history',
-    'DateAndTimezone',
+    'Jayoti',
   ],
   openGraph: {
-    title: 'Atomic Clock — Exact Time | DateAndTimezone',
+    title: 'Atomic Clock — Exact Time | Jayoti',
     description:
       'Exact current time with milliseconds, atomic clock explainer, history of timekeeping, and UTC vs TAI vs GPS time.',
     type: 'website',

@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title:
     "Space Launch Schedule — Upcoming Rocket Launches & Countdown Timers",
   description:
-    "Track upcoming space launches worldwide with live countdown timers. SpaceX, Rocket Lab, ULA, and more. Mission details, launch sites, and live webcast links. Free on DateAndTimezone.",
+    "Track upcoming space launches worldwide with live countdown timers. SpaceX, Rocket Lab, ULA, and more. Mission details, launch sites, and live webcast links. Free on Jayoti.",
   keywords: [
     "space launch schedule",
     "upcoming rocket launches",
@@ -25,14 +25,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Space Launch Schedule — Upcoming Rocket Launches & Countdowns",
     description:
-      "Track upcoming space launches worldwide with live countdowns. SpaceX, Rocket Lab, ULA, and more. Free on DateAndTimezone.",
-    url: "https://www.dateandtimezone.com/launches",
+      "Track upcoming space launches worldwide with live countdowns. SpaceX, Rocket Lab, ULA, and more. Free on Jayoti.",
+    url: "https://jayoti.com/time/launches",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone Space Launch Schedule",
+        alt: "Jayoti Space Launch Schedule",
       },
     ],
   },

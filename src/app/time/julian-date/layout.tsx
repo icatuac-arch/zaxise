@@ -18,14 +18,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Julian Date Converter — JD & MJD Calculator",
     description:
-      "Convert calendar dates to Julian Date Numbers and back. Live JD, MJD, formula explanations, and use cases on DateAndTimezone.",
-    url: "https://www.dateandtimezone.com/julian-date",
+      "Convert calendar dates to Julian Date Numbers and back. Live JD, MJD, formula explanations, and use cases on Jayoti.",
+    url: "https://jayoti.com/time/julian-date",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone Julian Date Converter",
+        alt: "Jayoti Julian Date Converter",
       },
     ],
   },

@@ -19,14 +19,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Leap Year Calculator — Check Any Year",
     description:
-      "Check any year for leap year status. Rules explained, upcoming leap years, and fun facts on DateAndTimezone.",
-    url: "https://www.dateandtimezone.com/leap-year",
+      "Check any year for leap year status. Rules explained, upcoming leap years, and fun facts on Jayoti.",
+    url: "https://jayoti.com/time/leap-year",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone Leap Year Calculator",
+        alt: "Jayoti Leap Year Calculator",
       },
     ],
   },

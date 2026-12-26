@@ -693,7 +693,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
         </div>
         {isSearching && (
           <p className="mt-2 text-sm font-semibold" style={{ color: "var(--primary)" }}>
-            {filtered.length} result{filtered.length !== 1 ? "s" : ""} for &lsquo;{search.trim()}&rsquo;
+            {`${filtered.length} ${filtered.length !== 1 ? "results" : "result"} for`} &lsquo;{search.trim()}&rsquo;
           </p>
         )}
       </div>
@@ -705,7 +705,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
             <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-white" style={{ background: "var(--primary)" }}>
               ✦ {stripTitle}
             </span>
-            <span className="text-xs" style={{ color: "var(--muted)" }}>{stripPostings.length} posting{stripPostings.length !== 1 ? "s" : ""}</span>
+            <span className="text-xs" style={{ color: "var(--muted)" }}>{`${stripPostings.length} ${stripPostings.length !== 1 ? "postings" : "posting"}`}</span>
           </div>
           <div className="flex gap-3 overflow-x-auto pb-2">
             {stripPostings.map((p) => (
@@ -1115,7 +1115,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
             </div>
             {selectedMajors.length > 0 && allMajorsInSelection > 0 && (
               <p className="mt-1.5 text-[11px]" style={{ color: "var(--muted)" }}>
-                Includes {allMajorsInSelection} &lsquo;all majors welcome&rsquo; posting{allMajorsInSelection !== 1 ? "s" : ""}
+                {`Includes ${allMajorsInSelection} 'all majors welcome' ${allMajorsInSelection !== 1 ? "postings" : "posting"}`}
               </p>
             )}
           </div>

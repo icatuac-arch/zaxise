@@ -17,14 +17,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Date Difference Calculator — Days Between Two Dates",
     description:
-      "Find the exact time between any two dates. Years, months, days, business days, and fun facts on DateAndTimezone.",
-    url: "https://www.dateandtimezone.com/date-difference",
+      "Find the exact time between any two dates. Years, months, days, business days, and fun facts on Jayoti.",
+    url: "https://jayoti.com/time/date-difference",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone Date Difference Calculator",
+        alt: "Jayoti Date Difference Calculator",
       },
     ],
   },

@@ -32,7 +32,7 @@ export default function JayotiHomeClassic() {
     <div className="min-h-screen bg-paper text-ink">
       <SiteHeader searchQuery={searchQuery} onSearch={setSearchQuery} />
 
-      <main className="mx-auto max-w-[1260px] px-6 pb-14 pt-6">
+      <div className="mx-auto max-w-[1260px] px-6 pb-14 pt-6">
         {/* Top line */}
         <div className="mb-4 flex items-center justify-between text-muted text-[12px] font-[600]">
           <span>{currentDate}</span>
@@ -113,7 +113,7 @@ export default function JayotiHomeClassic() {
           </p>
         </div>
         <DiscoverSection />
-      </main>
+      </div>
 
       <SiteFooter />
     </div>

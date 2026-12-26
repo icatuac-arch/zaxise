@@ -157,7 +157,7 @@ export default function ToolsIndexPage() {
     <div className="min-h-screen bg-paper text-ink">
       
 
-      <main className="mx-auto max-w-[1260px] px-6 pb-16 pt-8">
+      <div className="mx-auto max-w-[1260px] px-6 pb-16 pt-8">
 
         {/* ── Page hero ── */}
         <div className="mb-8">
@@ -324,9 +324,9 @@ export default function ToolsIndexPage() {
             </div>
           </div>
         )}
-      </main>
+      </div>
 
-      
+
     </div>
   );
 }

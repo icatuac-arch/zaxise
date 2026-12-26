@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'World Clock — DateAndTimezone',
+  title: 'World Clock — Jayoti',
   description:
     'Free world clock with live times for 30+ cities, timezone converter, meeting planner, calendar, countdown timers, date calculator, age calculator, sun & moon tracker, and more.',
   keywords: [
@@ -17,10 +17,10 @@ export const metadata: Metadata = {
     'week number',
     'roman numerals',
     'international call planner',
-    'DateAndTimezone',
+    'Jayoti',
   ],
   openGraph: {
-    title: 'World Clock — DateAndTimezone',
+    title: 'World Clock — Jayoti',
     description:
       'The most comprehensive free time tools on the internet. World clock, timezone converter, calendars, calculators, and more.',
     type: 'website',

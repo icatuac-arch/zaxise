@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "When Can I See the ISS? — ISS Pass Predictions & Viewing Guide",
   description:
-    "Find out when the International Space Station will fly over your location. Get ISS pass predictions, viewing tips, and sign up for NASA alerts. Free ISS viewing guide on DateAndTimezone.",
+    "Find out when the International Space Station will fly over your location. Get ISS pass predictions, viewing tips, and sign up for NASA alerts. Free ISS viewing guide on Jayoti.",
   keywords: [
     "ISS pass predictions",
     "see ISS",
@@ -20,13 +20,13 @@ export const metadata: Metadata = {
     title: "When Can I See the ISS? — ISS Pass Predictions",
     description:
       "Find out when the International Space Station will fly over your location. Viewing tips, live ISS position, and NASA alert sign-up.",
-    url: "https://www.dateandtimezone.com/iss-passes",
+    url: "https://jayoti.com/time/iss-passes",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone ISS Pass Predictions",
+        alt: "Jayoti ISS Pass Predictions",
       },
     ],
   },

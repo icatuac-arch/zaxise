@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Timezone Challenge — Test Your World Time Knowledge",
   description:
-    "Think you know world timezones? Take the DateAndTimezone Timezone Challenge! Guess the correct time for cities around the globe. Fun quiz with difficulty levels, scoring, and streak bonuses.",
+    "Think you know world timezones? Take the Jayoti Timezone Challenge! Guess the correct time for cities around the globe. Fun quiz with difficulty levels, scoring, and streak bonuses.",
   keywords: [
     "timezone quiz",
     "world time quiz",
@@ -18,13 +18,13 @@ export const metadata: Metadata = {
     title: "Timezone Challenge — Test Your World Time Knowledge",
     description:
       "Think you know world timezones? Guess the correct time for cities around the globe. Fun quiz with scoring and streak bonuses.",
-    url: "https://www.dateandtimezone.com/timezone-quiz",
+    url: "https://jayoti.com/time/timezone-quiz",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone — Timezone Challenge Quiz",
+        alt: "Jayoti — Timezone Challenge Quiz",
       },
     ],
   },

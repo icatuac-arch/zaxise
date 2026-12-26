@@ -194,7 +194,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
   const continentBarColor = getContinentColor(country.continent);
 
   return (
-    <main className="min-h-screen bg-[var(--paper)]">
+    <div className="min-h-screen bg-[var(--paper)]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(countryJsonLd) }}
@@ -696,6 +696,6 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
           </section>
         )}
       </div>
-    </main>
+    </div>
   );
 }

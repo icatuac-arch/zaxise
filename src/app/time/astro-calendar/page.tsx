@@ -156,7 +156,7 @@ function generateICS(event: AstroEvent): string {
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//DateAndTimezone//Astro Calendar//EN',
+    'PRODID:-//Jayoti//Astro Calendar//EN',
     'BEGIN:VEVENT',
     `DTSTART;VALUE=DATE:${startDate}`,
     `DTEND;VALUE=DATE:${endDate}`,

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: "Space Trivia — How Well Do You Know Space?",
     description:
       "Test your space knowledge with trivia about planets, missions, and astronauts.",
-    url: "https://www.dateandtimezone.com/quiz/space",
+    url: "https://jayoti.com/time/quiz/space",
   },
 };
 

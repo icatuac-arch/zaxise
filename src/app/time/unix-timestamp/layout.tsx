@@ -18,14 +18,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Unix Timestamp Converter — Epoch Time Tool",
     description:
-      "Convert Unix timestamps to dates and dates to timestamps. Live ticking clock, timezone support, and more on DateAndTimezone.",
-    url: "https://www.dateandtimezone.com/unix-timestamp",
+      "Convert Unix timestamps to dates and dates to timestamps. Live ticking clock, timezone support, and more on Jayoti.",
+    url: "https://jayoti.com/time/unix-timestamp",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone Unix Timestamp Converter",
+        alt: "Jayoti Unix Timestamp Converter",
       },
     ],
   },

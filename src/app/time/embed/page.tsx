@@ -49,7 +49,7 @@ export default function EmbedPage() {
     const src = typeof window !== 'undefined'
       ? `${window.location.origin}/embed/widget?${params.toString()}`
       : `/embed/widget?${params.toString()}`;
-    return `<iframe src="${src}" width="${dimensions.width}" height="${dimensions.height}" style="border:none;border-radius:12px;" title="DateAndTimezone Clock Widget"></iframe>`;
+    return `<iframe src="${src}" width="${dimensions.width}" height="${dimensions.height}" style="border:none;border-radius:12px;" title="Jayoti Clock Widget"></iframe>`;
   }, [timezone, size, showDate, dimensions]);
 
   function handleCopy() {

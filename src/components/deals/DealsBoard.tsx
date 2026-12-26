@@ -705,7 +705,7 @@ export default function DealsBoard({
                     <div className="h-20 w-full rounded-lg bg-gray-50 flex items-center justify-center p-2 mb-2">
                       <img
                         src={deal.image_url.startsWith("https://muse.ai") ? `/api/img?url=${encodeURIComponent(deal.image_url)}` : deal.image_url}
-                        alt=""
+                        alt={deal.product_name}
                         className="max-h-full max-w-full object-contain"
                         loading="lazy"
                       />
@@ -828,7 +828,7 @@ export default function DealsBoard({
         {/* Search result count */}
         {search.trim() && (
           <p className="mt-3 text-sm font-medium text-[var(--primary)]">
-            {totalFiltered} result{totalFiltered !== 1 ? "s" : ""} for &lsquo;{search.trim()}&rsquo;
+            {`${totalFiltered} ${totalFiltered !== 1 ? "results" : "result"} for`} &lsquo;{search.trim()}&rsquo;
           </p>
         )}
       </div>
@@ -922,7 +922,7 @@ export default function DealsBoard({
                     <div className="h-20 w-full rounded-lg bg-gray-50 flex items-center justify-center p-2 mb-2">
                       <img
                         src={deal.image_url.startsWith("https://muse.ai") ? `/api/img?url=${encodeURIComponent(deal.image_url)}` : deal.image_url}
-                        alt=""
+                        alt={deal.product_name}
                         className="max-h-full max-w-full object-contain"
                         loading="lazy"
                       />
@@ -1036,7 +1036,7 @@ export default function DealsBoard({
                       <div className="h-20 w-full rounded-lg bg-gray-50 flex items-center justify-center p-2 mb-2">
                         <img
                           src={proxyImg(deal.image_url)}
-                          alt=""
+                          alt={deal.product_name}
                           className="max-h-full max-w-full object-contain"
                           loading="lazy"
                         />
@@ -1181,7 +1181,7 @@ export default function DealsBoard({
                     <div className="h-20 w-full rounded-lg bg-gray-50 flex items-center justify-center p-2 mb-2">
                       <img
                         src={deal.image_url.startsWith("https://muse.ai") ? `/api/img?url=${encodeURIComponent(deal.image_url)}` : deal.image_url}
-                        alt=""
+                        alt={deal.product_name}
                         className="max-h-full max-w-full object-contain"
                         loading="lazy"
                       />

@@ -19,14 +19,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "World Population Clock — Live Real-Time Counter",
     description:
-      "Watch the world population grow in real-time. Live births, deaths, growth stats, and milestones on DateAndTimezone.",
-    url: "https://www.dateandtimezone.com/population-clock",
+      "Watch the world population grow in real-time. Live births, deaths, growth stats, and milestones on Jayoti.",
+    url: "https://jayoti.com/time/population-clock",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone World Population Clock",
+        alt: "Jayoti World Population Clock",
       },
     ],
   },

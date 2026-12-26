@@ -21,14 +21,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Dark Sky & Stargazing Guide — Bortle Scale, Dark Sky Parks & Tips",
     description:
-      "Bortle Scale explained, certified dark sky parks worldwide, stargazing tips, equipment guide, and tonight's sky highlights. Free on DateAndTimezone.",
-    url: "https://www.dateandtimezone.com/dark-sky",
+      "Bortle Scale explained, certified dark sky parks worldwide, stargazing tips, equipment guide, and tonight's sky highlights. Free on Jayoti.",
+    url: "https://jayoti.com/time/dark-sky",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone Dark Sky & Stargazing Guide",
+        alt: "Jayoti Dark Sky & Stargazing Guide",
       },
     ],
   },

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Astronomy Dashboard — Moon Phases, Eclipses, Planets & Space News",
   description:
-    "Track moon phases, upcoming solar and lunar eclipses, planet visibility, NASA's Astronomy Picture of the Day, and the latest space news. Your free astronomy dashboard on DateAndTimezone.",
+    "Track moon phases, upcoming solar and lunar eclipses, planet visibility, NASA's Astronomy Picture of the Day, and the latest space news. Your free astronomy dashboard on Jayoti.",
   keywords: [
     "moon phase today",
     "next eclipse",
@@ -19,14 +19,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Astronomy Dashboard — Moon Phases, Eclipses & Space News",
     description:
-      "Track moon phases, upcoming eclipses, planet visibility, NASA APOD, and the latest space news. Free astronomy dashboard on DateAndTimezone.",
-    url: "https://www.dateandtimezone.com/astronomy",
+      "Track moon phases, upcoming eclipses, planet visibility, NASA APOD, and the latest space news. Free astronomy dashboard on Jayoti.",
+    url: "https://jayoti.com/time/astronomy",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone Astronomy Dashboard",
+        alt: "Jayoti Astronomy Dashboard",
       },
     ],
   },

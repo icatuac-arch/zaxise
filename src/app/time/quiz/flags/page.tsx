@@ -492,7 +492,7 @@ export default function FlagsQuizPage() {
 
   const shareResult = () => {
     const correctCount = results.filter(r => r.correct).length
-    const text = `I scored ${correctCount}/10 on the DateAndTimezone Flags & Countries quiz! Can you beat me? https://www.dateandtimezone.com/quiz/flags`
+    const text = `I scored ${correctCount}/10 on the Jayoti Flags & Countries quiz! Can you beat me? https://jayoti.com/time/quiz/flags`
     if (navigator.share) {
       navigator.share({ text })
     } else {

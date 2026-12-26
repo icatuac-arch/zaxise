@@ -22,14 +22,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Solar Weather & Aurora Forecast — Live Kp Index & Viewing Guide",
     description:
-      "Real-time solar weather data, aurora visibility forecast, and the best places to see the Northern Lights. Free on DateAndTimezone.",
-    url: "https://www.dateandtimezone.com/solar-weather",
+      "Real-time solar weather data, aurora visibility forecast, and the best places to see the Northern Lights. Free on Jayoti.",
+    url: "https://jayoti.com/time/solar-weather",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone Solar Weather & Aurora Forecast",
+        alt: "Jayoti Solar Weather & Aurora Forecast",
       },
     ],
   },

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: "Astronomy Basics Quiz — Stars, Constellations & The Cosmos",
     description:
       "Test your astronomy knowledge about stars, constellations, and the cosmos!",
-    url: "https://www.dateandtimezone.com/quiz/astronomy",
+    url: "https://jayoti.com/time/quiz/astronomy",
   },
 };
 

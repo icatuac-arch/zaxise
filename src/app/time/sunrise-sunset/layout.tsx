@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Sunrise & Sunset Calculator — DateAndTimezone",
+  title: "Sunrise & Sunset Calculator — Jayoti",
   description:
     "Calculate sunrise, sunset, twilight times, day length, golden hour, and solar noon for any city worldwide. 7-day forecast with visual timeline.",
   keywords: [
@@ -17,10 +17,10 @@ export const metadata: Metadata = {
     "nautical twilight",
     "astronomical twilight",
     "sun position",
-    "DateAndTimezone",
+    "Jayoti",
   ],
   openGraph: {
-    title: "Sunrise & Sunset Calculator — DateAndTimezone",
+    title: "Sunrise & Sunset Calculator — Jayoti",
     description:
       "Calculate sunrise, sunset, twilight, golden hour, and day length for 50+ cities worldwide. Visual timeline and 7-day forecast.",
     type: "website",

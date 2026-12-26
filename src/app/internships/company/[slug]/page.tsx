@@ -138,7 +138,7 @@ async function CompanyContent({ slug }: { slug: string }) {
             <div>
               <h1 className="text-3xl font-extrabold" style={{ color: "var(--ink)" }}>{companyName}</h1>
               <p style={{ color: "var(--muted)" }}>
-                {postings.length} open position{postings.length !== 1 ? "s" : ""}
+                {`${postings.length} open ${postings.length !== 1 ? "positions" : "position"}`}
               </p>
             </div>
           </div>

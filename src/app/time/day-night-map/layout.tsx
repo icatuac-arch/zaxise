@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     title: "Live Day & Night Map — Real-Time Earth Sunlight",
     description:
       "See where it's day and night on Earth right now with our real-time solar terminator map.",
-    url: "https://www.dateandtimezone.com/day-night-map",
+    url: "https://jayoti.com/time/day-night-map",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone Live Day & Night Map",
+        alt: "Jayoti Live Day & Night Map",
       },
     ],
   },

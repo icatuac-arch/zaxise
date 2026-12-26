@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: "Flags & Countries Quiz — Match Flags to Countries",
     description:
       "Can you match country flags to their names? Test your geography knowledge!",
-    url: "https://www.dateandtimezone.com/quiz/flags",
+    url: "https://jayoti.com/time/quiz/flags",
   },
 };
 

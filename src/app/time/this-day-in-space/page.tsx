@@ -1637,7 +1637,7 @@ export default function ThisDayInSpacePage() {
   const handleShare = useCallback(() => {
     const ev = events[0];
     if (!ev) return;
-    const text = `On ${dayLabel}, ${ev.year}: ${ev.title} — ${ev.description}\n\nvia DateAndTimezone.com/this-day-in-space`;
+    const text = `On ${dayLabel}, ${ev.year}: ${ev.title} — ${ev.description}\n\nvia Jayoti.com/this-day-in-space`;
     navigator.clipboard.writeText(text).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);

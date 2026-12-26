@@ -519,7 +519,7 @@ export default function ContinentsPage() {
           {searchResults && searchResults.length > 0 && (
             <div className="mx-auto mt-4 max-w-4xl">
               <p className="mb-3 text-sm" style={{ color: 'var(--muted)' }}>
-                {searchResults.length} result{searchResults.length !== 1 ? 's' : ''} found
+                {`${searchResults.length} ${searchResults.length !== 1 ? 'results' : 'result'} found`}
               </p>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {searchResults.map((r, i) => (

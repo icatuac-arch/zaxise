@@ -20,13 +20,13 @@ export const metadata: Metadata = {
     title: "This Day in Space History — On This Day in Space",
     description:
       "Discover what happened in space exploration on this day. Historic launches, Moon landings, and milestones for every day of the year.",
-    url: "https://www.dateandtimezone.com/this-day-in-space",
+    url: "https://jayoti.com/time/this-day-in-space",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone — This Day in Space History",
+        alt: "Jayoti — This Day in Space History",
       },
     ],
   },

@@ -357,7 +357,7 @@ export default function ZodiacPage() {
 
   const handleShare = useCallback(() => {
     if (!results) return;
-    const text = `My Cosmic Birthday Profile:\nWestern Zodiac: ${results.western.symbol} ${results.western.name}\nChinese Zodiac: ${results.chinese.animal.emoji} ${results.chinese.element} ${results.chinese.animal.name}\nBirth Moon Phase: ${results.moonPhase.emoji} ${results.moonPhase.phase}\n\nDiscover yours at DateAndTimezone.com/zodiac`;
+    const text = `My Cosmic Birthday Profile:\nWestern Zodiac: ${results.western.symbol} ${results.western.name}\nChinese Zodiac: ${results.chinese.animal.emoji} ${results.chinese.element} ${results.chinese.animal.name}\nBirth Moon Phase: ${results.moonPhase.emoji} ${results.moonPhase.phase}\n\nDiscover yours at Jayoti.com/zodiac`;
     navigator.clipboard.writeText(text).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
@@ -661,7 +661,7 @@ export default function ZodiacPage() {
               <div className="flex gap-3">
                 <Info className="mt-0.5 h-5 w-5 flex-shrink-0 text-amber-400" />
                 <p className="text-sm leading-relaxed text-amber-200/80">
-                  This is for entertainment purposes. DateAndTimezone is a science
+                  This is for entertainment purposes. Jayoti is a science
                   and astronomy site — zodiac calculations are included as a fun
                   cultural reference. Moon phase calculations use the synodic
                   month approximation. Cosmic facts are estimates based on

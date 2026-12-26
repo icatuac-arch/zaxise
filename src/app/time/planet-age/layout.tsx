@@ -19,14 +19,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Your Age on Other Planets — Planet Age Calculator",
     description:
-      "Calculate your age, weight, and number of sunrises on every planet in the Solar System. Fun interactive space calculator on DateAndTimezone.",
-    url: "https://www.dateandtimezone.com/planet-age",
+      "Calculate your age, weight, and number of sunrises on every planet in the Solar System. Fun interactive space calculator on Jayoti.",
+    url: "https://jayoti.com/time/planet-age",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DateAndTimezone Planet Age Calculator",
+        alt: "Jayoti Planet Age Calculator",
       },
     ],
   },
