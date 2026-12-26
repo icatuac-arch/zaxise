@@ -276,8 +276,8 @@ function NearMePageInner() {
         ))}
       </div>
 
-      {/* Loading skeleton */}
-      {loading && metro && (
+      {/* Loading skeleton — only when no category selected */}
+      {!selectedCategory && loading && metro && (
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 6 }).map((_, i) => (
             <div
@@ -298,8 +298,8 @@ function NearMePageInner() {
         </div>
       )}
 
-      {/* Category grid */}
-      {(!loading || !metro) && (
+      {/* Category grid — hidden when a category is selected */}
+      {!selectedCategory && (!loading || !metro) && (
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visibleCategories.map((cat) => {
             const count = cardCounts[cat.slug] ?? 0;
@@ -351,17 +351,42 @@ function NearMePageInner() {
         </div>
       )}
 
-      {/* Show listings when a category is selected */}
+      {/* When category selected: show listings prominently INSTEAD of grid */}
       {selectedCategory && (
-        <div className="mt-8">
-          <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-[22px] font-[650]" style={{ letterSpacing: "-0.5px", color: "var(--ink)" }}>
-              {selectedCatDef?.icon} {selectedCatDef?.display || selectedCategory}
-              {metro ? ` in ${metroLabel}` : ""}
-            </h2>
-            <Link href="/near-me" className="text-[13px] font-[600]" style={{ color: "var(--primary)" }}>
+        <div className="mt-6">
+          <div className="mb-5 flex items-center justify-between">
+            <div>
+              <h2 className="text-[28px] font-[700]" style={{ letterSpacing: "-1px", color: "var(--ink)" }}>
+                {selectedCatDef?.icon} {selectedCatDef?.display || selectedCategory}
+              </h2>
+              <p className="mt-1 text-[14px]" style={{ color: "var(--muted)" }}>
+                {metro ? `Showing listings in ${metroLabel}` : "Select a metro to see listings"}
+              </p>
+            </div>
+            <Link
+              href={`/near-me${metro ? `?metro=${metro}` : ""}`}
+              className="rounded-full border px-4 py-2 text-[13px] font-[600] transition-colors hover:bg-[var(--tint)]"
+              style={{ borderColor: "var(--line)", color: "var(--primary)" }}
+            >
               ← All categories
             </Link>
+          </div>
+          {/* Quick category switcher */}
+          <div className="mb-6 flex gap-2 overflow-x-auto pb-2">
+            {CATEGORIES.filter(c => !metro || (cardCounts[c.slug] ?? 0) > 0).map(cat => (
+              <Link
+                key={cat.slug}
+                href={`/near-me?category=${cat.slug}${metro ? `&metro=${metro}` : ""}`}
+                className="flex-none rounded-full px-3 py-1.5 text-[12px] font-[600] transition-colors"
+                style={{
+                  background: cat.slug === selectedCategory ? "var(--primary)" : "var(--tint)",
+                  color: cat.slug === selectedCategory ? "white" : "var(--ink)",
+                  border: `1px solid ${cat.slug === selectedCategory ? "var(--primary)" : "var(--line)"}`,
+                }}
+              >
+                {cat.icon} {cat.display}
+              </Link>
+            ))}
           </div>
           <NearMeListings
             category={selectedCategory}
@@ -372,7 +397,7 @@ function NearMePageInner() {
       )}
 
       {/* Empty state when metro selected but nothing found */}
-      {metro && !loading && visibleCategories.length === 0 && (
+      {!selectedCategory && metro && !loading && visibleCategories.length === 0 && (
         <div
           className="mt-8 rounded-[14px] border p-8 text-center"
           style={{ borderColor: "var(--line)" }}
