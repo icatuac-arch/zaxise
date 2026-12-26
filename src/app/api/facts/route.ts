@@ -64,14 +64,21 @@ export async function GET(request: NextRequest) {
   // Return category counts (bundled + Supabase)
   if (counts === "true") {
     const bundledCounts = getCategoryCounts();
-    // Get Supabase category counts efficiently
+    // Get Supabase category counts (paginate past 1000-row default)
     const sbCounts: Record<string, number> = {};
     try {
       const sb = getSupabaseAdmin();
-      const { data } = await sb.from("facts").select("category");
-      for (const f of data || []) {
-        const cat = f.category || "uncategorized";
-        sbCounts[cat] = (sbCounts[cat] || 0) + 1;
+      let from = 0;
+      const pageSize = 1000;
+      while (true) {
+        const { data } = await sb.from("facts").select("category").range(from, from + pageSize - 1);
+        if (!data?.length) break;
+        for (const f of data) {
+          const cat = f.category || "uncategorized";
+          sbCounts[cat] = (sbCounts[cat] || 0) + 1;
+        }
+        if (data.length < pageSize) break;
+        from += pageSize;
       }
     } catch {}
     // Merge categories
@@ -187,12 +194,21 @@ export async function GET(request: NextRequest) {
     paginated = sbFacts.slice(sbOffset, sbOffset + limit);
   }
 
-  // Merge categories from bundled + Supabase
+  // Merge categories from bundled + Supabase (paginate to get all rows)
   let sbCatNames: string[] = [];
   try {
     const sb = getSupabaseAdmin();
-    const { data } = await sb.from("facts").select("category");
-    sbCatNames = [...new Set((data || []).map((f: any) => f.category).filter(Boolean))];
+    const allCats: string[] = [];
+    let from = 0;
+    const pageSize = 1000;
+    while (true) {
+      const { data } = await sb.from("facts").select("category").range(from, from + pageSize - 1);
+      if (!data?.length) break;
+      for (const f of data) if (f.category) allCats.push(f.category);
+      if (data.length < pageSize) break;
+      from += pageSize;
+    }
+    sbCatNames = [...new Set(allCats)];
   } catch {}
   const allCategories = [...new Set([...CATEGORIES, ...sbCatNames])];
 
