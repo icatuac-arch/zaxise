@@ -789,11 +789,11 @@ export default function DidYouKnowHome() {
 
           <div className="flex flex-wrap justify-center gap-4">
             {[
-              { emoji: '🎮', label: 'Play Quiz', href: '/quiz', gradient: 'linear-gradient(135deg, var(--primary), var(--primary-light))' },
-              { emoji: '🗺️', label: 'Explore Map', href: '/map', gradient: 'linear-gradient(135deg, #43e97b, #38f9d7)' },
-              { emoji: '🏆', label: 'Challenge Mode', href: '/challenge', gradient: 'linear-gradient(135deg, #f093fb, #f5576c)' },
-              { emoji: '📚', label: 'Browse All', href: '/browse', gradient: 'linear-gradient(135deg, #4facfe, #00f2fe)' },
-              { emoji: '🎓', label: 'Learn Something', href: '/learn', gradient: 'linear-gradient(135deg, #fccb90, #d57eeb)' },
+              { emoji: '🎮', label: 'Play Quiz', href: '/facts/quiz', gradient: 'linear-gradient(135deg, var(--primary), var(--primary-light))' },
+              { emoji: '🗺️', label: 'Explore Map', href: '/facts/map', gradient: 'linear-gradient(135deg, #43e97b, #38f9d7)' },
+              { emoji: '🏆', label: 'Challenge Mode', href: '/facts/challenge', gradient: 'linear-gradient(135deg, #f093fb, #f5576c)' },
+              { emoji: '📚', label: 'Browse All', href: '/facts/browse', gradient: 'linear-gradient(135deg, #4facfe, #00f2fe)' },
+              { emoji: '🎓', label: 'Learn Something', href: '/facts/learn', gradient: 'linear-gradient(135deg, #fccb90, #d57eeb)' },
             ].map(cta => (
               <Link
                 key={cta.href}
