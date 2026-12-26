@@ -266,24 +266,61 @@ function SearchPageInner() {
               We couldn&apos;t find anything matching &ldquo;{activeQuery}&rdquo;. Try different keywords or browse our popular sections below.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
-              {['Tools', 'Calculators', 'Time & Space', 'Travel', 'Facts'].map((section) => (
+              {[
+                { label: 'Tools', href: '/tools' },
+                { label: 'Calculators', href: '/calc' },
+                { label: 'Time & Space', href: '/time' },
+                { label: 'Travel', href: '/travel' },
+                { label: 'Guides', href: '/life' },
+                { label: 'Classifieds', href: '/classifieds' },
+                { label: 'Deals', href: '/deals' },
+                { label: 'Careers', href: '/internships' },
+                { label: 'Facts', href: '/facts' },
+              ].map((section) => (
                 <Link
-                  key={section}
-                  href={
-                    section === 'Tools' ? '/tools' :
-                    section === 'Calculators' ? '/calc' :
-                    section === 'Time & Space' ? '/time' :
-                    section === 'Travel' ? '/travel' :
-                    '/facts'
-                  }
+                  key={section.label}
+                  href={section.href}
                   className="px-4 py-2 rounded-lg border border-line text-sm font-medium hover:border-[var(--focus-ring)] hover:text-[var(--primary)] transition-colors"
                 >
-                  {section}
+                  {section.label}
                 </Link>
               ))}
             </div>
           </div>
         )}
+
+        {/* Browse links for sections not represented in results */}
+        {!loading && activeQuery && results.length > 0 && (() => {
+          const resultTypes = new Set(results.map(r => r.type));
+          const ALL_SECTIONS = [
+            { type: 'tool', title: 'Tools', href: '/tools' },
+            { type: 'calculator', title: 'Calculators', href: '/calc' },
+            { type: 'guide', title: 'Guides', href: '/life' },
+            { type: 'travel', title: 'Travel', href: '/travel' },
+            { type: 'classified', title: 'Classifieds', href: '/classifieds' },
+            { type: 'internship', title: 'Careers', href: '/internships' },
+            { type: 'deal', title: 'Deals', href: '/deals' },
+            { type: 'event', title: 'Events', href: 'https://indianprograms.com' },
+          ];
+          const missing = ALL_SECTIONS.filter(s => !resultTypes.has(s.type));
+          if (missing.length === 0) return null;
+          return (
+            <div className="mb-8 p-4 rounded-xl border border-line bg-[var(--tint)]">
+              <p className="text-xs text-muted mb-2 font-medium">Not finding what you need? Browse more sections:</p>
+              <div className="flex flex-wrap gap-2">
+                {missing.map(s => (
+                  <Link
+                    key={s.type}
+                    href={s.href}
+                    className="px-3 py-1.5 rounded-full bg-white border border-line text-xs font-medium text-ink hover:border-[var(--focus-ring)] hover:text-[var(--primary)] transition-colors"
+                  >
+                    Browse {s.title}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          );
+        })()}
 
         {/* Grouped results */}
         {!loading && grouped.map(([typeKey, items]) => {

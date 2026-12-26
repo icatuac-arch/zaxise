@@ -212,6 +212,11 @@ function getDietaryColor(diet: string) {
   return 'bg-slate-100 text-slate-700 border-slate-300';
 }
 
+/** Convert Celsius to Fahrenheit */
+function cToF(c: number): number {
+  return Math.round(c * 9 / 5 + 32);
+}
+
 function getTemperatureBarColor(temp: number, maxTemp: number) {
   const ratio = maxTemp > 0 ? temp / maxTemp : 0.5;
   if (ratio > 0.85) return 'from-red-500 to-orange-400';
@@ -311,11 +316,11 @@ export default async function CityPage({
                 <div className="flex items-center gap-2 mt-1">
                   <Thermometer className="w-5 h-5" />
                   <span className="text-3xl font-bold">
-                    {currentWeather.tempHigh ?? currentWeather.highC ?? currentWeather.high ?? '--'}°C
+                    {(() => { const h = currentWeather.tempHigh ?? currentWeather.highC ?? currentWeather.high ?? null; return h != null ? `${h}°C (${cToF(h)}°F)` : '--'; })()}
                   </span>
                 </div>
                 <span className="text-xs text-white/70">
-                  Low: {currentWeather.tempLow ?? currentWeather.lowC ?? currentWeather.low ?? '--'}°C
+                  Low: {(() => { const l = currentWeather.tempLow ?? currentWeather.lowC ?? currentWeather.low ?? null; return l != null ? `${l}°C (${cToF(l)}°F)` : '--'; })()}
                 </span>
               </div>
             )}
@@ -710,7 +715,7 @@ export default async function CityPage({
                       key={i}
                       className={`flex flex-col items-center gap-1 rounded-xl py-1.5 -my-1 transition-all ${isCurrentMonth ? 'bg-gradient-to-b from-amber-50 to-orange-50 ring-2 ring-amber-300 shadow-md' : 'hover:bg-slate-50'}`}
                     >
-                      <span className={`text-xs font-bold ${isCurrentMonth ? 'text-amber-700' : 'text-[var(--dark)]'}`}>
+                      <span className={`text-xs font-bold ${isCurrentMonth ? 'text-amber-700' : 'text-[var(--dark)]'}`} title={(() => { const h = month.tempHigh ?? month.highC ?? null; return h != null ? `${h}°C (${cToF(h)}°F)` : ''; })()}>
                         {month.tempHigh ?? month.highC ?? '--'}°
                       </span>
                       <div className="w-full h-24 bg-slate-50 rounded-lg relative overflow-hidden mx-1">
@@ -719,7 +724,7 @@ export default async function CityPage({
                           style={{ height: `${Math.max(barHeight, 10)}%` }}
                         />
                       </div>
-                      <span className="text-xs text-slate-400">
+                      <span className="text-xs text-slate-400" title={(() => { const l = month.tempLow ?? month.lowC ?? null; return l != null ? `${l}°C (${cToF(l)}°F)` : ''; })()}>
                         {month.tempLow ?? month.lowC ?? '--'}°
                       </span>
                       <div className="flex items-center gap-0.5 text-xs text-sky-500">
@@ -735,7 +740,7 @@ export default async function CityPage({
               </div>
               <div className="flex items-center justify-center gap-6 mt-4 text-xs text-slate-500">
                 <span className="flex items-center gap-1">
-                  <Thermometer className="w-3 h-3 text-[var(--primary)]" /> Temperature (°C)
+                  <Thermometer className="w-3 h-3 text-[var(--primary)]" /> Temperature °C (hover for °F)
                 </span>
                 <span className="flex items-center gap-1">
                   <Droplets className="w-3 h-3 text-sky-500" /> Rainfall (mm)

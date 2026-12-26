@@ -90,7 +90,7 @@ function WeatherChart({ countryId }: { countryId: string }) {
       <h3 className="font-heading text-xl font-semibold text-[var(--dark)] mb-1">
         Monthly Weather — {city.name}
       </h3>
-      <p className="text-sm text-[var(--dark)]/50 mb-4">Temperature (C) and Rainfall (mm)</p>
+      <p className="text-sm text-[var(--dark)]/50 mb-4">Temperature °C (hover bars for °F) and Rainfall (mm)</p>
 
       <div className="flex items-center gap-4 text-xs text-[var(--dark)]/60 mb-3">
         <span className="flex items-center gap-1">

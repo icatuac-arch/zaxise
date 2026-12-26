@@ -27,6 +27,8 @@ function getMonthWeather(city: City) {
   return city.weather[CURRENT_MONTH_INDEX] || city.weather[0];
 }
 
+function cToF(c: number): number { return Math.round(c * 9 / 5 + 32); }
+
 function parseBudgetNumber(budgetStr: string): number {
   const match = budgetStr.match(/[\d,]+/);
   return match ? parseInt(match[0].replace(',', ''), 10) : 0;
@@ -280,7 +282,7 @@ export default function ComparePage() {
                     label={`Weather (${MONTH_NAMES[CURRENT_MONTH_INDEX]})`}
                     values={selectedCities.map((c) => {
                       const w = getMonthWeather(c);
-                      return w ? `${w.tempHigh}/${w.tempLow}°C — ${w.description}` : 'N/A';
+                      return w ? `${w.tempHigh}°C (${cToF(w.tempHigh)}°F) / ${w.tempLow}°C (${cToF(w.tempLow)}°F) — ${w.description}` : 'N/A';
                     })}
                   />
                   <Row

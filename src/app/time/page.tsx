@@ -484,7 +484,7 @@ function HeroSection({ userTz, dateStr, weekNum }: { userTz: string | null; date
                 <span className="text-muted-dark">·</span>
                 <Link href="/time/weather" className="flex items-center gap-2 rounded-lg px-3 py-1.5 border border-card-border bg-card-bg/40 hover:border-primary/40 transition-colors">
                   <span className="text-lg">{getWeatherEmoji(weather.desc)}</span>
-                  <span className="font-bold text-white">{weather.temp}°C</span>
+                  <span className="font-bold text-white">{weather.temp}°C ({Math.round(weather.temp * 9 / 5 + 32)}°F)</span>
                   <span className="text-xs text-muted capitalize hidden sm:inline">{weather.desc}</span>
                 </Link>
               </>
@@ -499,77 +499,7 @@ function HeroSection({ userTz, dateStr, weekNum }: { userTz: string | null; date
   );
 }
 
-// ─── Weather Widget (standalone, kept for /weather link) ─────
-function WeatherWidget({ userTz }: { userTz: string | null }) {
-  const [weather, setWeather] = useState<{ temp: number; desc: string; city: string; humidity: number; wind: number } | null>(null);
-
-  useEffect(() => {
-    if (!userTz) return;
-    const city = userTz.split('/').pop()?.replace(/_/g, ' ') || 'London';
-    fetch(`https://wttr.in/${encodeURIComponent(city)}?format=j1`)
-      .then(r => r.json())
-      .then(data => {
-        const c = data.current_condition[0];
-        const area = data.nearest_area[0];
-        setWeather({
-          temp: parseInt(c.temp_C),
-          desc: c.weatherDesc[0].value,
-          city: area.areaName[0].value,
-          humidity: parseInt(c.humidity),
-          wind: parseInt(c.windspeedKmph),
-        });
-      })
-      .catch(() => {});
-  }, [userTz]);
-
-  if (!weather) return null;
-
-  const getIcon = (d: string) => {
-    const desc = d.toLowerCase();
-    if (desc.includes('rain')) return '🌧️';
-    if (desc.includes('cloud') || desc.includes('overcast')) return '☁️';
-    if (desc.includes('snow')) return '❄️';
-    if (desc.includes('thunder')) return '⛈️';
-    if (desc.includes('clear') || desc.includes('sunny')) return '☀️';
-    if (desc.includes('fog') || desc.includes('mist')) return '🌫️';
-    return '🌤️';
-  };
-
-  return (
-    <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="font-heading text-lg font-bold text-white flex items-center gap-2">
-          <Cloud className="w-5 h-5 text-sky-400" /> Weather
-        </h2>
-        <Link href="/time/weather" className="text-xs text-primary hover:text-primary/80 transition-colors">
-          Full weather page →
-        </Link>
-      </div>
-      <div className="rounded-xl border border-card-border bg-card-bg/40 p-5 flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <span className="text-4xl">{getIcon(weather.desc)}</span>
-          <div>
-            <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-bold text-white">{weather.temp}°C</span>
-            </div>
-            <p className="text-sm text-muted capitalize">{weather.desc}</p>
-            <p className="text-xs text-muted-dark flex items-center gap-1 mt-0.5"><MapPin className="w-3 h-3" />{weather.city}</p>
-          </div>
-        </div>
-        <div className="hidden sm:flex gap-6 text-sm text-muted">
-          <div className="text-center">
-            <p className="text-white font-medium">{weather.humidity}%</p>
-            <p className="text-xs">Humidity</p>
-          </div>
-          <div className="text-center">
-            <p className="text-white font-medium">{weather.wind} km/h</p>
-            <p className="text-xs">Wind</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+// WeatherWidget removed — hero section is the single source of truth for location + weather
 
 // ─── Space News Widget ───────────────────────────────────────
 function SpaceNewsWidget() {
@@ -919,6 +849,9 @@ function DailyStreakCounter() {
     else if (streak >= 3) setMessage("Building momentum!");
     else setMessage("");
   }, [streak]);
+
+  // Don't show the streak widget until user has visited at least 2 consecutive days
+  if (streak < 2) return null;
 
   // Flame size grows with streak
   const flameSize = streak >= 30 ? "text-3xl" : streak >= 7 ? "text-2xl" : "text-xl";
