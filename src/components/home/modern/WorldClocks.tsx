@@ -138,7 +138,10 @@ export default function WorldClocks() {
                     color: active ? "var(--primary)" : "var(--ink)",
                     fontWeight: active ? 700 : 500,
                   }}>
-                  {active ? "✓ " : ""}{z.label}
+                  {active ? "✓ " : ""}{z.label}{" "}
+                  <span style={{ opacity: 0.6, fontSize: "10px" }}>
+                    {now ? new Intl.DateTimeFormat("en-US", { timeZone: z.zone, timeZoneName: "short" }).format(now).split(" ").pop() : ""}
+                  </span>
                 </button>
               );
             })}
