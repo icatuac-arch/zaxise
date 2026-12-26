@@ -355,7 +355,11 @@ function NearMePageInner() {
               ← All categories
             </Link>
           </div>
-          <NearMeListings category={selectedCategory} />
+          <NearMeListings
+            category={selectedCategory}
+            heading={selectedCatDef?.display || selectedCategory}
+            subtitle={metro ? `Browse ${selectedCatDef?.display || selectedCategory} listings in ${metroLabel}` : `Browse all ${selectedCatDef?.display || selectedCategory} listings`}
+          />
         </div>
       )}
 
