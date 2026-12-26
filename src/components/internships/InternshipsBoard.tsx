@@ -29,6 +29,58 @@ function parsePay(payString: string | null): { low: number; high: number } | nul
   return { low: Math.min(...parsed), high: Math.max(...parsed) };
 }
 
+/**
+ * Normalize pay display: detect when value > 1000 and labeled "hour"
+ * (likely annual salary mislabeled) and re-format with correct unit.
+ */
+function formatPay(payString: string | null): string {
+  if (!payString || !payString.trim()) return "";
+  const s = payString.trim();
+  const lc = s.toLowerCase();
+
+  // Detect "per hour" or "/hr" or "/hour" variants
+  const isHourlyLabel = /\b(per\s*hour|\/\s*h(ou)?r|hourly)\b/i.test(s);
+
+  if (isHourlyLabel) {
+    const parsed = parsePay(s);
+    if (parsed) {
+      // If the "hourly" value is > 1000, it's almost certainly annual
+      if (parsed.high > 1000) {
+        const fmtLow = "$" + parsed.low.toLocaleString("en-US", { maximumFractionDigits: 0 });
+        if (parsed.low !== parsed.high) {
+          const fmtHigh = "$" + parsed.high.toLocaleString("en-US", { maximumFractionDigits: 0 });
+          return `${fmtLow} - ${fmtHigh}/yr`;
+        }
+        return `${fmtLow}/yr`;
+      }
+      // If hourly value is > 200, also suspicious — treat as monthly
+      if (parsed.high > 200) {
+        const fmtLow = "$" + parsed.low.toLocaleString("en-US", { maximumFractionDigits: 0 });
+        if (parsed.low !== parsed.high) {
+          const fmtHigh = "$" + parsed.high.toLocaleString("en-US", { maximumFractionDigits: 0 });
+          return `${fmtLow} - ${fmtHigh}/mo`;
+        }
+        return `${fmtLow}/mo`;
+      }
+    }
+  }
+
+  // Add unit label if none present
+  if (!/\/(hr|hour|mo|month|yr|year|wk|week)/i.test(s) && !/per\s+(hour|month|year|week)/i.test(s)) {
+    const parsed = parsePay(s);
+    if (parsed) {
+      if (parsed.high > 1000) {
+        // Bare number > 1000 with no unit — probably monthly or annual
+        if (parsed.high >= 10000) return s + "/yr";
+        return s + "/mo";
+      }
+      return s + "/hr";
+    }
+  }
+
+  return s;
+}
+
 interface Posting {
   id: string;
   title: string;
@@ -155,6 +207,22 @@ function downloadICS(posting: Posting) {
   URL.revokeObjectURL(a.href);
 }
 
+// ─── Location deduplication ────────────────────────────────────────
+function dedupeLocation(raw: string): string {
+  // Split by semicolons or " | ", trim, and deduplicate
+  const parts = raw.split(/[;|]/).map((s) => s.trim()).filter(Boolean);
+  const seen = new Set<string>();
+  const unique: string[] = [];
+  for (const part of parts) {
+    const key = part.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      unique.push(part);
+    }
+  }
+  return unique.join("; ");
+}
+
 // ─── Term normalization ────────────────────────────────────────────
 function normalizeTerm(raw: string): string {
   if (!raw) return "";
@@ -165,6 +233,8 @@ function normalizeTerm(raw: string): string {
   // Capitalize first letter
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
+
+const PAGE_SIZE = 48;
 
 export default function InternshipsBoard({ postings, feedDate }: { postings: Posting[]; feedDate: string }) {
   const [search, setSearch] = useState("");
@@ -180,6 +250,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
   const [selectedMajors, setSelectedMajors] = useState<string[]>([]);
   const [chipTooltip, setChipTooltip] = useState<string | null>(null);
   const [termFilter, setTermFilter] = useState<string[]>([]);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   // localStorage-backed state
   const [savedIds, setSavedIds] = useState<Set<string>>(new Set());
   const [appliedIds, setAppliedIds] = useState<Set<string>>(new Set());
@@ -498,7 +569,13 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
     setSelectedMajors([]);
     setTermFilter([]);
     setShowSavedOnly(false);
+    setVisibleCount(PAGE_SIZE);
   }
+
+  // Reset pagination when any filter changes
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [search, vertical, workMode, location, paidOnly, newThisWeekOnly, sortMode, durationFilter, housingFilter, selectedSkills, selectedMajors, termFilter, showSavedOnly]);
 
   // Count postings with housing/relocation for the filter label
   const housingCount = useMemo(() => {
@@ -603,23 +680,21 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
           </div>
           <div className="flex gap-3 overflow-x-auto pb-2">
             {stripPostings.map((p) => (
-              <a
+              <div
                 key={p.id}
-                href={p.apply_url}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="flex-shrink-0 w-[220px] rounded-xl border bg-white p-3 hover:shadow-md transition-all"
                 style={{ borderColor: "var(--line)" }}
               >
                 <Link
                   href={`/internships/company/${companyToSlug(p.company)}`}
-                  onClick={(e) => e.stopPropagation()}
                   className="text-xs font-bold hover:underline block"
                   style={{ color: "var(--primary)" }}
                 >
                   {p.company}
                 </Link>
-                <p className="text-sm font-semibold leading-snug line-clamp-2 mt-1" style={{ color: "var(--ink)" }}>{p.title}</p>
+                <a href={p.apply_url} target="_blank" rel="noopener noreferrer" className="block">
+                  <p className="text-sm font-semibold leading-snug line-clamp-2 mt-1" style={{ color: "var(--ink)" }}>{p.title}</p>
+                </a>
                 <div className="flex items-center gap-2 mt-2 text-[10px]" style={{ color: "var(--muted)" }}>
                   <span>{p.location || p.work_mode}</span>
                   {p.application_deadline && (
@@ -628,14 +703,14 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                 </div>
                 {p.pay && p.pay.trim() ? (
                   <span className="inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 mt-1.5 text-[9px] font-bold" style={{ background: "#F0FDF4", color: "#16a34a", border: "1px solid #bbf7d0" }}>
-                    <DollarSign className="h-2 w-2" />{p.pay}
+                    <DollarSign className="h-2 w-2" />{formatPay(p.pay)}
                   </span>
                 ) : (
                   <span className="inline-flex items-center rounded-full px-1.5 py-0.5 mt-1.5 text-[9px] font-semibold" style={{ background: "#F3F4F6", color: "#9CA3AF" }}>
-                    Unpaid
+                    Pay not disclosed
                   </span>
                 )}
-              </a>
+              </div>
             ))}
           </div>
         </div>
@@ -653,11 +728,8 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
             {closingSoon.map((p) => {
               const days = daysUntil(p.application_deadline);
               return (
-                <a
+                <div
                   key={`closing-${p.id}`}
-                  href={p.apply_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="flex items-center justify-between gap-3 rounded-xl border bg-white p-3 transition-all hover:shadow-md"
                   style={{ borderColor: days !== null && days <= 3 ? "#fca5a5" : "var(--line)" }}
                 >
@@ -665,7 +737,6 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                     <div className="flex items-center gap-2 flex-wrap">
                       <Link
                         href={`/internships/company/${companyToSlug(p.company)}`}
-                        onClick={(e) => e.stopPropagation()}
                         className="text-sm font-bold hover:underline"
                         style={{ color: "var(--primary)" }}
                       >
@@ -675,11 +746,11 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                       {isNewThisWeek(p.first_seen_at) && <NewBadge />}
                       {p.pay && p.pay.trim() ? (
                         <span className="inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: "#F0FDF4", color: "#16a34a", border: "1px solid #bbf7d0" }}>
-                          <DollarSign className="h-2.5 w-2.5" />{p.pay}
+                          <DollarSign className="h-2.5 w-2.5" />{formatPay(p.pay)}
                         </span>
                       ) : (
                         <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ background: "#F3F4F6", color: "#9CA3AF" }}>
-                          Unpaid
+                          Pay not disclosed
                         </span>
                       )}
                     </div>
@@ -691,10 +762,16 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                       </span>
                     </div>
                   </div>
-                  <div className="shrink-0 flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold text-white" style={{ background: "var(--primary)" }}>
+                  <a
+                    href={p.apply_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="shrink-0 flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold text-white"
+                    style={{ background: "var(--primary)" }}
+                  >
                     Apply <ExternalLink className="h-3 w-3" />
-                  </div>
-                </a>
+                  </a>
+                </div>
               );
             })}
           </div>
@@ -712,18 +789,14 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
           </div>
           <div className="flex gap-3 overflow-x-auto pb-2">
             {newThisWeek.slice(0, 15).map((p) => (
-              <a
+              <div
                 key={`new-${p.id}`}
-                href={p.apply_url}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="flex-shrink-0 w-[240px] rounded-xl border bg-white p-3 hover:shadow-md transition-all"
                 style={{ borderColor: "#bbf7d0" }}
               >
                 <div className="flex items-center gap-2 mb-1">
                   <Link
                     href={`/internships/company/${companyToSlug(p.company)}`}
-                    onClick={(e) => e.stopPropagation()}
                     className="text-xs font-bold hover:underline"
                     style={{ color: "var(--primary)" }}
                   >
@@ -731,17 +804,19 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                   </Link>
                   <NewBadge />
                 </div>
-                <p className="text-sm font-semibold leading-snug line-clamp-2" style={{ color: "var(--ink)" }}>{p.title}</p>
+                <a href={p.apply_url} target="_blank" rel="noopener noreferrer" className="block">
+                  <p className="text-sm font-semibold leading-snug line-clamp-2" style={{ color: "var(--ink)" }}>{p.title}</p>
+                </a>
                 <div className="flex items-center gap-2 mt-2 text-[10px]" style={{ color: "var(--muted)" }}>
                   <span>{p.location || (WORK_MODES[p.work_mode] || p.work_mode)}</span>
-                  {p.pay && <span className="font-semibold" style={{ color: "#16a34a" }}>· {p.pay}</span>}
+                  {p.pay && <span className="font-semibold" style={{ color: "#16a34a" }}>· {formatPay(p.pay)}</span>}
                 </div>
                 {p.application_deadline && (
                   <div className="mt-1 text-[10px]" style={{ color: "var(--muted)" }}>
                     Due {formatDate(p.application_deadline)}
                   </div>
                 )}
-              </a>
+              </div>
             ))}
           </div>
         </div>
@@ -1103,15 +1178,12 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
         </div>
       ) : (
         <div className="space-y-3">
-          {filtered.map((p) => {
+          {filtered.slice(0, visibleCount).map((p) => {
             const isNew = isNewThisWeek(p.first_seen_at);
             const ext = extractionCache.get(p.id);
             return (
-              <a
+              <div
                 key={p.id}
-                href={p.apply_url}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="block rounded-xl border bg-white p-5 transition-all hover:shadow-md"
                 style={{ borderColor: isNew ? "#bbf7d0" : "var(--line)" }}
               >
@@ -1120,7 +1192,6 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                     <div className="flex items-center gap-2 flex-wrap">
                       <Link
                         href={`/internships/company/${companyToSlug(p.company)}`}
-                        onClick={(e) => e.stopPropagation()}
                         className="text-sm font-bold hover:underline"
                         style={{ color: "var(--primary)" }}
                       >
@@ -1131,11 +1202,11 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                       </span>
                       {p.pay && p.pay.trim() ? (
                         <span className="inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: "#F0FDF4", color: "#16a34a", border: "1px solid #bbf7d0" }}>
-                          <DollarSign className="h-2.5 w-2.5" />{p.pay}
+                          <DollarSign className="h-2.5 w-2.5" />{formatPay(p.pay)}
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ background: "#F3F4F6", color: "#9CA3AF" }}>
-                          Unpaid
+                          Pay not disclosed
                         </span>
                       )}
                       {isNew && <NewBadge />}
@@ -1254,14 +1325,13 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                           {ext?.canonicalLocation.bucket === 'city' ? (
                             <Link
                               href={`/internships/location/${ext.canonicalLocation.slug}`}
-                              onClick={(e) => e.stopPropagation()}
                               className="hover:underline"
                               style={{ color: "var(--muted)" }}
                             >
-                              {p.location}
+                              {dedupeLocation(p.location)}
                             </Link>
                           ) : (
-                            p.location
+                            dedupeLocation(p.location)
                           )}
                         </span>
                       )}
@@ -1346,13 +1416,32 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                       </button>
                     </div>
                   </div>
-                  <div className="shrink-0 flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold text-white" style={{ background: "var(--primary)" }}>
+                  <a
+                    href={p.apply_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="shrink-0 flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold text-white"
+                    style={{ background: "var(--primary)" }}
+                  >
                     Apply <ExternalLink className="h-3 w-3" />
-                  </div>
+                  </a>
                 </div>
-              </a>
+              </div>
             );
           })}
+
+          {/* Load More button */}
+          {visibleCount < filtered.length && (
+            <div className="mt-6 text-center">
+              <button
+                onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                className="rounded-full border px-8 py-3 text-sm font-bold transition-all hover:shadow-md"
+                style={{ borderColor: "var(--line)", color: "var(--ink)", background: "var(--surface)" }}
+              >
+                Load more ({filtered.length - visibleCount} remaining)
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>

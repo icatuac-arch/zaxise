@@ -90,6 +90,9 @@ export default function DealsBoard({
   const [giftBudget, setGiftBudgetState] = useState<number | null>(null);
   // Day 27: Price adjustment filter
   const [priceAdjFilter, setPriceAdjFilter] = useState(false);
+  // Pagination — show 48 at a time with "Load More"
+  const DEALS_PER_PAGE = 48;
+  const [visibleCount, setVisibleCount] = useState(DEALS_PER_PAGE);
 
   const handleCompareToggle = useCallback((deal: TechDeal) => {
     setCompareIds((prev) => {
@@ -113,6 +116,11 @@ export default function DealsBoard({
 
   const compareDeals = deals.filter((d) => compareIds.has(d.id));
   const today = new Date().toISOString().slice(0, 10);
+
+  // Reset pagination when filters change
+  useEffect(() => {
+    setVisibleCount(DEALS_PER_PAGE);
+  }, [search, filterMode, activeCategory, activePriceBand, pickupFilter, priceAdjFilter]);
 
   // Load watched deals and gift list from localStorage on mount
   useEffect(() => {
@@ -318,7 +326,7 @@ export default function DealsBoard({
       return aCutoff.localeCompare(bCutoff);
     });
 
-  // "Hold List" — deals priced >5% above their 90-day low (likely Black Friday price)
+  // "Hold List" — deals priced >5% above their 90-day low
   const holdListDeals = deals
     .filter((d) => isHoldDeal(d))
     .sort((a, b) => getHoldOverpay(b) - getHoldOverpay(a));
@@ -459,7 +467,12 @@ export default function DealsBoard({
     filtered = filtered.filter((d) => d.price_adjustment_offered === true);
   }
 
-  const grouped = groupByCategory(filtered);
+  // Pagination: slice filtered for display, track total for "Load More"
+  const totalFiltered = filtered.length;
+  const paginatedFiltered = filtered.slice(0, visibleCount);
+  const hasMore = visibleCount < totalFiltered;
+
+  const grouped = groupByCategory(paginatedFiltered);
   const presentCategories = Array.from(grouped.keys());
 
   // All categories present in today's feed for the filter chips (uses normalized values)
@@ -668,11 +681,11 @@ export default function DealsBoard({
         <div className="mb-6 rounded-2xl border border-amber-300 bg-gradient-to-r from-amber-50 via-amber-50/30 to-amber-50 p-5">
           <div className="flex items-center gap-2 mb-1">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-600 px-3 py-1 text-xs font-bold text-white">
-              <ShieldAlert className="h-3 w-3" /> Hold List — raised after Black Friday ({holdListDeals.length})
+              <ShieldAlert className="h-3 w-3" /> Hold List — priced above recent low ({holdListDeals.length})
             </span>
           </div>
           <p className="mb-3 text-[11px] text-amber-800/70">
-            These deals cost more than their recent low. Consider waiting for Cyber Monday.
+            These deals cost more than their recent low. Consider waiting for a better price.
           </p>
           <div className="flex gap-3 overflow-x-auto pb-2">
             {holdListDeals.map((deal) => {
@@ -769,7 +782,7 @@ export default function DealsBoard({
               </h1>
             </div>
             <p className="text-muted">
-              {deals.length} verified deals for{" "}
+              {totalFiltered} verified deals for{" "}
               {new Date(feedDate + "T12:00:00").toLocaleDateString("en-US", {
                 weekday: "long",
                 month: "long",
@@ -784,7 +797,7 @@ export default function DealsBoard({
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
             <input
               type="text"
-              placeholder={`Search ${deals.length} deals...`}
+              placeholder={`Search ${totalFiltered} deals...`}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full rounded-xl border border-border bg-surface py-2.5 pl-10 pr-10 text-sm text-foreground placeholder:text-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
@@ -1405,7 +1418,7 @@ export default function DealsBoard({
       </div>
 
       {/* Deals grid grouped by category */}
-      {filtered.length === 0 ? (
+      {totalFiltered === 0 ? (
         <div className="rounded-2xl border border-border bg-surface py-20 text-center">
           <p className="text-lg font-semibold text-muted">No deals found</p>
           <p className="mt-1 text-sm text-muted">
@@ -1415,7 +1428,7 @@ export default function DealsBoard({
       ) : activeCategory ? (
         // Single category — flat grid
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {filtered.map((deal) => (
+          {paginatedFiltered.map((deal) => (
             <DealCard key={deal.id} deal={deal} isNew={newDealIds.has(deal.id)} feedDate={feedDate} isWatched={!!watchedDeals[deal.product_name]} onWatch={handleWatch} overnightMove={overnightMoveMap.get(`${deal.product_name}|||${deal.retailer}`) || null} isHold={holdDealIds.has(deal.id)} isComparing={compareIds.has(deal.id)} onCompareToggle={handleCompareToggle} compareCount={compareIds.size} isOnGiftList={!!giftListItems[`${deal.product_name}|||${deal.retailer}`]} onGiftToggle={handleGiftToggle} isCheapest={!!cheapestMap.get(deal.id)} cheapestOthers={cheapestMap.get(deal.id)?.otherPrices} />
           ))}
         </div>
@@ -1440,6 +1453,18 @@ export default function DealsBoard({
               </div>
             </section>
           ))}
+        </div>
+      )}
+
+      {/* Load More button */}
+      {hasMore && (
+        <div className="mt-8 flex justify-center">
+          <button
+            onClick={() => setVisibleCount((prev) => prev + DEALS_PER_PAGE)}
+            className="rounded-xl border border-border bg-surface px-8 py-3 text-sm font-semibold text-foreground transition-all hover:bg-surface-hover hover:shadow-md"
+          >
+            Load More ({totalFiltered - visibleCount} remaining)
+          </button>
         </div>
       )}
 

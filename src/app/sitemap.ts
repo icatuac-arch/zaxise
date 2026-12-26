@@ -34,7 +34,7 @@ function discoverStaticRoutes(dir: string, basePath = ''): string[] {
   for (const entry of entries) {
     if (!entry.isDirectory()) continue
     // Skip dynamic segments, api routes, and underscore dirs
-    if (entry.name.startsWith('[') || entry.name.startsWith('_') || entry.name === 'api') continue
+    if (entry.name.startsWith('[') || entry.name.startsWith('_') || entry.name === 'api' || entry.name === 'admin') continue
     routes.push(...discoverStaticRoutes(path.join(dir, entry.name), `${basePath}/${entry.name}`))
   }
 
@@ -84,15 +84,15 @@ function getPriority(route: string): number {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const appDir = path.join(process.cwd(), 'src', 'app')
-  const now = new Date().toISOString()
 
   // 1. Discover all static routes from the filesystem
-  const staticRoutes = discoverStaticRoutes(appDir)
+  const staticRoutes = discoverStaticRoutes(appDir).filter(
+    (route) => !route.startsWith('/admin') && !route.includes('/admin') && !route.startsWith('/api')
+  )
 
-  // 2. Build entries for static routes
+  // 2. Build entries for static routes (omit lastModified — no real dates available)
   const entries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
     url: `${BASE_URL}${route === '/' ? '' : route}`,
-    lastModified: now,
     changeFrequency: getChangeFrequency(route),
     priority: getPriority(route),
   }))
@@ -101,7 +101,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const country of COUNTRIES) {
     entries.push({
       url: `${BASE_URL}/travel/country/${country.slug}`,
-      lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.7,
     })
@@ -110,7 +109,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const state of country.states ?? []) {
       entries.push({
         url: `${BASE_URL}/travel/country/${country.slug}/${state.id}`,
-        lastModified: now,
         changeFrequency: 'weekly',
         priority: 0.6,
       })
@@ -119,7 +117,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       for (const city of state.cities ?? []) {
         entries.push({
           url: `${BASE_URL}/travel/country/${country.slug}/${state.id}/${city.id}`,
-          lastModified: now,
           changeFrequency: 'monthly',
           priority: 0.5,
         })
@@ -127,5 +124,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  return entries
+  // 4. Deduplicate by URL
+  const seen = new Set<string>()
+  const deduped: MetadataRoute.Sitemap = []
+  for (const entry of entries) {
+    if (!seen.has(entry.url)) {
+      seen.add(entry.url)
+      deduped.push(entry)
+    }
+  }
+
+  return deduped
 }

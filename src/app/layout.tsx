@@ -30,7 +30,6 @@ export const metadata: Metadata = {
     description:
       "Events, deals, tools, time zones, travel, and more — all in one place for the Indian-American community.",
     type: "website",
-    url: "https://jayoti.com",
     siteName: "Jayoti",
     locale: "en_US",
   },
@@ -38,9 +37,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Jayoti — Life. Simplified.",
     description: "The everyday digital companion for Indian-Americans.",
-  },
-  alternates: {
-    canonical: "https://jayoti.com",
   },
   other: {
     "application-name": "Jayoti",

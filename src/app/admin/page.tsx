@@ -28,7 +28,7 @@ export default function AdminIndex() {
         <div className="w-full max-w-sm rounded-2xl border p-8" style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
           <div className="mb-6 text-center"><JayotiLogo size="lg" showTagline /></div>
           <h1 className="text-xl font-bold mb-4" style={{ color: "var(--ink)" }}>Admin</h1>
-          <input type="password" value={key} onChange={(e) => setKey(e.target.value)}
+          <input type="password" autoComplete="off" value={key} onChange={(e) => setKey(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && login()} placeholder="Admin key" autoFocus
             className="w-full rounded-lg border px-4 py-3 text-sm outline-none mb-3" style={{ borderColor: "var(--line)" }} />
           <button onClick={login} disabled={checking || !key}
