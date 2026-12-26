@@ -35,6 +35,18 @@ const ALL_ZONES = [
   { label: "Fiji", zone: "Pacific/Fiji" },
   { label: "Cairo", zone: "Africa/Cairo" },
   { label: "Buenos Aires", zone: "America/Argentina/Buenos_Aires" },
+  { label: "Istanbul", zone: "Europe/Istanbul" },
+  { label: "Riyadh", zone: "Asia/Riyadh" },
+  { label: "Lagos", zone: "Africa/Lagos" },
+  { label: "Manila", zone: "Asia/Manila" },
+  { label: "Taipei", zone: "Asia/Taipei" },
+  { label: "Lima", zone: "America/Lima" },
+  { label: "Denver", zone: "America/Denver" },
+  { label: "Colombo", zone: "Asia/Colombo" },
+  { label: "Tehran", zone: "Asia/Tehran" },
+  { label: "Yangon", zone: "Asia/Yangon" },
+  { label: "Adelaide", zone: "Australia/Adelaide" },
+  { label: "Samoa", zone: "Pacific/Apia" },
 ];
 
 const DEFAULT_ZONES = ["America/Los_Angeles", "America/New_York", "Europe/London", "Asia/Dubai", "Asia/Kolkata", "Asia/Singapore", "Australia/Sydney", "America/Toronto", "Europe/Paris"];
@@ -84,7 +96,12 @@ export default function WorldClocks() {
         {displayZones.map((z, i) => (
           <div key={z.zone} className="px-3 py-3 text-center"
             style={{ borderRight: i < displayZones.length - 1 ? "1px solid var(--line)" : undefined }}>
-            <small className="block text-[11px] truncate" style={{ color: "var(--muted)" }}>{z.label}</small>
+            <small className="block text-[11px] truncate" style={{ color: "var(--muted)" }}>
+              {z.label}
+              <span className="ml-1 text-[9px] font-[600]" style={{ color: "var(--primary)" }}>
+                {new Intl.DateTimeFormat("en-US", { timeZone: z.zone, timeZoneName: "short" }).format(now).split(", ").pop()?.split(" ").pop() || ""}
+              </span>
+            </small>
             <b className="block text-[clamp(16px,2vw,25px)] font-[650] tabular-nums"
               style={{ letterSpacing: "-1px", color: "var(--ink)" }}>
               {new Intl.DateTimeFormat("en-US", { timeZone: z.zone, hour: "numeric", minute: "2-digit" }).format(now)}
