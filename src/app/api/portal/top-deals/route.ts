@@ -23,15 +23,34 @@ export async function GET() {
     return NextResponse.json({ deals: [] })
   }
 
-  // Get top 6 deals by tier
-  const { data: deals } = await supabase
+  // Deal of the Day: highest tier + highest discount + has image
+  const { data: dealOfDay } = await supabase
     .from('tech_deals')
-    .select('id, product_name, brand, retailer, category, product_url, image_url, price_current, price_list, discount_pct, is_historical_low, first_posted_at, last_verified_at, tier')
+    .select('id, product_name, brand, retailer, category, product_url, image_url, price_current, price_list, discount_pct, is_historical_low, tier')
     .eq('feed_date', feedData.feed_date)
     .gt('price_current', 0)
-    .order('first_posted_at', { ascending: false })
+    .not('image_url', 'is', null)
+    .order('tier', { ascending: false })
     .order('discount_pct', { ascending: false })
-    .limit(6)
+    .limit(1)
+    .maybeSingle()
 
-  return NextResponse.json({ deals: deals || [], feed_date: feedData.feed_date })
+  // Top deals: prioritize historical lows, then highest tier + discount
+  const { data: deals } = await supabase
+    .from('tech_deals')
+    .select('id, product_name, brand, retailer, category, product_url, image_url, price_current, price_list, discount_pct, is_historical_low, tier')
+    .eq('feed_date', feedData.feed_date)
+    .gt('price_current', 0)
+    .not('image_url', 'is', null)
+    .neq('id', dealOfDay?.id ?? '')
+    .order('is_historical_low', { ascending: false })
+    .order('tier', { ascending: false })
+    .order('discount_pct', { ascending: false })
+    .limit(5)
+
+  return NextResponse.json({
+    deal_of_day: dealOfDay || null,
+    deals: deals || [],
+    feed_date: feedData.feed_date,
+  })
 }

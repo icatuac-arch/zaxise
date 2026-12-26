@@ -27,14 +27,14 @@ export default function WorldClocks() {
 
   return (
     <div
-      className="mb-6 flex gap-0 overflow-x-auto"
+      className="mb-6 flex flex-wrap gap-0"
       style={{ borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}
     >
       {ZONES.map((z, i) => (
         <div
           key={z.zone}
-          className="shrink-0 px-5 py-3"
-          style={{ borderRight: i < ZONES.length - 1 ? "1px solid var(--line)" : undefined }}
+          className="px-5 py-3"
+          style={{ borderRight: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}
         >
           <small className="block text-[12px]" style={{ color: "var(--muted)" }}>{z.label}</small>
           <b
