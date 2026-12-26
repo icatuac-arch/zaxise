@@ -25,9 +25,10 @@ const GRADIENTS = [
 ];
 
 // Map metro IDs to event API metro_region names
+// Map metro picker IDs to event table metro_region values
 const METRO_TO_REGION: Record<string, string> = {
   "bay-area": "Bay Area",
-  "los-angeles": "Los Angeles",
+  "los-angeles": "LA",
   "new-york": "New York",
   "chicago": "Chicago",
   "houston": "Houston",
@@ -35,13 +36,24 @@ const METRO_TO_REGION: Record<string, string> = {
   "seattle": "Seattle",
   "atlanta": "Atlanta",
   "boston": "Boston",
-  "washington-dc": "Washington DC",
+  "washington-dc": "DC",
   "miami": "Miami",
   "phoenix": "Phoenix",
   "denver": "Denver",
   "philadelphia": "Philadelphia",
   "san-diego": "San Diego",
   "austin": "Austin",
+  "detroit": "Detroit",
+  "minneapolis": "Minneapolis",
+  "charlotte": "Charlotte",
+  "raleigh": "Research Triangle",
+  "nashville": "Nashville",
+  "columbus": "Columbus",
+  "pittsburgh": "Pittsburgh",
+  "portland": "portland",
+  "sacramento": "Sacramento",
+  "tampa": "Tampa",
+  "orlando": "Orlando",
 };
 
 export default function EventsGrid({ metro }: { metro?: string | null }) {
