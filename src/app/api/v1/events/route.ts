@@ -14,13 +14,15 @@ const METRO_ALIASES: Record<string, string> = {
   "san-diego": "San Diego", "san_diego": "San Diego", "san diego": "San Diego",
   "chicago": "Chicago", "houston": "Houston", "dallas": "Dallas",
   "seattle": "Seattle", "atlanta": "Atlanta", "boston": "Boston",
-  "miami": "Miami", "south-florida": "Miami", "south_florida": "Miami",
+  "miami": "Miami", "south-florida": "South Florida", "south_florida": "South Florida",
   "phoenix": "Phoenix", "denver": "Denver", "philadelphia": "Philadelphia",
   "austin": "Austin", "detroit": "Detroit", "minneapolis": "Minneapolis",
   "charlotte": "Charlotte", "raleigh": "Research Triangle", "research-triangle": "Research Triangle",
   "nashville": "Nashville", "columbus": "Columbus",
   "portland": "portland", "sacramento": "Sacramento",
   "tampa": "Tampa", "orlando": "Orlando",
+  "new-jersey": "NJ", "new_jersey": "NJ", "new jersey": "NJ", "nj": "NJ",
+  "other-cities": "other-cities",
 };
 
 function normalizeMetro(raw: string): string {
@@ -57,7 +59,11 @@ export async function GET(request: NextRequest) {
       { status: 400 }
     );
   }
-  const limit = Math.min(rawLimit || 10, 30);
+  const limit = Math.min(rawLimit || 10, 100);
+
+  // Pagination support
+  const rawOffset = Number(searchParams.get("offset"));
+  const offset = (!isNaN(rawOffset) && rawOffset >= 0 && Number.isInteger(rawOffset)) ? rawOffset : 0;
 
   const sb = getSupabaseAdmin();
   const today = new Date().toISOString().split("T")[0];
@@ -69,13 +75,24 @@ export async function GET(request: NextRequest) {
     .is("deleted_at", null)
     .gte("date", dateFrom || today)
     .order("date", { ascending: true })
-    .limit(limit);
+    .range(offset, offset + limit - 1);
 
   if (metro) query = query.eq("metro_region", metro);
   if (category) query = query.eq("category", category);
   if (dateTo) query = query.lte("date", dateTo);
 
-  const { data, error } = await query;
+  // Also get total count for pagination
+  let countQuery = sb
+    .from("events")
+    .select("id", { count: "exact", head: true })
+    .eq("status", "published")
+    .is("deleted_at", null)
+    .gte("date", dateFrom || today);
+  if (metro) countQuery = countQuery.eq("metro_region", metro);
+  if (category) countQuery = countQuery.eq("category", category);
+  if (dateTo) countQuery = countQuery.lte("date", dateTo);
+
+  const [{ data, error }, { count: totalCount }] = await Promise.all([query, countQuery]);
 
   if (error) {
     console.error("[api/v1/events] DB error:", error.message);
@@ -95,6 +112,9 @@ export async function GET(request: NextRequest) {
       metro,
       category,
       count: data?.length ?? 0,
+      total: totalCount ?? 0,
+      offset,
+      limit,
     },
     error: null,
   }, {

@@ -72,20 +72,7 @@ export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const rawMetro = searchParams.get("metro");
 
-  if (!rawMetro) {
-    return NextResponse.json(
-      {
-        data: null,
-        error: {
-          code: "MISSING_METRO",
-          message: "metro parameter is required",
-        },
-      },
-      { status: 400 },
-    );
-  }
-
-  const isAll = rawMetro === "all";
+  const isAll = !rawMetro || rawMetro === "all";
   const metro = isAll ? "" : normalizeMetro(rawMetro);
   const sb = getSupabaseAdmin();
 

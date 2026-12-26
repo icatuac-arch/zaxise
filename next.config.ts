@@ -26,7 +26,10 @@ const nextConfig: NextConfig = {
       { source: '/events', destination: 'https://indianprograms.com', permanent: false },
       { source: '/events/:id', destination: 'https://indianprograms.com/e/:id', permanent: true },
       { source: '/guides', destination: '/life', permanent: true },
-      { source: '/guides/:slug', destination: '/rent-or-buy/guides/:slug', permanent: true },
+      { source: '/guides/affordability', destination: '/rent-or-buy/guides/affordability', permanent: true },
+      { source: '/guides/mortgage-types', destination: '/rent-or-buy/guides/mortgage-types', permanent: true },
+      { source: '/guides/visa', destination: '/life/visa-immigration', permanent: true },
+      { source: '/quiz', destination: '/time/quiz', permanent: true },
       { source: '/quiz/:slug', destination: '/time/quiz/:slug', permanent: true },
       { source: '/classic', destination: '/', permanent: true },
     ];
