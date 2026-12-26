@@ -76,7 +76,7 @@ export default function FactsPanel() {
 
   return (
     <section
-      className="relative flex min-h-[360px] flex-col justify-end overflow-hidden rounded-[24px] p-[30px]"
+      className="relative flex h-[360px] flex-col justify-end overflow-hidden rounded-[24px] p-[30px]"
       style={{
         background: "radial-gradient(ellipse at 85% 20%, var(--accent) 0%, color-mix(in srgb, var(--dark) 70%, black) 24%, var(--dark) 60%, color-mix(in srgb, var(--dark) 90%, black) 100%)",
         color: "white",
@@ -104,13 +104,17 @@ export default function FactsPanel() {
       </h2>
 
       <h3
-        className="mb-3 text-[clamp(28px,3vw,43px)] font-[650] leading-[1.15]"
-        style={{ letterSpacing: "-1.7px", maxWidth: 470 }}
+        className="mb-2 font-[650] leading-[1.15] line-clamp-4"
+        style={{
+          letterSpacing: "-1.2px",
+          maxWidth: 470,
+          fontSize: fact.text.length > 150 ? "18px" : fact.text.length > 100 ? "22px" : fact.text.length > 60 ? "28px" : "clamp(28px,3vw,38px)",
+        }}
       >
         {fact.text}
       </h3>
-      {fact.explanation && (
-        <p className="mb-4 max-w-[420px] text-[14px]" style={{ color: "rgba(255,255,255,0.8)" }}>
+      {fact.explanation && fact.text.length < 120 && (
+        <p className="mb-3 max-w-[420px] text-[13px] line-clamp-2" style={{ color: "rgba(255,255,255,0.7)" }}>
           {fact.explanation}
         </p>
       )}
