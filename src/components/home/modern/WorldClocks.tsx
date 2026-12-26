@@ -27,23 +27,27 @@ export default function WorldClocks() {
 
   return (
     <div
-      className="mb-6 flex flex-wrap gap-0"
-      style={{ borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}
+      className="mb-6 grid"
+      style={{
+        gridTemplateColumns: `repeat(${ZONES.length}, minmax(0, 1fr))`,
+        borderTop: "1px solid var(--line)",
+        borderBottom: "1px solid var(--line)",
+      }}
     >
       {ZONES.map((z, i) => (
         <div
           key={z.zone}
-          className="px-5 py-3"
-          style={{ borderRight: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}
+          className="px-3 py-3 text-center"
+          style={{ borderRight: i < ZONES.length - 1 ? "1px solid var(--line)" : undefined }}
         >
-          <small className="block text-[12px]" style={{ color: "var(--muted)" }}>{z.label}</small>
+          <small className="block text-[11px] truncate" style={{ color: "var(--muted)" }}>{z.label}</small>
           <b
-            className="block text-[25px] font-[650] tabular-nums"
+            className="block text-[clamp(16px,2vw,25px)] font-[650] tabular-nums"
             style={{ letterSpacing: "-1px", color: "var(--ink)" }}
           >
             {new Intl.DateTimeFormat("en-US", { timeZone: z.zone, hour: "numeric", minute: "2-digit" }).format(now)}
           </b>
-          <small className="text-[11px]" style={{ color: "var(--muted)" }}>
+          <small className="text-[10px] hidden sm:block" style={{ color: "var(--muted)" }}>
             {new Intl.DateTimeFormat("en-US", { timeZone: z.zone, weekday: "short", month: "short", day: "numeric" }).format(now)}
           </small>
         </div>
