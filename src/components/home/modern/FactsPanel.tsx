@@ -53,7 +53,7 @@ function getRandomBuiltIn(): Fact {
 }
 
 export default function FactsPanel() {
-  const [fact, setFact] = useState<Fact>(() => getDailyBuiltIn());
+  const [fact, setFact] = useState<Fact>(BUILT_IN_FACTS[0]);
   const [loading, setLoading] = useState(true);
 
   // Fetch a short, punchy fact (try up to 3 times for one under 160 chars)
@@ -84,7 +84,7 @@ export default function FactsPanel() {
 
   return (
     <section
-      className="relative flex h-[360px] flex-col justify-end overflow-hidden rounded-[24px] p-[30px]"
+      className="relative flex min-h-[420px] flex-col justify-end overflow-hidden rounded-[24px] p-[30px] pt-[40px]"
       style={{
         background: "radial-gradient(ellipse at 85% 20%, var(--accent) 0%, color-mix(in srgb, var(--dark) 70%, black) 24%, var(--dark) 60%, color-mix(in srgb, var(--dark) 90%, black) 100%)",
         color: "white",
