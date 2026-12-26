@@ -76,11 +76,9 @@ async function InternshipsContent() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-      <InternshipsBoard postings={postings} feedDate={today} />
-
-      {/* Top Companies */}
+      {/* Top Companies — above the board */}
       {topCompanies.length > 0 && (
-        <div className="mt-10 rounded-2xl border p-6" style={{ borderColor: "var(--line)", background: "linear-gradient(135deg, var(--tint), #fff, var(--tint))" }}>
+        <div className="mb-8 rounded-2xl border p-6" style={{ borderColor: "var(--line)", background: "linear-gradient(135deg, var(--tint), #fff, var(--tint))" }}>
           <div className="flex items-center gap-2 mb-4">
             <Building2 className="h-5 w-5" style={{ color: "var(--primary)" }} />
             <h2 className="text-lg font-extrabold" style={{ color: "var(--ink)" }}>Top Companies</h2>
@@ -102,6 +100,8 @@ async function InternshipsContent() {
           </div>
         </div>
       )}
+
+      <InternshipsBoard postings={postings} feedDate={today} />
     </div>
   );
 }
