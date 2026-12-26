@@ -72,6 +72,7 @@ function SearchPageInner() {
   const inputRef = useRef<HTMLInputElement>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   const abortRef = useRef<AbortController>(undefined);
+  const internalNavRef = useRef(false);
 
   const initialQuery = searchParams.get('q') || '';
   const [inputValue, setInputValue] = useState(initialQuery);
@@ -120,6 +121,7 @@ function SearchPageInner() {
     debounceRef.current = setTimeout(() => {
       const trimmed = value.trim();
       setActiveQuery(trimmed);
+      internalNavRef.current = true;
       if (trimmed) {
         router.replace(`/search?q=${encodeURIComponent(trimmed)}`, { scroll: false });
       } else {
@@ -129,8 +131,12 @@ function SearchPageInner() {
     }, 300);
   }, [router, fetchResults]);
 
-  /* Sync URL param changes */
+  /* Sync URL param changes (only from external navigation, not our own updates) */
   useEffect(() => {
+    if (internalNavRef.current) {
+      internalNavRef.current = false;
+      return;
+    }
     const q = searchParams.get('q') || '';
     setInputValue(q);
     setActiveQuery(q);
@@ -155,6 +161,7 @@ function SearchPageInner() {
     clearTimeout(debounceRef.current);
     const trimmed = inputValue.trim();
     setActiveQuery(trimmed);
+    internalNavRef.current = true;
     if (trimmed) {
       router.replace(`/search?q=${encodeURIComponent(trimmed)}`, { scroll: false });
     } else {

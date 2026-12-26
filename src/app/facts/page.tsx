@@ -47,11 +47,18 @@ export default function FactsHome() {
   /* ── Fetch data ── */
 
   const fetchRandom = useCallback(async () => {
-    try {
-      const res = await fetch('/api/facts?random=true')
-      const data = await res.json()
-      if (data.fact) setHeroFact(data.fact)
-    } catch { /* silent */ }
+    let retries = 3
+    while (retries > 0) {
+      try {
+        const res = await fetch('/api/facts?random=true')
+        const data = await res.json()
+        if (data.fact && data.fact.text && data.fact.text.trim()) {
+          setHeroFact(data.fact)
+          return
+        }
+      } catch { /* silent */ }
+      retries--
+    }
   }, [])
 
   const fetchCounts = useCallback(async () => {

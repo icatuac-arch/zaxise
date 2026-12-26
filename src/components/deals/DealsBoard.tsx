@@ -515,6 +515,9 @@ export default function DealsBoard({
 
   return (
     <div>
+      {/* SR-only h1 for heading hierarchy — visible h1 appears in the main header below */}
+      <h1 className="sr-only">Tech Deals</h1>
+
       {/* Deal of the Day hero */}
       {dealOfTheDay && (
         <div
@@ -639,7 +642,7 @@ export default function DealsBoard({
                   <div className="h-20 w-full rounded-lg bg-gray-50 flex items-center justify-center p-2 mb-2">
                     <img
                       src={deal.image_url.startsWith("https://muse.ai") ? `/api/img?url=${encodeURIComponent(deal.image_url)}` : deal.image_url}
-                      alt=""
+                      alt={deal.product_name}
                       className="max-h-full max-w-full object-contain"
                       loading="lazy"
                     />
@@ -777,9 +780,9 @@ export default function DealsBoard({
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-yellow-500 to-orange-500">
                 <Tag className="h-5 w-5 text-white" />
               </div>
-              <h1 className="text-3xl font-extrabold sm:text-4xl">
+              <p className="text-3xl font-extrabold sm:text-4xl" aria-hidden="true">
                 Tech <span className="gradient-text">Deals</span>
-              </h1>
+              </p>
             </div>
             <p className="text-muted">
               {totalFiltered} verified deals for{" "}
@@ -864,7 +867,7 @@ export default function DealsBoard({
                   <div className="h-20 w-full rounded-lg bg-gray-50 flex items-center justify-center p-2 mb-2">
                     <img
                       src={deal.image_url.startsWith("https://muse.ai") ? `/api/img?url=${encodeURIComponent(deal.image_url)}` : deal.image_url}
-                      alt=""
+                      alt={deal.product_name}
                       className="max-h-full max-w-full object-contain"
                       loading="lazy"
                     />
@@ -967,7 +970,7 @@ export default function DealsBoard({
                   <div className="h-20 w-full rounded-lg bg-gray-50 flex items-center justify-center p-2 mb-2">
                     <img
                       src={deal.image_url.startsWith("https://muse.ai") ? `/api/img?url=${encodeURIComponent(deal.image_url)}` : deal.image_url}
-                      alt=""
+                      alt={deal.product_name}
                       className="max-h-full max-w-full object-contain"
                       loading="lazy"
                     />
@@ -1122,7 +1125,7 @@ export default function DealsBoard({
                   <div className="h-20 w-full rounded-lg bg-gray-50 flex items-center justify-center p-2 mb-2">
                     <img
                       src={deal.image_url.startsWith("https://muse.ai") ? `/api/img?url=${encodeURIComponent(deal.image_url)}` : deal.image_url}
-                      alt=""
+                      alt={deal.product_name}
                       className="max-h-full max-w-full object-contain"
                       loading="lazy"
                     />
@@ -1227,13 +1230,13 @@ export default function DealsBoard({
                 <div className="flex items-center gap-2 mb-3">
                   {bundle.main_image_url && (
                     <div className="h-16 w-16 rounded-lg bg-gray-50 flex items-center justify-center p-1.5 flex-shrink-0">
-                      <img src={bundle.main_image_url} alt="" className="max-h-full max-w-full object-contain" loading="lazy" />
+                      <img src={bundle.main_image_url} alt={bundle.main_name || 'Bundle main product'} className="max-h-full max-w-full object-contain" loading="lazy" />
                     </div>
                   )}
                   <span className="text-lg font-bold" style={{ color: "var(--primary)" }}>+</span>
                   {bundle.add_on_image_url && (
                     <div className="h-16 w-16 rounded-lg bg-gray-50 flex items-center justify-center p-1.5 flex-shrink-0">
-                      <img src={bundle.add_on_image_url} alt="" className="max-h-full max-w-full object-contain" loading="lazy" />
+                      <img src={bundle.add_on_image_url} alt={bundle.add_on_name || 'Bundle add-on product'} className="max-h-full max-w-full object-contain" loading="lazy" />
                     </div>
                   )}
                 </div>

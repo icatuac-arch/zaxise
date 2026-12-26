@@ -40,13 +40,13 @@
   --primary: #B92D55;
   --primary-hover: #9A2447;
   --primary-light: #D4507A;
-  --accent: #F9DF85;
+  --accent: #B8860B;
   --tint: #FFF9E9;
   --surface: #FFFFFF;
   --paper: #FFFCF5;
   --ink: #3D1525;
   --line: #E8D0D8;
-  --muted: #8A5F6E;
+  --muted: #6E4A58;
   --focus-ring: #D88AA3;
   --hero-bg-start: #FFF5F8;
   --hero-bg-mid: #FFE9EF;
@@ -120,6 +120,11 @@
   --color-green: var(--green);
   --color-green-light: var(--green-light);
   --color-surface: var(--surface);
+  --color-muted-dark: var(--muted);
+  --color-card-bg: var(--surface);
+  --color-card-border: var(--line);
+  --color-dark-bg: var(--paper);
+  --color-secondary: var(--primary-light);
   --font-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-serif: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -368,10 +373,66 @@ select:focus-visible {
   color: var(--ink) !important;
 }
 
-/* ── Social section — keep dark bg but theme the accents ── */
+/* ── Social section — keep dark bg with light text ── */
 .social-section {
   background: var(--social-dark) !important;
   color: #E2E8F0 !important;
+}
+/* Exempt social section from light-bg text overrides */
+.social-section .text-white {
+  color: #ffffff !important;
+}
+.social-section [class*="text-slate-1"],
+.social-section [class*="text-slate-2"],
+.social-section [class*="text-slate-3"] {
+  color: #E2E8F0 !important;
+}
+.social-section [class*="text-slate-4"],
+.social-section [class*="text-slate-5"] {
+  color: var(--social-text-light) !important;
+}
+.social-section [class*="text-white\\/"] {
+  color: rgba(255,255,255,0.8) !important;
+}
+/* Keep dark backgrounds in social section */
+.social-section [class*="bg-slate-800"],
+.social-section [class*="bg-slate-900"] {
+  background-color: var(--social-surface) !important;
+}
+.social-section [class*="border-slate"] {
+  border-color: var(--social-border) !important;
+}
+.social-section [class*="bg-white\\/5"],
+.social-section [class*="bg-white\\/10"],
+.social-section [class*="bg-white\\/15"],
+.social-section [class*="bg-white\\/20"] {
+  background-color: rgba(255,255,255,0.08) !important;
+}
+.social-section [class*="backdrop-blur"] {
+  background-color: var(--social-surface-strong) !important;
+}
+.social-section .gradient-text {
+  background: linear-gradient(135deg, var(--accent), #FF9966) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+.social-section .gradient-text-cyan {
+  background: linear-gradient(135deg, #22D3EE, #3B82F6) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+.social-section .gradient-text-violet {
+  background: linear-gradient(135deg, #8B5CF6, #A78BFA) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+.social-section .feature-card {
+  background: var(--social-surface) !important;
+  border: 1px solid var(--social-border) !important;
+}
+.social-section .glass {
+  background: rgba(255,255,255,0.06) !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
 }
 
 /* ── Travel module styles ── */

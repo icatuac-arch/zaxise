@@ -86,9 +86,10 @@ export function getFactsByCategory(
   const filename = categoryToFilename(category);
   let facts = readCategoryFile(filename);
 
-  // Fallback: search all facts if dedicated file not found
+  // Fallback: search all facts if dedicated file not found (case-insensitive)
   if (facts.length === 0) {
-    facts = getAllFacts().filter((f) => f.category === category);
+    const lowerCat = category.toLowerCase();
+    facts = getAllFacts().filter((f) => f.category.toLowerCase() === lowerCat);
   }
 
   const total = facts.length;
@@ -144,7 +145,8 @@ export function searchFacts(
   let facts = getAllFacts();
 
   if (category) {
-    facts = facts.filter((f) => f.category === category);
+    const lowerCat = category.toLowerCase();
+    facts = facts.filter((f) => f.category.toLowerCase() === lowerCat);
   }
 
   if (query) {
