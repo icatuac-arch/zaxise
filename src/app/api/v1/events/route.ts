@@ -14,7 +14,7 @@ const METRO_ALIASES: Record<string, string> = {
   "san-diego": "San Diego", "san_diego": "San Diego", "san diego": "San Diego",
   "chicago": "Chicago", "houston": "Houston", "dallas": "Dallas",
   "seattle": "Seattle", "atlanta": "Atlanta", "boston": "Boston",
-  "miami": "Miami", "south-florida": "South Florida", "south_florida": "South Florida",
+  "miami": "South Florida", "south-florida": "South Florida", "south_florida": "South Florida",
   "phoenix": "Phoenix", "denver": "Denver", "philadelphia": "Philadelphia",
   "austin": "Austin", "detroit": "Detroit", "minneapolis": "Minneapolis",
   "charlotte": "Charlotte", "raleigh": "Research Triangle", "research-triangle": "Research Triangle",
