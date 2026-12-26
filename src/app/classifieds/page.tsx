@@ -72,6 +72,14 @@ const HARD_TO_FIND_ICON_MAP: Record<string, React.ComponentType<{ className?: st
   Package,
 }
 
+// Reverse map: DB metro value -> URL slug (e.g. "la" -> "los-angeles")
+const DB_METRO_TO_SLUG: Record<string, string> = {}
+for (const [slug, dbValues] of Object.entries(CLASSIFIEDS_METRO_ALIASES)) {
+  for (const dbVal of dbValues) {
+    DB_METRO_TO_SLUG[dbVal] = slug
+  }
+}
+
 interface CountData {
   byMetro: Record<string, number>
   byCategory: Record<string, number>
@@ -114,19 +122,11 @@ async function getCounts(): Promise<CountData> {
     hasMore = rows.length === PAGE_SIZE
   }
 
-  // Build a reverse map: DB metro value -> URL slug
-  const dbToSlug: Record<string, string> = {}
-  for (const [slug, dbValues] of Object.entries(CLASSIFIEDS_METRO_ALIASES)) {
-    for (const dbVal of dbValues) {
-      dbToSlug[dbVal] = slug
-    }
-  }
-
   const byMetro: Record<string, number> = {}
   const byCategory: Record<string, number> = {}
   for (const row of allRows) {
     // Map DB metro value to the URL slug for consistent counting
-    const slug = dbToSlug[row.metro] || row.metro
+    const slug = DB_METRO_TO_SLUG[row.metro] || row.metro
     byMetro[slug] = (byMetro[slug] || 0) + 1
     byCategory[row.category] = (byCategory[row.category] || 0) + 1
   }
@@ -171,7 +171,7 @@ async function ClassifiedsContent() {
           Indian businesses & services<br className="hidden sm:inline" /> near you
         </h1>
         <p className="mt-4 text-lg text-muted max-w-2xl mx-auto leading-relaxed">
-          Verified professionals, event planners, temples, tutors, and more across{' '}
+          Indian professionals, event planners, temples, tutors, and more across{' '}
           <span className="font-semibold text-navy">{METROS.length} metros</span> in America.
           {total > 0 && (
             <>
@@ -254,20 +254,17 @@ async function ClassifiedsContent() {
             {newThisWeek.map((item) => {
               const cat = CATEGORIES.find((c) => c.slug === item.category)
               const CatIcon = cat ? CATEGORY_ICON_MAP[cat.icon] || Briefcase : Briefcase
+              const metroSlug = DB_METRO_TO_SLUG[item.metro] || item.metro
               return (
                 <Link
                   key={item.id}
-                  href={`/classifieds/${item.metro}/${item.id}`}
+                  href={`/classifieds/${metroSlug}/${item.id}`}
                   className="group flex-shrink-0 w-64 rounded-2xl border-2 border-line bg-white p-5 hover:shadow-lg hover:shadow-[var(--accent)]/5 hover:border-[var(--accent)]/30 transition-all duration-300"
                 >
                   <div className="flex items-center gap-2 mb-3">
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-amber-50 text-amber-700 border border-amber-200">
                       <Sparkle className="w-2.5 h-2.5" />
                       New
-                    </span>
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                      <BadgeCheck className="w-2.5 h-2.5" />
-                      Verified
                     </span>
                   </div>
                   <h3 className="font-bold text-navy text-sm group-hover:text-[var(--accent)] transition-colors truncate">
@@ -407,7 +404,7 @@ async function ClassifiedsContent() {
               Can&apos;t find what you&apos;re looking for?
             </h2>
             <p className="text-muted mt-3 max-w-lg mx-auto leading-relaxed">
-              Tell us what you need and we&apos;ll find it for you. We&apos;re constantly adding new verified Indian businesses across America.
+              Tell us what you need and we&apos;ll find it for you. We&apos;re constantly adding new Indian businesses across America.
             </p>
             <Link
               href="/contact"

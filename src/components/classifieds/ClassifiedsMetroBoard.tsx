@@ -131,7 +131,7 @@ export default function ClassifiedsMetroBoard({
       <div className="mb-8 flex items-center justify-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3">
         <ShieldCheck className="w-5 h-5 text-emerald-600 flex-shrink-0" />
         <p className="text-sm text-emerald-800 font-medium">
-          Every listing verified by a real person — no scraping, no paid placement
+          Listings sourced from public directories and community submissions
         </p>
       </div>
 
@@ -209,7 +209,7 @@ export default function ClassifiedsMetroBoard({
       {/* Results count */}
       <div className="flex items-center justify-between mb-5">
         <p className="text-sm font-medium text-navy/70">
-          <span className="text-navy font-bold">{filtered.length}</span> verified Indian business{filtered.length !== 1 ? 'es' : ''}
+          <span className="text-navy font-bold">{filtered.length}</span> Indian business{filtered.length !== 1 ? 'es' : ''}
           {activeCategory ? ` in ${activeCategories.find((c) => c.slug === activeCategory)?.name || activeCategory}` : ''}
           {searchQuery && ` matching "${searchQuery}"`}
           {' '}in {metroName}
@@ -239,37 +239,27 @@ export default function ClassifiedsMetroBoard({
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-                    <div className="absolute top-3 left-3 flex gap-1.5">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-full bg-emerald-500 text-white shadow-sm">
-                        <BadgeCheck className="w-3 h-3" />
-                        Verified
-                      </span>
-                      {isNew && (
+                    {isNew && (
+                      <div className="absolute top-3 left-3 flex gap-1.5">
                         <span className="inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-full bg-amber-500 text-white shadow-sm">
                           <Sparkle className="w-3 h-3" />
                           New
                         </span>
-                      )}
-                    </div>
+                      </div>
+                    )}
                   </div>
                 ) : (
                   <div className="relative h-3 bg-gradient-to-r from-[var(--accent)] via-[var(--accent)]/70 to-[var(--accent)]/40" />
                 )}
 
                 <div className="p-5">
-                  {/* Badges for non-image cards */}
-                  {!listing.image_url && (
+                  {/* New badge for non-image cards */}
+                  {!listing.image_url && isNew && (
                     <div className="flex gap-1.5 mb-3">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                        <BadgeCheck className="w-3 h-3" />
-                        Verified
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+                        <Sparkle className="w-3 h-3" />
+                        New
                       </span>
-                      {isNew && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-full bg-amber-50 text-amber-700 border border-amber-200">
-                          <Sparkle className="w-3 h-3" />
-                          New
-                        </span>
-                      )}
                     </div>
                   )}
 
@@ -395,7 +385,7 @@ export default function ClassifiedsMetroBoard({
         </div>
         <h3 className="text-lg font-bold text-navy">Can&apos;t find what you&apos;re looking for?</h3>
         <p className="text-sm text-muted mt-1 max-w-md mx-auto">
-          Tell us what you need and we&apos;ll find it for you. We&apos;re constantly adding new verified businesses.
+          Tell us what you need and we&apos;ll find it for you. We&apos;re constantly adding new businesses.
         </p>
         <Link
           href="/contact"

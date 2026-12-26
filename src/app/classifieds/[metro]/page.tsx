@@ -113,7 +113,7 @@ async function MetroContent({ metroSlug }: { metroSlug: string }) {
         <p className="text-muted text-lg">
           {listings.length > 0
             ? <>
-                <span className="font-semibold text-navy">{listings.length}</span> verified listing{listings.length !== 1 ? 's' : ''} across{' '}
+                <span className="font-semibold text-navy">{listings.length}</span> listing{listings.length !== 1 ? 's' : ''} across{' '}
                 <span className="font-semibold text-navy">{Object.keys(categoryCounts).length}</span> categories
               </>
             : 'No listings yet — check back soon!'
