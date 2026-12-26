@@ -39,9 +39,10 @@ const KEY_FORMS = [
   {
     form: "FBAR / FinCEN 114",
     title: "Foreign Bank Account Report",
-    desc: "Report foreign financial accounts if the aggregate value exceeds $10,000 at any time during the calendar year. Filed electronically with FinCEN.",
+    desc: "Report foreign financial accounts if the aggregate value exceeds $10,000 at any time during the calendar year. Filed electronically via BSA E-Filing with FinCEN — not an IRS form and not filed with your tax return. Due April 15 with an automatic extension to October 15 (no request needed).",
     when: "Your combined balance in all foreign accounts exceeds $10,000.",
     href: "https://bsaefiling.fincen.treas.gov/NoRegFBARFiler.html",
+    linkLabel: "FinCEN BSA E-Filing ↗",
   },
   {
     form: "Form 8938",
@@ -62,8 +63,8 @@ const INDIA_OBLIGATIONS = [
     desc: "The India-US Double Tax Avoidance Agreement prevents double taxation. You can claim foreign tax credits in the US for taxes paid in India (and vice versa).",
   },
   {
-    title: "Form 15CA / 15CB",
-    desc: "Required for remitting money out of India. Form 15CB is a CA certificate; 15CA is the online declaration submitted to the Income Tax Department.",
+    title: "Form 145 / 146 (formerly 15CA / 15CB)",
+    desc: "Required for remitting money out of India. From April 1, 2026 (Income-tax Act 2025 / Rules 2026): Form 15CA is now Form No. 145 (remitter information) and Form 15CB is now Form No. 146 (accountant certificate), under Rule 220 (formerly Rule 37BB). Form 145 has four parts (A through D) based on amount and chargeability. Must be filed before remittance and given to the authorised dealer/bank.",
   },
 ];
 
@@ -137,7 +138,7 @@ export default function TaxesPage() {
                 className="mt-3 inline-block text-[13px] font-[600]"
                 style={{ color: "var(--primary)" }}
               >
-                Official IRS page ↗
+                {"linkLabel" in f && f.linkLabel ? f.linkLabel : "Official IRS page ↗"}
               </a>
             </div>
           ))}
@@ -192,7 +193,7 @@ export default function TaxesPage() {
 
       {/* Disclaimer */}
       <p className="mt-8 text-[12px]" style={{ color: "var(--muted)" }}>
-        Jayoti does not provide tax, legal, or financial advice. This page is for informational
+        Reviewed Dec 26, 2026. Jayoti does not provide tax, legal, or financial advice. This page is for informational
         reference only. Tax laws change frequently. Always consult a qualified CPA or Chartered
         Accountant for your specific situation.
       </p>

@@ -58,6 +58,23 @@ export default function ParentsPage() {
         </section>
       </div>
 
+      {/* Visitor insurance exclusions */}
+      <div className="mt-8 rounded-[18px] border p-6" style={{ borderColor: "#f59e0b", background: "rgba(245,158,11,0.06)" }}>
+        <h3 className="text-[16px] font-[650] mb-3" style={{ color: "var(--ink)" }}>What visitor plans typically do NOT cover</h3>
+        <ul className="space-y-2 text-[14px]" style={{ color: "var(--muted)" }}>
+          <li><strong style={{ color: "var(--ink)" }}>Routine dental and vision</strong></li>
+          <li><strong style={{ color: "var(--ink)" }}>Pre-existing conditions</strong> — some plans offer limited acute-onset cover only</li>
+          <li><strong style={{ color: "var(--ink)" }}>Routine / preventive check-ups</strong></li>
+          <li><strong style={{ color: "var(--ink)" }}>Elective or planned treatment</strong></li>
+          <li><strong style={{ color: "var(--ink)" }}>Pregnancy / childbirth</strong> — unless expressly included in the policy</li>
+        </ul>
+        <div className="mt-4 pt-3 space-y-2 text-[13px]" style={{ borderTop: "1px solid var(--line)", color: "var(--muted)" }}>
+          <p><strong style={{ color: "var(--ink)" }}>I-94 admission period:</strong> Typically 6 months for B-2 visitors. Extension is possible but risky — apply well before expiry.</p>
+          <p><strong style={{ color: "var(--ink)" }}>Cash declaration:</strong> If your parents bring $10,000 or more in cash (or equivalent), they must declare it on the customs form at entry.</p>
+        </div>
+        <p className="mt-3 text-[11px]" style={{ color: "var(--muted)" }}>Reviewed Dec 26, 2026. Always read the specific policy document before purchasing.</p>
+      </div>
+
       <div className="mt-8 rounded-[16px] p-5" style={{ background: "var(--tint)" }}>
         <h3 className="text-[16px] font-[650] mb-2">Emergency contacts to save</h3>
         <ul className="space-y-1 text-[14px]" style={{ color: "var(--muted)" }}>

@@ -16,15 +16,15 @@ const EMERGENCY = [
 ];
 
 const CONSULATES = [
-  { city: "Washington DC (Embassy)", phone: "202-939-7000", url: "https://www.indianembassyusa.gov.in/", jurisdiction: "Embassy — covers areas not assigned to a CGI" },
-  { city: "Atlanta", phone: "404-962-5505", url: "https://www.cgiatlanta.gov.in/", jurisdiction: "Verify jurisdiction at consulate website" },
-  { city: "Boston", phone: "617-217-2600", url: "https://www.cgiboston.gov.in/", jurisdiction: "Verify jurisdiction at consulate website" },
-  { city: "Chicago", phone: "312-595-0405", url: "https://www.cgichicago.gov.in/", jurisdiction: "Verify jurisdiction at consulate website" },
-  { city: "Houston", phone: "713-626-2148", url: "https://www.cgihouston.gov.in/", jurisdiction: "Verify jurisdiction at consulate website" },
-  { city: "Los Angeles", phone: "323-938-5425", url: "https://www.cgilosangeles.gov.in/", jurisdiction: "Verify jurisdiction at consulate website" },
-  { city: "New York", phone: "212-774-0600", url: "https://www.indiainnewyork.gov.in/", jurisdiction: "Verify jurisdiction at consulate website" },
-  { city: "San Francisco", phone: "415-668-0662", url: "https://www.cgisf.gov.in/", jurisdiction: "Verify jurisdiction at consulate website" },
-  { city: "Seattle", phone: "206-420-7752", url: "https://www.cgiseattle.gov.in/", jurisdiction: "Verify jurisdiction at consulate website" },
+  { city: "Washington DC (Embassy)", phone: "202-939-7000", url: "https://www.indianembassyusa.gov.in/", jurisdiction: "Bermuda, DC, Kentucky, Maryland, North Carolina, Virginia, West Virginia" },
+  { city: "Atlanta", phone: "404-962-5505", url: "https://www.cgiatlanta.gov.in/", jurisdiction: "Alabama, Florida, Georgia, Mississippi, Puerto Rico, South Carolina, Tennessee, US Virgin Islands" },
+  { city: "Boston", phone: "617-217-2600", url: "https://www.cgiboston.gov.in/", jurisdiction: "Maine, Massachusetts, New Hampshire, Rhode Island, Vermont", caveat: "Most services handled via CGI New York except attestation and NOC" },
+  { city: "Chicago", phone: "312-595-0405", url: "https://www.cgichicago.gov.in/", jurisdiction: "Illinois, Indiana, Iowa, Michigan, Minnesota, Missouri, Wisconsin" },
+  { city: "Houston", phone: "713-626-2148", url: "https://www.cgihouston.gov.in/", jurisdiction: "Arkansas, Kansas, Louisiana, Oklahoma, Texas" },
+  { city: "Los Angeles", phone: "323-938-5425", url: "https://www.cgilosangeles.gov.in/", jurisdiction: "Southern California (Imperial, Kern, Los Angeles, Orange, Riverside, San Bernardino, San Diego, San Luis Obispo, Santa Barbara, Ventura counties), Arizona, Nevada, New Mexico" },
+  { city: "New York", phone: "212-774-0600", url: "https://www.indiainnewyork.gov.in/", jurisdiction: "Connecticut, Delaware, New Jersey, New York, Ohio, Pennsylvania (+ Boston-jurisdiction states for most services)" },
+  { city: "San Francisco", phone: "415-668-0662", url: "https://www.cgisf.gov.in/", jurisdiction: "Northern California (remaining counties), Colorado, Guam, Hawaii, Utah, Wyoming" },
+  { city: "Seattle", phone: "206-420-7752", url: "https://www.cgiseattle.gov.in/", jurisdiction: "Alaska, Idaho, Montana, Nebraska, North Dakota, Oregon, South Dakota, Washington" },
 ];
 
 export default function EmergencyPage() {
@@ -70,6 +70,9 @@ export default function EmergencyPage() {
               <div>
                 <h3 className="text-[15px] font-[650]">{c.city}</h3>
                 <p className="text-[12px] mt-0.5" style={{ color: "var(--muted)" }}>{c.jurisdiction}</p>
+                {"caveat" in c && c.caveat && (
+                  <p className="text-[11px] mt-1 italic" style={{ color: "var(--muted)" }}>{c.caveat}</p>
+                )}
               </div>
               <a href={`tel:${c.phone.replace(/-/g, "")}`}
                 className="shrink-0 text-[14px] font-[600]" style={{ color: "var(--primary)" }}>
@@ -84,6 +87,14 @@ export default function EmergencyPage() {
         ))}
       </div>
 
+      <p className="mt-4 text-[11px]" style={{ color: "var(--muted)" }}>
+        Jurisdictions reviewed Dec 26, 2026.{" "}
+        <a href="https://indianembassyusa.gov.in/consular-services/getting-started" target="_blank" rel="noopener noreferrer"
+          className="font-[600]" style={{ color: "var(--primary)" }}>
+          Source: Indian Embassy USA ↗
+        </a>
+      </p>
+
       <div className="mt-8 rounded-[16px] p-5" style={{ background: "var(--tint)" }}>
         <h3 className="text-[15px] font-[650] mb-2">Tips for visiting parents</h3>
         <ul className="space-y-1 text-[14px]" style={{ color: "var(--muted)" }}>
@@ -97,8 +108,8 @@ export default function EmergencyPage() {
       <div className="mt-8 rounded-[16px] p-5" style={{ background: "var(--tint)" }}>
         <p className="text-[12px]" style={{ color: "var(--muted)" }}>
           <span className="font-[650]">Disclaimer:</span> This guide is for informational purposes only. Phone numbers and
-          jurisdictions may change. Verify all information with official sources. Jurisdictions updated per MEA notification of
-          July 15, 2025. Always call the consulate to confirm services for your specific location.
+          jurisdictions may change. Verify all information with official sources. Jurisdictions reviewed Dec 26, 2026
+          per Indian Embassy USA. Always call the consulate to confirm services for your specific location.
         </p>
       </div>
     </div>
