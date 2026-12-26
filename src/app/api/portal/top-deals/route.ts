@@ -25,15 +25,32 @@ export async function GET() {
 
   const feedDate = feedData.feed_date
 
-  // Get all deals with images for scoring
-  const { data: allDeals } = await supabase
+  // Get deals with images first, fall back to all deals if not enough
+  const { data: imagedDeals } = await supabase
     .from('tech_deals')
     .select('id, product_name, brand, retailer, category, product_url, image_url, price_current, price_list, discount_pct, is_historical_low, tier, first_posted_at, price_90d_low')
     .eq('feed_date', feedDate)
     .gt('price_current', 0)
     .not('image_url', 'is', null)
 
-  if (!allDeals || allDeals.length === 0) {
+  let allDeals = imagedDeals ?? []
+
+  // If we don't have enough deals with images, also fetch deals without images
+  if (allDeals.length < 7) {
+    const { data: extraDeals } = await supabase
+      .from('tech_deals')
+      .select('id, product_name, brand, retailer, category, product_url, image_url, price_current, price_list, discount_pct, is_historical_low, tier, first_posted_at, price_90d_low')
+      .eq('feed_date', feedDate)
+      .gt('price_current', 0)
+      .is('image_url', null)
+      .order('discount_pct', { ascending: false })
+      .limit(7)
+    if (extraDeals) {
+      allDeals = [...allDeals, ...extraDeals]
+    }
+  }
+
+  if (allDeals.length === 0) {
     return NextResponse.json({ deals: [], deal_of_day: null, feed_date: feedDate })
   }
 
@@ -52,9 +69,13 @@ export async function GET() {
   // Top deals = next 5 after deal of the day
   const topDeals = scored.slice(1, 6)
 
+  // Extract unique categories for filtering
+  const categories = [...new Set(allDeals.map(d => d.category).filter(Boolean))].sort()
+
   return NextResponse.json({
     deal_of_day: dealOfDay,
     deals: topDeals,
+    categories,
     feed_date: feedDate,
   })
 }

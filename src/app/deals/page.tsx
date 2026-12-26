@@ -105,12 +105,18 @@ async function DealsContent() {
   if (deals.length === 0) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-line bg-white py-20 text-center">
+        <div
+          className="rounded-[14px] py-20 text-center"
+          style={{ background: "var(--surface)", border: "1px solid var(--line)" }}
+        >
           <p className="text-4xl mb-4">🏷️</p>
-          <h1 className="text-2xl font-bold text-navy">
+          <h1
+            className="text-2xl font-[650]"
+            style={{ color: "var(--ink)", fontFamily: "system-ui, sans-serif" }}
+          >
             Tech Deals Coming Soon
           </h1>
-          <p className="mt-2 text-muted">
+          <p className="mt-2" style={{ color: "var(--muted)" }}>
             Verified daily tech deals will appear here once the first feed is
             pushed. Check back soon!
           </p>
@@ -136,8 +142,11 @@ async function DealsContent() {
 function DealsLoading() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-      <div className="animate-pulse rounded-2xl border border-line bg-white py-20 text-center">
-        <p className="text-muted">Loading deals...</p>
+      <div
+        className="animate-pulse rounded-[14px] py-20 text-center"
+        style={{ background: "var(--surface)", border: "1px solid var(--line)" }}
+      >
+        <p style={{ color: "var(--muted)" }}>Loading deals...</p>
       </div>
     </div>
   );
@@ -145,7 +154,7 @@ function DealsLoading() {
 
 export default function DealsPage() {
   return (
-    <div className="deals-section min-h-screen bg-paper">
+    <div className="deals-section min-h-screen" style={{ background: "var(--paper)" }}>
       <Suspense fallback={<DealsLoading />}>
         <DealsContent />
       </Suspense>
