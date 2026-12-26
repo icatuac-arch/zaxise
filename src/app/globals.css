@@ -502,3 +502,28 @@ select:focus-visible {
 .section-shell [style*="background:var(--primary)"].text-white {
   color: white !important;
 }
+
+/* ── Fix opacity-white text variants ── */
+.section-shell [class*="text-white\\/"] {
+  color: var(--ink) !important;
+}
+/* Keep on dark-bg elements */
+.section-shell [class*="bg-indigo"] [class*="text-white\\/"],
+.section-shell [class*="bg-primary"] [class*="text-white\\/"],
+.section-shell [style*="background: var(--primary)"] [class*="text-white\\/"],
+.section-shell [style*="background: var(--dark)"] [class*="text-white\\/"] {
+  color: rgba(255,255,255,0.9) !important;
+}
+
+/* ── Fix transparent white overlays that become invisible on light bg ── */
+.section-shell [class*="bg-white\\/5"],
+.section-shell [class*="bg-white\\/10"],
+.section-shell [class*="bg-white\\/15"],
+.section-shell [class*="bg-white\\/20"] {
+  background-color: var(--tint) !important;
+}
+
+/* ── Fix backdrop-blur cards that assumed dark bg ── */
+.section-shell [class*="backdrop-blur"] {
+  background-color: rgba(255,255,255,0.8) !important;
+}
