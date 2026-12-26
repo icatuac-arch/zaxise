@@ -8,6 +8,10 @@ const ZONES = [
   { label: "London", zone: "Europe/London" },
   { label: "Dubai", zone: "Asia/Dubai" },
   { label: "India", zone: "Asia/Kolkata" },
+  { label: "Singapore", zone: "Asia/Singapore" },
+  { label: "Sydney", zone: "Australia/Sydney" },
+  { label: "Toronto", zone: "America/Toronto" },
+  { label: "Paris", zone: "Europe/Paris" },
 ];
 
 export default function WorldClocks() {
