@@ -380,7 +380,7 @@ function NearMePageInner() {
             </Link>
           </div>
           {/* Quick category switcher */}
-          <div className="mb-6 flex gap-2 overflow-x-auto pb-2">
+          <div className="mb-6 flex flex-wrap gap-2">
             {CATEGORIES.filter(c => !metro || (cardCounts[c.slug] ?? 0) > 0).map(cat => (
               <Link
                 key={cat.slug}
