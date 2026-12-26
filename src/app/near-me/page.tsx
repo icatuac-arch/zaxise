@@ -142,15 +142,12 @@ export default function NearMePage() {
   const [facets, setFacets] = useState<FacetsData | null>(null);
   const [loading, setLoading] = useState(false);
 
-  /* Fetch facets whenever metro changes */
+  /* Fetch facets whenever metro changes — fetch all if no metro */
   useEffect(() => {
-    if (!metro) {
-      setFacets(null);
-      return;
-    }
     let cancelled = false;
     setLoading(true);
-    fetch(`/api/v1/places/facets?metro=${metro}`)
+    const url = metro ? `/api/v1/places/facets?metro=${metro}` : `/api/v1/places/facets?metro=all`;
+    fetch(url)
       .then((r) => r.json())
       .then((json) => {
         if (!cancelled && json.data) {

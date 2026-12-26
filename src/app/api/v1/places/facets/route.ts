@@ -65,7 +65,8 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  const metro = normalizeMetro(rawMetro);
+  const isAll = rawMetro === "all";
+  const metro = isAll ? "" : normalizeMetro(rawMetro);
   const sb = getSupabaseAdmin();
 
   // Paginate to collect all rows — Supabase caps at 1000 per request
@@ -78,11 +79,13 @@ export async function GET(request: NextRequest) {
 
   try {
     while (true) {
-      const { data, error } = await sb
+      let q = sb
         .from("classifieds")
-        .select("category, subcategory, city, languages_spoken")
-        .eq("metro", metro)
-        .range(offset, offset + PAGE_SIZE - 1);
+        .select("category, subcategory, city, languages_spoken");
+      if (!isAll && metro) {
+        q = q.eq("metro", metro);
+      }
+      const { data, error } = await q.range(offset, offset + PAGE_SIZE - 1);
 
       if (error) {
         console.error("[api/v1/places/facets] DB error:", error.message);
