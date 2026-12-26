@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Disclaimer — Jayoti',
+  title: 'Disclaimer',
   description: 'General disclaimer for jayoti.com, operated by ZAXIS Ventures LLC.',
 };
 

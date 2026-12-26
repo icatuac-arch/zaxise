@@ -10,6 +10,26 @@ export default function BMIPage() {
   const [heightIn, setHeightIn] = useState('7');
   const [weightLbs, setWeightLbs] = useState('154');
 
+  const validate = (): Record<string, string> => {
+    const errs: Record<string, string> = {};
+    if (unit === 'metric') {
+      const h = parseFloat(heightCm);
+      const w = parseFloat(weightKg);
+      if (isNaN(h) || h <= 0) errs.height = 'Height must be greater than 0.';
+      if (isNaN(w) || w <= 0) errs.weight = 'Weight must be greater than 0.';
+    } else {
+      const ft = parseFloat(heightFt);
+      const inches = parseFloat(heightIn);
+      const totalIn = (isNaN(ft) ? 0 : ft) * 12 + (isNaN(inches) ? 0 : inches);
+      const w = parseFloat(weightLbs);
+      if (totalIn <= 0) errs.height = 'Height must be greater than 0.';
+      if (isNaN(w) || w <= 0) errs.weight = 'Weight must be greater than 0.';
+    }
+    return errs;
+  };
+
+  const currentErrors = validate();
+
   const calculateBMI = (): number | null => {
     if (unit === 'metric') {
       const h = parseFloat(heightCm) / 100;
@@ -60,29 +80,31 @@ export default function BMIPage() {
             <label className="block text-sm font-medium text-muted mb-2">Height</label>
             {unit === 'metric' ? (
               <div className="relative">
-                <input type="number" value={heightCm} onChange={(e) => setHeightCm(e.target.value)} className="w-full px-4 py-3 border border-card-border rounded-lg text-xl font-mono focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Height" />
+                <input type="number" value={heightCm} onChange={(e) => setHeightCm(e.target.value)} aria-describedby={currentErrors.height ? 'height-error' : undefined} aria-invalid={!!currentErrors.height} className={`w-full px-4 py-3 border rounded-lg text-xl font-mono focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent ${currentErrors.height ? 'border-red-500' : 'border-card-border'}`} placeholder="Height" />
                 <span className="absolute right-4 top-1/2 -translate-y-1/2 text-muted text-sm">cm</span>
               </div>
             ) : (
               <div className="flex gap-2">
                 <div className="relative flex-1">
-                  <input type="number" value={heightFt} onChange={(e) => setHeightFt(e.target.value)} className="w-full px-4 py-3 border border-card-border rounded-lg text-xl font-mono focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Feet" />
+                  <input type="number" value={heightFt} onChange={(e) => setHeightFt(e.target.value)} aria-describedby={currentErrors.height ? 'height-error' : undefined} aria-invalid={!!currentErrors.height} className={`w-full px-4 py-3 border rounded-lg text-xl font-mono focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent ${currentErrors.height ? 'border-red-500' : 'border-card-border'}`} placeholder="Feet" />
                   <span className="absolute right-3 top-1/2 -translate-y-1/2 text-muted text-sm">ft</span>
                 </div>
                 <div className="relative flex-1">
-                  <input type="number" value={heightIn} onChange={(e) => setHeightIn(e.target.value)} className="w-full px-4 py-3 border border-card-border rounded-lg text-xl font-mono focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Inches" />
+                  <input type="number" value={heightIn} onChange={(e) => setHeightIn(e.target.value)} aria-describedby={currentErrors.height ? 'height-error' : undefined} aria-invalid={!!currentErrors.height} className={`w-full px-4 py-3 border rounded-lg text-xl font-mono focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent ${currentErrors.height ? 'border-red-500' : 'border-card-border'}`} placeholder="Inches" />
                   <span className="absolute right-3 top-1/2 -translate-y-1/2 text-muted text-sm">in</span>
                 </div>
               </div>
             )}
+            {currentErrors.height && <p id="height-error" className="text-red-600 text-sm mt-1" role="alert">{currentErrors.height}</p>}
           </div>
 
           <div>
             <label className="block text-sm font-medium text-muted mb-2">Weight</label>
             <div className="relative">
-              <input type="number" value={unit === 'metric' ? weightKg : weightLbs} onChange={(e) => unit === 'metric' ? setWeightKg(e.target.value) : setWeightLbs(e.target.value)} className="w-full px-4 py-3 border border-card-border rounded-lg text-xl font-mono focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Weight" />
+              <input type="number" value={unit === 'metric' ? weightKg : weightLbs} onChange={(e) => unit === 'metric' ? setWeightKg(e.target.value) : setWeightLbs(e.target.value)} aria-describedby={currentErrors.weight ? 'weight-error' : undefined} aria-invalid={!!currentErrors.weight} className={`w-full px-4 py-3 border rounded-lg text-xl font-mono focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent ${currentErrors.weight ? 'border-red-500' : 'border-card-border'}`} placeholder="Weight" />
               <span className="absolute right-4 top-1/2 -translate-y-1/2 text-muted text-sm">{unit === 'metric' ? 'kg' : 'lbs'}</span>
             </div>
+            {currentErrors.weight && <p id="weight-error" className="text-red-600 text-sm mt-1" role="alert">{currentErrors.weight}</p>}
           </div>
         </div>
 

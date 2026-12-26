@@ -49,6 +49,7 @@ function InputField({ label, value, onChange, step = '1', prefix = '', suffix = 
   const showWords = prefix === '$' && !readOnly;
   const numVal = parseFloat(value) || 0;
   const wordsText = showWords && numVal > 0 ? `${prefix === '$' ? '$' : ''}${numberToWords(numVal)}` : '';
+  const isNegative = !readOnly && value.trim() !== '' && parseFloat(value) < 0;
 
   return (
     <div>
@@ -62,11 +63,18 @@ function InputField({ label, value, onChange, step = '1', prefix = '', suffix = 
           value={formatWithCommas(value)}
           readOnly={readOnly}
           onChange={(e) => onChange?.(stripCommas(e.target.value))}
-          className={`w-full ${prefix ? 'pl-7' : 'pl-3'} ${suffix ? 'pr-8' : 'pr-3'} py-2.5 border border-card-border rounded-lg text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-card ${readOnly ? 'bg-background cursor-not-allowed' : ''}`}
+          aria-invalid={isNegative || undefined}
+          aria-describedby={isNegative ? `${label.replace(/\s+/g, '-').toLowerCase()}-neg-error` : undefined}
+          className={`w-full ${prefix ? 'pl-7' : 'pl-3'} ${suffix ? 'pr-8' : 'pr-3'} py-2.5 border ${isNegative ? 'border-red-500' : 'border-card-border'} rounded-lg text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-card ${readOnly ? 'bg-background cursor-not-allowed' : ''}`}
         />
         {suffix && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-muted text-sm">{suffix}</span>}
       </div>
-      {wordsText && <p className="text-[10px] text-primary font-medium mt-0.5">{wordsText}</p>}
+      {isNegative && (
+        <p id={`${label.replace(/\s+/g, '-').toLowerCase()}-neg-error`} className="text-red-600 text-xs mt-0.5" role="alert">
+          Value cannot be negative.
+        </p>
+      )}
+      {wordsText && !isNegative && <p className="text-[10px] text-primary font-medium mt-0.5">{wordsText}</p>}
       {hint && <p className="text-[10px] text-muted/70 mt-0.5">{hint}</p>}
     </div>
   );

@@ -205,7 +205,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
               className="absolute inset-0 bg-cover bg-center"
               style={{ backgroundImage: `url("${COUNTRY_IMAGES[country.slug]}")` }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/30" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/55 to-black/40" />
           </>
         ) : (
           <>
@@ -336,7 +336,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
                           )}
                           {attraction.stateRank && attraction.stateRank <= 10 && (
                             <span className="inline-flex items-center gap-1 text-xs font-bold bg-gradient-to-r from-blue-100 via-sky-100 to-blue-100 text-blue-800 rounded-full px-3 py-1 border-2 border-blue-300 shadow-sm shadow-blue-100">
-                              ⭐ State Top 10
+                              ⭐ Top 10 in {country.name}
                             </span>
                           )}
                         </div>

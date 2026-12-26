@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Trip Planner | Jayoti Travel",
+  title: "Trip Planner Travel",
   description: "Plan your trip with a personalized itinerary. 1-14 day trips with pace, interest and dietary preferences.",
 };
 

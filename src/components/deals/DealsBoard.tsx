@@ -622,7 +622,7 @@ export default function DealsBoard({
               <TrendingUp className="h-3 w-3" /> Moved Overnight
             </span>
             <span className="text-xs text-muted">
-              {sortedMovedDeals.length} price{sortedMovedDeals.length !== 1 ? "s" : ""} moved overnight: {droppedDeals.length} dropped, {roseDeals.length} rose
+              {sortedMovedDeals.length} {sortedMovedDeals.length !== 1 ? "prices" : "price"} moved overnight: {droppedDeals.length} dropped, {roseDeals.length} rose
             </span>
           </div>
           <div className="flex gap-3 overflow-x-auto pb-2 mt-3">

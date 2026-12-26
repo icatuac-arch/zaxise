@@ -84,7 +84,7 @@ async function getListing(id: string): Promise<Listing | null> {
 }
 
 export const metadata: Metadata = {
-  title: 'Business Details — Jayoti Indian Classifieds',
+  title: 'Business Details — Indian Classifieds',
   description: 'View business details, contact info, and services on Jayoti Indian Classifieds.',
 }
 

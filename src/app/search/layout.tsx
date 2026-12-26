@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
 export const metadata: Metadata = {
-  title: 'Search — Jayoti',
+  title: 'Search',
   description: 'Search across all tools, calculators, travel guides, facts, and more on Jayoti.',
 };
 

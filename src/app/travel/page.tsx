@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import { ChevronRight, Globe, Star, Shield, Sparkles } from "lucide-react";
 import Link from "next/link";
 import NearYou from "@/components/travel/NearYou";
 import SearchBox from "@/components/travel/SearchBox";
 import SeasonalHero from "@/components/travel/SeasonalHero";
 import { COUNTRIES } from "@/data/travel/destinations";
+
+export const metadata: Metadata = {
+  title: "Travel — Destinations, Guides & Planning Tools",
+  description:
+    "Explore curated travel guides, compare destinations, plan budgets, and discover hidden gems across 25+ countries.",
+};
 
 // Derive city counts from actual data to keep hub in sync with country pages
 function getCityCount(slug: string): number {
@@ -29,6 +36,21 @@ const toolsAndFeatures = [
   { emoji: "💰", title: "Budget Calculator", desc: "Estimate costs for any trip in seconds", href: "/travel/travel-cost", gradient: "from-amber-500 to-orange-600" },
   { emoji: "✅", title: "Trip Preparation", desc: "Checklists, docs & pre-departure essentials", href: "/travel/trip-prep", gradient: "from-rose-500 to-pink-600" },
 ];
+
+// Derive aggregate counts from actual data
+const totalCities = COUNTRIES.reduce(
+  (acc, c) => acc + c.states.reduce((a2, s) => a2 + s.cities.length, 0),
+  0
+);
+const totalAttractions = COUNTRIES.reduce(
+  (acc, c) =>
+    acc +
+    c.states.reduce(
+      (a2, s) => a2 + s.cities.reduce((a3, city) => a3 + (city.attractions?.length || 0), 0),
+      0
+    ),
+  0
+);
 
 const guides = [
   { emoji: "🍕", label: "Food", href: "/travel/food-guide" },
@@ -60,7 +82,7 @@ export default function Home() {
           <h2 className="font-heading text-3xl sm:text-4xl font-bold text-dark text-center mb-2">
             Explore {COUNTRIES.length} Countries
           </h2>
-          <p className="text-dark/60 text-center mb-8 max-w-lg mx-auto">
+          <p className="text-[var(--muted)] text-center mb-8 max-w-lg mx-auto">
             Curated guides, ranked attractions & local secrets for every destination.
           </p>
 
@@ -110,7 +132,7 @@ export default function Home() {
               Plan Like a Pro
             </h2>
           </div>
-          <p className="text-dark/60 text-center mb-8 max-w-lg mx-auto">
+          <p className="text-[var(--muted)] text-center mb-8 max-w-lg mx-auto">
             Unique tools to plan, compare & discover your perfect trip.
           </p>
 
@@ -146,7 +168,7 @@ export default function Home() {
               <Link
                 key={g.label}
                 href={g.href}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-slate-200 text-sm font-medium text-dark/80 shadow-sm hover:shadow-md hover:border-amber-300 hover:bg-amber-50 transition-all duration-200"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-slate-200 text-sm font-medium text-[var(--ink)] shadow-sm hover:shadow-md hover:border-amber-300 hover:bg-amber-50 transition-all duration-200"
               >
                 <span>{g.emoji}</span> {g.label}
               </Link>
@@ -164,8 +186,8 @@ export default function Home() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {[
-              { icon: Globe, stat: "500+ cities covered", desc: "From world capitals to hidden villages", color: "from-sky-400 to-blue-500" },
-              { icon: Star, stat: "5,000+ attractions ranked", desc: "Curated & reviewed by real travelers", color: "from-amber-400 to-orange-500" },
+              { icon: Globe, stat: `${totalCities.toLocaleString()} cities covered`, desc: "From world capitals to hidden villages", color: "from-sky-400 to-blue-500" },
+              { icon: Star, stat: `${totalAttractions.toLocaleString()} attractions ranked`, desc: "Curated & reviewed by real travelers", color: "from-amber-400 to-orange-500" },
               { icon: Shield, stat: "Free forever, no ads", desc: "Pure travel inspiration, always", color: "from-emerald-400 to-teal-500" },
             ].map((item) => (
               <div key={item.stat} className="text-center p-5 rounded-2xl bg-gradient-to-b from-slate-50 to-white border border-slate-100 shadow-sm">
@@ -173,7 +195,7 @@ export default function Home() {
                   <item.icon className="w-5 h-5 text-white" />
                 </div>
                 <p className="font-heading font-bold text-dark text-lg">{item.stat}</p>
-                <p className="text-sm text-dark/55 mt-0.5">{item.desc}</p>
+                <p className="text-sm text-[var(--muted)] mt-0.5">{item.desc}</p>
               </div>
             ))}
           </div>

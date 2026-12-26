@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const country = COUNTRIES.find((c) => c.slug === slug);
   if (!country) {
-    return { title: 'Country Not Found | Jayoti' };
+    return { title: 'Country Not Found ' };
   }
 
   const topAttractions = country.states
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const description = `Explore ${country.name}: top attractions, cities, travel tips, visa info, safety, weather, and more.${attractionMention} ${country.tagline}`;
 
   return {
-    title: `${country.name} Travel Guide — Top Attractions & Trip Planner | Jayoti`,
+    title: `${country.name} Travel Guide — Top Attractions & Trip Planner `,
     description,
     keywords: [
       `${country.name} travel guide`,
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     },
     openGraph: {
       type: 'article',
-      title: `${country.name} Travel Guide — Top Attractions & Trip Planner | Jayoti`,
+      title: `${country.name} Travel Guide — Top Attractions & Trip Planner `,
       description,
       url: `https://jayoti.com/country/${country.slug}`,
       siteName: 'Jayoti',
@@ -54,13 +54,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
           url: '/og-image.png',
           width: 1200,
           height: 630,
-          alt: `${country.name} Travel Guide | Jayoti`,
+          alt: `${country.name} Travel Guide `,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${country.name} Travel Guide | Jayoti`,
+      title: `${country.name} Travel Guide `,
       description,
       images: ['/og-image.png'],
     },

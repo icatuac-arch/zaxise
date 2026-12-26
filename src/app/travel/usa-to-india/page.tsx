@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'USA to India Travel Essentials | Jayoti Travel',
+  title: 'USA to India Travel Essentials',
   description:
     'Complete guide for Indian Americans traveling from the USA to India. Covers visa/OCI, forex, SIM cards, travel insurance, packing tips, flight booking strategies, and what to bring back.',
 }

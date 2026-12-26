@@ -1236,6 +1236,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
         </div>
       ) : (
         <div className="space-y-3">
+          <h2 className="sr-only">Internship Listings</h2>
           {filtered.slice(0, visibleCount).map((p) => {
             const isNew = isNewThisWeek(p.first_seen_at);
             const ext = extractionCache.get(p.id);

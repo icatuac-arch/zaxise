@@ -83,7 +83,7 @@ export default function ImmigrationPage() {
               borderColor: selected === p.id ? "var(--primary)" : "var(--line)",
               background: selected === p.id ? "var(--tint)" : "var(--surface)",
             }}>
-            <h3 className="text-[16px] font-[650]" style={{ color: selected === p.id ? "var(--primary)" : "var(--ink)" }}>{p.label}</h3>
+            <span className="block text-[16px] font-[650]" style={{ color: selected === p.id ? "var(--primary)" : "var(--ink)" }}>{p.label}</span>
             <p className="mt-1 text-[13px]" style={{ color: "var(--muted)" }}>{p.desc}</p>
           </button>
         ))}

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — Jayoti',
+  title: 'Privacy Policy',
   description: 'Privacy Policy for jayoti.com, operated by ZAXIS Ventures LLC.',
 };
 

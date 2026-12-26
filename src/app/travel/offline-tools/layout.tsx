@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Offline Travel Tools — Jayoti',
+  title: 'Offline Travel Tools',
   description:
     'Offline maps, translation apps, currency converters, emergency info cards, and packing checklists. Prepare for your trip with Jayoti.',
 }

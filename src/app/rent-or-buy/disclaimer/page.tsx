@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Rent or Buy Calculator Disclaimer — Jayoti',
+  title: 'Rent or Buy Calculator Disclaimer',
   description: 'Important disclaimer for the Rent or Buy calculator and housing tools on jayoti.com.',
 };
 

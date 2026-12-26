@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Contact Us — Jayoti',
+  title: 'Contact Us',
   description:
     'Get in touch with the Jayoti team — general inquiries, advertising, feedback, and partnership opportunities.',
 };
@@ -22,7 +22,7 @@ export default function ContactPage() {
             </p>
             <p className="mt-3">
               <a
-                href="mailto:branade@gmail.com"
+                href="mailto:hello@jayoti.com"
                 className="inline-flex items-center gap-2 text-[var(--accent)] hover:underline font-medium text-lg"
               >
                 <svg
@@ -34,7 +34,7 @@ export default function ContactPage() {
                   <path d="M3 4a2 2 0 00-2 2v1.161l8.441 4.221a1.25 1.25 0 001.118 0L19 7.162V6a2 2 0 00-2-2H3z" />
                   <path d="M19 8.839l-7.77 3.885a2.75 2.75 0 01-2.46 0L1 8.839V14a2 2 0 002 2h14a2 2 0 002-2V8.839z" />
                 </svg>
-                branade@gmail.com
+                hello@jayoti.com
               </a>
             </p>
             <p className="mt-3 text-muted text-sm">
@@ -54,10 +54,10 @@ export default function ContactPage() {
             </p>
             <p className="mt-2">
               <a
-                href="mailto:branade@gmail.com?subject=Advertising%20Inquiry"
+                href="mailto:hello@jayoti.com?subject=Advertising%20Inquiry"
                 className="text-[var(--accent)] hover:underline font-medium"
               >
-                branade@gmail.com
+                hello@jayoti.com
               </a>{' '}
               <span className="text-muted">(subject: Advertising Inquiry)</span>
             </p>
@@ -73,10 +73,10 @@ export default function ContactPage() {
             <p className="mt-3">
               Drop us a line at{' '}
               <a
-                href="mailto:branade@gmail.com?subject=Feedback"
+                href="mailto:hello@jayoti.com?subject=Feedback"
                 className="text-[var(--accent)] hover:underline font-medium"
               >
-                branade@gmail.com
+                hello@jayoti.com
               </a>{' '}
               with &ldquo;Feedback&rdquo; in the subject line.
             </p>
@@ -91,10 +91,10 @@ export default function ContactPage() {
             <p className="mt-3">
               Email:{' '}
               <a
-                href="mailto:branade@gmail.com?subject=Bug%20Report"
+                href="mailto:hello@jayoti.com?subject=Bug%20Report"
                 className="text-[var(--accent)] hover:underline font-medium"
               >
-                branade@gmail.com
+                hello@jayoti.com
               </a>
             </p>
           </section>

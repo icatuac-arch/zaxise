@@ -19,6 +19,13 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    return [
+      { source: '/places', destination: '/near-me', permanent: true },
+      { source: '/events', destination: 'https://indianprograms.com', permanent: false },
+      { source: '/guides', destination: '/life', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

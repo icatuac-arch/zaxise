@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import SectionShell from '@/components/SectionShell'
 
 export const metadata: Metadata = {
-  title: 'SocialMarketly — Free Social Media Management | Jayoti',
+  title: 'SocialMarketly — Free Social Media Management',
   description:
     'Schedule posts, track analytics, and grow your audience across every platform — completely free. No credit card, no trial period.',
 }

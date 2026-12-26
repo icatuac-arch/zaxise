@@ -72,7 +72,7 @@ export default function NearMePage() {
           >
             <span className="text-[28px]">{c.icon}</span>
             <div className="min-w-0">
-              <h3 className="text-[17px] font-[650]">{c.label}</h3>
+              <h2 className="text-[17px] font-[650]">{c.label}</h2>
               <p
                 className="mt-1 text-[13px]"
                 style={{ color: "var(--muted)" }}

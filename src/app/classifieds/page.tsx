@@ -44,7 +44,7 @@ function SearchWrapper() {
 }
 
 export const metadata: Metadata = {
-  title: 'Indian Businesses & Services Near You — Verified by Real People | Jayoti',
+  title: 'Indian Businesses & Services Near You — Verified by Real People',
   description:
     'Find verified Indian professionals, event planners, temples, tutors, travel agents, salons, and more across 24 metros in America. Every listing hand-verified.',
 }

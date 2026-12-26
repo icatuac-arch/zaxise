@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Responsible & Volunteer Travel Guide — Jayoti',
+  title: 'Responsible & Volunteer Travel Guide',
   description:
     'Ethical tourism principles, volunteer opportunities, wildlife ethics, and sustainable travel tips. Travel responsibly with Jayoti.',
 }

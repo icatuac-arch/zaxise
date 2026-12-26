@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'About — Jayoti',
+  title: 'About',
   description:
     'About Jayoti — a unified portal by ZAXIS Ventures LLC serving the Indian-American community with events, deals, tools, travel guides, and more.',
 };

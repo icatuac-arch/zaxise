@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service — Jayoti',
+  title: 'Terms of Service',
   description: 'Terms of Service for jayoti.com, operated by ZAXIS Ventures LLC.',
 };
 

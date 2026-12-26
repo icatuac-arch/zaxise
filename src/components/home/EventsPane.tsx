@@ -302,10 +302,11 @@ export default function EventsPane() {
                 {event.price && (
                   <div className="text-[13px] font-[700] text-[#087d64]">
                     {event.price === "0" ||
-                    event.price === "Free" ||
-                    event.price === "free"
+                    event.price.toLowerCase() === "free"
                       ? "Free"
-                      : `$${event.price}`}
+                      : /^\d/.test(event.price)
+                        ? `$${event.price}`
+                        : event.price}
                   </div>
                 )}
               </div>

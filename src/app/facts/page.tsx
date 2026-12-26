@@ -77,7 +77,7 @@ export default function FactsHome() {
 
   const totalFacts = categoryCounts
     ? Object.values(categoryCounts.counts).reduce((a, b) => a + b, 0)
-    : 40_000
+    : null
 
   if (!mounted) {
     return (
@@ -119,7 +119,7 @@ export default function FactsHome() {
             marginBottom: 24, color: 'rgba(255,255,255,.85)',
           }}>
             <span style={{ display: 'inline-block', width: 7, height: 7, borderRadius: '50%', background: 'var(--accent)' }} />
-            {totalFacts.toLocaleString()}+ verified facts
+            {totalFacts !== null ? `${totalFacts.toLocaleString()}+` : ''} verified facts
           </div>
 
           <h1 style={{
@@ -351,7 +351,7 @@ export default function FactsHome() {
           textAlign: 'center',
         }}>
           {[
-            { value: totalFacts.toLocaleString() + '+', label: 'Facts' },
+            { value: totalFacts !== null ? totalFacts.toLocaleString() + '+' : '...', label: 'Facts' },
             { value: String(categoryCounts?.categories.length ?? 41), label: 'Categories' },
             { value: 'Free', label: 'Always' },
             { value: '11', label: 'Ways to explore' },
