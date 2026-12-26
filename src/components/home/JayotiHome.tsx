@@ -17,6 +17,7 @@ import ToolsSplit from "./modern/ToolsSplit";
 import CommunityBand from "./modern/CommunityBand";
 import TravelInspiration from "./modern/TravelInspiration";
 import ToolDirectory from "./modern/ToolDirectory";
+import FestiveBanner from "./modern/FestiveBanner";
 
 interface HomeData {
   internships: { data: any[] };
@@ -42,6 +43,7 @@ export default function JayotiHome() {
   return (
     <div className="min-h-screen" style={{ background: "var(--surface)", color: "var(--ink)" }}>
       <SiteHeader searchQuery={searchQuery} onSearch={setSearchQuery} />
+      <FestiveBanner />
 
       <main className="mx-auto max-w-[1512px] px-5 pb-16 pt-6 sm:px-10">
         {/* Intro */}
