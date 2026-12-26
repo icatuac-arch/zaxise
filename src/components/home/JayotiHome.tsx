@@ -100,14 +100,9 @@ export default function JayotiHome() {
           </div>
         </div>
 
-        {/* Popular Services */}
-        <div className="mt-10">
-          <PopularServices />
-        </div>
-
-        {/* Local Businesses */}
-        <SectionHead title="Local businesses near you" linkText="Browse directory ↗" linkHref="/near-me" />
-        <ClassifiedsStrip />
+        {/* Internships */}
+        <SectionHead title="Internship opportunities" linkText="All internships ↗" linkHref="/internships" />
+        <InternshipsStrip internships={homeData?.internships?.data} />
 
         {/* Rent or Buy + Deals */}
         <SectionHead title="Make smarter everyday decisions" />
@@ -116,9 +111,14 @@ export default function JayotiHome() {
           <DealsPanel deals={homeData?.deals?.data} />
         </div>
 
-        {/* Internships */}
-        <SectionHead title="Internship opportunities" linkText="All internships ↗" linkHref="/internships" />
-        <InternshipsStrip internships={homeData?.internships?.data} />
+        {/* Popular Services */}
+        <div className="mt-10">
+          <PopularServices />
+        </div>
+
+        {/* Local Businesses */}
+        <SectionHead title="Local businesses near you" linkText="Browse directory ↗" linkHref="/near-me" />
+        <ClassifiedsStrip />
 
         {/* Everyday Life in America */}
         <SectionHead title="Everyday life in America" linkText="Explore essential guides →" linkHref="/life" />
