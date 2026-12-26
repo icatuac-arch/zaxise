@@ -64,12 +64,16 @@ export async function GET(request: NextRequest) {
   // Return category counts (bundled + Supabase)
   if (counts === "true") {
     const bundledCounts = getCategoryCounts();
-    const sbFacts = await getSupabaseFacts(undefined, 10000);
+    // Get Supabase category counts efficiently
     const sbCounts: Record<string, number> = {};
-    for (const f of sbFacts) {
-      const cat = f.category || "uncategorized";
-      sbCounts[cat] = (sbCounts[cat] || 0) + 1;
-    }
+    try {
+      const sb = getSupabaseAdmin();
+      const { data } = await sb.from("facts").select("category");
+      for (const f of data || []) {
+        const cat = f.category || "uncategorized";
+        sbCounts[cat] = (sbCounts[cat] || 0) + 1;
+      }
+    } catch {}
     // Merge categories
     const allCategories = [...new Set([...CATEGORIES, ...Object.keys(sbCounts)])];
     const mergedCounts: Record<string, number> = { ...bundledCounts };
@@ -156,17 +160,47 @@ export async function GET(request: NextRequest) {
 
   // Default: return all facts with pagination
   const allFacts = getAllFacts();
-  const sbFacts = await getSupabaseFacts(undefined, 100);
-  const combined: any[] = [...allFacts, ...sbFacts];
-  const total = combined.length;
+  // Get total count from Supabase (don't fetch all rows, just count)
+  let sbTotal = 0;
+  try {
+    const sb = getSupabaseAdmin();
+    const { count } = await sb.from("facts").select("id", { count: "exact", head: true });
+    sbTotal = count || 0;
+  } catch {}
+  const total = allFacts.length + sbTotal;
+
   const start = (page - 1) * limit;
-  const paginated = combined.slice(start, start + limit);
+  // Serve from bundled first, then Supabase for overflow
+  let paginated: any[];
+  if (start < allFacts.length) {
+    const bundledSlice = allFacts.slice(start, start + limit);
+    if (bundledSlice.length < limit) {
+      const sbNeeded = limit - bundledSlice.length;
+      const sbFacts = await getSupabaseFacts(undefined, sbNeeded);
+      paginated = [...bundledSlice, ...sbFacts];
+    } else {
+      paginated = bundledSlice;
+    }
+  } else {
+    const sbOffset = start - allFacts.length;
+    const sbFacts = await getSupabaseFacts(undefined, limit);
+    paginated = sbFacts.slice(sbOffset, sbOffset + limit);
+  }
+
+  // Merge categories from bundled + Supabase
+  let sbCatNames: string[] = [];
+  try {
+    const sb = getSupabaseAdmin();
+    const { data } = await sb.from("facts").select("category");
+    sbCatNames = [...new Set((data || []).map((f: any) => f.category).filter(Boolean))];
+  } catch {}
+  const allCategories = [...new Set([...CATEGORIES, ...sbCatNames])];
 
   return NextResponse.json({
     facts: paginated,
     total,
     page,
     limit,
-    categories: [...CATEGORIES],
+    categories: allCategories,
   });
 }
