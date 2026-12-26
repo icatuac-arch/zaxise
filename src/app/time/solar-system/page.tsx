@@ -285,7 +285,7 @@ function SolarSystemDiagram() {
         y1="60"
         x2="590"
         y2="60"
-        stroke="var(--dark)"
+        stroke="var(--muted)"
         strokeWidth="1"
         strokeDasharray="4 4"
       />
@@ -410,7 +410,7 @@ function BeltDiagram() {
             key={`a${i}`}
             cx={250 + Math.cos(angle) * rOff}
             cy={250 + Math.sin(angle) * rOff}
-            r={Math.random() > 0.5 ? 1.2 : 0.8}
+            r={i % 2 === 0 ? 1.2 : 0.8}
             fill="var(--muted)"
             opacity={0.5}
           />
@@ -426,7 +426,7 @@ function BeltDiagram() {
             key={`k${i}`}
             cx={250 + Math.cos(angle) * rOff}
             cy={250 + Math.sin(angle) * rOff}
-            r={Math.random() > 0.5 ? 1.5 : 1}
+            r={i % 2 === 0 ? 1.5 : 1}
             fill="#3F54BA"
             opacity={0.4}
           />
@@ -445,7 +445,7 @@ function BeltDiagram() {
           cy="250"
           r={r}
           fill="none"
-          stroke="var(--dark)"
+          stroke="var(--line)"
           strokeWidth="0.5"
         />
       ))}
@@ -458,7 +458,7 @@ function BeltDiagram() {
           cy="250"
           r={r}
           fill="none"
-          stroke="var(--dark)"
+          stroke="var(--line)"
           strokeWidth="0.5"
         />
       ))}
@@ -484,7 +484,7 @@ function PlanetCard({ planet }: { planet: Planet }) {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <div className="group relative rounded-2xl border border-[var(--dark)] bg-[var(--dark)] p-5 transition-all duration-300 hover:border-[var(--primary)]/40 hover:shadow-lg hover:shadow-[var(--primary)]/5">
+    <div className="group relative rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 transition-all duration-300 hover:border-[var(--primary)]/40 hover:shadow-lg hover:shadow-[var(--primary)]/5">
       {/* header */}
       <div className="flex items-start gap-4 mb-4">
         {/* planet circle */}
@@ -549,7 +549,7 @@ function PlanetCard({ planet }: { planet: Planet }) {
             <span className="text-[var(--muted)]">Atmosphere: </span>
             <span className="text-[var(--ink)]">{planet.atmosphere}</span>
           </div>
-          <div className="flex gap-2 items-start rounded-lg bg-[var(--paper)] border border-[var(--dark)] p-3 mt-2">
+          <div className="flex gap-2 items-start rounded-lg bg-[var(--paper)] border border-[var(--line)] p-3 mt-2">
             <Sparkles className="w-4 h-4 text-[var(--accent)] flex-shrink-0 mt-0.5" />
             <p className="text-[var(--muted)] text-xs leading-relaxed">
               {planet.funFact}
@@ -594,10 +594,10 @@ function ComparisonTable() {
   ];
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-[var(--dark)]">
+    <div className="overflow-x-auto rounded-xl border border-[var(--line)]">
       <table className="w-full text-sm text-left">
         <thead>
-          <tr className="bg-[var(--dark)] border-b border-[var(--dark)]">
+          <tr className="bg-[var(--surface)] border-b border-[var(--line)]">
             {headers.map((h) => (
               <th
                 key={h}
@@ -612,8 +612,8 @@ function ComparisonTable() {
           {planets.map((p, i) => (
             <tr
               key={p.name}
-              className={`border-b border-[var(--dark)]/60 transition-colors hover:bg-[var(--dark)]/30 ${
-                i % 2 === 0 ? "bg-[var(--paper)]" : "bg-[var(--dark)]/40"
+              className={`border-b border-[var(--line)]/60 transition-colors hover:bg-[var(--surface)]/30 ${
+                i % 2 === 0 ? "bg-[var(--paper)]" : "bg-[var(--surface)]/40"
               }`}
             >
               <td className="px-4 py-3 whitespace-nowrap">
@@ -668,7 +668,7 @@ function SizeComparison() {
             <span className="w-20 text-sm text-[var(--muted)] text-right flex-shrink-0">
               {p.name}
             </span>
-            <div className="flex-1 h-5 bg-[var(--dark)] rounded-full overflow-hidden border border-[var(--dark)]">
+            <div className="flex-1 h-5 bg-[var(--surface)] rounded-full overflow-hidden border border-[var(--line)]">
               <div
                 className="h-full rounded-full transition-all duration-700"
                 style={{
@@ -759,7 +759,7 @@ export default function SolarSystemPage() {
           title="Size Comparison"
           subtitle="How the planets stack up by diameter."
         />
-        <div className="mt-8 rounded-2xl border border-[var(--dark)] bg-[var(--dark)] p-6">
+        <div className="mt-8 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6">
           <SizeComparison />
         </div>
       </section>
@@ -789,7 +789,7 @@ export default function SolarSystemPage() {
           {dwarfPlanets.map((dp) => (
             <div
               key={dp.name}
-              className="rounded-2xl border border-[var(--dark)] bg-[var(--dark)] p-5 transition-all hover:border-[var(--accent)]/30"
+              className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 transition-all hover:border-[var(--accent)]/30"
             >
               <div className="flex items-center gap-3 mb-3">
                 <div
@@ -838,14 +838,14 @@ export default function SolarSystemPage() {
 
         <div className="mt-8 grid gap-8 lg:grid-cols-2 items-start">
           {/* diagram */}
-          <div className="rounded-2xl border border-[var(--dark)] bg-[var(--dark)] p-6">
+          <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6">
             <BeltDiagram />
           </div>
 
           {/* text explainers */}
           <div className="space-y-6">
             {/* Asteroid Belt */}
-            <div className="rounded-2xl border border-[var(--dark)] bg-[var(--dark)] p-6">
+            <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6">
               <h3 className="font-heading text-xl font-semibold text-[var(--ink)] mb-3 flex items-center gap-2">
                 <span
                   className="inline-block w-3 h-3 rounded-full"
@@ -866,11 +866,11 @@ export default function SolarSystemPage() {
                   roughly a third of the belt&apos;s total mass.
                 </p>
                 <div className="grid grid-cols-2 gap-3 pt-2">
-                  <div className="rounded-lg bg-[var(--paper)] border border-[var(--dark)] px-3 py-2">
+                  <div className="rounded-lg bg-[var(--paper)] border border-[var(--line)] px-3 py-2">
                     <div className="text-[var(--ink)] font-semibold">2.2 - 3.2 AU</div>
                     <div className="text-xs text-[var(--muted)]">Distance from Sun</div>
                   </div>
-                  <div className="rounded-lg bg-[var(--paper)] border border-[var(--dark)] px-3 py-2">
+                  <div className="rounded-lg bg-[var(--paper)] border border-[var(--line)] px-3 py-2">
                     <div className="text-[var(--ink)] font-semibold">~1.1M</div>
                     <div className="text-xs text-[var(--muted)]">Known asteroids (1 km+)</div>
                   </div>
@@ -879,7 +879,7 @@ export default function SolarSystemPage() {
             </div>
 
             {/* Kuiper Belt */}
-            <div className="rounded-2xl border border-[var(--dark)] bg-[var(--dark)] p-6">
+            <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6">
               <h3 className="font-heading text-xl font-semibold text-[var(--ink)] mb-3 flex items-center gap-2">
                 <span
                   className="inline-block w-3 h-3 rounded-full"
@@ -899,11 +899,11 @@ export default function SolarSystemPage() {
                   belt is also the source of many short-period comets.
                 </p>
                 <div className="grid grid-cols-2 gap-3 pt-2">
-                  <div className="rounded-lg bg-[var(--paper)] border border-[var(--dark)] px-3 py-2">
+                  <div className="rounded-lg bg-[var(--paper)] border border-[var(--line)] px-3 py-2">
                     <div className="text-[var(--ink)] font-semibold">30 - 50 AU</div>
                     <div className="text-xs text-[var(--muted)]">Distance from Sun</div>
                   </div>
-                  <div className="rounded-lg bg-[var(--paper)] border border-[var(--dark)] px-3 py-2">
+                  <div className="rounded-lg bg-[var(--paper)] border border-[var(--line)] px-3 py-2">
                     <div className="text-[var(--ink)] font-semibold">20x wider</div>
                     <div className="text-xs text-[var(--muted)]">Than the Asteroid Belt</div>
                   </div>
