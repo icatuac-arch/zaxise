@@ -205,7 +205,7 @@ export default function SolarWeatherPage() {
     setLoading(true);
     setError(false);
     try {
-      const res = await fetch("/api/solar");
+      const res = await fetch("/api/time/solar");
       if (!res.ok) throw new Error("API error");
       const data = await res.json();
 

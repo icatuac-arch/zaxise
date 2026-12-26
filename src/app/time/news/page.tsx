@@ -183,7 +183,7 @@ export default function SpaceNewsPage() {
       if (search) params.set("search", search);
 
       try {
-        const res = await fetch(`/api/news?${params}`, { cache: "no-store" });
+        const res = await fetch(`/api/time/news?${params}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`API error ${res.status}`);
         const data: APIResponse = await res.json();
         if (append) {
@@ -210,7 +210,7 @@ export default function SpaceNewsPage() {
   const fetchBlogs = useCallback(async () => {
     setBlogsLoading(true);
     try {
-      const res = await fetch("/api/news?type=blogs", { cache: "no-store" });
+      const res = await fetch("/api/time/news?type=blogs", { cache: "no-store" });
       if (!res.ok) throw new Error(`API error ${res.status}`);
       const data: APIResponse = await res.json();
       setBlogs(data.results);

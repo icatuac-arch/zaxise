@@ -125,7 +125,7 @@ export default function ISSPassesPage() {
   /* Fetch ISS position */
   const fetchISS = useCallback(async () => {
     try {
-      const res = await fetch("/api/iss-position");
+      const res = await fetch("/api/time/iss-position");
       if (!res.ok) throw new Error();
       const data = await res.json();
       setIssPos({

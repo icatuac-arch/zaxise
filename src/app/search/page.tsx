@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Search, ArrowRight, X, Sparkles, Loader2 } from 'lucide-react';
@@ -55,6 +55,18 @@ const DEFAULT_STYLE = { bg: 'var(--tint)', text: 'var(--primary)', border: 'var(
 /* ═══════════════════════════════════════════════════════════════════════════ */
 
 export default function SearchPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-paper text-ink flex items-center justify-center">
+        <Loader2 className="w-6 h-6 animate-spin text-[var(--primary)]" />
+      </div>
+    }>
+      <SearchPageInner />
+    </Suspense>
+  );
+}
+
+function SearchPageInner() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);

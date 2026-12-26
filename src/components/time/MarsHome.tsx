@@ -574,7 +574,7 @@ function MarsSpaceNews() {
   const [articles, setArticles] = useState<Array<{ id: number; title: string; url: string; image_url: string; news_site: string; summary: string; published_at: string }>>([]);
 
   useEffect(() => {
-    fetch('/api/news?limit=3')
+    fetch('/api/time/news?limit=3')
       .then(r => r.json())
       .then(data => {
         if (data.results) setArticles(data.results.slice(0, 3));

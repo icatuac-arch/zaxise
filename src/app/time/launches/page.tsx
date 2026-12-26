@@ -475,7 +475,7 @@ export default function LaunchesPage() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch("/api/launches");
+      const res = await fetch("/api/time/launches");
       if (!res.ok) throw new Error("Failed to fetch launch data");
       const data: APIResponse = await res.json();
       setLaunches(data.results ?? []);

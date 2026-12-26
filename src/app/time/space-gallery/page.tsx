@@ -225,7 +225,7 @@ export default function SpaceGalleryPage() {
   // Fetch APOD
   useEffect(() => {
     setApodLoading(true)
-    fetch('/api/apod')
+    fetch('/api/time/apod')
       .then(r => r.json())
       .then(data => {
         if (!data.error) setApod(data)
@@ -238,7 +238,7 @@ export default function SpaceGalleryPage() {
   const fetchImages = useCallback(async (query: string, pageNum: number, append = false) => {
     setLoading(true)
     try {
-      const res = await fetch(`/api/nasa-images?q=${encodeURIComponent(query)}&page=${pageNum}`)
+      const res = await fetch(`/api/time/nasa-images?q=${encodeURIComponent(query)}&page=${pageNum}`)
       const data = await res.json()
       const parsed = parseNasaImages(data)
       setImages(prev => append ? [...prev, ...parsed] : parsed)

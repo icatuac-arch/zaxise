@@ -153,7 +153,7 @@ export default function ISSTrackerPage() {
   /* Fetch ISS position */
   const fetchPosition = useCallback(async () => {
     try {
-      const res = await fetch("/api/iss-position", { cache: "no-store" });
+      const res = await fetch("/api/time/iss-position", { cache: "no-store" });
       if (!res.ok) throw new Error("Failed to fetch ISS position");
       const data = await res.json();
       const lat = parseFloat(data.iss_position.latitude);
@@ -178,7 +178,7 @@ export default function ISSTrackerPage() {
   /* Fetch astronauts */
   const fetchAstronauts = useCallback(async () => {
     try {
-      const res = await fetch("/api/astros", { cache: "no-store" });
+      const res = await fetch("/api/time/astros", { cache: "no-store" });
       if (!res.ok) throw new Error("Failed to fetch astronauts");
       const data = await res.json();
       setAstronauts(data.people || []);

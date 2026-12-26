@@ -146,8 +146,8 @@ export default function PlanetaryHoursPage() {
       const tomorrowStr = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, '0')}-${String(tomorrow.getDate()).padStart(2, '0')}`;
 
       const [res1, res2] = await Promise.all([
-        fetch(`/api/sunrise-sunset?lat=${city.lat}&lng=${city.lng}&date=${todayStr}`),
-        fetch(`/api/sunrise-sunset?lat=${city.lat}&lng=${city.lng}&date=${tomorrowStr}`),
+        fetch(`/api/time/sunrise-sunset?lat=${city.lat}&lng=${city.lng}&date=${todayStr}`),
+        fetch(`/api/time/sunrise-sunset?lat=${city.lat}&lng=${city.lng}&date=${tomorrowStr}`),
       ]);
 
       if (!res1.ok || !res2.ok) throw new Error('API error');

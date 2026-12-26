@@ -409,7 +409,7 @@ export default function SunriseSunsetPage() {
       setError("");
       try {
         const res = await fetch(
-          `/api/sunrise-sunset?lat=${city.lat}&lng=${city.lng}&date=${date}`
+          `/api/time/sunrise-sunset?lat=${city.lat}&lng=${city.lng}&date=${date}`
         );
         const json = await res.json();
         if (json.status === "OK" && json.results) {
@@ -435,7 +435,7 @@ export default function SunriseSunsetPage() {
     try {
       const promises = Array.from({ length: 7 }, (_, i) => {
         const d = addDays(startDate, i);
-        return fetch(`/api/sunrise-sunset?lat=${city.lat}&lng=${city.lng}&date=${d}`)
+        return fetch(`/api/time/sunrise-sunset?lat=${city.lat}&lng=${city.lng}&date=${d}`)
           .then((r) => r.json())
           .then((json) => ({
             date: d,
