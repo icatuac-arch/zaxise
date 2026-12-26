@@ -33,6 +33,33 @@ function normalizeMetro(raw: string): string {
 }
 
 /**
+ * Map URL-friendly category slugs to the DB category names.
+ * The classifieds table stores full names like "Food & Grocery", not slugs.
+ */
+const CATEGORY_SLUG_TO_DB: Record<string, string[]> = {
+  "professional": ["Professional"],
+  "events": ["Events", "Wedding & Events"],
+  "culture-faith": ["Culture & Faith", "Religious & Community"],
+  "learning": ["Learning", "Lessons / Tuitions"],
+  "travel-money": ["Travel & Money", "Travel & Accommodation"],
+  "beauty": ["Beauty & Personal"],
+  "home-daily": ["Home & Business Needs"],
+  "community": ["Community"],
+  "shopping": ["Shopping"],
+  "food-grocery": ["Food & Grocery", "Food & Catering"],
+  "health": ["Health & Wellness"],
+  "financial": ["Financial & Legal"],
+  "real-estate": ["Real Estate"],
+  "electronics": ["Electronics & Repair"],
+};
+
+function resolveCategory(slug: string): string[] | null {
+  if (CATEGORY_SLUG_TO_DB[slug]) return CATEGORY_SLUG_TO_DB[slug];
+  // If no mapping, try the slug as-is (direct DB name)
+  return null;
+}
+
+/**
  * GET /api/v1/places
  * Directory listings filtered by metro and category.
  * Query params: metro (required), category, diet, q, cursor, limit
@@ -42,8 +69,17 @@ export async function GET(request: NextRequest) {
   const rawMetro = searchParams.get("metro");
   const category = searchParams.get("category");
   const q = searchParams.get("q");
-  const limit = Math.min(Number(searchParams.get("limit")) || 50, 200);
   const cursor = searchParams.get("cursor");
+
+  // Validate limit
+  const rawLimit = Number(searchParams.get("limit"));
+  if (searchParams.has("limit") && (isNaN(rawLimit) || rawLimit < 1)) {
+    return NextResponse.json(
+      { data: null, error: { code: "INVALID_PARAM", message: "limit must be a positive integer" } },
+      { status: 400 }
+    );
+  }
+  const limit = Math.min(Math.floor(rawLimit) || 50, 200);
 
   if (!rawMetro) {
     return NextResponse.json(
@@ -53,6 +89,7 @@ export async function GET(request: NextRequest) {
   }
 
   const metro = normalizeMetro(rawMetro);
+  const dbCategories = category ? resolveCategory(category) : null;
 
   const sb = getSupabaseAdmin();
 
@@ -61,7 +98,11 @@ export async function GET(request: NextRequest) {
     .from("classifieds")
     .select("id", { count: "exact", head: true })
     .eq("metro", metro);
-  if (category) totalQuery = totalQuery.eq("category", category);
+  if (dbCategories) {
+    totalQuery = totalQuery.in("category", dbCategories);
+  } else if (category) {
+    totalQuery = totalQuery.eq("category", category);
+  }
   if (q) totalQuery = totalQuery.ilike("business_name", `%${q}%`);
   const { count: total } = await totalQuery;
 
@@ -73,15 +114,20 @@ export async function GET(request: NextRequest) {
     .order("id")
     .limit(limit);
 
-  if (category) query = query.eq("category", category);
+  if (dbCategories) {
+    query = query.in("category", dbCategories);
+  } else if (category) {
+    query = query.eq("category", category);
+  }
   if (q) query = query.ilike("business_name", `%${q}%`);
   if (cursor) query = query.gt("id", cursor);
 
   const { data, error } = await query;
 
   if (error) {
+    console.error("[api/v1/places] DB error:", error.message);
     return NextResponse.json(
-      { data: null, meta: { requestId: crypto.randomUUID() }, error: { code: "DB_ERROR", message: error.message, retryable: true } },
+      { data: null, meta: { requestId: crypto.randomUUID() }, error: { code: "DB_ERROR", message: "Failed to fetch listings. Please try again.", retryable: true } },
       { status: 503 }
     );
   }

@@ -128,9 +128,6 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
           </a>
         ))}
       </div>
-      <p className="mt-3 text-[12px]" style={{ color: "var(--muted)" }}>
-        Illustrative event artwork; production displays verified event posters, dates, venues and ticket links.
-      </p>
     </>
   );
 }

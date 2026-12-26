@@ -50,7 +50,8 @@ const FESTIVALS: Festival[] = [
   { name: "Dussehra", dateStart: "10-02", dateEnd: "10-02", emoji: "🏹", greeting: "Happy Dussehra! विजयादशमी की शुभकामनाएँ", gradient: "linear-gradient(90deg, #FF6600, #FFD700, #FF3300)", textColor: "#fff", theme: "navratri" },
   { name: "Diwali", dateStart: "10-20", dateEnd: "10-24", emoji: "🪔", greeting: "Happy Diwali! शुभ दीपावली 🪔✨", gradient: "linear-gradient(90deg, #FF9933, #FFD700, #FF6600, #FFD700, #FF9933)", textColor: "#1a1a1a", theme: "diwali" },
   { name: "Guru Nanak Jayanti", dateStart: "11-05", dateEnd: "11-05", emoji: "🙏", greeting: "Happy Guru Nanak Jayanti! ਗੁਰੂ ਨਾਨਕ ਜਯੰਤੀ", gradient: "linear-gradient(90deg, #FFD700, #FFA500, #FFFFFF)", textColor: "#1a1a1a", theme: "generic" },
-  { name: "Christmas", dateStart: "12-24", dateEnd: "12-26", emoji: "🎄", greeting: "Merry Christmas! 🎄🎅", gradient: "linear-gradient(90deg, #c41e3a, #2d5a27, #c41e3a, #2d5a27)", textColor: "#fff", theme: "christmas" },
+  { name: "Christmas", dateStart: "12-24", dateEnd: "12-25", emoji: "🎄", greeting: "Merry Christmas! 🎄🎅", gradient: "linear-gradient(90deg, #c41e3a, #2d5a27, #c41e3a, #2d5a27)", textColor: "#fff", theme: "christmas" },
+  { name: "New Year Countdown", dateStart: "12-26", dateEnd: "12-30", emoji: "🎉", greeting: "New Year is almost here! 🥂✨", gradient: "linear-gradient(90deg, #1a1a2e, #16213e, #0f3460, #e94560)", textColor: "#fff", theme: "christmas" },
   { name: "New Year's Eve", dateStart: "12-31", dateEnd: "12-31", emoji: "🎊", greeting: "Happy New Year's Eve! 🥂🎆", gradient: "linear-gradient(90deg, #1a1a2e, #FFD700, #1a1a2e)", textColor: "#FFD700", theme: "christmas" },
 
   // ── US Holidays ──
@@ -168,11 +169,10 @@ function getActiveFestivals(): Festival[] {
     const start = new Date(`${year}-${f.dateStart}T00:00:00`);
     const end = new Date(`${year}-${f.dateEnd}T23:59:59`);
 
-    // Extend: 2 days before, 1 day after
+    // Extend: 1 day before only (no trail after end date)
     const extStart = new Date(start);
-    extStart.setDate(extStart.getDate() - 2);
+    extStart.setDate(extStart.getDate() - 1);
     const extEnd = new Date(end);
-    extEnd.setDate(extEnd.getDate() + 1);
 
     return now >= extStart && now <= extEnd;
   });

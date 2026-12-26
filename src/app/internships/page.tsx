@@ -32,13 +32,23 @@ async function InternshipsContent() {
   const supabase = createClient(url, key);
   const today = new Date().toISOString().split("T")[0];
 
+  // First get the exact count (Supabase defaults to 1000 row limit)
+  const { count: totalCount } = await supabase
+    .from("internships")
+    .select("id", { count: "exact", head: true })
+    .is("retired_at", null)
+    .or(`application_deadline.is.null,application_deadline.gte.${today}`);
+
+  // Fetch all rows — raise limit above Supabase's default 1000
+  const fetchLimit = Math.max(totalCount ?? 2000, 2000);
   const { data } = await supabase
     .from("internships")
     .select("*")
     .is("retired_at", null)
     .or(`application_deadline.is.null,application_deadline.gte.${today}`)
     .order("application_deadline", { ascending: true, nullsFirst: false })
-    .order("first_seen_at", { ascending: false });
+    .order("first_seen_at", { ascending: false })
+    .limit(fetchLimit);
 
   const postings = data || [];
 

@@ -33,12 +33,27 @@ const BUILT_IN_FACTS: Fact[] = [
   { id: 20, text: "Yoga is over 5,000 years old.", explanation: "Archaeological evidence of yoga postures dates back to 3000 BCE in the Indus Valley Civilization.", category: "India" },
 ];
 
+/** Simple hash to get a stable index from a numeric seed */
+function seededIndex(seed: number, max: number): number {
+  let h = seed;
+  h = ((h >>> 16) ^ h) * 0x45d9f3b;
+  h = ((h >>> 16) ^ h) * 0x45d9f3b;
+  h = (h >>> 16) ^ h;
+  return Math.abs(h) % max;
+}
+
+/** Returns the same fact for the entire calendar day */
+function getDailyBuiltIn(): Fact {
+  const daySeed = Math.floor(Date.now() / 86400000);
+  return BUILT_IN_FACTS[seededIndex(daySeed, BUILT_IN_FACTS.length)];
+}
+
 function getRandomBuiltIn(): Fact {
   return BUILT_IN_FACTS[Math.floor(Math.random() * BUILT_IN_FACTS.length)];
 }
 
 export default function FactsPanel() {
-  const [fact, setFact] = useState<Fact>(BUILT_IN_FACTS[0]);
+  const [fact, setFact] = useState<Fact>(() => getDailyBuiltIn());
   const [loading, setLoading] = useState(true);
 
   // Fetch a short, punchy fact (try up to 3 times for one under 160 chars)
@@ -61,7 +76,7 @@ export default function FactsPanel() {
   };
 
   useEffect(() => {
-    setFact(getRandomBuiltIn());
+    setFact(getDailyBuiltIn());
     fetchShortFact().finally(() => setLoading(false));
   }, []);
 

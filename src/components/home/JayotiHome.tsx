@@ -139,9 +139,8 @@ export default function JayotiHome() {
         {/* Full tool + calculator directory */}
         <ToolDirectory />
 
-        <p className="mt-10 text-[12px]" style={{ color: "var(--muted)" }}>
-          All existing tools, calculators and destination routes remain in scope. Sample content is illustrative where live data is pending.
-        </p>
+        {/* Footer spacing */}
+        <div className="mt-10" />
       </main>
 
       <SiteFooter />

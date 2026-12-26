@@ -10,9 +10,18 @@ export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
   const metro = searchParams.get("metro");
   const category = searchParams.get("category");
-  const limit = Math.min(Number(searchParams.get("limit")) || 10, 30);
   const dateFrom = searchParams.get("from");
   const dateTo = searchParams.get("to");
+
+  // Validate limit
+  const rawLimit = Number(searchParams.get("limit"));
+  if (searchParams.has("limit") && (isNaN(rawLimit) || rawLimit < 1)) {
+    return NextResponse.json(
+      { data: null, error: { code: "INVALID_PARAM", message: "limit must be a positive integer" } },
+      { status: 400 }
+    );
+  }
+  const limit = Math.min(Math.floor(rawLimit) || 10, 30);
 
   const sb = getSupabaseAdmin();
   const today = new Date().toISOString().split("T")[0];
@@ -33,10 +42,11 @@ export async function GET(request: NextRequest) {
   const { data, error } = await query;
 
   if (error) {
+    console.error("[api/v1/events] DB error:", error.message);
     return NextResponse.json({
       data: [],
       meta: { requestId: crypto.randomUUID(), asOf: new Date().toISOString() },
-      error: { code: "DB_ERROR", message: error.message, retryable: true },
+      error: { code: "DB_ERROR", message: "Failed to fetch events. Please try again.", retryable: true },
     }, { status: 503 });
   }
 

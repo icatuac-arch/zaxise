@@ -476,7 +476,7 @@ function HeroSection({ userTz, dateStr, weekNum }: { userTz: string | null; date
             </div>
 
             <span className="text-muted-dark">·</span>
-            <span className="text-muted-dark">Week {weekNum} of 52</span>
+            <span className="text-muted-dark">Week {weekNum}</span>
 
             {/* Weather inline */}
             {weather && (
@@ -2481,10 +2481,13 @@ function DefaultHome() {
       })
     );
 
-    // Week number
-    const start = new Date(now.getFullYear(), 0, 1);
-    const diff = now.getTime() - start.getTime();
-    setWeekNum(Math.ceil((diff / 86400000 + start.getDay() + 1) / 7));
+    // ISO week number (handles week 53 correctly)
+    const tmp = new Date(now.getTime());
+    tmp.setHours(0, 0, 0, 0);
+    // Set to nearest Thursday: current date + 4 - current day number (Mon=1..Sun=7)
+    tmp.setDate(tmp.getDate() + 4 - (tmp.getDay() || 7));
+    const yearStart = new Date(tmp.getFullYear(), 0, 1);
+    setWeekNum(Math.ceil(((tmp.getTime() - yearStart.getTime()) / 86400000 + 1) / 7));
   }, []);
 
   return (
