@@ -21,6 +21,16 @@ const BUILT_IN_FACTS: Fact[] = [
   { id: 8, text: "Sanskrit has 96 words for love.", explanation: "English has just one, while Sanskrit expresses the many nuances of love with distinct words.", category: "Language" },
   { id: 9, text: "Chess was invented in India.", explanation: "The game originated as 'Chaturanga' during the Gupta Empire around the 6th century.", category: "India" },
   { id: 10, text: "Water can boil and freeze at the same time.", explanation: "At the right pressure and temperature (the 'triple point'), water exists as solid, liquid, and gas simultaneously.", category: "Science" },
+  { id: 11, text: "The number zero was invented in India.", explanation: "The concept of zero as a number was first formalized by Brahmagupta in 628 AD.", category: "India" },
+  { id: 12, text: "A group of flamingos is called a 'flamboyance.'", explanation: "Other fun collective nouns: a parliament of owls, a murder of crows, a bloom of jellyfish.", category: "Animals" },
+  { id: 13, text: "Your body has more bacteria than human cells.", explanation: "An estimated 38 trillion bacteria live in and on the human body — slightly more than human cells.", category: "Science" },
+  { id: 14, text: "India's Kumbh Mela is visible from space.", explanation: "The gathering of over 100 million people at the Kumbh Mela creates a visible pattern from satellites.", category: "India" },
+  { id: 15, text: "The world's oldest known recipe is for beer.", explanation: "A 4,000-year-old Sumerian recipe for brewing beer was found on a clay tablet.", category: "History" },
+  { id: 16, text: "Trees can communicate through underground networks.", explanation: "Known as the 'Wood Wide Web,' trees share nutrients and signals through fungal networks.", category: "Nature" },
+  { id: 17, text: "India produces the most films in the world.", explanation: "Indian cinema produces over 1,800 films per year — more than Hollywood and Nollywood combined.", category: "India" },
+  { id: 18, text: "An octopus has blue blood.", explanation: "Octopus blood contains copper-based hemocyanin instead of iron-based hemoglobin, making it blue.", category: "Animals" },
+  { id: 19, text: "The shortest war lasted 38 minutes.", explanation: "The Anglo-Zanzibar War of 1896 ended after the British bombarded the palace for 38 minutes.", category: "History" },
+  { id: 20, text: "Yoga is over 5,000 years old.", explanation: "Archaeological evidence of yoga postures dates back to 3000 BCE in the Indus Valley Civilization.", category: "India" },
 ];
 
 function getRandomBuiltIn(): Fact {
@@ -34,13 +44,13 @@ export default function FactsPanel() {
   useEffect(() => {
     // Randomize on mount (client-side only)
     setFact(getRandomBuiltIn());
-    // Try API first, fall back to built-in
-    fetch("/api/facts/daily")
+    // Fetch a random fact from the API (not daily — daily is always the same)
+    fetch("/api/facts/facts?random=1&limit=1")
       .then((r) => r.ok ? r.json() : null)
       .then((data) => {
         if (data) {
-          const f = data.fact ?? data;
-          if (f && f.text) setFact(f);
+          const facts = data.facts ?? data.data ?? [];
+          if (facts.length && facts[0].text) setFact(facts[0]);
         }
       })
       .catch(() => {})
