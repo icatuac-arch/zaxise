@@ -84,19 +84,56 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
 
   const display = events.length ? events : FALLBACK_EVENTS;
 
+  // Auto-scroll: show 6 at a time, cycle every 5 seconds
+  const PAGE_SIZE = 6;
+  const [page, setPage] = useState(0);
+  const totalPages = Math.max(1, Math.ceil(display.length / PAGE_SIZE));
+
+  useEffect(() => {
+    if (totalPages <= 1) return;
+    const id = setInterval(() => {
+      setPage((p) => (p + 1) % totalPages);
+    }, 5000);
+    return () => clearInterval(id);
+  }, [totalPages]);
+
+  const visible = display.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
+  // Pad to 6 if last page is short (wrap around)
+  while (visible.length < PAGE_SIZE && display.length > PAGE_SIZE) {
+    visible.push(display[visible.length - PAGE_SIZE + display.length * 10 % display.length] || display[0]);
+  }
+
+  // Category-based accent color for the section
+  const CATEGORY_COLORS: Record<string, string> = {
+    festival: "var(--accent)",
+    concert: "#8B5CF6",
+    comedy: "#F59E0B",
+    dance: "#EC4899",
+    music: "#8B5CF6",
+    stage: "#6366F1",
+    community: "var(--primary)",
+    cultural: "var(--primary)",
+    vocal: "#14B8A6",
+  };
+  const dominantCategory = visible[0]?.category?.toLowerCase() || "";
+  const accentColor = CATEGORY_COLORS[dominantCategory] || "var(--primary)";
+
   return (
     <>
-      <div className="grid grid-cols-3 gap-3">
-        {display.map((e, i) => (
+      <div
+        className="grid grid-cols-3 gap-3 transition-opacity duration-500"
+        style={{ opacity: 1 }}
+      >
+        {visible.map((e, i) => (
           <a
-            key={e.id}
+            key={`${e.id}-${page}-${i}`}
             href={e.url || "https://indianprograms.com/"}
             target="_blank"
             rel="noopener noreferrer"
             className="group block"
           >
             <div
-              className="flex h-[clamp(100px,12vw,150px)] flex-col justify-end overflow-hidden rounded-[14px] p-3 text-white"
+              className="flex h-[clamp(100px,12vw,150px)] flex-col justify-end overflow-hidden rounded-[14px] p-3 text-white transition-all"
               style={{
                 background: e.image_url
                   ? `linear-gradient(0deg, rgba(0,0,0,0.75), transparent 85%), url(${e.image_url})`
@@ -128,6 +165,23 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
           </a>
         ))}
       </div>
+      {/* Page dots */}
+      {totalPages > 1 && (
+        <div className="mt-3 flex items-center justify-center gap-1.5">
+          {Array.from({ length: totalPages }).map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setPage(i)}
+              className="h-1.5 rounded-full transition-all"
+              style={{
+                width: i === page ? 20 : 6,
+                background: i === page ? accentColor : "var(--line)",
+              }}
+              aria-label={`Page ${i + 1}`}
+            />
+          ))}
+        </div>
+      )}
     </>
   );
 }
