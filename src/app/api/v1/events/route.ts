@@ -6,47 +6,34 @@ import { getSupabaseAdmin } from "@/lib/supabase/admin";
  * The events table stores display names like "Bay Area", "LA", "DC", etc.
  */
 const METRO_ALIASES: Record<string, string> = {
-  "los-angeles": "LA",
-  "los angeles": "LA",
-  "la": "LA",
-  "bay-area": "Bay Area",
-  "bay area": "Bay Area",
-  "san-francisco": "Bay Area",
-  "san francisco": "Bay Area",
-  "new-york": "New York",
-  "new york": "New York",
-  "nyc": "New York",
-  "washington-dc": "DC",
-  "washington dc": "DC",
-  "dc": "DC",
-  "san-diego": "San Diego",
-  "san diego": "San Diego",
-  "chicago": "Chicago",
-  "houston": "Houston",
-  "dallas": "Dallas",
-  "seattle": "Seattle",
-  "atlanta": "Atlanta",
-  "boston": "Boston",
-  "miami": "Miami",
-  "phoenix": "Phoenix",
-  "denver": "Denver",
-  "philadelphia": "Philadelphia",
-  "austin": "Austin",
-  "detroit": "Detroit",
-  "minneapolis": "Minneapolis",
-  "charlotte": "Charlotte",
-  "raleigh": "Research Triangle",
-  "nashville": "Nashville",
-  "columbus": "Columbus",
+  "los-angeles": "LA", "los_angeles": "LA", "los angeles": "LA", "la": "LA",
+  "bay-area": "Bay Area", "bay_area": "Bay Area", "bay area": "Bay Area",
+  "san-francisco": "Bay Area", "san_francisco": "Bay Area", "san francisco": "Bay Area",
+  "new-york": "New York", "new_york": "New York", "new york": "New York", "nyc": "New York", "ny": "New York",
+  "washington-dc": "DC", "washington_dc": "DC", "washington dc": "DC", "dc": "DC",
+  "san-diego": "San Diego", "san_diego": "San Diego", "san diego": "San Diego",
+  "chicago": "Chicago", "houston": "Houston", "dallas": "Dallas",
+  "seattle": "Seattle", "atlanta": "Atlanta", "boston": "Boston",
+  "miami": "Miami", "south-florida": "Miami", "south_florida": "Miami",
+  "phoenix": "Phoenix", "denver": "Denver", "philadelphia": "Philadelphia",
+  "austin": "Austin", "detroit": "Detroit", "minneapolis": "Minneapolis",
+  "charlotte": "Charlotte", "raleigh": "Research Triangle", "research-triangle": "Research Triangle",
+  "nashville": "Nashville", "columbus": "Columbus",
+  "portland": "portland", "sacramento": "Sacramento",
+  "tampa": "Tampa", "orlando": "Orlando",
 };
 
 function normalizeMetro(raw: string): string {
   const key = raw.trim().toLowerCase();
   if (METRO_ALIASES[key]) return METRO_ALIASES[key];
-  const slugged = key.replace(/\s+/g, "-");
-  if (METRO_ALIASES[slugged]) return METRO_ALIASES[slugged];
+  // Try hyphen form
+  const hyphenated = key.replace(/[\s_]+/g, "-");
+  if (METRO_ALIASES[hyphenated]) return METRO_ALIASES[hyphenated];
+  // Try underscore form
+  const underscored = key.replace(/[\s-]+/g, "_");
+  if (METRO_ALIASES[underscored]) return METRO_ALIASES[underscored];
   // Fallback: title-case the slug
-  return slugged.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+  return hyphenated.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 }
 
 /**
