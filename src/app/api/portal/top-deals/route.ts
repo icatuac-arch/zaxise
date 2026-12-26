@@ -6,7 +6,7 @@ export async function GET() {
   const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY
 
   if (!supabaseUrl || !supabaseKey) {
-    return NextResponse.json({ deals: [] })
+    return NextResponse.json({ deals: [], deal_of_day: null })
   }
 
   const supabase = createClient(supabaseUrl, supabaseKey)
@@ -20,37 +20,41 @@ export async function GET() {
     .maybeSingle()
 
   if (!feedData) {
-    return NextResponse.json({ deals: [] })
+    return NextResponse.json({ deals: [], deal_of_day: null })
   }
 
-  // Deal of the Day: highest tier + highest discount + has image
-  const { data: dealOfDay } = await supabase
-    .from('tech_deals')
-    .select('id, product_name, brand, retailer, category, product_url, image_url, price_current, price_list, discount_pct, is_historical_low, tier')
-    .eq('feed_date', feedData.feed_date)
-    .gt('price_current', 0)
-    .not('image_url', 'is', null)
-    .order('tier', { ascending: false })
-    .order('discount_pct', { ascending: false })
-    .limit(1)
-    .maybeSingle()
+  const feedDate = feedData.feed_date
 
-  // Top deals: prioritize historical lows, then highest tier + discount
-  const { data: deals } = await supabase
+  // Get all deals with images for scoring
+  const { data: allDeals } = await supabase
     .from('tech_deals')
-    .select('id, product_name, brand, retailer, category, product_url, image_url, price_current, price_list, discount_pct, is_historical_low, tier')
-    .eq('feed_date', feedData.feed_date)
+    .select('id, product_name, brand, retailer, category, product_url, image_url, price_current, price_list, discount_pct, is_historical_low, tier, first_posted_at, price_90d_low')
+    .eq('feed_date', feedDate)
     .gt('price_current', 0)
     .not('image_url', 'is', null)
-    .neq('id', dealOfDay?.id ?? '')
-    .order('is_historical_low', { ascending: false })
-    .order('tier', { ascending: false })
-    .order('discount_pct', { ascending: false })
-    .limit(5)
+
+  if (!allDeals || allDeals.length === 0) {
+    return NextResponse.json({ deals: [], deal_of_day: null, feed_date: feedDate })
+  }
+
+  // Score deals — same logic as DealsBoard component
+  const scored = allDeals.map(d => {
+    let score = (d.discount_pct || 0) * 2
+    if (d.is_historical_low) score += 50
+    if (d.first_posted_at === feedDate) score += 30
+    if (d.price_90d_low && d.price_90d_low > 0 && d.price_current <= d.price_90d_low) score += 20
+    return { ...d, score }
+  }).sort((a, b) => b.score - a.score)
+
+  // Deal of the Day = highest score
+  const dealOfDay = scored[0] || null
+
+  // Top deals = next 5 after deal of the day
+  const topDeals = scored.slice(1, 6)
 
   return NextResponse.json({
-    deal_of_day: dealOfDay || null,
-    deals: deals || [],
-    feed_date: feedData.feed_date,
+    deal_of_day: dealOfDay,
+    deals: topDeals,
+    feed_date: feedDate,
   })
 }

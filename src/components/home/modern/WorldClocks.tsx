@@ -27,6 +27,14 @@ const ALL_ZONES = [
   { label: "Kuala Lumpur", zone: "Asia/Kuala_Lumpur" },
   { label: "Amsterdam", zone: "Europe/Amsterdam" },
   { label: "Moscow", zone: "Europe/Moscow" },
+  { label: "Honolulu", zone: "Pacific/Honolulu" },
+  { label: "Anchorage", zone: "America/Anchorage" },
+  { label: "Dhaka", zone: "Asia/Dhaka" },
+  { label: "Karachi", zone: "Asia/Karachi" },
+  { label: "Kathmandu", zone: "Asia/Kathmandu" },
+  { label: "Fiji", zone: "Pacific/Fiji" },
+  { label: "Cairo", zone: "Africa/Cairo" },
+  { label: "Buenos Aires", zone: "America/Argentina/Buenos_Aires" },
 ];
 
 const DEFAULT_ZONES = ["America/Los_Angeles", "America/New_York", "Europe/London", "Asia/Dubai", "Asia/Kolkata", "Asia/Singapore", "Australia/Sydney", "America/Toronto", "Europe/Paris"];
