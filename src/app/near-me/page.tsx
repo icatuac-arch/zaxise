@@ -2,104 +2,372 @@
 
 import Link from "next/link";
 import { useMetro } from "@/lib/MetroContext";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 
-interface CategoryCard {
+/* ------------------------------------------------------------------ */
+/*  Category definitions                                              */
+/* ------------------------------------------------------------------ */
+
+interface CategoryDef {
   icon: string;
-  label: string;
-  desc: string;
-  href: string;
-  apiCategory: string;
+  display: string;
+  slug: string;
+  /** DB category names that roll up into this card */
+  dbNames: string[];
+  /** Top subcategories to show as quick links */
+  topSubs: string[];
 }
 
-const CATEGORIES: CategoryCard[] = [
-  { icon: "🛒", label: "Groceries", desc: "Indian grocery stores near you", href: "/near-me/groceries", apiCategory: "food-grocery" },
-  { icon: "🍽️", label: "Restaurants", desc: "Indian dining & vegetarian options", href: "/near-me/veg-food", apiCategory: "food-grocery" },
-  { icon: "🕉️", label: "Temples", desc: "Temples and spiritual centers", href: "/near-me/temples", apiCategory: "culture-faith" },
-  { icon: "🎵", label: "Classes", desc: "Music, dance & language classes", href: "/near-me/classes", apiCategory: "learning" },
-  { icon: "🔧", label: "Services", desc: "Immigration, tax & professional services", href: "/near-me/professionals", apiCategory: "professional" },
-  { icon: "👥", label: "Community", desc: "Associations & cultural organizations", href: "/near-me/associations", apiCategory: "community" },
+const CATEGORIES: CategoryDef[] = [
+  {
+    icon: "\u{1F37D}\uFE0F",
+    display: "Food & Grocery",
+    slug: "food-grocery",
+    dbNames: ["Food & Catering", "Food & Grocery", "Grocery", "Restaurant", "Catering"],
+    topSubs: ["Grocery stores", "Restaurants", "Tiffin & catering"],
+  },
+  {
+    icon: "\u{1F3E5}",
+    display: "Health & Wellness",
+    slug: "health-wellness",
+    dbNames: ["Health & Wellness", "Health", "Wellness", "Medical"],
+    topSubs: ["Doctors", "Dentists", "Ayurveda & yoga"],
+  },
+  {
+    icon: "\u{1F4DA}",
+    display: "Kids & Learning",
+    slug: "kids-learning",
+    dbNames: ["Kids & Learning", "Learning", "Tutoring", "Classes"],
+    topSubs: ["Music & dance", "Language classes", "Tutoring"],
+  },
+  {
+    icon: "\u{1F48D}",
+    display: "Wedding & Events",
+    slug: "wedding-events",
+    dbNames: ["Wedding & Events", "Wedding", "Events", "Event Services"],
+    topSubs: ["Venues", "Pandit & priests", "Photo & video"],
+  },
+  {
+    icon: "\u2708\uFE0F",
+    display: "Travel & India Connect",
+    slug: "travel-india",
+    dbNames: ["Travel & India Connect", "Travel", "Cargo", "Shipping"],
+    topSubs: ["Travel agents", "Cargo to India", "Remittance"],
+  },
+  {
+    icon: "\u2696\uFE0F",
+    display: "Money, Legal & Documents",
+    slug: "money-legal",
+    dbNames: ["Money, Legal & Documents", "Legal", "Financial", "Tax", "Immigration", "Professional Services"],
+    topSubs: ["Immigration attorney", "Tax & CPA", "Notary"],
+  },
+  {
+    icon: "\u{1F3E0}",
+    display: "Home & Daily Life",
+    slug: "home-daily",
+    dbNames: ["Home & Daily Life", "Home Services", "Cleaning", "Plumbing"],
+    topSubs: ["Cleaning", "Movers", "Handyman"],
+  },
+  {
+    icon: "\u{1F549}\uFE0F",
+    display: "Faith & Community",
+    slug: "faith-community",
+    dbNames: ["Faith & Community", "Temple", "Religious", "Culture & Faith", "Community"],
+    topSubs: ["Temples", "Gurudwaras", "Community orgs"],
+  },
+  {
+    icon: "\u{1F3E1}",
+    display: "Real Estate",
+    slug: "real-estate",
+    dbNames: ["Real Estate", "Housing", "Apartments"],
+    topSubs: ["Realtors", "Apartments", "Mortgage"],
+  },
+  {
+    icon: "\u{1F4BB}",
+    display: "Electronics & Repair",
+    slug: "electronics-repair",
+    dbNames: ["Electronics & Repair", "Electronics", "Repair", "IT Services"],
+    topSubs: ["Phone repair", "IT support", "Appliances"],
+  },
+  {
+    icon: "\u{1F487}",
+    display: "Beauty & Personal",
+    slug: "beauty-personal",
+    dbNames: ["Beauty & Personal", "Beauty", "Salon", "Spa"],
+    topSubs: ["Threading & waxing", "Hair salon", "Mehndi"],
+  },
+  {
+    icon: "\u{1F393}",
+    display: "Education",
+    slug: "education",
+    dbNames: ["Education", "School", "College Counseling", "Test Prep"],
+    topSubs: ["Test prep", "College counseling", "Preschool"],
+  },
 ];
+
+/* ------------------------------------------------------------------ */
+/*  Intent chips                                                      */
+/* ------------------------------------------------------------------ */
+
+interface IntentChip {
+  label: string;
+  filters: string; // query string appended to /near-me
+}
+
+const INTENTS: IntentChip[] = [
+  { label: "New to the US", filters: "?intent=new-to-us" },
+  { label: "Parents Visiting", filters: "?intent=parents-visiting" },
+  { label: "Wedding Planning", filters: "?intent=wedding" },
+  { label: "Puja at Home", filters: "?intent=puja" },
+  { label: "Documents: OCI/Passport", filters: "?intent=documents" },
+  { label: "Kids' Weekend", filters: "?intent=kids-weekend" },
+];
+
+/* ------------------------------------------------------------------ */
+/*  Facets response type                                              */
+/* ------------------------------------------------------------------ */
+
+interface FacetsData {
+  category: Record<string, number>;
+  subcategory: Record<string, number>;
+  total: number;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Page component                                                    */
+/* ------------------------------------------------------------------ */
 
 export default function NearMePage() {
   const { metro, metroLabel } = useMetro();
-  const [counts, setCounts] = useState<Record<string, number>>({});
+  const [facets, setFacets] = useState<FacetsData | null>(null);
+  const [loading, setLoading] = useState(false);
 
+  /* Fetch facets whenever metro changes */
   useEffect(() => {
     if (!metro) {
-      setCounts({});
+      setFacets(null);
       return;
     }
-    // Fetch counts for each unique category
-    const uniqueCats = [...new Set(CATEGORIES.map((c) => c.apiCategory))];
-    uniqueCats.forEach(async (cat) => {
-      try {
-        const res = await fetch(`/api/v1/places?metro=${metro}&category=${cat}&limit=1`);
-        const json = await res.json();
-        if (json.meta?.total != null) {
-          setCounts((prev) => ({ ...prev, [cat]: json.meta.total }));
+    let cancelled = false;
+    setLoading(true);
+    fetch(`/api/v1/places/facets?metro=${metro}`)
+      .then((r) => r.json())
+      .then((json) => {
+        if (!cancelled && json.data) {
+          setFacets(json.data);
         }
-      } catch {
-        // silent
-      }
-    });
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [metro]);
+
+  /* Compute per-card counts by summing all matching DB category names */
+  const cardCounts = useMemo(() => {
+    if (!facets) return {};
+    const result: Record<string, number> = {};
+    for (const cat of CATEGORIES) {
+      let count = 0;
+      for (const dbName of cat.dbNames) {
+        // Try exact match first, then case-insensitive
+        if (facets.category[dbName]) {
+          count += facets.category[dbName];
+        } else {
+          const match = Object.entries(facets.category).find(
+            ([k]) => k.toLowerCase() === dbName.toLowerCase(),
+          );
+          if (match) count += match[1];
+        }
+      }
+      result[cat.slug] = count;
+    }
+    return result;
+  }, [facets]);
+
+  /* Only show categories with count > 0 when metro is selected */
+  const visibleCategories = metro
+    ? CATEGORIES.filter((c) => (cardCounts[c.slug] ?? 0) > 0)
+    : CATEGORIES;
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      {/* Header */}
       <h1
         className="text-[34px] font-[700]"
         style={{ letterSpacing: "-1.5px", color: "var(--ink)" }}
       >
-        {metro ? `Find your community in ${metroLabel}.` : "Find your community."}
+        {metro
+          ? `Indian services in ${metroLabel}`
+          : "Indian services near you"}
       </h1>
       <p
         className="mt-2 max-w-xl text-[16px]"
         style={{ color: "var(--muted)" }}
       >
         {metro
-          ? `Discover Indian businesses, temples, classes, and services in ${metroLabel}.`
-          : "Select a metro area to discover Indian businesses, cultural groups, and services near you."}
+          ? `Browse ${facets?.total ?? "..."} verified listings across ${metroLabel}.`
+          : "Select a metro area to discover Indian businesses, professionals, and community services."}
       </p>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {CATEGORIES.map((c) => (
-          <Link
-            key={c.label}
-            href={c.href}
-            className="flex items-start gap-4 rounded-[18px] border p-5 transition-all hover:shadow-md"
-            style={{ borderColor: "var(--line)", background: "var(--surface)" }}
+      {/* Search bar */}
+      <div className="mt-6">
+        <div
+          className="flex items-center gap-3 rounded-[14px] border px-4 py-3"
+          style={{ borderColor: "var(--line)", background: "var(--surface)" }}
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            style={{ color: "var(--muted)", flexShrink: 0 }}
           >
-            <span className="text-[28px]">{c.icon}</span>
-            <div className="min-w-0">
-              <h2 className="text-[17px] font-[650]">{c.label}</h2>
-              <p
-                className="mt-1 text-[13px]"
-                style={{ color: "var(--muted)" }}
-              >
-                {c.desc}
-              </p>
-              {metro && counts[c.apiCategory] != null && (
-                <p
-                  className="mt-1.5 text-[12px] font-[600]"
-                  style={{ color: "var(--primary)" }}
-                >
-                  {counts[c.apiCategory]} listings
-                </p>
-              )}
-            </div>
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            type="text"
+            placeholder="Try: pandit, OCI photo, tabla classes, tiffin..."
+            className="w-full bg-transparent text-[15px] outline-none placeholder:text-[var(--muted)]"
+            style={{ color: "var(--ink)" }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                const val = (e.target as HTMLInputElement).value.trim();
+                if (val) {
+                  window.location.href = `/near-me/search?q=${encodeURIComponent(val)}${metro ? `&metro=${metro}` : ""}`;
+                }
+              }
+            }}
+          />
+        </div>
+      </div>
+
+      {/* Intent chips */}
+      <div className="mt-5 flex gap-2.5 overflow-x-auto pb-2 scrollbar-hide">
+        {INTENTS.map((chip) => (
+          <Link
+            key={chip.label}
+            href={`/near-me${chip.filters}${metro ? `&metro=${metro}` : ""}`}
+            className="flex-none rounded-full border px-4 py-2 text-[13px] font-[600] transition-colors hover:bg-[var(--tint)]"
+            style={{ borderColor: "var(--line)", color: "var(--ink)", whiteSpace: "nowrap" }}
+          >
+            {chip.label}
           </Link>
         ))}
       </div>
 
+      {/* Loading skeleton */}
+      {loading && metro && (
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div
+              key={i}
+              className="animate-pulse rounded-[14px] border p-5"
+              style={{ borderColor: "var(--line)", background: "var(--surface)" }}
+            >
+              <div
+                className="h-5 w-32 rounded"
+                style={{ background: "var(--line)" }}
+              />
+              <div
+                className="mt-3 h-3 w-20 rounded"
+                style={{ background: "var(--line)" }}
+              />
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Category grid */}
+      {(!loading || !metro) && (
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {visibleCategories.map((cat) => {
+            const count = cardCounts[cat.slug] ?? 0;
+            return (
+              <Link
+                key={cat.slug}
+                href={`/near-me?category=${cat.slug}${metro ? `&metro=${metro}` : ""}`}
+                className="group flex flex-col rounded-[14px] border p-5 transition-all hover:shadow-md"
+                style={{ borderColor: "var(--line)", background: "var(--surface)" }}
+              >
+                <div className="flex items-center gap-3">
+                  <span className="text-[26px]">{cat.icon}</span>
+                  <div className="min-w-0">
+                    <h2
+                      className="text-[16px] font-[650] leading-tight"
+                      style={{ color: "var(--ink)" }}
+                    >
+                      {cat.display}
+                    </h2>
+                    {metro && count > 0 && (
+                      <p
+                        className="mt-0.5 text-[12px] font-[600]"
+                        style={{ color: "var(--primary)" }}
+                      >
+                        {count} {count === 1 ? "listing" : "listings"}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {/* Top subcategories */}
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {cat.topSubs.map((sub) => (
+                    <span
+                      key={sub}
+                      className="rounded-full px-2.5 py-1 text-[11px] font-[550]"
+                      style={{
+                        background: "var(--tint)",
+                        color: "var(--muted)",
+                      }}
+                    >
+                      {sub}
+                    </span>
+                  ))}
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Empty state when metro selected but nothing found */}
+      {metro && !loading && visibleCategories.length === 0 && (
+        <div
+          className="mt-8 rounded-[14px] border p-8 text-center"
+          style={{ borderColor: "var(--line)" }}
+        >
+          <p
+            className="text-[15px] font-[600]"
+            style={{ color: "var(--ink)" }}
+          >
+            No listings in {metroLabel} yet.
+          </p>
+          <p
+            className="mt-1 text-[13px]"
+            style={{ color: "var(--muted)" }}
+          >
+            We&apos;re adding new businesses every week. Check back soon!
+          </p>
+        </div>
+      )}
+
       {/* Events callout */}
       <div
-        className="mt-10 rounded-[18px] p-6"
-        style={{ background: "var(--tint)" }}
+        className="mt-10 rounded-[14px] border p-6"
+        style={{ borderColor: "var(--line)", background: "var(--tint)" }}
       >
         <h2
           className="text-[22px] font-[650] mb-2"
-          style={{ letterSpacing: "-0.8px" }}
+          style={{ letterSpacing: "-0.8px", color: "var(--ink)" }}
         >
           Coming up near you
         </h2>
