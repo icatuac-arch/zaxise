@@ -41,38 +41,31 @@ export default function FactsPanel() {
   const [fact, setFact] = useState<Fact>(BUILT_IN_FACTS[0]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    // Randomize on mount (client-side only)
-    setFact(getRandomBuiltIn());
-    // Fetch a random fact from the API (not daily — daily is always the same)
-    fetch(`/api/facts/facts?random=true&limit=1&_=${Date.now()}`)
-      .then((r) => r.ok ? r.json() : null)
-      .then((data) => {
-        if (data) {
-          // API returns { fact: {...} } for random=true
+  // Fetch a short, punchy fact (try up to 3 times for one under 160 chars)
+  const fetchShortFact = async (attempts = 3): Promise<void> => {
+    for (let i = 0; i < attempts; i++) {
+      try {
+        const res = await fetch(`/api/facts/facts?random=true&limit=1&_=${Date.now()}-${i}`);
+        if (res.ok) {
+          const data = await res.json();
           const f = data.fact ?? (data.facts ?? data.data ?? [])[0];
-          if (f && f.text) setFact(f);
+          if (f && f.text && f.text.length <= 160) {
+            setFact(f);
+            return;
+          }
         }
-      })
-      .catch(() => {})
-      .finally(() => setLoading(false));
-  }, []);
-
-  const nextFact = async () => {
-    try {
-      const res = await fetch(`/api/facts/facts?random=true&limit=1&_=${Date.now()}`);
-      if (res.ok) {
-        const data = await res.json();
-        const f = data.fact ?? (data.facts ?? data.data ?? [])[0];
-        if (f && f.text) {
-          setFact(f);
-          return;
-        }
-      }
-    } catch {}
-    // Fallback: cycle through built-in facts
+      } catch {}
+    }
+    // All attempts returned long facts — use a built-in
     setFact(getRandomBuiltIn());
   };
+
+  useEffect(() => {
+    setFact(getRandomBuiltIn());
+    fetchShortFact().finally(() => setLoading(false));
+  }, []);
+
+  const nextFact = () => fetchShortFact(3);
 
   return (
     <section
@@ -104,14 +97,11 @@ export default function FactsPanel() {
       </h2>
 
       <h3
-        className="mb-3 font-[650] leading-[1.12] line-clamp-5"
+        className="mb-3 font-[650] leading-[1.12]"
         style={{
-          letterSpacing: "-1.5px",
+          letterSpacing: "-1.7px",
           maxWidth: 470,
-          fontSize: fact.text.length > 200 ? "20px"
-            : fact.text.length > 140 ? "24px"
-            : fact.text.length > 90 ? "30px"
-            : "clamp(32px,4vw,43px)",
+          fontSize: "clamp(28px,3.5vw,43px)",
         }}
       >
         {fact.text}
