@@ -1,11 +1,12 @@
 import { Suspense } from 'react'
+import SectionShell from '@/components/SectionShell'
 
 export default function SectionLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="dc-section">
-      <Suspense fallback={<div className="min-h-screen bg-paper p-8 text-center text-muted">Loading...</div>}>
+    <SectionShell className="dc-section">
+      <Suspense fallback={<div className="min-h-screen p-8 text-center" style={{ color: 'var(--muted)' }}>Loading...</div>}>
         {children}
       </Suspense>
-    </div>
+    </SectionShell>
   )
 }

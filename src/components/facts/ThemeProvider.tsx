@@ -176,18 +176,22 @@ export function useTheme() {
 
 function applyTheme(id: string) {
   const meta = themes.find((t) => t.id === id) ?? themes[0];
-  const root = document.documentElement;
 
-  // Set CSS custom properties
+  // Apply theme to .facts-section container only (not <html>)
+  // This prevents facts themes from overriding the global Jayoti theme
+  const factsRoot = document.querySelector('.facts-section') as HTMLElement | null;
+  if (!factsRoot) return;
+
+  // Set CSS custom properties on facts container
   for (const [prop, value] of Object.entries(meta.colors)) {
-    root.style.setProperty(prop, value);
+    factsRoot.style.setProperty(prop, value);
   }
 
-  // Theme class (used for conditional CSS like grain, starfield)
+  // Theme class on facts container (not <html>)
   for (const t of themes) {
-    root.classList.remove(t.className);
+    factsRoot.classList.remove(t.className);
   }
-  root.classList.add(meta.className);
+  factsRoot.classList.add(meta.className);
 }
 
 /* ------------------------------------------------------------------ */

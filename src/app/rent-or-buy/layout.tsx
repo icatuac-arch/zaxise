@@ -1,5 +1,6 @@
 import { Suspense } from 'react'
 import type { Metadata } from 'next'
+import SectionShell from '@/components/SectionShell'
 
 export const metadata: Metadata = {
   title: 'Rent or Buy Calculator — Housing Decision Tool | Jayoti',
@@ -9,10 +10,10 @@ export const metadata: Metadata = {
 
 export default function SectionLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rob-section">
-      <Suspense fallback={<div className="min-h-screen bg-paper p-8 text-center text-muted">Loading...</div>}>
+    <SectionShell className="rob-section">
+      <Suspense fallback={<div className="min-h-screen p-8 text-center" style={{ color: 'var(--muted)' }}>Loading...</div>}>
         {children}
       </Suspense>
-    </div>
+    </SectionShell>
   )
 }
