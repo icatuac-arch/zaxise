@@ -16,12 +16,63 @@ interface Place {
   subcategory: string | null;
   metro: string;
   city: string;
+  state: string | null;
   address: string | null;
   phone: string | null;
+  email: string | null;
   website: string | null;
   description: string | null;
   services_offered: string[] | null;
   languages_spoken: string[] | null;
+  image_url: string | null;
+  logo_url: string | null;
+  verified: boolean | null;
+  last_verified_at: string | null;
+}
+
+/** Category-to-color map for placeholder icons */
+const CATEGORY_COLORS: Record<string, string> = {
+  Professional: "#4f46e5",
+  "Food & Grocery": "#ea580c",
+  "Food & Catering": "#ea580c",
+  "Health & Wellness": "#059669",
+  "Beauty & Personal": "#d946ef",
+  "Culture & Faith": "#b45309",
+  "Religious & Community": "#b45309",
+  Learning: "#0284c7",
+  "Lessons / Tuitions": "#0284c7",
+  "Travel & Money": "#7c3aed",
+  "Travel & Accommodation": "#7c3aed",
+  "Home & Business Needs": "#0d9488",
+  Community: "#2563eb",
+  Shopping: "#e11d48",
+  "Financial & Legal": "#1d4ed8",
+  "Real Estate": "#65a30d",
+  "Electronics & Repair": "#6366f1",
+  Events: "#c026d3",
+  "Wedding & Events": "#c026d3",
+};
+
+function getCategoryColor(category: string): string {
+  return CATEGORY_COLORS[category] ?? "var(--primary)";
+}
+
+/** Convert a slug like "tax-preparation" to "Tax Preparation" */
+function humanizeSlug(slug: string): string {
+  return slug
+    .split(/[-_]/)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+}
+
+/** Format a date string as "Mon YYYY" */
+function formatVerifiedDate(iso: string): string {
+  try {
+    const d = new Date(iso);
+    return d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+  } catch {
+    return "";
+  }
 }
 
 interface ApiResponse {
@@ -321,92 +372,144 @@ function PlaceCard({ place }: { place: Place }) {
     place.languages_spoken && place.languages_spoken.length > 0
       ? place.languages_spoken
       : null;
+  const catColor = getCategoryColor(place.category);
+  const imageUrl = place.image_url || place.logo_url;
+  const locationParts = [place.city, place.state].filter(Boolean).join(", ");
 
   return (
     <div
       className="rounded-[14px] border p-5 transition-all hover:shadow-md"
       style={{ borderColor: "var(--line)", background: "var(--surface)" }}
     >
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex items-start gap-4">
+        {/* Image / placeholder */}
+        <div className="shrink-0">
+          {imageUrl ? (
+            <img
+              src={imageUrl}
+              alt={place.business_name}
+              className="h-14 w-14 rounded-[10px] object-cover"
+              style={{ border: "1px solid var(--line)" }}
+            />
+          ) : (
+            <div
+              className="flex h-14 w-14 items-center justify-center rounded-[10px] text-[22px] font-[700] text-white"
+              style={{ background: catColor }}
+              aria-hidden="true"
+            >
+              {place.business_name.charAt(0).toUpperCase()}
+            </div>
+          )}
+        </div>
+
+        {/* Main content */}
         <div className="min-w-0 flex-1">
-          <h3 className="text-[17px] font-[650] leading-tight" style={{ color: "var(--ink)" }}>
-            {place.business_name}
-          </h3>
-          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[13px]" style={{ color: "var(--muted)" }}>
-            {place.city && <span>{place.city}</span>}
-            {place.subcategory && (
-              <span
-                className="rounded-full px-2 py-0.5 text-[11px] font-[600]"
-                style={{ background: "var(--tint)", color: "var(--primary)" }}
+          {/* Title row */}
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0 flex-1">
+              <h3 className="text-[17px] font-[650] leading-tight" style={{ color: "var(--ink)" }}>
+                {place.business_name}
+              </h3>
+              <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]" style={{ color: "var(--muted)" }}>
+                {locationParts && <span>{locationParts}</span>}
+                {place.subcategory && (
+                  <span
+                    className="rounded-full px-2 py-0.5 text-[11px] font-[600]"
+                    style={{ background: `${catColor}18`, color: catColor }}
+                  >
+                    {humanizeSlug(place.subcategory)}
+                  </span>
+                )}
+                {place.verified && (
+                  <span
+                    className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-[600]"
+                    style={{ background: "#05966918", color: "#059669" }}
+                  >
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    Verified{place.last_verified_at ? ` ${formatVerifiedDate(place.last_verified_at)}` : ""}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            {place.phone && (
+              <a
+                href={`tel:${place.phone}`}
+                className="shrink-0 rounded-full border px-3 py-1.5 text-[12px] font-[600] transition-colors hover:shadow-sm"
+                style={{ borderColor: "var(--line)", color: "var(--primary)" }}
+                title={`Call ${place.phone}`}
               >
-                {place.subcategory}
+                {place.phone}
+              </a>
+            )}
+          </div>
+
+          {place.address && (
+            <p className="mt-2 text-[13px]" style={{ color: "var(--muted)" }}>
+              {place.address}
+            </p>
+          )}
+
+          {place.description && (
+            <p className="mt-2 text-[14px] line-clamp-2" style={{ color: "var(--ink)" }}>
+              {stripPipelineTags(place.description)}
+            </p>
+          )}
+
+          {/* Services chips */}
+          {services && (
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {services.map((s) => (
+                <span
+                  key={s}
+                  className="rounded-full px-2.5 py-1 text-[11px] font-[500]"
+                  style={{ background: "var(--tint)", color: "var(--ink)" }}
+                >
+                  {s}
+                </span>
+              ))}
+              {place.services_offered && place.services_offered.length > 5 && (
+                <span
+                  className="rounded-full px-2.5 py-1 text-[11px] font-[500]"
+                  style={{ color: "var(--muted)" }}
+                >
+                  +{place.services_offered.length - 5} more
+                </span>
+              )}
+            </div>
+          )}
+
+          {/* Languages + contact row */}
+          <div className="mt-3 flex flex-wrap items-center gap-3 text-[12px]" style={{ color: "var(--muted)" }}>
+            {languages && (
+              <span>
+                <strong style={{ fontWeight: 600 }}>Speaks:</strong> {languages.join(", ")}
               </span>
+            )}
+            {place.email && (
+              <a
+                href={`mailto:${place.email}`}
+                className="font-[600]"
+                style={{ color: "var(--primary)" }}
+              >
+                Email
+              </a>
+            )}
+            {place.website && (
+              <a
+                href={place.website.startsWith("http") ? place.website : `https://${place.website}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-[600]"
+                style={{ color: "var(--primary)" }}
+              >
+                Website &rarr;
+              </a>
             )}
           </div>
         </div>
-
-        {place.phone && (
-          <a
-            href={`tel:${place.phone}`}
-            className="shrink-0 rounded-full border px-3 py-1.5 text-[12px] font-[600] transition-colors hover:shadow-sm"
-            style={{ borderColor: "var(--line)", color: "var(--primary)" }}
-          >
-            {place.phone}
-          </a>
-        )}
-      </div>
-
-      {place.address && (
-        <p className="mt-2 text-[13px]" style={{ color: "var(--muted)" }}>
-          {place.address}
-        </p>
-      )}
-
-      {place.description && (
-        <p className="mt-2 text-[14px] line-clamp-2" style={{ color: "var(--ink)" }}>
-          {stripPipelineTags(place.description)}
-        </p>
-      )}
-
-      {/* Services chips */}
-      {services && (
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {services.map((s) => (
-            <span
-              key={s}
-              className="rounded-full px-2.5 py-1 text-[11px] font-[500]"
-              style={{ background: "var(--tint)", color: "var(--ink)" }}
-            >
-              {s}
-            </span>
-          ))}
-          {place.services_offered && place.services_offered.length > 5 && (
-            <span
-              className="rounded-full px-2.5 py-1 text-[11px] font-[500]"
-              style={{ color: "var(--muted)" }}
-            >
-              +{place.services_offered.length - 5} more
-            </span>
-          )}
-        </div>
-      )}
-
-      {/* Languages + website row */}
-      <div className="mt-3 flex flex-wrap items-center gap-3 text-[12px]" style={{ color: "var(--muted)" }}>
-        {languages && (
-          <span>Speaks: {languages.join(", ")}</span>
-        )}
-        {place.website && (
-          <a
-            href={place.website.startsWith("http") ? place.website : `https://${place.website}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-[600]"
-            style={{ color: "var(--primary)" }}
-          >
-            Website &rarr;
-          </a>
-        )}
       </div>
     </div>
   );
