@@ -77,14 +77,24 @@ export async function GET(request: NextRequest) {
     const useSb = Math.random() < 0.3;
     if (useSb) {
       const sbFacts = await getSupabaseFacts(category || undefined, 200);
-      if (sbFacts.length > 0) {
-        const fact = sbFacts[Math.floor(Math.random() * sbFacts.length)];
+      const validSb = sbFacts.filter(f => f.text && f.text.trim());
+      if (validSb.length > 0) {
+        const fact = validSb[Math.floor(Math.random() * validSb.length)];
         return NextResponse.json({ fact }, {
           headers: { "Cache-Control": "no-store, no-cache, must-revalidate" },
         });
       }
     }
-    return NextResponse.json({ fact: getRandomFact() }, {
+    // Try up to 5 times to get a non-empty fact from bundled data
+    let fact = getRandomFact();
+    for (let i = 0; i < 5 && (!fact || !fact.text || !fact.text.trim()); i++) {
+      fact = getRandomFact();
+    }
+    // Final fallback if still empty
+    if (!fact || !fact.text || !fact.text.trim()) {
+      fact = { ...fact, text: "The universe is estimated to be about 13.8 billion years old." } as any;
+    }
+    return NextResponse.json({ fact }, {
       headers: { "Cache-Control": "no-store, no-cache, must-revalidate" },
     });
   }
