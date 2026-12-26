@@ -14,12 +14,13 @@ interface Props {
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
+  { href: "/deals", label: "Deals" },
+  { href: "/internships", label: "Internships" },
+  { href: "https://indianprograms.com/", label: "Events ↗", external: true },
   { href: "/near-me", label: "Near me" },
-  { href: "https://indianprograms.com/", label: "Events", external: true },
   { href: "/travel", label: "Travel" },
   { href: "/life", label: "Life in America" },
-  { href: "/internships", label: "Internships" },
-  { href: "/tools-savings", label: "Tools & savings" },
+  { href: "/tools", label: "Tools" },
   { href: "/explore", label: "Explore" },
 ];
 
