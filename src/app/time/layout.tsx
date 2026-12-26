@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: 'DateZonely — World Clock, Astronomy & Space',
   description:
     'World clocks, timezone converter, ISS tracker, eclipse calendar, sunrise/sunset times, astronomy tools, and live space data — all in one place.',
+  alternates: { canonical: '/time' },
 }
 
 export default function SectionLayout({ children }: { children: React.ReactNode }) {

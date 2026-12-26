@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
+import { stripPipelineTags } from '@/data/classifieds'
 import Link from 'next/link'
 import { Search, Loader2, X, MapPin, BadgeCheck } from 'lucide-react'
 
@@ -176,7 +177,7 @@ export default function ClassifiedsSearch({
                     </h3>
                     {r.description && (
                       <p className="text-xs text-navy/60 mt-1.5 line-clamp-2 leading-relaxed">
-                        {r.description}
+                        {stripPipelineTags(r.description)}
                       </p>
                     )}
                     {r.metro && (

@@ -10,7 +10,7 @@ import {
   ShieldCheck,
   MapPin,
 } from 'lucide-react'
-import { METROS, CATEGORIES, getMetroBySlug } from '@/data/classifieds'
+import { METROS, CATEGORIES, getMetroBySlug, getDbMetroValues } from '@/data/classifieds'
 import ClassifiedsMetroBoard from '@/components/classifieds/ClassifiedsMetroBoard'
 
 interface Props {
@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!metro) return { title: 'Not Found' }
 
   return {
-    title: `Indian Businesses in ${metro.name} — Verified Listings`,
-    description: `Find verified Indian professionals, event planners, temples, tutors, salons, and more in ${metro.name}. Every listing hand-verified by real people.`,
+    title: `Indian Businesses in ${metro.name}`,
+    description: `Find Indian professionals, event planners, temples, tutors, salons, and more in ${metro.name}. Listings sourced from public directories and community submissions.`,
   }
 }
 
@@ -67,10 +67,11 @@ async function getMetroListings(metroSlug: string): Promise<{ listings: Listing[
   if (!url || !key) return { listings: [], categoryCounts: {} }
 
   const supabase = createClient(url, key)
+  const dbMetros = getDbMetroValues(metroSlug)
   const { data } = await supabase
     .from('classifieds')
     .select('*')
-    .eq('metro', metroSlug)
+    .in('metro', dbMetros)
     .is('retired_at', null)
     .order('first_seen_at', { ascending: false })
 
@@ -134,7 +135,7 @@ async function MetroContent({ metroSlug }: { metroSlug: string }) {
           <div className="mb-8 flex items-center justify-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3">
             <ShieldCheck className="w-5 h-5 text-emerald-600 flex-shrink-0" />
             <p className="text-sm text-emerald-800 font-medium">
-              Every listing verified by a real person — no scraping, no paid placement
+              Listings sourced from public directories and community submissions
             </p>
           </div>
 

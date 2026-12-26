@@ -41,13 +41,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       `${country.name} safety`,
     ],
     alternates: {
-      canonical: `https://jayoti.com/country/${country.slug}`,
+      canonical: `/travel/country/${country.slug}`,
     },
     openGraph: {
       type: 'article',
       title: `${country.name} Travel Guide — Top Attractions & Trip Planner`,
       description,
-      url: `https://jayoti.com/country/${country.slug}`,
+      url: `https://jayoti.com/travel/country/${country.slug}`,
       siteName: 'Jayoti',
       images: [
         {

@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Travel — Destinations, Guides & Planning Tools",
   description:
     "Explore curated travel guides, compare destinations, plan budgets, and discover hidden gems across 25+ countries.",
+  alternates: { canonical: "/travel" },
 };
 
 // Derive city counts from actual data to keep hub in sync with country pages

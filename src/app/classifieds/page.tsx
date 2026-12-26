@@ -29,7 +29,7 @@ import {
   Search,
   TrendingUp,
 } from 'lucide-react'
-import { METROS, CATEGORIES, HARD_TO_FIND } from '@/data/classifieds'
+import { METROS, CATEGORIES, HARD_TO_FIND, CLASSIFIEDS_METRO_ALIASES } from '@/data/classifieds'
 import ClassifiedsSearch from '@/components/classifieds/ClassifiedsSearch'
 
 function SearchWrapper() {
@@ -44,9 +44,10 @@ function SearchWrapper() {
 }
 
 export const metadata: Metadata = {
-  title: 'Indian Businesses & Services Near You — Verified by Real People',
+  title: 'Indian Businesses & Services Near You',
   description:
-    'Find verified Indian professionals, event planners, temples, tutors, travel agents, salons, and more across 24 metros in America. Every listing hand-verified.',
+    'Find Indian professionals, event planners, temples, tutors, travel agents, salons, and more across 24 metros in America. Listings sourced from public directories and community submissions.',
+  alternates: { canonical: '/classifieds' },
 }
 
 const CATEGORY_ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -113,10 +114,20 @@ async function getCounts(): Promise<CountData> {
     hasMore = rows.length === PAGE_SIZE
   }
 
+  // Build a reverse map: DB metro value -> URL slug
+  const dbToSlug: Record<string, string> = {}
+  for (const [slug, dbValues] of Object.entries(CLASSIFIEDS_METRO_ALIASES)) {
+    for (const dbVal of dbValues) {
+      dbToSlug[dbVal] = slug
+    }
+  }
+
   const byMetro: Record<string, number> = {}
   const byCategory: Record<string, number> = {}
   for (const row of allRows) {
-    byMetro[row.metro] = (byMetro[row.metro] || 0) + 1
+    // Map DB metro value to the URL slug for consistent counting
+    const slug = dbToSlug[row.metro] || row.metro
+    byMetro[slug] = (byMetro[slug] || 0) + 1
     byCategory[row.category] = (byCategory[row.category] || 0) + 1
   }
 
@@ -154,7 +165,7 @@ async function ClassifiedsContent() {
       <div className="mb-6 text-center">
         <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-4 py-1.5 mb-5">
           <ShieldCheck className="w-4 h-4 text-emerald-600" />
-          <span className="text-xs font-semibold text-emerald-700 uppercase tracking-wider">Every listing verified by a real person</span>
+          <span className="text-xs font-semibold text-emerald-700 uppercase tracking-wider">Sourced from public directories &amp; community submissions</span>
         </div>
         <h1 className="text-4xl font-extrabold text-navy sm:text-5xl tracking-tight">
           Indian businesses & services<br className="hidden sm:inline" /> near you
@@ -178,7 +189,7 @@ async function ClassifiedsContent() {
       <div className="mb-14 flex flex-wrap items-center justify-center gap-6 text-xs text-muted">
         <span className="flex items-center gap-1.5">
           <BadgeCheck className="w-4 h-4 text-emerald-500" />
-          Hand-verified listings
+          Public directories &amp; community submissions
         </span>
         <span className="flex items-center gap-1.5">
           <ShieldCheck className="w-4 h-4 text-emerald-500" />
@@ -186,7 +197,7 @@ async function ClassifiedsContent() {
         </span>
         <span className="flex items-center gap-1.5">
           <Search className="w-4 h-4 text-emerald-500" />
-          No scraping — real research
+          Growing every week
         </span>
       </div>
 

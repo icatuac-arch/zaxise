@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
+import { stripPipelineTags } from '@/data/classifieds'
 import Link from 'next/link'
 import {
   Search,
@@ -304,7 +305,7 @@ export default function ClassifiedsMetroBoard({
                   {/* Description */}
                   {listing.description && (
                     <p className="text-xs text-navy/60 mt-3 line-clamp-2 leading-relaxed">
-                      {listing.description}
+                      {stripPipelineTags(listing.description)}
                     </p>
                   )}
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback, useRef } from "react";
 import { useMetro } from "@/lib/MetroContext";
+import { stripPipelineTags } from "@/data/classifieds";
 import Link from "next/link";
 
 /* ------------------------------------------------------------------ */
@@ -363,7 +364,7 @@ function PlaceCard({ place }: { place: Place }) {
 
       {place.description && (
         <p className="mt-2 text-[14px] line-clamp-2" style={{ color: "var(--ink)" }}>
-          {place.description}
+          {stripPipelineTags(place.description)}
         </p>
       )}
 

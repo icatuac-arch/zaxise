@@ -102,10 +102,62 @@ export const HARD_TO_FIND: HardToFindItem[] = [
   },
 ]
 
+/**
+ * Map URL slugs to the values stored in the classifieds DB.
+ * Some pipelines wrote short-hand metro codes (e.g. "la" instead of "los-angeles").
+ */
+export const CLASSIFIEDS_METRO_ALIASES: Record<string, string[]> = {
+  'los-angeles': ['la', 'los-angeles'],
+  'new-york': ['new-york', 'nyc', 'new-jersey'],
+  'miami': ['south-florida', 'miami'],
+  'dc': ['dc', 'washington-dc'],
+  'bay-area': ['bay-area'],
+  'dallas': ['dallas'],
+  'houston': ['houston'],
+  'austin': ['austin'],
+  'seattle': ['seattle'],
+  'atlanta': ['atlanta'],
+  'boston': ['boston'],
+  'denver': ['denver'],
+  'detroit': ['detroit'],
+  'orlando': ['orlando'],
+  'tampa': ['tampa'],
+  'philadelphia': ['philadelphia'],
+  'phoenix': ['phoenix'],
+  'san-diego': ['san-diego'],
+  'minneapolis': ['minneapolis'],
+  'raleigh': ['raleigh'],
+  'charlotte': ['charlotte'],
+  'columbus': ['columbus'],
+  'chicago': ['chicago'],
+  'nashville': ['nashville'],
+}
+
+/** Get the list of DB metro values that correspond to a URL slug */
+export function getDbMetroValues(slug: string): string[] {
+  return CLASSIFIEDS_METRO_ALIASES[slug] || [slug]
+}
+
 export function getMetroBySlug(slug: string): Metro | undefined {
   return METROS.find((m) => m.slug === slug)
 }
 
 export function getCategoryBySlug(slug: string): Category | undefined {
   return CATEGORIES.find((c) => c.slug === slug)
+}
+
+/**
+ * Strip internal pipeline tags that may have leaked into description text.
+ * Run at render time as a safety net — the DB should already be clean.
+ */
+const PIPELINE_TAG_RE = /sulekha-taxonomy\S*/gi
+const BATCH_TAG_RE = /local-services-batch\S*/gi
+
+export function stripPipelineTags(text: string | null | undefined): string {
+  if (!text) return ''
+  return text
+    .replace(PIPELINE_TAG_RE, '')
+    .replace(BATCH_TAG_RE, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim()
 }
