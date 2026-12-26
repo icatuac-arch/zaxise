@@ -464,3 +464,41 @@ select:focus-visible {
 .deals-section [class*="bg-zinc-900"],
 .deals-section [class*="bg-zinc-800"] { background: var(--tint) !important; }
 .deals-section [class*="border-zinc"] { border-color: var(--line) !important; }
+
+/* ── Fix white-on-white: override text-white on light backgrounds ───────── 
+   text-white is only valid on elements with dark backgrounds.
+   On light backgrounds (var(--paper)), it becomes invisible.
+   We override it on direct children of light containers but NOT on
+   buttons/badges that have their own dark background. */
+.section-shell .text-white {
+  color: var(--ink) !important;
+}
+/* Keep white text on elements that have dark/primary backgrounds */
+.section-shell [class*="bg-indigo"] .text-white,
+.section-shell [class*="bg-primary"] .text-white,
+.section-shell [class*="bg-blue"] .text-white,
+.section-shell [class*="bg-green"] .text-white,
+.section-shell [class*="bg-red"] .text-white,
+.section-shell [class*="bg-amber"] .text-white,
+.section-shell [style*="background: var(--primary)"] .text-white,
+.section-shell [style*="background:var(--primary)"] .text-white,
+.section-shell [style*="background: var(--dark)"] .text-white,
+.section-shell [style*="background:var(--dark)"] .text-white,
+.section-shell [style*="background: var(--accent)"] .text-white,
+.section-shell button .text-white,
+.section-shell a[class*="bg-"] .text-white,
+.section-shell [class*="rounded"][class*="bg-"] .text-white {
+  color: white !important;
+}
+/* Also keep white on elements that ARE the button */
+.section-shell button.text-white[class*="bg-"],
+.section-shell a.text-white[class*="bg-"],
+.section-shell [class*="bg-indigo"].text-white,
+.section-shell [class*="bg-primary"].text-white,
+.section-shell [class*="bg-blue"].text-white,
+.section-shell [class*="bg-green"].text-white,
+.section-shell [class*="bg-red"].text-white,
+.section-shell [style*="background: var(--primary)"].text-white,
+.section-shell [style*="background:var(--primary)"].text-white {
+  color: white !important;
+}
