@@ -103,7 +103,7 @@ export async function GET(request: NextRequest) {
           id: f.id, text: f.text, explanation: f.explanation,
           category: f.category, source: { name: f.source_name }, tags: f.tags,
         }));
-        result.facts = [...result.facts, ...sbResults];
+        result.facts = [...result.facts, ...sbResults] as any[];
         result.total += sbResults.length;
       }
     } catch {}
@@ -118,7 +118,7 @@ export async function GET(request: NextRequest) {
     const result = getFactsByCategory(category, page, limit);
     const sbFacts = await getSupabaseFacts(category, limit);
     if (sbFacts.length > 0) {
-      result.facts = [...result.facts, ...sbFacts];
+      result.facts = [...result.facts, ...sbFacts] as any[];
       result.total += sbFacts.length;
     }
     return NextResponse.json({
@@ -130,7 +130,7 @@ export async function GET(request: NextRequest) {
   // Default: return all facts with pagination
   const allFacts = getAllFacts();
   const sbFacts = await getSupabaseFacts(undefined, 100);
-  const combined = [...allFacts, ...sbFacts];
+  const combined: any[] = [...allFacts, ...sbFacts];
   const total = combined.length;
   const start = (page - 1) * limit;
   const paginated = combined.slice(start, start + limit);
