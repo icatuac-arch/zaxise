@@ -4,14 +4,14 @@ import Link from "next/link";
 import { useMetro } from "@/lib/MetroContext";
 
 const SERVICES = [
-  { icon: "⚖️", label: "Immigration Attorney", category: "Financial & Legal", href: "/near-me/professionals" },
-  { icon: "📄", label: "OCI / Passport Photos", category: "Financial & Legal", href: "/life/documents" },
-  { icon: "🕉️", label: "Pandit / Puja Services", category: "Religious & Community", href: "/near-me/temples" },
-  { icon: "📊", label: "Indian Tax CPA", category: "Financial & Legal", href: "/near-me/professionals" },
-  { icon: "🍽️", label: "Indian Restaurants", category: "Food & Catering", href: "/near-me/veg-food" },
-  { icon: "💍", label: "Wedding Planner", category: "Wedding & Events", href: "/classifieds" },
-  { icon: "🎵", label: "Music / Dance Classes", category: "Lessons/Tuitions", href: "/near-me/classes" },
-  { icon: "🏠", label: "Indian Realtor", category: "Real Estate", href: "/near-me/professionals" },
+  { icon: "⚖️", label: "Immigration Attorney", category: "Professional", href: "/near-me/professionals" },
+  { icon: "📄", label: "OCI / Passport Photos", category: "Professional", href: "/near-me/professionals" },
+  { icon: "🕉️", label: "Pandit / Puja Services", category: "Culture & Faith", href: "/near-me/temples" },
+  { icon: "📊", label: "Indian Tax CPA", category: "Professional", href: "/near-me/professionals" },
+  { icon: "🍽️", label: "Indian Restaurants", category: "Food & Grocery", href: "/near-me/veg-food" },
+  { icon: "💍", label: "Wedding Planner", category: "Events", href: "/classifieds" },
+  { icon: "🎵", label: "Music / Dance Classes", category: "Learning", href: "/near-me/classes" },
+  { icon: "🏠", label: "Indian Realtor", category: "Professional", href: "/near-me/professionals" },
 ];
 
 export default function PopularServices() {
@@ -24,7 +24,7 @@ export default function PopularServices() {
           {metro ? `Popular in ${metroLabel}` : "Most searched services"}
         </h2>
         <Link href="/near-me" className="text-[13px] font-[600]" style={{ color: "var(--primary)" }}>
-          All services →
+          All services &rarr;
         </Link>
       </div>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">

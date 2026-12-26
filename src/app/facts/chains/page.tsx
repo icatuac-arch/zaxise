@@ -159,7 +159,7 @@ function ChainsContent() {
   // Load all tags on mount
   useEffect(() => {
     setTagsLoading(true);
-    fetch("/api/tags")
+    fetch("/api/facts/tags")
       .then((r) => r.json())
       .then((data) => {
         setAllTags(data.tags || []);
@@ -174,7 +174,7 @@ function ChainsContent() {
       setFactsLoading(true);
       try {
         const res = await fetch(
-          `/api/tags?tag=${encodeURIComponent(tag)}&page=${page}&limit=12`
+          `/api/facts/tags?tag=${encodeURIComponent(tag)}&page=${page}&limit=12`
         );
         const data = await res.json();
         if (append) {

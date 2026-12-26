@@ -89,8 +89,8 @@ export default function ComparePage() {
   const fetchRound = useCallback(async (cat: string): Promise<Round | null> => {
     setError('')
     const url = cat === 'All'
-      ? '/api/compare'
-      : `/api/compare?category=${encodeURIComponent(cat)}`
+      ? '/api/facts/compare'
+      : `/api/facts/compare?category=${encodeURIComponent(cat)}`
     try {
       const res = await fetch(url)
       if (!res.ok) throw new Error('Failed to fetch')

@@ -104,7 +104,7 @@ export default function DailyDigestPage() {
     setLoading(true);
     setError(false);
     try {
-      const res = await fetch(`/api/daily?date=${date}`);
+      const res = await fetch(`/api/facts/daily?date=${date}`);
       if (!res.ok) throw new Error("Failed");
       const data = await res.json();
       setFacts(data.facts ?? []);
