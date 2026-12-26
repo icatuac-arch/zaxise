@@ -2,21 +2,42 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 
 /**
- * Alias map: slug / display-name variants → canonical DB metro_region value.
+ * Alias map: slug / display-name variants → canonical DB metro_region display name.
+ * The events table stores display names like "Bay Area", "LA", "DC", etc.
  */
 const METRO_ALIASES: Record<string, string> = {
-  "los-angeles": "la",
-  "los angeles": "la",
-  "bay-area": "bay-area",
-  "bay area": "bay-area",
-  "san-francisco": "bay-area",
-  "san francisco": "bay-area",
-  "new-york": "nyc",
-  "new york": "nyc",
-  "washington-dc": "dc",
-  "washington dc": "dc",
-  "san-diego": "san-diego",
-  "san diego": "san-diego",
+  "los-angeles": "LA",
+  "los angeles": "LA",
+  "la": "LA",
+  "bay-area": "Bay Area",
+  "bay area": "Bay Area",
+  "san-francisco": "Bay Area",
+  "san francisco": "Bay Area",
+  "new-york": "New York",
+  "new york": "New York",
+  "nyc": "New York",
+  "washington-dc": "DC",
+  "washington dc": "DC",
+  "dc": "DC",
+  "san-diego": "San Diego",
+  "san diego": "San Diego",
+  "chicago": "Chicago",
+  "houston": "Houston",
+  "dallas": "Dallas",
+  "seattle": "Seattle",
+  "atlanta": "Atlanta",
+  "boston": "Boston",
+  "miami": "Miami",
+  "phoenix": "Phoenix",
+  "denver": "Denver",
+  "philadelphia": "Philadelphia",
+  "austin": "Austin",
+  "detroit": "Detroit",
+  "minneapolis": "Minneapolis",
+  "charlotte": "Charlotte",
+  "raleigh": "Research Triangle",
+  "nashville": "Nashville",
+  "columbus": "Columbus",
 };
 
 function normalizeMetro(raw: string): string {
@@ -24,7 +45,8 @@ function normalizeMetro(raw: string): string {
   if (METRO_ALIASES[key]) return METRO_ALIASES[key];
   const slugged = key.replace(/\s+/g, "-");
   if (METRO_ALIASES[slugged]) return METRO_ALIASES[slugged];
-  return slugged;
+  // Fallback: title-case the slug
+  return slugged.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 }
 
 /**
@@ -62,7 +84,7 @@ export async function GET(request: NextRequest) {
     .order("date", { ascending: true })
     .limit(limit);
 
-  if (metro) query = query.ilike("metro_region", metro);
+  if (metro) query = query.eq("metro_region", metro);
   if (category) query = query.eq("category", category);
   if (dateTo) query = query.lte("date", dateTo);
 

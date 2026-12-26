@@ -154,7 +154,7 @@ export default function QuizHubPage() {
             return (
               <Link
                 key={quiz.slug}
-                href={`/quiz/${quiz.slug}`}
+                href={`/time/quiz/${quiz.slug}`}
                 className="group relative p-6 rounded-2xl bg-card-bg border border-card-border hover:border-primary/50 transition-all duration-300 hover:scale-[1.02] overflow-hidden"
               >
                 {/* Gradient accent */}

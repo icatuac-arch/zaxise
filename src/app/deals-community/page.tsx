@@ -112,11 +112,7 @@ export default function HomePage() {
 
           {/* Stats */}
           <div className="mt-5 flex items-center justify-center gap-6 text-blue-200 text-xs sm:text-sm">
-            <span className="font-semibold text-white">10,000+</span> Deals
-            <span className="text-blue-400/50">|</span>
-            <span className="font-semibold text-white">500+</span> Stores
-            <span className="text-blue-400/50">|</span>
-            <span className="font-semibold text-amber-300">100% Free</span>
+            <span className="font-semibold text-amber-300">Community Deals — Coming Soon</span>
           </div>
         </div>
       </section>

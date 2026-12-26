@@ -10,35 +10,35 @@ export const metadata: Metadata = {
 
 const guides = [
   {
-    href: '/guides/first-time-buyer',
+    href: '/rent-or-buy/guides/first-time-buyer',
     icon: Home,
     title: 'First-Time Home Buyer Guide',
     description: 'Everything you need to know about buying your first home — from saving for a down payment to closing day.',
     tag: 'Essential',
   },
   {
-    href: '/guides/mortgage-types',
+    href: '/rent-or-buy/guides/mortgage-types',
     icon: FileText,
     title: 'Understanding Mortgage Types',
     description: 'Fixed-rate, ARM, FHA, VA, USDA, and jumbo loans explained with pros and cons of each.',
     tag: 'Loans',
   },
   {
-    href: '/guides/affordability',
+    href: '/rent-or-buy/guides/affordability',
     icon: DollarSign,
     title: 'How Much House Can You Afford?',
     description: 'The 28/36 rule, DTI ratios, hidden costs of homeownership, and emergency fund planning.',
     tag: 'Planning',
   },
   {
-    href: '/guides/closing-costs',
+    href: '/rent-or-buy/guides/closing-costs',
     icon: Scale,
     title: 'Closing Costs Explained',
     description: 'A detailed breakdown of buyer and seller closing costs — what to expect and what is negotiable.',
     tag: 'Costs',
   },
   {
-    href: '/guides/rent-vs-buy-factors',
+    href: '/rent-or-buy/guides/rent-vs-buy-factors',
     icon: TrendingUp,
     title: 'Rent vs Buy: Key Factors',
     description: 'Time horizon, market conditions, opportunity cost, tax benefits, flexibility, and emotional factors.',

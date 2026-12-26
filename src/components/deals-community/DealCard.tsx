@@ -58,6 +58,12 @@ export default function DealCard({ deal }: { deal: Deal }) {
 
   return (
     <div className={`group relative bg-white border border-card-border rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(0,0,0,0.1)] hover:border-primary/20 ${getCategoryBorderClass(deal.category)}`}>
+      {/* Sample badge */}
+      {deal.url === '#' && (
+        <div className="absolute top-0 right-0 z-10 bg-amber-500 text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-bl-lg shadow-sm">
+          Sample
+        </div>
+      )}
       {/* Image / Placeholder */}
       <div className="relative h-52 bg-alt-bg overflow-hidden">
         {deal.image ? (
