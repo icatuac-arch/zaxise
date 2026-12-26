@@ -207,26 +207,30 @@ function NearMePageInner() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      {/* Header */}
-      <h1
-        className="text-[34px] font-[700]"
-        style={{ letterSpacing: "-1.5px", color: "var(--ink)" }}
-      >
-        {metro
-          ? `Indian services in ${metroLabel}`
-          : "Indian services near you"}
-      </h1>
-      <p
-        className="mt-2 max-w-xl text-[16px]"
-        style={{ color: "var(--muted)" }}
-      >
-        {metro
-          ? `Browse ${facets?.total ?? "..."} verified listings across ${metroLabel}.`
-          : "Select a metro area to discover Indian businesses, professionals, and community services."}
-      </p>
+      {/* Header — compact when category selected */}
+      {!selectedCategory && (
+        <h1
+          className="text-[34px] font-[700]"
+          style={{ letterSpacing: "-1.5px", color: "var(--ink)" }}
+        >
+          {metro
+            ? `Indian services in ${metroLabel}`
+            : "Indian services near you"}
+        </h1>
+      )}
+      {!selectedCategory && (
+        <p
+          className="mt-2 max-w-xl text-[16px]"
+          style={{ color: "var(--muted)" }}
+        >
+          {metro
+            ? `Browse ${facets?.total ?? "..."} listings across ${metroLabel}.`
+            : "Select a metro area to discover Indian businesses, professionals, and community services."}
+        </p>
+      )}
 
-      {/* Search bar */}
-      <div className="mt-6">
+      {/* Search bar — hidden in category view */}
+      {!selectedCategory && <div className="mt-6">
         <div
           className="flex items-center gap-3 rounded-[14px] border px-4 py-3"
           style={{ borderColor: "var(--line)", background: "var(--surface)" }}
@@ -260,9 +264,10 @@ function NearMePageInner() {
             }}
           />
         </div>
-      </div>
+      </div>}
 
-      {/* Intent chips */}
+      {/* Intent chips — hidden in category view */}
+      {!selectedCategory && (
       <div className="mt-5 flex gap-2.5 overflow-x-auto pb-2 scrollbar-hide">
         {INTENTS.map((chip) => (
           <Link
@@ -275,6 +280,7 @@ function NearMePageInner() {
           </Link>
         ))}
       </div>
+      )}
 
       {/* Loading skeleton — only when no category selected */}
       {!selectedCategory && loading && metro && (
