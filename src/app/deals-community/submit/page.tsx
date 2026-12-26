@@ -59,13 +59,21 @@ export default function SubmitDealPage() {
   return (
     <div className="min-h-screen px-4 py-8">
       <div className="max-w-2xl mx-auto">
+        {/* Coming Soon Banner */}
+        <div className="bg-amber-50 border border-amber-200 rounded-xl px-5 py-4 mb-8 text-center">
+          <p className="text-amber-800 text-sm font-semibold">
+            Coming Soon — Deal submissions are not yet live. The form below is a preview of what is coming.
+          </p>
+        </div>
+
         <h1 className="text-3xl sm:text-4xl font-extrabold text-text-heading">
-          Submit a Deal 🏷️
+          Submit a Deal
         </h1>
         <p className="text-text-body mt-2 mb-8">
           Found an amazing deal? Share it with the community. Submitted deals are reviewed before publishing.
         </p>
 
+        <fieldset disabled className="opacity-60">
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* URL */}
           <div>
@@ -222,6 +230,7 @@ export default function SubmitDealPage() {
             <Send className="w-5 h-5" /> Submit Deal for Review
           </button>
         </form>
+        </fieldset>
       </div>
     </div>
   );

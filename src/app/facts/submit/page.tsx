@@ -76,6 +76,13 @@ export default function SubmitPage() {
         <ChevronLeft size={14} /> Back
       </Link>
 
+      {/* Preview Banner */}
+      <div className="mb-8 p-4 text-center" style={{ background: 'var(--cream-2)', border: '1.5px solid var(--ochre)' }}>
+        <p className="font-mono text-sm font-semibold" style={{ color: 'var(--ochre)' }}>
+          Preview — Fact submissions are coming soon. This form saves locally only for now.
+        </p>
+      </div>
+
       <div className="text-center mb-12">
         <Send size={32} strokeWidth={1.5} className="mx-auto mb-4" />
         <h1 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-3">

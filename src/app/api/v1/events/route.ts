@@ -2,13 +2,40 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 
 /**
+ * Alias map: slug / display-name variants → canonical DB metro_region value.
+ */
+const METRO_ALIASES: Record<string, string> = {
+  "los-angeles": "la",
+  "los angeles": "la",
+  "bay-area": "bay-area",
+  "bay area": "bay-area",
+  "san-francisco": "bay-area",
+  "san francisco": "bay-area",
+  "new-york": "nyc",
+  "new york": "nyc",
+  "washington-dc": "dc",
+  "washington dc": "dc",
+  "san-diego": "san-diego",
+  "san diego": "san-diego",
+};
+
+function normalizeMetro(raw: string): string {
+  const key = raw.trim().toLowerCase();
+  if (METRO_ALIASES[key]) return METRO_ALIASES[key];
+  const slugged = key.replace(/\s+/g, "-");
+  if (METRO_ALIASES[slugged]) return METRO_ALIASES[slugged];
+  return slugged;
+}
+
+/**
  * GET /api/v1/events
  * Returns upcoming events from the shared events table (IndianPrograms).
  * Query params: metro, category, limit, from, to
  */
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
-  const metro = searchParams.get("metro");
+  const rawMetro = searchParams.get("metro");
+  const metro = rawMetro ? normalizeMetro(rawMetro) : null;
   const category = searchParams.get("category");
   const dateFrom = searchParams.get("from");
   const dateTo = searchParams.get("to");
@@ -35,7 +62,7 @@ export async function GET(request: NextRequest) {
     .order("date", { ascending: true })
     .limit(limit);
 
-  if (metro) query = query.eq("metro_region", metro);
+  if (metro) query = query.ilike("metro_region", metro);
   if (category) query = query.eq("category", category);
   if (dateTo) query = query.lte("date", dateTo);
 

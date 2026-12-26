@@ -74,6 +74,13 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-white">
+      {/* Demo Banner */}
+      <div className="bg-amber-50 border-b border-amber-200 px-4 py-3 text-center">
+        <p className="text-amber-800 text-sm font-semibold">
+          Demo — Community deals coming soon. The deals below are samples to preview the experience.
+        </p>
+      </div>
+
       {/* Hero Banner */}
       <section className="relative overflow-hidden bg-gradient-to-br from-purple-700 via-blue-600 to-indigo-700 py-10 sm:py-14 px-4">
         {/* Shimmer overlay */}
