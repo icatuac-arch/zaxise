@@ -28,7 +28,6 @@ const nextConfig: NextConfig = {
       { source: '/guides', destination: '/life', permanent: true },
       { source: '/guides/:slug', destination: '/rent-or-buy/guides/:slug', permanent: true },
       { source: '/quiz/:slug', destination: '/time/quiz/:slug', permanent: true },
-      { source: '/DEALS', destination: '/deals', permanent: true },
       { source: '/classic', destination: '/', permanent: true },
     ];
   },
