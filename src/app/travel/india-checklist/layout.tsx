@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "India Trip Checklist Travel",
+  title: "India Trip Checklist",
   description: "Personalized travel checklist for India trips — select your document type (Indian passport, US passport, OCI, or other) for step-by-step guidance.",
 };
 

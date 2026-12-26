@@ -356,17 +356,18 @@ function CTABanner() {
 export default function HomePage() {
   return (
     <>
+      {/* Demo banner */}
+      <div className="bg-amber-500/10 border-b border-amber-500/30 text-center py-2">
+        <p className="text-xs text-amber-300 font-medium">
+          Preview — SocialMarketly is coming soon. Content shown below is illustrative.
+        </p>
+      </div>
       <Hero />
       <SocialProof />
-      <div className="section-divider max-w-5xl mx-auto" />
       <FeaturesGrid />
-      <div className="section-divider max-w-5xl mx-auto" />
       <WhyFree />
-      <div className="section-divider max-w-5xl mx-auto" />
       <HowItWorks />
-      <div className="section-divider max-w-5xl mx-auto" />
       <WhySwitch />
-      <div className="section-divider max-w-5xl mx-auto" />
       <FAQ />
       <CTABanner />
     </>

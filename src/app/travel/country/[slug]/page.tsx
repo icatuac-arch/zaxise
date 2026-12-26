@@ -101,6 +101,11 @@ function getContinentColor(continent: string) {
   return 'from-[var(--primary)] via-[var(--primary-hover)] to-[var(--primary-hover)]';
 }
 
+/** Convert Celsius to Fahrenheit */
+function cToF(c: number): number {
+  return Math.round(c * 9 / 5 + 32);
+}
+
 function getWhyVisit(country: any) {
   const tagline = country.tagline || '';
   if (tagline) return tagline;
@@ -654,11 +659,12 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
                 {capitalCity.weather.map((month: any, i: number) => {
                   const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
                   const maxTemp = Math.max(...capitalCity.weather.map((m: any) => m.tempHigh || m.highC || m.high || 0));
-                  const barHeight = maxTemp > 0 ? ((month.tempHigh || month.highC || month.high || 0) / maxTemp) * 100 : 50;
+                  const highC = month.tempHigh ?? month.highC ?? month.high ?? null;
+                  const barHeight = maxTemp > 0 ? ((highC || 0) / maxTemp) * 100 : 50;
                   return (
                     <div key={i} className="flex flex-col items-center gap-1">
-                      <span className="text-xs font-medium text-[var(--dark)]">
-                        {month.tempHigh ?? month.highC ?? month.high ?? '--'}°
+                      <span className="text-xs font-medium text-[var(--dark)]" title={highC != null ? `${highC}°C (${cToF(highC)}°F)` : ''}>
+                        {highC != null ? `${highC}°` : '--°'}
                       </span>
                       <div className="w-full h-24 bg-slate-50 rounded-lg relative overflow-hidden">
                         <div
@@ -666,8 +672,8 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
                           style={{ height: `${Math.max(barHeight, 10)}%` }}
                         />
                       </div>
-                      <span className="text-xs text-slate-400">
-                        {month.tempLow ?? month.lowC ?? month.low ?? '--'}°
+                      <span className="text-xs text-slate-400" title={(() => { const lowC = month.tempLow ?? month.lowC ?? month.low ?? null; return lowC != null ? `${lowC}°C (${cToF(lowC)}°F)` : ''; })()}>
+                        {(() => { const lowC = month.tempLow ?? month.lowC ?? month.low ?? null; return lowC != null ? `${lowC}°` : '--°'; })()}
                       </span>
                       <div className="flex items-center gap-0.5 text-xs text-sky-500">
                         <Droplets className="w-3 h-3" />
@@ -680,7 +686,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
               </div>
               <div className="flex items-center justify-center gap-6 mt-4 text-xs text-slate-500">
                 <span className="flex items-center gap-1">
-                  <Thermometer className="w-3 h-3 text-[var(--primary)]" /> Temperature (°C)
+                  <Thermometer className="w-3 h-3 text-[var(--primary)]" /> Temperature °C (hover for °F)
                 </span>
                 <span className="flex items-center gap-1">
                   <Droplets className="w-3 h-3 text-sky-500" /> Rainfall (mm)

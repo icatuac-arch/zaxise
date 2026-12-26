@@ -37,8 +37,25 @@ export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
 
   const category = searchParams.get("category");
-  const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10));
-  const limit = Math.min(100, Math.max(1, parseInt(searchParams.get("limit") || "20", 10)));
+  const rawPage = searchParams.get("page") || "1";
+  const rawLimit = searchParams.get("limit") || "20";
+
+  // Validate that page and limit are valid integers
+  if (!/^\d+$/.test(rawPage)) {
+    return NextResponse.json(
+      { error: { code: "INVALID_PAGE", message: "page must be a positive integer" } },
+      { status: 400 }
+    );
+  }
+  if (!/^\d+$/.test(rawLimit)) {
+    return NextResponse.json(
+      { error: { code: "INVALID_LIMIT", message: "limit must be a positive integer" } },
+      { status: 400 }
+    );
+  }
+
+  const page = Math.max(1, parseInt(rawPage, 10));
+  const limit = Math.min(100, Math.max(1, parseInt(rawLimit, 10)));
   const query = searchParams.get("q");
   const random = searchParams.get("random");
   const today = searchParams.get("today");
