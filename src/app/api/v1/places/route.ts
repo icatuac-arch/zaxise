@@ -34,20 +34,27 @@ function normalizeMetro(raw: string): string {
  * The classifieds table stores full names like "Food & Grocery", not slugs.
  */
 const CATEGORY_SLUG_TO_DB: Record<string, string[]> = {
-  "professional": ["Professional"],
-  "events": ["Events", "Wedding & Events"],
-  "culture-faith": ["Culture & Faith", "Religious & Community"],
-  "learning": ["Learning", "Lessons / Tuitions"],
-  "travel-money": ["Travel & Money", "Travel & Accommodation"],
-  "beauty": ["Beauty & Personal"],
-  "home-daily": ["Home & Business Needs"],
-  "community": ["Community"],
-  "shopping": ["Shopping"],
-  "food-grocery": ["Food & Grocery", "Food & Catering"],
+  // New 12-category taxonomy (post Gundya recategorization Dec 26)
+  "food-grocery": ["Food & Grocery"],
+  "kids-learning": ["Kids & Learning"],
+  "health-wellness": ["Health & Wellness"],
   "health": ["Health & Wellness"],
-  "financial": ["Financial & Legal"],
-  "real-estate": ["Real Estate"],
+  "money-legal": ["Money, Legal & Documents"],
+  "travel-india": ["Travel & India Connect"],
+  "wedding-events": ["Wedding & Events"],
+  "home-daily": ["Home & Daily Life"],
   "electronics": ["Electronics & Repair"],
+  "real-estate": ["Real Estate"],
+  "beauty": ["Beauty & Personal"],
+  "faith-community": ["Faith & Community"],
+  "education": ["Education Institutes"],
+  // Legacy slugs that still work
+  "professional": ["Money, Legal & Documents"],
+  "financial": ["Money, Legal & Documents"],
+  "culture-faith": ["Faith & Community"],
+  "learning": ["Kids & Learning"],
+  "community": ["Faith & Community"],
+  "travel-money": ["Travel & India Connect"],
 };
 
 function resolveCategory(slug: string): string[] | null {
