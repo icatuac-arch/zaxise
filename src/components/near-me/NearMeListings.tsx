@@ -98,6 +98,8 @@ interface NearMeListingsProps {
   subtitle: string;
   /** Back link label override */
   backLabel?: string;
+  /** If true, skip heading/back/padding (used when embedded in another page) */
+  compact?: boolean;
 }
 
 /* ------------------------------------------------------------------ */
@@ -111,6 +113,7 @@ export default function NearMeListings({
   heading,
   subtitle,
   backLabel = "Near Me",
+  compact = false,
 }: NearMeListingsProps) {
   const { metro, metroLabel } = useMetro();
   const [places, setPlaces] = useState<Place[]>([]);
@@ -193,26 +196,30 @@ export default function NearMeListings({
   /* ---------------------------------------------------------------- */
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      {/* Back link */}
-      <Link
-        href="/near-me"
-        className="inline-block text-[13px] font-[600] mb-4"
-        style={{ color: "var(--primary)" }}
-      >
-        &larr; {backLabel}
-      </Link>
+    <div className={compact ? "" : "mx-auto max-w-5xl px-4 py-10 sm:px-6"}>
+      {!compact && (
+        <>
+          {/* Back link */}
+          <Link
+            href="/near-me"
+            className="inline-block text-[13px] font-[600] mb-4"
+            style={{ color: "var(--primary)" }}
+          >
+            &larr; {backLabel}
+          </Link>
 
-      {/* Heading */}
-      <h1
-        className="text-[34px] font-[700]"
-        style={{ letterSpacing: "-1.5px", color: "var(--ink)" }}
-      >
-        {heading}
-      </h1>
-      <p className="mt-2 max-w-xl text-[16px]" style={{ color: "var(--muted)" }}>
-        {metro ? `${subtitle} in ${metroLabel}.` : subtitle}
-      </p>
+          {/* Heading */}
+          <h1
+            className="text-[34px] font-[700]"
+            style={{ letterSpacing: "-1.5px", color: "var(--ink)" }}
+          >
+            {heading}
+          </h1>
+          <p className="mt-2 max-w-xl text-[16px]" style={{ color: "var(--muted)" }}>
+            {metro ? `${subtitle} in ${metroLabel}.` : subtitle}
+          </p>
+        </>
+      )}
 
       {/* No metro selected */}
       {!metro && (
