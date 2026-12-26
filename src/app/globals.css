@@ -527,3 +527,131 @@ select:focus-visible {
 .section-shell [class*="backdrop-blur"] {
   background-color: rgba(255,255,255,0.8) !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Tool page professional styling
+   Makes all 47 tools look clean and consistent on light backgrounds
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Force color-picker to use light theme (it was reverted earlier) ── */
+.tools-section [class*="bg-\\[#070510\\]"],
+.tools-section [class*="bg-\\[#0F0D1A\\]"] {
+  background-color: var(--paper) !important;
+  color: var(--ink) !important;
+}
+.tools-section [class*="border-\\[#1A1726\\]"] {
+  border-color: var(--line) !important;
+}
+
+/* ── Tool page container — clean max-width and padding ── */
+.tool-page {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+}
+
+/* ── All tool inputs — consistent styling ── */
+.tool-page input[type="text"],
+.tool-page input[type="number"],
+.tool-page input[type="url"],
+.tool-page input[type="email"],
+.tool-page input[type="search"],
+.tool-page textarea,
+.tool-page select {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+  border-radius: var(--radius-sm) !important;
+}
+.tool-page input:focus,
+.tool-page textarea:focus,
+.tool-page select:focus {
+  border-color: var(--primary) !important;
+  outline: 2px solid var(--focus-ring) !important;
+  outline-offset: 1px;
+}
+
+/* ── Tool cards and panels ── */
+.tool-page [class*="rounded"] {
+  border-color: var(--line);
+}
+
+/* ── Primary buttons in tools ── */
+.tool-page button[class*="bg-\\[var(--primary)\\]"],
+.tool-page button[class*="bg-blue"],
+.tool-page button[class*="bg-indigo"] {
+  background-color: var(--primary) !important;
+  color: white !important;
+  border-radius: var(--radius-sm) !important;
+}
+.tool-page button[class*="bg-\\[var(--primary)\\]"]:hover,
+.tool-page button[class*="bg-blue"]:hover {
+  background-color: var(--primary-hover) !important;
+}
+
+/* ── Tool output/result areas ── */
+.tool-page pre,
+.tool-page code {
+  background: var(--tint) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+/* ── Tool tab bars ── */
+.tool-page [role="tablist"],
+.tool-page [class*="tab-"] {
+  border-color: var(--line) !important;
+}
+
+/* ── Drag and drop zones ── */
+.tool-page [class*="border-dashed"] {
+  border-color: var(--line) !important;
+  background: var(--tint) !important;
+  color: var(--muted) !important;
+}
+
+/* ── Tool header/title area — consistent spacing ── */
+.tool-page > div:first-child {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── Monospace inputs (JSON, code, regex) ── */
+.tool-page [class*="font-mono"] {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Calculator page professional styling
+   ══════════════════════════════════════════════════════════════════════════ */
+.calc-section {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+}
+
+.calc-section input[type="text"],
+.calc-section input[type="number"],
+.calc-section textarea,
+.calc-section select {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+  border-radius: var(--radius-sm) !important;
+}
+.calc-section input:focus,
+.calc-section select:focus {
+  border-color: var(--primary) !important;
+  outline: 2px solid var(--focus-ring) !important;
+}
+
+.calc-section button[class*="bg-"] {
+  border-radius: var(--radius-sm) !important;
+}
+
+.calc-section pre,
+.calc-section code {
+  background: var(--tint) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+}

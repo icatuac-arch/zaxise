@@ -274,7 +274,7 @@ export default function ColorPickerPage() {
   const contrastText = getContrastText(color)
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070510] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+    <div className="min-h-screen flex flex-col bg-[var(--paper)] text-[var(--ink)]" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
 
       <main className="flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
@@ -287,7 +287,7 @@ export default function ColorPickerPage() {
         </div>
 
         {/* Intro Section */}
-        <div className="mb-8 rounded-2xl border border-[#1A1726] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
+        <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[#0F0D1A] to-[#141020] p-6">
           <div className="flex items-center justify-center gap-2 mb-4">
             <div className="flex items-end gap-0.5">
               {['#EF4444', '#F59E0B', '#22C55E', '#3B82F6', '#8B5CF6', '#EC4899'].map((c, i) => (
@@ -335,7 +335,7 @@ export default function ColorPickerPage() {
             <button
               key={t.key}
               onClick={() => setTab(t.key as any)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm ${tab === t.key ? 'bg-[#E8970A]/15 text-[#E8970A] border border-[#E8970A]/30' : 'text-gray-400 border border-[#1A1726] hover:bg-white/5'}`}
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm ${tab === t.key ? 'bg-[#E8970A]/15 text-[#E8970A] border border-[#E8970A]/30' : 'text-gray-400 border border-[var(--line)] hover:bg-white/5'}`}
             >
               <t.icon size={14} />
               {t.label}
@@ -347,11 +347,11 @@ export default function ColorPickerPage() {
         {tab === 'picker' && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="space-y-4">
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-5">
+              <div className="bg-[var(--surface)] border border-[var(--line)] rounded-xl p-5">
                 <HexColorPicker color={color} onChange={setColor} style={{ width: '100%' }} />
               </div>
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-5">
-                <h3 className="text-sm font-semibold text-white mb-3">Quick Presets</h3>
+              <div className="bg-[var(--surface)] border border-[var(--line)] rounded-xl p-5">
+                <h3 className="text-sm font-semibold text-[var(--ink)] mb-3">Quick Presets</h3>
                 <div className="grid grid-cols-8 gap-2">
                   {PRESETS.map(c => (
                     <button key={c} onClick={() => setColor(c)} className={`h-10 rounded-lg border-2 ${color === c ? 'border-white' : 'border-transparent'}`} style={{ backgroundColor: c }} />
@@ -361,27 +361,27 @@ export default function ColorPickerPage() {
             </div>
 
             <div className="space-y-4">
-              <div className="rounded-xl border border-[#1A1726] overflow-hidden">
+              <div className="rounded-xl border border-[var(--line)] overflow-hidden">
                 <div className="h-40 flex items-center justify-center text-3xl font-bold transition-colors" style={{ backgroundColor: color, color: contrastText, fontFamily: 'Playfair Display, serif' }}>
                   {color.toUpperCase()}
                 </div>
-                <div className="p-3 bg-[#0F0D1A] flex items-center gap-2">
+                <div className="p-3 bg-[var(--surface)] flex items-center gap-2">
                   <span className="text-xs text-gray-500">HEX:</span>
-                  <HexColorInput color={color} onChange={setColor} prefixed className="flex-1 px-3 py-1.5 rounded bg-[#070510] border border-[#1A1726] text-white text-sm font-mono" />
+                  <HexColorInput color={color} onChange={setColor} prefixed className="flex-1 px-3 py-1.5 rounded bg-[var(--paper)] border border-[var(--line)] text-[var(--ink)] text-sm font-mono" />
                   <button onClick={() => addToPalette()} className="px-3 py-1.5 rounded bg-[#E8970A]/15 text-[#E8970A] border border-[#E8970A]/30 text-xs hover:bg-[#E8970A]/25">
                     <Plus size={12} className="inline mr-1" />Save
                   </button>
                 </div>
               </div>
 
-              <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-5">
-                <h3 className="text-sm font-semibold text-white mb-3">Color Values</h3>
+              <div className="bg-[var(--surface)] border border-[var(--line)] rounded-xl p-5">
+                <h3 className="text-sm font-semibold text-[var(--ink)] mb-3">Color Values</h3>
                 <div className="space-y-2">
                   {formats.map(f => (
-                    <div key={f.label} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#070510] border border-[#1A1726]">
+                    <div key={f.label} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[var(--paper)] border border-[var(--line)]">
                       <div className="text-xs text-gray-500 w-16">{f.label}</div>
                       <code className="flex-1 text-sm text-gray-200 font-mono truncate">{f.value}</code>
-                      <button onClick={() => copyValue(f.label, f.value)} className="p-1.5 rounded hover:bg-white/5 text-gray-400 hover:text-white">
+                      <button onClick={() => copyValue(f.label, f.value)} className="p-1.5 rounded hover:bg-white/5 text-gray-400 hover:text-[var(--ink)]">
                         {copied === f.label ? <Check size={14} className="text-green-400" /> : <Copy size={14} />}
                       </button>
                     </div>
@@ -395,22 +395,22 @@ export default function ColorPickerPage() {
         {/* EXTRACT FROM IMAGE */}
         {tab === 'extract' && (
           <div className="space-y-4">
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-5">
+            <div className="bg-[var(--surface)] border border-[var(--line)] rounded-xl p-5">
               <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) handleImageUpload(f) }} />
               {!extractedImage ? (
-                <button onClick={() => fileInputRef.current?.click()} className="w-full border-2 border-dashed border-[#1A1726] hover:border-[#E8970A]/50 rounded-xl p-12 text-center transition-colors">
+                <button onClick={() => fileInputRef.current?.click()} className="w-full border-2 border-dashed border-[var(--line)] hover:border-[#E8970A]/50 rounded-xl p-12 text-center transition-colors">
                   <ImageIcon size={40} className="mx-auto text-gray-500 mb-3" />
-                  <p className="text-white font-medium">Upload an image to extract colors</p>
+                  <p className="text-[var(--ink)] font-medium">Upload an image to extract colors</p>
                   <p className="text-xs text-gray-500 mt-1">We'll find the 10 most prominent colors</p>
                 </button>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <img src={extractedImage} alt="" className="w-full h-auto rounded-lg max-h-[400px] object-contain" />
                   <div>
-                    <h3 className="text-sm font-semibold text-white mb-3">Extracted Colors</h3>
+                    <h3 className="text-sm font-semibold text-[var(--ink)] mb-3">Extracted Colors</h3>
                     <div className="grid grid-cols-2 gap-2">
                       {extractedColors.map(c => (
-                        <button key={c} onClick={() => { setColor(c); setTab('picker') }} className="flex items-center gap-2 p-2 rounded-lg border border-[#1A1726] hover:border-[#E8970A]/40">
+                        <button key={c} onClick={() => { setColor(c); setTab('picker') }} className="flex items-center gap-2 p-2 rounded-lg border border-[var(--line)] hover:border-[#E8970A]/40">
                           <div className="w-8 h-8 rounded" style={{ backgroundColor: c }} />
                           <code className="text-xs text-gray-300 font-mono">{c}</code>
                           <button onClick={(e) => { e.stopPropagation(); addToPalette(c) }} className="ml-auto text-gray-500 hover:text-[#E8970A]">
@@ -419,7 +419,7 @@ export default function ColorPickerPage() {
                         </button>
                       ))}
                     </div>
-                    <button onClick={() => { setExtractedImage(''); setExtractedColors([]) }} className="mt-3 text-xs text-gray-500 hover:text-white">Choose different image</button>
+                    <button onClick={() => { setExtractedImage(''); setExtractedColors([]) }} className="mt-3 text-xs text-gray-500 hover:text-[var(--ink)]">Choose different image</button>
                   </div>
                 </div>
               )}
@@ -430,11 +430,11 @@ export default function ColorPickerPage() {
         {/* PALETTE GENERATOR */}
         {tab === 'palette' && (
           <div className="space-y-4">
-            <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-5">
-              <h3 className="text-sm font-semibold text-white mb-3">Color Harmony Rules</h3>
+            <div className="bg-[var(--surface)] border border-[var(--line)] rounded-xl p-5">
+              <h3 className="text-sm font-semibold text-[var(--ink)] mb-3">Color Harmony Rules</h3>
               <div className="flex flex-wrap gap-2 mb-4">
                 {HARMONY_RULES.map(r => (
-                  <button key={r.key} onClick={() => setHarmonyRule(r.key)} className={`px-3 py-1.5 rounded-lg text-xs ${harmonyRule === r.key ? 'bg-[#E8970A] text-black' : 'bg-[#070510] border border-[#1A1726] text-gray-300'}`}>
+                  <button key={r.key} onClick={() => setHarmonyRule(r.key)} className={`px-3 py-1.5 rounded-lg text-xs ${harmonyRule === r.key ? 'bg-[#E8970A] text-black' : 'bg-[var(--paper)] border border-[var(--line)] text-gray-300'}`}>
                     {r.label}
                   </button>
                 ))}
@@ -459,8 +459,8 @@ export default function ColorPickerPage() {
 
         {/* CONTRAST CHECKER */}
         {tab === 'contrast' && (
-          <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-5">
-            <h3 className="text-sm font-semibold text-white mb-3">WCAG Contrast Checker</h3>
+          <div className="bg-[var(--surface)] border border-[var(--line)] rounded-xl p-5">
+            <h3 className="text-sm font-semibold text-[var(--ink)] mb-3">WCAG Contrast Checker</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <div>
                 <label className="block text-xs text-gray-400 mb-2">Foreground</label>
@@ -484,7 +484,7 @@ export default function ColorPickerPage() {
             </div>
 
             <div className="text-center mb-4">
-              <div className="text-4xl font-bold text-white">{contrast.toFixed(2)}:1</div>
+              <div className="text-4xl font-bold text-[var(--ink)]">{contrast.toFixed(2)}:1</div>
               <div className="text-sm text-gray-400">Contrast Ratio</div>
             </div>
 
@@ -497,7 +497,7 @@ export default function ColorPickerPage() {
               ].map(t => (
                 <div key={t.label} className={`rounded-lg p-3 text-center ${t.pass ? 'bg-green-500/10 border border-green-500/30' : 'bg-red-500/10 border border-red-500/30'}`}>
                   <div className={`text-2xl ${t.pass ? 'text-green-400' : 'text-red-400'}`}>{t.pass ? '✓' : '✗'}</div>
-                  <div className="text-xs text-white mt-1">{t.label}</div>
+                  <div className="text-xs text-[var(--ink)] mt-1">{t.label}</div>
                   <div className="text-xs text-gray-500">{t.threshold}</div>
                 </div>
               ))}
@@ -507,9 +507,9 @@ export default function ColorPickerPage() {
 
         {/* Palette (always visible at bottom) */}
         {palette.length > 0 && (
-          <div className="bg-[#0F0D1A] border border-[#1A1726] rounded-xl p-5 mt-6">
+          <div className="bg-[var(--surface)] border border-[var(--line)] rounded-xl p-5 mt-6">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-sm font-semibold text-white">My Palette ({palette.length})</h3>
+              <h3 className="text-sm font-semibold text-[var(--ink)]">My Palette ({palette.length})</h3>
               <div className="flex gap-2">
                 <button onClick={exportPalette} className="text-xs text-[#E8970A] hover:underline flex items-center gap-1">
                   <Download size={11} />.txt
@@ -522,8 +522,8 @@ export default function ColorPickerPage() {
             </div>
             <div className="grid grid-cols-8 sm:grid-cols-12 gap-2">
               {palette.map(c => (
-                <button key={c} onClick={() => removeFromPalette(c)} className="h-12 rounded-lg relative group border border-[#1A1726]" style={{ backgroundColor: c }} title={`${c} — click to remove`}>
-                  <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 rounded-lg flex items-center justify-center text-xs text-white">×</div>
+                <button key={c} onClick={() => removeFromPalette(c)} className="h-12 rounded-lg relative group border border-[var(--line)]" style={{ backgroundColor: c }} title={`${c} — click to remove`}>
+                  <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 rounded-lg flex items-center justify-center text-xs text-[var(--ink)]">×</div>
                 </button>
               ))}
             </div>
