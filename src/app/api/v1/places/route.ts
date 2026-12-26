@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
   const metro = searchParams.get("metro");
   const category = searchParams.get("category");
   const q = searchParams.get("q");
-  const limit = Math.min(Number(searchParams.get("limit")) || 20, 50);
+  const limit = Math.min(Number(searchParams.get("limit")) || 50, 200);
   const cursor = searchParams.get("cursor");
 
   if (!metro) {
@@ -24,7 +24,7 @@ export async function GET(request: NextRequest) {
   const sb = getSupabaseAdmin();
   let query = sb
     .from("classifieds")
-    .select("id, business_name, category, metro, address, phone, website, description")
+    .select("id, business_name, category, subcategory, metro, city, address, phone, website, description, services_offered, languages_spoken", { count: "exact" })
     .eq("metro", metro)
     .order("business_name")
     .limit(limit);
@@ -33,7 +33,7 @@ export async function GET(request: NextRequest) {
   if (q) query = query.ilike("business_name", `%${q}%`);
   if (cursor) query = query.gt("id", cursor);
 
-  const { data, error } = await query;
+  const { data, error, count } = await query;
 
   if (error) {
     return NextResponse.json(
@@ -53,6 +53,7 @@ export async function GET(request: NextRequest) {
       category,
       nextCursor,
       count: data?.length ?? 0,
+      total: count ?? null,
     },
     error: null,
   });

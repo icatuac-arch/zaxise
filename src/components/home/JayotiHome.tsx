@@ -18,6 +18,7 @@ import CommunityBand from "./modern/CommunityBand";
 import TravelInspiration from "./modern/TravelInspiration";
 import ToolDirectory from "./modern/ToolDirectory";
 import FestiveBanner from "./modern/FestiveBanner";
+import PopularServices from "./modern/PopularServices";
 
 interface HomeData {
   internships: { data: any[] };
@@ -96,6 +97,11 @@ export default function JayotiHome() {
             </div>
             <EventsGrid metro={metro} />
           </div>
+        </div>
+
+        {/* Popular Services */}
+        <div className="mt-10">
+          <PopularServices />
         </div>
 
         {/* Rent or Buy + Deals */}
