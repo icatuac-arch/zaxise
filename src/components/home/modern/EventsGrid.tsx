@@ -24,16 +24,47 @@ const GRADIENTS = [
   "linear-gradient(145deg, var(--primary), color-mix(in srgb, var(--primary) 50%, var(--dark)))",
 ];
 
+// Map metro IDs to event API metro_region names
+const METRO_TO_REGION: Record<string, string> = {
+  "bay-area": "Bay Area",
+  "los-angeles": "Los Angeles",
+  "new-york": "New York",
+  "chicago": "Chicago",
+  "houston": "Houston",
+  "dallas": "Dallas",
+  "seattle": "Seattle",
+  "atlanta": "Atlanta",
+  "boston": "Boston",
+  "washington-dc": "Washington DC",
+  "miami": "Miami",
+  "phoenix": "Phoenix",
+  "denver": "Denver",
+  "philadelphia": "Philadelphia",
+  "san-diego": "San Diego",
+  "austin": "Austin",
+};
+
 export default function EventsGrid({ metro }: { metro?: string | null }) {
   const [events, setEvents] = useState<Event[]>([]);
 
   useEffect(() => {
-    const params = metro ? `?metro=${metro}` : "";
+    const region = metro ? METRO_TO_REGION[metro] || metro : "";
+    const params = region ? `?metro=${encodeURIComponent(region)}` : "";
     fetch(`/api/portal/events${params}`)
       .then((r) => r.json())
       .then((d) => {
-        const list = d.events ?? d.data ?? [];
-        setEvents(list.length >= 3 ? list.slice(0, 3) : FALLBACK_EVENTS);
+        const raw = d.events ?? d.data ?? [];
+        // Map API response to Event interface
+        const mapped: Event[] = raw.map((e: any) => ({
+          id: e.id || String(Math.random()),
+          title: e.title || "Event",
+          category: e.category,
+          date: e.date,
+          venue: e.venue ? `${e.venue}${e.city ? `, ${e.city}` : ""}` : e.city || undefined,
+          url: e.id ? `https://indianprograms.com/e/${e.id}` : "https://indianprograms.com/",
+          image_url: e.image_url,
+        }));
+        setEvents(mapped.length >= 3 ? mapped.slice(0, 3) : FALLBACK_EVENTS);
       })
       .catch(() => setEvents(FALLBACK_EVENTS));
   }, [metro]);
