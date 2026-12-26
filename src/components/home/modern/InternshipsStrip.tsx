@@ -13,34 +13,27 @@ interface Posting {
   apply_url?: string;
 }
 
-export default function InternshipsStrip() {
+export default function InternshipsStrip({ internships: propData }: { internships?: any[] }) {
   const [postings, setPostings] = useState<Posting[]>([]);
 
   useEffect(() => {
-    fetch("/api/internships/state", { headers: { "x-api-key": "public" } })
-      .catch(() => null);
-
-    // Fetch from the internships page data
-    fetch("/api/portal/top-deals") // placeholder — we'll use real data from supabase
-      .catch(() => null);
-
-    // Load directly from supabase via the internship page's data
-    fetch("/internships", { headers: { Accept: "text/html" } })
-      .catch(() => null);
-
-    // Fetch from supabase directly
+    // Use prop data from /api/v1/home if available
+    if (propData && propData.length > 0) {
+      setPostings(propData.slice(0, 3));
+      return;
+    }
+    // Fallback: fetch from supabase directly
     import("@/lib/supabase/client").then(({ createClient }) => {
       const sb = createClient();
       sb.from("internships")
         .select("id, company, title, location, work_mode, application_deadline, apply_url")
-        .eq("status", "active")
         .order("created_at", { ascending: false })
         .limit(3)
         .then(({ data }) => {
           if (data?.length) setPostings(data);
         });
     });
-  }, []);
+  }, [propData]);
 
   const formatDate = (d: string) => {
     try {

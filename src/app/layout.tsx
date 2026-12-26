@@ -5,6 +5,7 @@ import "./globals.css";
 import GlobalNav from "@/components/GlobalNav";
 import GlobalFooter from "@/components/GlobalFooter";
 import ThemeSync from "@/components/ThemeSync";
+import { MetroProvider } from "@/lib/MetroContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -86,14 +87,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="min-h-screen flex flex-col">
-        <ThemeSync />
-        <Suspense>
-          <GlobalNav />
-        </Suspense>
-        <main className="flex-1">{children}</main>
-        <Suspense>
-          <GlobalFooter />
-        </Suspense>
+        <MetroProvider>
+          <ThemeSync />
+          <Suspense>
+            <GlobalNav />
+          </Suspense>
+          <main className="flex-1">{children}</main>
+          <Suspense>
+            <GlobalFooter />
+          </Suspense>
+        </MetroProvider>
       </body>
     </html>
   );

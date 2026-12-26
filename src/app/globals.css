@@ -247,389 +247,98 @@ select:focus-visible {
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   Section theme overrides — all use semantic CSS variables
+   Section theme overrides — unified Jayoti design language
+   Every section inherits from the same CSS variable system.
    ══════════════════════════════════════════════════════════════════════════ */
 
-/* ── Theme unification — tools section ───────────────────────────────────── */
+/* ── Universal section shell ─────────────────────────────────────────────── */
+.section-shell {
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-primary-dark: var(--primary-hover);
+  --color-secondary: var(--primary);
+  --color-dark: var(--ink);
+  --color-dark-light: var(--muted);
+  --color-background: var(--paper);
+  --color-background-alt: var(--tint);
+  --color-foreground: var(--ink);
+  --color-card: var(--surface);
+  --color-card-border: var(--line);
+  --color-muted: var(--muted);
+  --color-input: var(--surface);
+  --color-footer: var(--ink);
+}
+
+/* Force ALL internal CSS variables in child components to follow Jayoti */
+.section-shell * {
+  --bg: var(--paper);
+  --text: var(--ink);
+  --accent: var(--primary);
+  --secondary: var(--primary-light);
+  --surface: var(--surface);
+  --muted: var(--muted);
+  --glow: var(--primary);
+  --gradient-start: var(--tint);
+  --gradient-end: var(--paper);
+  --shadow: var(--card-shadow);
+}
+
+/* ── Section-specific class hooks (for Tailwind overrides) ───────────────── */
 .tools-section {
-  --color-primary: var(--primary);
-  --color-primary-light: var(--primary-light);
-  --color-primary-dark: var(--primary-hover);
-  --color-secondary: var(--primary);
-  --color-dark: var(--ink);
-  --color-dark-light: var(--muted);
-  --color-background: var(--paper);
-  --color-background-alt: var(--tint);
-  --color-foreground: var(--ink);
-  --color-card: var(--surface);
-  --color-card-border: var(--line);
-  --color-muted: var(--muted);
-  --color-input: var(--surface);
-  --color-footer: var(--ink);
   background: var(--paper);
   color: var(--ink);
 }
 
-/* Override tool dark-mode inline styles — force Jayoti light theme */
-/* Tools use a dark theme: #0F0D1A/#070510/#1A1726/#141020 backgrounds, #E8970A accent */
-.tools-section [style*="background"][style*="#0F0D1A"],
-.tools-section [style*="background"][style*="#070510"],
-.tools-section [style*="background"][style*="#141020"],
-.tools-section [style*="background"][style*="#1a1a2e"],
-.tools-section [style*="background"][style*="#1a1a1a"] {
-  background: var(--paper) !important;
-}
-.tools-section [style*="border"][style*="#1A1726"],
-.tools-section [style*="border-color"][style*="#1A1726"],
-.tools-section [style*="border"][style*="#2A2736"] {
-  border-color: var(--line) !important;
-}
-.tools-section [style*="color: #E8970A"],
-.tools-section [style*="color:#E8970A"],
-.tools-section [style*="color: #d68a09"],
-.tools-section [style*="color:#d68a09"],
-.tools-section [style*="color: #d18a09"],
-.tools-section [style*="color:#d18a09"] {
-  color: var(--primary) !important;
-}
-.tools-section [style*="background"][style*="#E8970A"],
-.tools-section [style*="background-color"][style*="#E8970A"] {
-  background-color: var(--primary) !important;
-}
-.tools-section [style*="color: #8B8A90"],
-.tools-section [style*="color:#8B8A90"] {
-  color: var(--muted) !important;
-}
-.tools-section [style*="color: #E0DFE3"],
-.tools-section [style*="color:#E0DFE3"] {
-  color: var(--ink) !important;
-}
-/* Gradient overrides — dark gradients → light */
-.tools-section [style*="gradient"][style*="#0F0D1A"],
-.tools-section [style*="gradient"][style*="#070510"],
-.tools-section [style*="gradient"][style*="#141020"] {
-  background: var(--tint) !important;
-}
-/* Force light bg on tool cards with dark backgrounds */
-.tools-section [class*="bg-\\[#0F0D1A\\]"],
-.tools-section [class*="bg-\\[#070510\\]"],
-.tools-section [class*="bg-\\[#141020\\]"],
-.tools-section [class*="bg-\\[#1A1726\\]"] {
-  background-color: var(--paper) !important;
-}
-.tools-section [class*="border-\\[#1A1726\\]"],
-.tools-section [class*="border-\\[#2A2736\\]"] {
-  border-color: var(--line) !important;
-}
-.tools-section [class*="text-\\[#E8970A\\]"],
-.tools-section [class*="text-\\[#d68a09\\]"] {
-  color: var(--primary) !important;
-}
-.tools-section [class*="bg-\\[#E8970A\\]"] {
-  background-color: var(--primary) !important;
-}
-.tools-section [class*="text-\\[#8B8A90\\]"] {
-  color: var(--muted) !important;
-}
-.tools-section [class*="text-\\[#E0DFE3\\]"] {
-  color: var(--ink) !important;
-}
-.tools-section [class*="text-blue-400"] {
-  color: var(--primary) !important;
-}
+/* ── Universal Tailwind class overrides for all sections ──────────────────
+   These catch common Tailwind color classes used in pre-existing components
+   and remap them to the active Jayoti theme. */
 
-/* Override Tailwind utility classes used in tools */
-.tools-section [class*="bg-indigo"] { background-color: var(--primary) !important; }
-.tools-section [class*="text-indigo"] { color: var(--primary) !important; }
-.tools-section [class*="border-indigo"] { border-color: var(--primary) !important; }
-.tools-section [class*="bg-violet"] { background-color: var(--primary) !important; }
-.tools-section [class*="text-violet"] { color: var(--primary) !important; }
-.tools-section [class*="bg-purple"] { background-color: var(--primary-light) !important; }
-.tools-section [class*="text-purple"] { color: var(--primary-light) !important; }
-.tools-section [class*="bg-saffron"] { background-color: var(--primary) !important; }
-.tools-section [class*="text-saffron"] { color: var(--primary) !important; }
+/* Background overrides */
+.section-shell [class*="bg-indigo"] { background-color: var(--primary) !important; }
+.section-shell [class*="bg-violet"] { background-color: var(--primary) !important; }
+.section-shell [class*="bg-purple"] { background-color: var(--primary-light) !important; }
+.section-shell [class*="bg-saffron"] { background-color: var(--primary) !important; }
+
+/* Text overrides */
+.section-shell [class*="text-indigo"] { color: var(--primary) !important; }
+.section-shell [class*="text-violet"] { color: var(--primary) !important; }
+.section-shell [class*="text-purple"] { color: var(--primary-light) !important; }
+.section-shell [class*="text-saffron"] { color: var(--primary) !important; }
+
+/* Border overrides */
+.section-shell [class*="border-indigo"] { border-color: var(--primary) !important; }
 
 /* Focus rings */
-.tools-section input:focus,
-.tools-section select:focus,
-.tools-section textarea:focus {
+.section-shell input:focus,
+.section-shell select:focus,
+.section-shell textarea:focus {
   border-color: var(--primary) !important;
   outline-color: var(--focus-ring) !important;
 }
 
 /* Buttons */
-.tools-section .btn-primary,
-.tools-section [class*="bg-indigo-600"] {
+.section-shell .btn-primary,
+.section-shell [class*="bg-indigo-600"] {
   background-color: var(--primary) !important;
 }
-.tools-section .btn-primary:hover,
-.tools-section [class*="hover:bg-indigo-700"]:hover {
+.section-shell .btn-primary:hover,
+.section-shell [class*="hover:bg-indigo-700"]:hover {
   background-color: var(--primary-hover) !important;
 }
 
-/* Related tools section override */
-.tools-section .bg-gray-50 { background-color: var(--tint) !important; }
-.tools-section .border-gray-200 { border-color: var(--line) !important; }
-.tools-section .text-gray-900 { color: var(--ink) !important; }
-.tools-section .text-gray-500 { color: var(--muted) !important; }
-.tools-section .hover\:border-indigo-300:hover { border-color: var(--focus-ring) !important; }
-.tools-section .group-hover\:text-indigo-600 { color: var(--primary) !important; }
-.tools-section .text-indigo-600 { color: var(--primary) !important; }
+/* Gray surfaces → theme */
+.section-shell .bg-gray-50 { background-color: var(--tint) !important; }
+.section-shell .border-gray-200 { border-color: var(--line) !important; }
+.section-shell .text-gray-900 { color: var(--ink) !important; }
+.section-shell .text-gray-500 { color: var(--muted) !important; }
 
-/* ── Theme unification — calc section ────────────────────────────────────── */
-.calc-section {
-  --color-primary: var(--primary);
-  --color-primary-light: var(--primary-light);
-  --color-primary-dark: var(--primary-hover);
-  --color-secondary: var(--primary);
-  --color-dark: var(--ink);
-  --color-dark-light: var(--muted);
-  --color-background: var(--paper);
-  --color-background-alt: var(--tint);
-  --color-foreground: var(--ink);
-  --color-card: var(--surface);
-  --color-card-border: var(--line);
-  --color-muted: var(--muted);
-  --color-input: var(--surface);
-  --color-footer: var(--ink);
-  background: var(--paper);
-  color: var(--ink);
-}
+/* Nav/header overrides in tools */
+.section-shell .bg-navy { background-color: var(--primary) !important; }
+.section-shell .text-navy { color: var(--primary) !important; }
 
-/* Override Tailwind utility classes used in calc */
-.calc-section [class*="bg-indigo"] { background-color: var(--primary) !important; }
-.calc-section [class*="text-indigo"] { color: var(--primary) !important; }
-.calc-section [class*="border-indigo"] { border-color: var(--primary) !important; }
-.calc-section [class*="bg-violet"] { background-color: var(--primary) !important; }
-.calc-section [class*="text-violet"] { color: var(--primary) !important; }
-.calc-section [class*="bg-purple"] { background-color: var(--primary-light) !important; }
-.calc-section [class*="text-purple"] { color: var(--primary-light) !important; }
-.calc-section [class*="bg-saffron"] { background-color: var(--primary) !important; }
-.calc-section [class*="text-saffron"] { color: var(--primary) !important; }
+/* ── Time section — force light on ThemeProvider dark backgrounds ───────── */
 
-/* Focus rings */
-.calc-section input:focus,
-.calc-section select:focus,
-.calc-section textarea:focus {
-  border-color: var(--primary) !important;
-  outline-color: var(--focus-ring) !important;
-}
-
-/* Buttons */
-.calc-section .btn-primary,
-.calc-section [class*="bg-indigo-600"] {
-  background-color: var(--primary) !important;
-}
-.calc-section .btn-primary:hover,
-.calc-section [class*="hover:bg-indigo-700"]:hover {
-  background-color: var(--primary-hover) !important;
-}
-
-/* Calc index page: navy header → primary */
-.calc-section .bg-navy { background-color: var(--primary) !important; }
-.calc-section .text-gold { color: var(--tint) !important; }
-.calc-section .text-navy { color: var(--primary) !important; }
-.calc-section .hover\:text-navy:hover { color: var(--primary) !important; }
-.calc-section .hover\:border-navy:hover { border-color: var(--primary) !important; }
-.calc-section .focus\:ring-gold\/50:focus { --tw-ring-color: var(--selection) !important; }
-.calc-section .group-hover\:text-navy { color: var(--primary) !important; }
-
-/* ── Theme unification — social section (dark bg, themed accents) ────────── */
-.social-section {
-  background: var(--social-dark) !important;
-  color: #E2E8F0 !important;
-}
-
-/* ── Missing utility classes (originally from socialmarketly CSS) ── */
-.social-section .gradient-text {
-  background: linear-gradient(135deg, var(--social-text-light), var(--primary));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-.social-section .gradient-text-violet {
-  background: linear-gradient(135deg, var(--social-text-light), var(--primary-light));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-.social-section .gradient-text-cyan {
-  background: linear-gradient(135deg, var(--focus-ring), var(--social-text-light));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-.social-section .feature-card {
-  background: var(--social-surface);
-  border: 1px solid var(--social-border);
-  border-radius: 1rem;
-  transition: border-color 0.2s, transform 0.2s;
-}
-.social-section .feature-card:hover {
-  border-color: var(--primary);
-  transform: translateY(-2px);
-}
-.social-section .bg-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(100px);
-  opacity: 0.15;
-  pointer-events: none;
-}
-.social-section .btn-amber {
-  background: linear-gradient(135deg, var(--primary), var(--primary-light));
-  color: #fff;
-  font-weight: 700;
-  border: none;
-  cursor: pointer;
-  transition: opacity 0.2s, transform 0.2s;
-}
-.social-section .btn-amber:hover {
-  opacity: 0.9;
-  transform: translateY(-1px);
-}
-.social-section .btn-secondary {
-  background: rgba(36, 84, 230, 0.12);
-  color: #E2E8F0;
-  border: 1px solid var(--social-border);
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color 0.2s;
-}
-.social-section .btn-secondary:hover {
-  border-color: var(--primary);
-}
-.social-section .glass {
-  background: var(--social-surface) !important;
-  border: 1px solid var(--social-border) !important;
-  backdrop-filter: blur(12px);
-}
-.social-section .glass-strong {
-  background: var(--social-surface-strong) !important;
-  border: 1px solid var(--social-border) !important;
-  backdrop-filter: blur(16px);
-}
-.social-section .section-divider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--social-border), transparent);
-}
-
-/* ── Accent swap: violet/purple → primary ── */
-.social-section [class*="bg-violet"],
-.social-section [class*="bg-purple"] { background-color: var(--primary) !important; }
-.social-section [class*="text-violet"],
-.social-section [class*="text-purple"] { color: var(--social-text-light) !important; }
-.social-section [class*="text-pink-4"],
-.social-section [class*="text-pink-5"] { color: var(--social-text-light) !important; }
-.social-section [class*="text-purple-3"] { color: var(--focus-ring) !important; }
-
-/* Gradients */
-.social-section [class*="from-violet"] { --tw-gradient-from: var(--primary) !important; }
-.social-section [class*="to-violet"] { --tw-gradient-to: var(--primary-light) !important; }
-.social-section [class*="from-purple"] { --tw-gradient-from: var(--primary-light) !important; }
-.social-section [class*="to-purple"] { --tw-gradient-to: var(--primary-hover) !important; }
-.social-section [class*="via-pink"] { --tw-gradient-via: var(--primary-light) !important; }
-.social-section [class*="from-pink"] { --tw-gradient-from: var(--primary-light) !important; }
-.social-section [class*="to-pink"],
-.social-section [class*="to-rose"] { --tw-gradient-to: var(--social-text-light) !important; }
-.social-section [class*="from-indigo"] { --tw-gradient-from: var(--primary-hover) !important; }
-.social-section [class*="to-indigo"] { --tw-gradient-to: var(--primary) !important; }
-
-/* Borders */
-.social-section [class*="border-violet"] { border-color: var(--primary) !important; }
-.social-section [class*="border-purple"] { border-color: var(--primary-light) !important; }
-.social-section [class*="border-slate-700"],
-.social-section [class*="border-slate-800"] { border-color: var(--social-border) !important; }
-.social-section [class*="hover:border-violet"]:hover { border-color: var(--social-text-light) !important; }
-
-/* Surfaces — keep dark palette */
-.social-section [class*="bg-slate-800"] { background-color: var(--social-surface) !important; }
-.social-section [class*="bg-slate-900"] { background-color: var(--social-dark) !important; }
-.social-section [class*="hover:bg-slate-800"]:hover { background-color: var(--social-surface-strong) !important; }
-
-/* Shadows — themed tint */
-.social-section [class*="shadow-violet"] { --tw-shadow-color: var(--selection) !important; }
-.social-section [class*="shadow-amber"] { --tw-shadow-color: var(--selection) !important; }
-
-/* ── Theme unification — rent-or-buy section ─────────────────────────────── */
-.rob-section {
-  background: var(--paper) !important;
-  color: var(--ink) !important;
-}
-.rob-section [data-theme] { --accent: var(--primary) !important; }
-.rob-section [class*="bg-\\[#005EB8\\]"],
-.rob-section [class*="bg-\\[#EA580C\\]"],
-.rob-section [class*="bg-\\[#059669\\]"] { background-color: var(--primary) !important; }
-.rob-section [class*="text-\\[#005EB8\\]"],
-.rob-section [class*="text-\\[#EA580C\\]"],
-.rob-section [class*="text-\\[#059669\\]"] { color: var(--primary) !important; }
-.rob-section [class*="bg-blue"] { background-color: var(--primary) !important; }
-.rob-section [class*="text-blue"] { color: var(--primary) !important; }
-.rob-section [class*="border-blue"] { border-color: var(--primary) !important; }
-.rob-section [class*="bg-orange"] { background-color: var(--primary) !important; }
-.rob-section [class*="text-orange"] { color: var(--primary) !important; }
-.rob-section [class*="bg-green-6"],
-.rob-section [class*="bg-green-7"],
-.rob-section [class*="bg-green-8"] { background-color: var(--primary) !important; }
-/* Keep hero section dark so white text is readable */
-.rob-section .hero-section {
-  background: linear-gradient(135deg, var(--dark), var(--primary)) !important;
-  padding: 2.5rem 0;
-  border-radius: 1rem;
-  margin-bottom: 2rem;
-}
-.rob-section .hero-section .text-white,
-.rob-section .hero-section .text-white\/80,
-.rob-section .hero-section .text-white\/90 { color: #fff !important; }
-
-/* ── Theme unification — deals section ───────────────────────────────────── */
-.deals-section {
-  background: var(--paper) !important;
-  color: var(--ink) !important;
-}
-.deals-section [class*="bg-surface"],
-.deals-section [class*="bg-zinc-900"],
-.deals-section [class*="bg-background"] { background: var(--surface) !important; }
-.deals-section [class*="bg-zinc-800"] { background: var(--tint) !important; }
-.deals-section [class*="text-foreground"] { color: var(--ink) !important; }
-.deals-section [class*="text-muted"] { color: var(--muted) !important; }
-.deals-section [class*="border-border"],
-.deals-section [class*="border-zinc"] { border-color: var(--line) !important; }
-.deals-section [class*="bg-indigo"],
-.deals-section [class*="bg-accent"] { background-color: var(--primary) !important; }
-.deals-section [class*="text-accent"],
-.deals-section [class*="text-indigo"] { color: var(--primary) !important; }
-.deals-section [class*="shadow-indigo"] { box-shadow: 0 5px 15px var(--card-shadow) !important; }
-
-/* ── Theme unification — deals-community section ─────────────────────────── */
-.dc-section {
-  background: var(--paper) !important;
-  color: var(--ink) !important;
-}
-.dc-section [class*="bg-primary"],
-.dc-section [class*="bg-\\[#1E40AF\\]"] { background-color: var(--primary) !important; }
-.dc-section [class*="text-primary"] { color: var(--primary) !important; }
-.dc-section [class*="bg-blue"] { background-color: var(--primary) !important; }
-.dc-section [class*="text-blue"] { color: var(--primary) !important; }
-.dc-section [class*="border-blue"] { border-color: var(--primary) !important; }
-
-/* ── Theme unification — time section ────────────────────────────────────── */
-.time-section {
-  --color-primary: var(--primary);
-  --color-primary-dark: var(--primary-hover);
-  --color-secondary: var(--primary-light);
-  --color-dark: var(--ink);
-  --color-dark-light: var(--muted);
-  --color-background: var(--paper);
-  --color-foreground: var(--ink);
-  --color-card: var(--surface);
-  --color-card-border: var(--line);
-  --color-muted: var(--muted);
-  background: var(--paper) !important;
-  color: var(--ink) !important;
-}
-
-/* ThemeProvider sets dark radial-gradient or dark-bg class — force light */
+/* ── Time section — force light on internal ThemeProvider dark backgrounds ── */
 .time-section [data-theme="galaxy"],
 .time-section [data-theme="aurora"],
 .time-section [data-theme="default"],
@@ -639,44 +348,6 @@ select:focus-visible {
 .time-section [class*="bg-dark"] {
   background: var(--paper) !important;
 }
-
-/* Card surfaces */
-.time-section [class*="bg-card-bg"] { background-color: rgba(255,255,255,0.9) !important; }
-.time-section [class*="from-card-bg"] { --tw-gradient-from: var(--surface) !important; }
-.time-section [class*="to-card-bg"] { --tw-gradient-to: var(--paper) !important; }
-.time-section [class*="border-card-border"] { border-color: var(--line) !important; }
-
-/* Primary accent: indigo/violet → themed primary */
-.time-section [class*="text-primary"] { color: var(--primary) !important; }
-.time-section [class*="bg-primary"] { background-color: var(--primary) !important; }
-.time-section [class*="border-primary"] { border-color: var(--primary) !important; }
-.time-section [class*="from-primary"] { --tw-gradient-from: var(--primary) !important; }
-.time-section [class*="ring-primary"] { --tw-ring-color: var(--selection) !important; }
-.time-section [class*="text-secondary"] { color: var(--primary-light) !important; }
-.time-section [class*="bg-secondary"] { background-color: var(--primary-light) !important; }
-
-/* Indigo/violet/purple → themed primary */
-.time-section [class*="bg-indigo"] { background-color: var(--primary) !important; }
-.time-section [class*="text-indigo"] { color: var(--primary) !important; }
-.time-section [class*="border-indigo"] { border-color: var(--primary) !important; }
-.time-section [class*="from-indigo"] { --tw-gradient-from: var(--primary) !important; }
-.time-section [class*="to-indigo"] { --tw-gradient-to: var(--primary) !important; }
-.time-section [class*="bg-violet"] { background-color: var(--primary) !important; }
-.time-section [class*="text-violet"] { color: var(--primary-light) !important; }
-.time-section [class*="bg-purple"] { background-color: var(--primary-light) !important; }
-.time-section [class*="text-purple"] { color: var(--primary-light) !important; }
-
-/* Cyan → teal */
-.time-section [class*="text-cyan"] { color: var(--green) !important; }
-.time-section [class*="bg-cyan"] { background-color: #E0F4F1 !important; }
-
-/* Muted text */
-.time-section [class*="text-muted"] { color: var(--muted) !important; }
-
-/* Hover overrides */
-.time-section [class*="hover:bg-card-bg"]:hover { background-color: var(--tint) !important; }
-
-/* Inline style hardcoded dark hex backgrounds */
 .time-section [style*="background: #0a1628"],
 .time-section [style*="background:#0a1628"],
 .time-section [style*="background: #030712"],
@@ -690,82 +361,20 @@ select:focus-visible {
   background: var(--paper) !important;
 }
 
-/* Focus rings */
-.time-section input:focus,
-.time-section select:focus,
-.time-section textarea:focus {
-  border-color: var(--primary) !important;
-  outline-color: var(--focus-ring) !important;
-}
-
-/* ── Theme unification — facts section ───────────────────────────────────── */
-.facts-section {
-  --bg: var(--paper);
-  --text: var(--ink);
-  --accent: var(--primary);
-  --secondary: var(--primary-light);
-  --surface: var(--surface);
-  --muted: var(--muted);
-  --glow: var(--primary);
-  --gradient-start: var(--tint);
-  --gradient-end: var(--paper);
-  --shadow: var(--card-shadow);
-  background: var(--paper) !important;
-  color: var(--ink) !important;
-}
-
-/* Theme classes set on <html> — override dark theme bodies */
+/* ── Facts section — override internal ThemeProvider themes ── */
 .facts-section [class*="theme-midnight"],
 .facts-section [class*="theme-cosmic"] {
   background: var(--paper) !important;
   color: var(--ink) !important;
 }
 
-/* Accent overrides */
-.facts-section [class*="text-indigo"] { color: var(--primary) !important; }
-.facts-section [class*="bg-indigo"] { background-color: var(--primary) !important; }
-.facts-section [class*="border-indigo"] { border-color: var(--primary) !important; }
-.facts-section [class*="bg-violet"] { background-color: var(--primary) !important; }
-.facts-section [class*="text-violet"] { color: var(--primary-light) !important; }
-.facts-section [class*="bg-purple"] { background-color: var(--primary-light) !important; }
-.facts-section [class*="text-purple"] { color: var(--primary-light) !important; }
-
-/* Focus rings */
-.facts-section input:focus,
-.facts-section select:focus,
-.facts-section textarea:focus {
-  border-color: var(--primary) !important;
-  outline-color: var(--focus-ring) !important;
+/* ── Social section — keep dark bg but theme the accents ── */
+.social-section {
+  background: var(--social-dark) !important;
+  color: #E2E8F0 !important;
 }
 
-/* ── Theme unification — travel section ──────────────────────────────────── */
-.travel-section {
-  background: var(--paper);
-  color: var(--ink);
-}
-
-/* Replace blue/sky accent classes with themed primary */
-.travel-section [class*="bg-blue"] { background-color: var(--primary) !important; }
-.travel-section [class*="text-blue"] { color: var(--primary) !important; }
-.travel-section [class*="border-blue"] { border-color: var(--primary) !important; }
-.travel-section [class*="ring-blue"] { --tw-ring-color: var(--selection) !important; }
-.travel-section [class*="bg-sky"] { background-color: var(--tint) !important; }
-.travel-section [class*="text-sky"] { color: var(--primary) !important; }
-.travel-section [class*="bg-indigo"] { background-color: var(--primary) !important; }
-.travel-section [class*="text-indigo"] { color: var(--primary) !important; }
-.travel-section [class*="border-indigo"] { border-color: var(--primary) !important; }
-.travel-section [class*="bg-teal"] { background-color: var(--green) !important; }
-.travel-section [class*="text-teal"] { color: var(--green) !important; }
-
-/* Focus rings */
-.travel-section input:focus,
-.travel-section select:focus,
-.travel-section textarea:focus {
-  border-color: var(--primary) !important;
-  outline-color: var(--focus-ring) !important;
-}
-
-/* Travel module styles */
+/* ── Travel module styles ── */
 .travel-module {
   margin: 34px 0 38px;
   padding: 28px;

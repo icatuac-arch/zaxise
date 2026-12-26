@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useMetro } from "@/lib/MetroContext";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 import WorldClocks from "./modern/WorldClocks";
@@ -17,8 +18,26 @@ import CommunityBand from "./modern/CommunityBand";
 import TravelInspiration from "./modern/TravelInspiration";
 import ToolDirectory from "./modern/ToolDirectory";
 
+interface HomeData {
+  internships: { data: any[] };
+  deals: { data: any[] };
+  classifieds: { data: any[] };
+  travel: { data: any[] };
+}
+
 export default function JayotiHome() {
   const [searchQuery, setSearchQuery] = useState("");
+  const { metro, metroLabel } = useMetro();
+  const [homeData, setHomeData] = useState<HomeData | null>(null);
+
+  // Fetch metro-aware homepage data
+  useEffect(() => {
+    const params = metro ? `?metro=${metro}` : "";
+    fetch(`/api/v1/home${params}`)
+      .then((r) => r.json())
+      .then((d) => setHomeData(d.data ?? null))
+      .catch(() => {});
+  }, [metro]);
 
   return (
     <div className="min-h-screen" style={{ background: "var(--surface)", color: "var(--ink)" }}>
@@ -61,7 +80,7 @@ export default function JayotiHome() {
           <div>
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-[26px] font-[650]" style={{ letterSpacing: "-1px" }}>
-                Happening near you
+                {metro ? `Happening in ${metroLabel}` : "Happening near you"}
               </h2>
               <a
                 href="https://indianprograms.com/"
@@ -73,7 +92,7 @@ export default function JayotiHome() {
                 All events ↗
               </a>
             </div>
-            <EventsGrid />
+            <EventsGrid metro={metro} />
           </div>
         </div>
 
@@ -81,12 +100,12 @@ export default function JayotiHome() {
         <SectionHead title="Make smarter everyday decisions" />
         <div className="grid gap-6 lg:grid-cols-2">
           <RentOrBuyMini />
-          <DealsPanel />
+          <DealsPanel deals={homeData?.deals?.data} />
         </div>
 
         {/* Internships */}
         <SectionHead title="Internship opportunities" linkText="All internships ↗" linkHref="/internships" />
-        <InternshipsStrip />
+        <InternshipsStrip internships={homeData?.internships?.data} />
 
         {/* Everyday Life in America */}
         <SectionHead title="Everyday life in America" linkText="Explore essential guides →" linkHref="/life" />

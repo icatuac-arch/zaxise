@@ -24,18 +24,19 @@ const GRADIENTS = [
   "linear-gradient(145deg, var(--primary), color-mix(in srgb, var(--primary) 50%, var(--dark)))",
 ];
 
-export default function EventsGrid() {
+export default function EventsGrid({ metro }: { metro?: string | null }) {
   const [events, setEvents] = useState<Event[]>([]);
 
   useEffect(() => {
-    fetch("/api/portal/events")
+    const params = metro ? `?metro=${metro}` : "";
+    fetch(`/api/portal/events${params}`)
       .then((r) => r.json())
       .then((d) => {
         const list = d.events ?? d.data ?? [];
         setEvents(list.length >= 3 ? list.slice(0, 3) : FALLBACK_EVENTS);
       })
       .catch(() => setEvents(FALLBACK_EVENTS));
-  }, []);
+  }, [metro]);
 
   const display = events.length ? events : FALLBACK_EVENTS;
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { useMetro } from "@/lib/MetroContext";
 
 const METROS = [
   { id: "bay-area", label: "Bay Area, CA", state: "CA" },
@@ -29,26 +30,15 @@ const METROS = [
   { id: "pittsburgh", label: "Pittsburgh, PA", state: "PA" },
 ];
 
-const STORAGE_KEY = "jayoti_metro";
-
 interface Props {
-  onSelect?: (metro: string | null) => void;
   compact?: boolean;
 }
 
-export default function MetroPicker({ onSelect, compact = false }: Props) {
-  const [selected, setSelected] = useState<string | null>(null);
+export default function MetroPicker({ compact = false }: Props) {
+  const { metro, setMetro, metroLabel } = useMetro();
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
   const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      setSelected(saved);
-      onSelect?.(saved);
-    }
-  }, [onSelect]);
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
@@ -59,13 +49,7 @@ export default function MetroPicker({ onSelect, compact = false }: Props) {
   }, []);
 
   const handleSelect = (id: string | null) => {
-    setSelected(id);
-    if (id) {
-      localStorage.setItem(STORAGE_KEY, id);
-    } else {
-      localStorage.removeItem(STORAGE_KEY);
-    }
-    onSelect?.(id);
+    setMetro(id);
     setOpen(false);
     setSearch("");
   };
@@ -74,7 +58,7 @@ export default function MetroPicker({ onSelect, compact = false }: Props) {
     (m) => m.label.toLowerCase().includes(search.toLowerCase()) || m.id.includes(search.toLowerCase())
   );
 
-  const selectedLabel = selected ? METROS.find((m) => m.id === selected)?.label : null;
+  const selectedLabel = metro ? METROS.find((m) => m.id === metro)?.label : null;
 
   return (
     <div ref={ref} className="relative">
@@ -83,8 +67,8 @@ export default function MetroPicker({ onSelect, compact = false }: Props) {
         className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-[600] transition-colors"
         style={{
           border: "1px solid var(--line)",
-          background: selected ? "var(--tint)" : "var(--surface)",
-          color: selected ? "var(--primary)" : "var(--muted)",
+          background: metro ? "var(--tint)" : "var(--surface)",
+          color: metro ? "var(--primary)" : "var(--muted)",
         }}
       >
         <span>⌖</span>
@@ -108,7 +92,7 @@ export default function MetroPicker({ onSelect, compact = false }: Props) {
             />
           </div>
           <div className="max-h-[280px] overflow-y-auto px-1 pb-1">
-            {selected && (
+            {metro && (
               <button
                 onClick={() => handleSelect(null)}
                 className="w-full rounded-lg px-3 py-2 text-left text-[13px] transition-colors"
@@ -125,14 +109,14 @@ export default function MetroPicker({ onSelect, compact = false }: Props) {
                 onClick={() => handleSelect(m.id)}
                 className="w-full rounded-lg px-3 py-2 text-left text-[13px] font-[500] transition-colors"
                 style={{
-                  color: m.id === selected ? "var(--primary)" : "var(--ink)",
-                  fontWeight: m.id === selected ? 700 : 500,
+                  color: m.id === metro ? "var(--primary)" : "var(--ink)",
+                  fontWeight: m.id === metro ? 700 : 500,
                 }}
                 onMouseEnter={(e) => (e.currentTarget.style.background = "var(--tint)")}
                 onMouseLeave={(e) => (e.currentTarget.style.background = "")}
               >
                 {m.label}
-                {m.id === selected && " ✓"}
+                {m.id === metro && " ✓"}
               </button>
             ))}
             {filtered.length === 0 && (
