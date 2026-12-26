@@ -77,7 +77,7 @@ export async function GET(request: NextRequest) {
     .order("date", { ascending: true })
     .range(offset, offset + limit - 1);
 
-  if (metro) query = query.eq("metro_region", metro);
+  if (metro) query = query.ilike("metro_region", metro);
   if (category) query = query.eq("category", category);
   if (dateTo) query = query.lte("date", dateTo);
 
@@ -88,7 +88,7 @@ export async function GET(request: NextRequest) {
     .eq("status", "published")
     .is("deleted_at", null)
     .gte("date", dateFrom || today);
-  if (metro) countQuery = countQuery.eq("metro_region", metro);
+  if (metro) countQuery = countQuery.ilike("metro_region", metro);
   if (category) countQuery = countQuery.eq("category", category);
   if (dateTo) countQuery = countQuery.lte("date", dateTo);
 
