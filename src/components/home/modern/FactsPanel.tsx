@@ -104,17 +104,20 @@ export default function FactsPanel() {
       </h2>
 
       <h3
-        className="mb-2 font-[650] leading-[1.15] line-clamp-4"
+        className="mb-3 font-[650] leading-[1.12] line-clamp-5"
         style={{
-          letterSpacing: "-1.2px",
+          letterSpacing: "-1.5px",
           maxWidth: 470,
-          fontSize: fact.text.length > 150 ? "18px" : fact.text.length > 100 ? "22px" : fact.text.length > 60 ? "28px" : "clamp(28px,3vw,38px)",
+          fontSize: fact.text.length > 200 ? "20px"
+            : fact.text.length > 140 ? "24px"
+            : fact.text.length > 90 ? "30px"
+            : "clamp(32px,4vw,43px)",
         }}
       >
         {fact.text}
       </h3>
-      {fact.explanation && fact.text.length < 120 && (
-        <p className="mb-3 max-w-[420px] text-[13px] line-clamp-2" style={{ color: "rgba(255,255,255,0.7)" }}>
+      {fact.explanation && fact.text.length < 100 && (
+        <p className="mb-3 max-w-[420px] text-[14px] line-clamp-2" style={{ color: "rgba(255,255,255,0.8)" }}>
           {fact.explanation}
         </p>
       )}
