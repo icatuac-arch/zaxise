@@ -1,0 +1,157 @@
+import { NextRequest, NextResponse } from "next/server";
+import { getSupabaseAdmin } from "@/lib/supabase/admin";
+
+/**
+ * Alias map: display-name / slug variants → canonical DB metro value.
+ * Duplicated from ../route.ts to avoid cross-route imports in Next.js App Router.
+ */
+const METRO_ALIASES: Record<string, string> = {
+  "los-angeles": "la",
+  "los angeles": "la",
+  "bay-area": "bay-area",
+  "bay area": "bay-area",
+  "san-francisco": "bay-area",
+  "san francisco": "bay-area",
+  "new-york": "nyc",
+  "new york": "nyc",
+  "washington-dc": "dc",
+  "washington dc": "dc",
+  "san-diego": "san-diego",
+  "san diego": "san-diego",
+};
+
+function normalizeMetro(raw: string): string {
+  const key = raw.trim().toLowerCase();
+  if (METRO_ALIASES[key]) return METRO_ALIASES[key];
+  const slugged = key.replace(/\s+/g, "-");
+  if (METRO_ALIASES[slugged]) return METRO_ALIASES[slugged];
+  return slugged;
+}
+
+const PAGE_SIZE = 1000;
+
+interface FacetRow {
+  category: string | null;
+  subcategory: string | null;
+  city: string | null;
+  languages_spoken: string | null;
+}
+
+function increment(map: Record<string, number>, key: string | null) {
+  if (!key || !key.trim()) return;
+  const k = key.trim();
+  map[k] = (map[k] || 0) + 1;
+}
+
+/**
+ * GET /api/v1/places/facets?metro=bay-area
+ * Returns live counts grouped by category, subcategory, city, and language
+ * for the given metro area.
+ */
+export async function GET(request: NextRequest) {
+  const { searchParams } = new URL(request.url);
+  const rawMetro = searchParams.get("metro");
+
+  if (!rawMetro) {
+    return NextResponse.json(
+      {
+        data: null,
+        error: {
+          code: "MISSING_METRO",
+          message: "metro parameter is required",
+        },
+      },
+      { status: 400 },
+    );
+  }
+
+  const metro = normalizeMetro(rawMetro);
+  const sb = getSupabaseAdmin();
+
+  // Paginate to collect all rows — Supabase caps at 1000 per request
+  const categories: Record<string, number> = {};
+  const subcategories: Record<string, number> = {};
+  const cities: Record<string, number> = {};
+  const languages: Record<string, number> = {};
+  let total = 0;
+  let offset = 0;
+
+  try {
+    while (true) {
+      const { data, error } = await sb
+        .from("classifieds")
+        .select("category, subcategory, city, languages_spoken")
+        .eq("metro", metro)
+        .range(offset, offset + PAGE_SIZE - 1);
+
+      if (error) {
+        console.error("[api/v1/places/facets] DB error:", error.message);
+        return NextResponse.json(
+          {
+            data: null,
+            error: {
+              code: "DB_ERROR",
+              message: "Failed to fetch facets. Please try again.",
+              retryable: true,
+            },
+          },
+          { status: 503 },
+        );
+      }
+
+      if (!data || data.length === 0) break;
+
+      for (const row of data as FacetRow[]) {
+        total++;
+        increment(categories, row.category);
+        increment(subcategories, row.subcategory);
+        increment(cities, row.city);
+
+        // languages_spoken may be comma-separated, e.g. "Hindi, English"
+        if (row.languages_spoken) {
+          for (const lang of row.languages_spoken.split(",")) {
+            increment(languages, lang.trim());
+          }
+        }
+      }
+
+      // If we got fewer rows than the page size, we've reached the end
+      if (data.length < PAGE_SIZE) break;
+      offset += PAGE_SIZE;
+    }
+  } catch (err) {
+    console.error("[api/v1/places/facets] Unexpected error:", err);
+    return NextResponse.json(
+      {
+        data: null,
+        error: {
+          code: "INTERNAL_ERROR",
+          message: "An unexpected error occurred.",
+        },
+      },
+      { status: 500 },
+    );
+  }
+
+  // Sort each facet by count descending
+  const sortDesc = (obj: Record<string, number>) =>
+    Object.fromEntries(
+      Object.entries(obj).sort(([, a], [, b]) => b - a),
+    );
+
+  return NextResponse.json({
+    data: {
+      category: sortDesc(categories),
+      subcategory: sortDesc(subcategories),
+      city: sortDesc(cities),
+      language: sortDesc(languages),
+      total,
+    },
+    meta: {
+      requestId: crypto.randomUUID(),
+      asOf: new Date().toISOString(),
+      metro,
+    },
+    error: null,
+  });
+}
