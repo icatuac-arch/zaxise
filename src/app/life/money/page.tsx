@@ -4,6 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Money Across Borders | Life in America",
   description: "Understand remittance, banking, NRE/NRO accounts and housing decisions without sharing account details.",
+  alternates: { canonical: "/life/money" },
 };
 
 const TOPICS = [

@@ -4,6 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "School Enrollment Guide | Life in America",
   description: "A practical guide to enrolling your child in US schools, understanding school types, ESL programs, and Indian enrichment options.",
+  alternates: { canonical: "/life/schools" },
 };
 
 const SCHOOL_TYPES = [

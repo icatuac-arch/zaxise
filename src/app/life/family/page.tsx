@@ -4,6 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Family & Healthcare | Life in America",
   description: "Schools, childcare, visiting parents, elder resources and healthcare navigation.",
+  alternates: { canonical: "/life/family" },
 };
 
 const SECTIONS = [

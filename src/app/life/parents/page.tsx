@@ -5,7 +5,7 @@ import Checklist from "@/components/Checklist";
 
 const PRE_ARRIVAL = [
   { id: "visa", label: "B-2 visitor visa or valid visa stamp", context: "Apply well in advance. Processing times vary.", sourceUrl: "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html" },
-  { id: "insurance", label: "Travel and health insurance for parents", context: "Required — US healthcare is expensive without insurance. Compare plans specifically for visiting parents." },
+  { id: "insurance", label: "Travel and health insurance for parents", context: "Strongly recommended — US healthcare is expensive without insurance. Compare plans specifically for visiting parents. Note: most visitor plans exclude pre-existing conditions, routine dental, and vision." },
   { id: "meds", label: "Pack prescription medications with documentation", context: "Bring prescriptions in original packaging with doctor's letter in English." },
   { id: "copies", label: "Make copies of passport, visa, insurance policy", context: "Keep digital copies in email and physical copies in separate bags." },
   { id: "emergency", label: "Share emergency contacts and your address", context: "Give parents a card with your address, phone, and nearest hospital in English and their language." },

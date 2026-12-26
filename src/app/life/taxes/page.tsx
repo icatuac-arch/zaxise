@@ -4,6 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Tax Resources for NRIs | Life in America",
   description: "Understand US and India tax obligations, key IRS forms, FBAR, FATCA, and DTAA benefits for Non-Resident Indians.",
+  alternates: { canonical: "/life/taxes" },
 };
 
 const KEY_FORMS = [
@@ -94,10 +95,14 @@ export default function TaxesPage() {
           </li>
           <li>
             <strong style={{ color: "var(--ink)" }}>Filing deadline:</strong> April 15 each year for the
-            previous calendar year. If you have foreign accounts, the FBAR is due April 15 as well.
+            previous calendar year.
           </li>
           <li>
-            <strong style={{ color: "var(--ink)" }}>Extension:</strong> You can request an automatic
+            <strong style={{ color: "var(--ink)" }}>FBAR deadline:</strong> April 15, with an automatic
+            extension to October 15 (no filing needed to get this extension).
+          </li>
+          <li>
+            <strong style={{ color: "var(--ink)" }}>Tax return extension:</strong> You can request an automatic
             extension to October 15 using Form 4868. This extends the filing deadline, not the payment deadline.
           </li>
         </ul>

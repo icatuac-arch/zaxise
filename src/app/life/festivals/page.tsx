@@ -208,6 +208,7 @@ export default function FestivalsPage() {
       </div>
 
       {/* Festival cards */}
+      <h2 className="sr-only">Festival details</h2>
       <div className="mt-6 space-y-3">
         {filtered.map((f) => (
           <div key={f.name} className="rounded-[14px] border p-5"

@@ -105,9 +105,9 @@ export default function DocumentsPage() {
           >
             <span className="text-[28px]">{s.icon}</span>
             <div>
-              <h3 className="text-[16px] font-[650]" style={{ color: selected === s.id ? "var(--primary)" : "var(--ink)" }}>
+              <p className="text-[16px] font-[650]" style={{ color: selected === s.id ? "var(--primary)" : "var(--ink)" }}>
                 {s.label}
-              </h3>
+              </p>
               <p className="mt-1 text-[13px]" style={{ color: "var(--muted)" }}>{s.desc}</p>
             </div>
           </button>

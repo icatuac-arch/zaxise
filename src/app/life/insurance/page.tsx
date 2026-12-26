@@ -4,6 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Insurance Guide for Indians in America",
   description: "Understanding health, auto, renters, and life insurance in America — types, costs, and what you actually need.",
+  alternates: { canonical: "/life/insurance" },
 };
 
 const TYPES = [

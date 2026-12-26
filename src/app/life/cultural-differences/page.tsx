@@ -4,6 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Cultural Differences — India vs America",
   description: "Key cultural differences between India and America that every Indian newcomer should know.",
+  alternates: { canonical: "/life/cultural-differences" },
 };
 
 const DIFFERENCES = [

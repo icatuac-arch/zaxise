@@ -4,6 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Driving License Guide | Life in America",
   description: "How to get a US driving license — requirements by state, documents needed, written test, road test, and tips for Indian drivers.",
+  alternates: { canonical: "/life/driving" },
 };
 
 const STEPS = [

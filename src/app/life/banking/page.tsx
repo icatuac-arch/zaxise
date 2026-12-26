@@ -4,6 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Banking & Credit Guide | Life in America",
   description: "How to open a US bank account, build credit from scratch, and manage finances as a new arrival from India.",
+  alternates: { canonical: "/life/banking" },
 };
 
 const BANKS = [

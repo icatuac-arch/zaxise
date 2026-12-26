@@ -4,6 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Pet Ownership Guide | Life in America",
   description: "Everything Indian families need to know about owning a pet in America — costs, adoption, apartment rules, and cultural differences.",
+  alternates: { canonical: "/life/pets" },
 };
 
 const MONTHLY_COSTS = [

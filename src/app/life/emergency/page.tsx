@@ -4,6 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Emergency Resources | Life in America",
   description: "Emergency contacts, Indian consulate directory, and crisis resources for the Indian-American community.",
+  alternates: { canonical: "/life/emergency" },
 };
 
 const EMERGENCY = [
@@ -15,12 +16,15 @@ const EMERGENCY = [
 ];
 
 const CONSULATES = [
-  { city: "Washington DC (Embassy)", phone: "202-939-7000", url: "https://www.indianembassyusa.gov.in/", jurisdiction: "Embassy" },
-  { city: "New York", phone: "212-774-0600", url: "https://www.indiainnewyork.gov.in/", jurisdiction: "CT, ME, MA, NH, NJ, NY, OH, PA, RI, VT" },
-  { city: "San Francisco", phone: "415-668-0662", url: "https://www.cgisf.gov.in/", jurisdiction: "AK, AZ, CA (North), CO, HI, ID, MT, NV, NM, OR, UT, WA, WY" },
-  { city: "Chicago", phone: "312-595-0405", url: "https://www.cgichicago.gov.in/", jurisdiction: "IA, IL, IN, KS, MI, MN, MO, NE, ND, SD, WI" },
-  { city: "Houston", phone: "713-626-2148", url: "https://www.cgihouston.gov.in/", jurisdiction: "AL, AR, FL, GA, KY, LA, MS, NC, OK, SC, TN, TX, VA, WV" },
-  { city: "Atlanta", phone: "404-962-5505", url: "https://www.cgiatlanta.gov.in/", jurisdiction: "AL, FL, GA, MS, NC, PR, SC, TN, USVI" },
+  { city: "Washington DC (Embassy)", phone: "202-939-7000", url: "https://www.indianembassyusa.gov.in/", jurisdiction: "Embassy — covers areas not assigned to a CGI" },
+  { city: "Atlanta", phone: "404-962-5505", url: "https://www.cgiatlanta.gov.in/", jurisdiction: "Verify jurisdiction at consulate website" },
+  { city: "Boston", phone: "617-217-2600", url: "https://www.cgiboston.gov.in/", jurisdiction: "Verify jurisdiction at consulate website" },
+  { city: "Chicago", phone: "312-595-0405", url: "https://www.cgichicago.gov.in/", jurisdiction: "Verify jurisdiction at consulate website" },
+  { city: "Houston", phone: "713-626-2148", url: "https://www.cgihouston.gov.in/", jurisdiction: "Verify jurisdiction at consulate website" },
+  { city: "Los Angeles", phone: "323-938-5425", url: "https://www.cgilosangeles.gov.in/", jurisdiction: "Verify jurisdiction at consulate website" },
+  { city: "New York", phone: "212-774-0600", url: "https://www.indiainnewyork.gov.in/", jurisdiction: "Verify jurisdiction at consulate website" },
+  { city: "San Francisco", phone: "415-668-0662", url: "https://www.cgisf.gov.in/", jurisdiction: "Verify jurisdiction at consulate website" },
+  { city: "Seattle", phone: "206-420-7752", url: "https://www.cgiseattle.gov.in/", jurisdiction: "Verify jurisdiction at consulate website" },
 ];
 
 export default function EmergencyPage() {
@@ -47,7 +51,7 @@ export default function EmergencyPage() {
               {e.number}
             </a>
             <div>
-              <h3 className="text-[15px] font-[650]">{e.label}</h3>
+              <p className="text-[15px] font-[650]">{e.label}</p>
               <p className="text-[13px]" style={{ color: "var(--muted)" }}>{e.context}</p>
             </div>
           </div>
@@ -91,8 +95,9 @@ export default function EmergencyPage() {
       </div>
 
       <p className="mt-6 text-[12px]" style={{ color: "var(--muted)" }}>
-        Consulate information verified as of December 2026. Jurisdiction boundaries may overlap.
-        Always call the consulate to confirm services for your specific location.
+        Jurisdictions updated per MEA notification of July 15, 2025. Verify current jurisdiction
+        at cgisf.gov.in or the relevant consulate website. Always call the consulate to confirm
+        services for your specific location.
       </p>
     </div>
   );

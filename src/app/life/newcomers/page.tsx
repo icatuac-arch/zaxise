@@ -10,7 +10,7 @@ const PHASES = [
     items: [
       { id: "phone", label: "Get a US phone number (prepaid or postpaid)", context: "T-Mobile, AT&T, or Mint Mobile are popular choices" },
       { id: "bank", label: "Open a bank account", context: "Chase, Bank of America, or a local credit union. Bring passport and visa.", sourceUrl: "https://www.chase.com/" },
-      { id: "ssn", label: "Apply for Social Security Number (SSN)", context: "Visit your local SSA office. Processing takes 2-4 weeks.", sourceUrl: "https://www.ssa.gov/ssnumber/" },
+      { id: "ssn", label: "Apply for Social Security Number (SSN)", context: "Visit your local SSA office. Processing takes 2-4 weeks. SSN eligibility depends on your visa status. H-4, F-2, and B-2 holders typically need an Employment Authorization Document (EAD) first.", sourceUrl: "https://www.ssa.gov/ssnumber/" },
       { id: "housing", label: "Set up temporary housing or confirm lease", context: "Check Zillow, Apartments.com, or local Indian community groups" },
       { id: "transport", label: "Get familiar with local transportation", context: "Download Google Maps, Uber/Lyft. Research public transit options." },
       { id: "insurance", label: "Get health insurance or temporary coverage", context: "Check employer coverage or marketplace options.", sourceUrl: "https://www.healthcare.gov/" },

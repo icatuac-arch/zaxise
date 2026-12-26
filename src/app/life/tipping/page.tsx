@@ -4,6 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Tipping Guide for Indians in America",
   description: "When and how much to tip in America — restaurants, delivery, services, and situations where tipping is not expected.",
+  alternates: { canonical: "/life/tipping" },
 };
 
 const TIPS = [
