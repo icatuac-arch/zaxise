@@ -6,8 +6,8 @@ import { Search, Briefcase, MapPin, Clock, ExternalLink, Calendar, DollarSign, X
 import { companyToSlug } from "@/lib/internships";
 import {
   extractDuration, extractHousingRelocation, extractSkills, extractMajors,
-  canonicalizeLocation,
-  type DurationChip, type HousingChip, type SkillChip, type MajorsResult,
+  extractHoursPerWeek, canonicalizeLocation,
+  type DurationChip, type HousingChip, type SkillChip, type MajorsResult, type HoursChip,
 } from "@/lib/internships-extractors";
 
 type SortMode = "deadline" | "newest" | "highest_pay" | "lowest_pay";
@@ -248,6 +248,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
   const [housingFilter, setHousingFilter] = useState(false);
   const [selectedSkills, setSelectedSkills] = useState<string[]>([]);
   const [selectedMajors, setSelectedMajors] = useState<string[]>([]);
+  const [hoursFilter, setHoursFilter] = useState<string[]>([]);
   const [chipTooltip, setChipTooltip] = useState<string | null>(null);
   const [termFilter, setTermFilter] = useState<string[]>([]);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -286,6 +287,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
       housing: HousingChip[];
       skills: SkillChip[];
       majorsResult: MajorsResult;
+      hours: HoursChip[];
       canonicalLocation: ReturnType<typeof canonicalizeLocation>;
     }>();
     for (const p of postings) {
@@ -294,6 +296,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
         housing: extractHousingRelocation(p.description, p.requirements),
         skills: extractSkills(p.description, p.requirements),
         majorsResult: extractMajors(p.description, p.requirements),
+        hours: extractHoursPerWeek(p.description, p.requirements),
         canonicalLocation: canonicalizeLocation(p.location),
       });
     }
@@ -458,6 +461,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
     housingFilter ? 1 : 0,
     selectedSkills.length > 0 ? 1 : 0,
     selectedMajors.length > 0 ? 1 : 0,
+    hoursFilter.length > 0 ? 1 : 0,
     termFilter.length > 0 ? 1 : 0,
     showSavedOnly ? 1 : 0,
   ].reduce((a, b) => a + b, 0);
@@ -542,6 +546,16 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
     });
   }
 
+  // Hours filter (OR semantics — any selected bucket matches)
+  if (hoursFilter.length > 0) {
+    filtered = filtered.filter((p) => {
+      const ext = extractionCache.get(p.id);
+      if (!ext || ext.hours.length === 0) return false;
+      const allBuckets = new Set(ext.hours.flatMap(h => h.buckets));
+      return hoursFilter.some(b => allBuckets.has(b as 'lte20' | '21_39' | '40' | 'parttime'));
+    });
+  }
+
   // Term filter
   if (termFilter.length > 0) {
     filtered = filtered.filter((p) => termFilter.includes(normalizeTerm(p.term)));
@@ -567,6 +581,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
     setHousingFilter(false);
     setSelectedSkills([]);
     setSelectedMajors([]);
+    setHoursFilter([]);
     setTermFilter([]);
     setShowSavedOnly(false);
     setVisibleCount(PAGE_SIZE);
@@ -575,7 +590,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
   // Reset pagination when any filter changes
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [search, vertical, workMode, location, paidOnly, newThisWeekOnly, sortMode, durationFilter, housingFilter, selectedSkills, selectedMajors, termFilter, showSavedOnly]);
+  }, [search, vertical, workMode, location, paidOnly, newThisWeekOnly, sortMode, durationFilter, housingFilter, selectedSkills, selectedMajors, hoursFilter, termFilter, showSavedOnly]);
 
   // Count postings with housing/relocation for the filter label
   const housingCount = useMemo(() => {
@@ -613,6 +628,20 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
       if (inGte13) gte13++;
     }
     return { lte10, mid, gte13 };
+  }, [extractionCache]);
+
+  // Hours bucket counts for filter display
+  const hoursBuckets = useMemo(() => {
+    let lte20 = 0, mid = 0, forty = 0, parttime = 0;
+    for (const [, ext] of extractionCache) {
+      if (ext.hours.length === 0) continue;
+      const allBuckets = new Set(ext.hours.flatMap(h => h.buckets));
+      if (allBuckets.has('lte20')) lte20++;
+      if (allBuckets.has('21_39')) mid++;
+      if (allBuckets.has('40')) forty++;
+      if (allBuckets.has('parttime')) parttime++;
+    }
+    return { lte20, mid, forty, parttime };
   }, [extractionCache]);
 
   // All-majors count included in filter results
@@ -1006,6 +1035,35 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
           </div>
         </div>
 
+        {/* Filter row 4b: Hours (where stated) */}
+        <div className="mt-3">
+          <p className="text-xs font-semibold mb-2" style={{ color: "var(--muted)" }}>Hours (where stated)</p>
+          <div className="flex flex-wrap gap-2">
+            {[
+              { key: "lte20", label: "20 or fewer", count: hoursBuckets.lte20 },
+              { key: "21_39", label: "21\u201339", count: hoursBuckets.mid },
+              { key: "40", label: "40", count: hoursBuckets.forty },
+              { key: "parttime", label: "Part-time stated", count: hoursBuckets.parttime },
+            ].map(({ key, label, count }) => {
+              const active = hoursFilter.includes(key);
+              return (
+                <button
+                  key={key}
+                  onClick={() => setHoursFilter(active ? hoursFilter.filter(h => h !== key) : [...hoursFilter, key])}
+                  className={`rounded-full px-3 py-1.5 text-xs font-semibold border transition-colors ${
+                    active
+                      ? "text-white border-transparent"
+                      : "bg-white border-gray-200 hover:border-gray-300"
+                  }`}
+                  style={active ? { background: "var(--primary)", color: "#fff" } : { color: "var(--ink)" }}
+                >
+                  {label} ({count})
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         {/* Filter row 5: Skill mentioned (where stated) */}
         {skillCounts.length > 0 && (
           <div className="mt-3">
@@ -1233,6 +1291,24 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
                                 onClick={(e) => { e.preventDefault(); e.stopPropagation(); setChipTooltip(chipTooltip === `dur-${p.id}-${i}` ? null : `dur-${p.id}-${i}`); }}
                               >
                                 {d.label}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+
+                        {/* Hours per week chips */}
+                        {ext.hours.length > 0 && (
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <Clock className="h-3 w-3 flex-shrink-0" style={{ color: "var(--muted)" }} />
+                            {ext.hours.map((h, i) => (
+                              <span
+                                key={i}
+                                className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold cursor-help"
+                                style={{ background: "var(--tint)", color: "var(--primary)", border: "1px solid var(--line)" }}
+                                title={h.sourceSentence}
+                                onClick={(e) => { e.preventDefault(); e.stopPropagation(); setChipTooltip(chipTooltip === `hrs-${p.id}-${i}` ? null : `hrs-${p.id}-${i}`); }}
+                              >
+                                {h.label}
                               </span>
                             ))}
                           </div>

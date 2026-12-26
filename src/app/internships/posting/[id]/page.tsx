@@ -5,7 +5,7 @@ import { createClient } from "@supabase/supabase-js";
 import Link from "next/link";
 import { Briefcase, MapPin, Clock, ExternalLink, Calendar, DollarSign, ArrowLeft, Building2 } from "lucide-react";
 import { companyToSlug } from "@/lib/internships";
-import { extractDuration, extractHousingRelocation, extractSkills, extractMajors } from "@/lib/internships-extractors";
+import { extractDuration, extractHousingRelocation, extractSkills, extractMajors, extractHoursPerWeek } from "@/lib/internships-extractors";
 import { notFound } from "next/navigation";
 
 function formatDate(d: string | null): string {
@@ -45,6 +45,7 @@ async function PostingContent({ id }: { id: string }) {
   const housing = extractHousingRelocation(p.description, p.requirements);
   const skills = extractSkills(p.description, p.requirements);
   const majorsResult = extractMajors(p.description, p.requirements);
+  const hours = extractHoursPerWeek(p.description, p.requirements);
 
   return (
     <div className="min-h-screen bg-paper">
@@ -87,6 +88,12 @@ async function PostingContent({ id }: { id: string }) {
                 <p className="text-sm font-bold" style={{ color: "#6D28D9" }}>{duration[0].label}</p>
               </div>
             )}
+            {hours.length > 0 && (
+              <div className="rounded-xl p-3" style={{ background: "var(--tint)", border: "1px solid var(--line)" }}>
+                <p className="text-xs font-semibold" style={{ color: "var(--muted)" }}>Hours/week</p>
+                <p className="text-sm font-bold" style={{ color: "var(--primary)" }}>{hours.map(h => h.label).join("; ")}</p>
+              </div>
+            )}
             {p.first_seen_at && (
               <div className="rounded-xl p-3" style={{ background: "#F3F4F6", border: "1px solid #E5E7EB" }}>
                 <p className="text-xs font-semibold" style={{ color: "var(--muted)" }}>Added to board</p>
@@ -95,8 +102,11 @@ async function PostingContent({ id }: { id: string }) {
             )}
           </div>
 
-          {/* Chips: housing, skills, majors */}
+          {/* Chips: hours, housing, skills, majors */}
           <div className="flex flex-wrap gap-2 mb-6">
+            {hours.map((h, i) => (
+              <span key={`hrs-${i}`} className="rounded-full px-3 py-1 text-xs font-semibold cursor-help" style={{ background: "var(--tint)", color: "var(--primary)", border: "1px solid var(--line)" }} title={h.sourceSentence}>{h.label}</span>
+            ))}
             {housing.map((h, i) => (
               <span key={i} className="rounded-full px-3 py-1 text-xs font-semibold" style={{ background: "#DBEAFE", color: "#1D4ED8" }}>{h.label}</span>
             ))}

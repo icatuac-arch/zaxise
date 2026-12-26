@@ -27,20 +27,33 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ ok: true, posting: data })
   }
 
-  // List all live posting IDs
+  // List all live posting IDs — paginate to avoid Supabase's default 1000-row cap
   if (type === 'internship') {
-    const { data, error } = await supabase
-      .from('internships')
-      .select('id, title, company, vertical, first_seen_at, last_verified_at, application_deadline')
-      .is('retired_at', null)
-      .order('first_seen_at', { ascending: false })
+    const PAGE_SIZE = 1000
+    const allPostings: Array<Record<string, unknown>> = []
+    let offset = 0
+    let hasMore = true
 
-    if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 500 })
+    while (hasMore) {
+      const { data, error } = await supabase
+        .from('internships')
+        .select('id, title, company, vertical, first_seen_at, last_verified_at, application_deadline')
+        .is('retired_at', null)
+        .order('first_seen_at', { ascending: false })
+        .range(offset, offset + PAGE_SIZE - 1)
+
+      if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 500 })
+
+      const rows = data || []
+      allPostings.push(...rows)
+      offset += PAGE_SIZE
+      hasMore = rows.length === PAGE_SIZE
+    }
 
     return NextResponse.json({
       ok: true,
-      count: (data || []).length,
-      postings: data || [],
+      count: allPostings.length,
+      postings: allPostings,
     })
   }
 

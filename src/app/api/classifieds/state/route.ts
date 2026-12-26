@@ -32,28 +32,38 @@ export async function GET(request: NextRequest) {
 
   // Summary counts
   if (type === 'classifieds') {
-    // Count by metro (active only)
-    const { data: allActive, error: activeError } = await supabase
-      .from('classifieds')
-      .select('metro, category')
-      .is('retired_at', null)
-
-    if (activeError) {
-      return NextResponse.json({ ok: false, error: activeError.message }, { status: 500 })
-    }
-
-    const rows = allActive || []
+    // Paginate through all active rows to avoid Supabase's default 1000-row cap
+    const PAGE_SIZE = 1000
     const byMetro: Record<string, number> = {}
     const byCategory: Record<string, number> = {}
+    let total = 0
+    let offset = 0
+    let hasMore = true
 
-    for (const row of rows) {
-      byMetro[row.metro] = (byMetro[row.metro] || 0) + 1
-      byCategory[row.category] = (byCategory[row.category] || 0) + 1
+    while (hasMore) {
+      const { data: page, error: pageError } = await supabase
+        .from('classifieds')
+        .select('metro, category')
+        .is('retired_at', null)
+        .range(offset, offset + PAGE_SIZE - 1)
+
+      if (pageError) {
+        return NextResponse.json({ ok: false, error: pageError.message }, { status: 500 })
+      }
+
+      const rows = page || []
+      for (const row of rows) {
+        byMetro[row.metro] = (byMetro[row.metro] || 0) + 1
+        byCategory[row.category] = (byCategory[row.category] || 0) + 1
+      }
+      total += rows.length
+      offset += PAGE_SIZE
+      hasMore = rows.length === PAGE_SIZE
     }
 
     return NextResponse.json({
       ok: true,
-      total: rows.length,
+      total,
       by_metro: byMetro,
       by_category: byCategory,
     })

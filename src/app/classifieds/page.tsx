@@ -32,6 +32,17 @@ import {
 import { METROS, CATEGORIES, HARD_TO_FIND } from '@/data/classifieds'
 import ClassifiedsSearch from '@/components/classifieds/ClassifiedsSearch'
 
+function SearchWrapper() {
+  return (
+    <Suspense fallback={<div className="mb-12 max-w-3xl mx-auto h-16 rounded-2xl border-2 border-line bg-white animate-pulse" />}>
+      <ClassifiedsSearch
+        placeholder="Search businesses across all metros..."
+        size="large"
+      />
+    </Suspense>
+  )
+}
+
 export const metadata: Metadata = {
   title: 'Indian Businesses & Services Near You — Verified by Real People | Jayoti',
   description:
@@ -83,15 +94,28 @@ async function getCounts(): Promise<CountData> {
 
   const supabase = createClient(url, key)
 
-  const { data: all } = await supabase
-    .from('classifieds')
-    .select('metro, category')
-    .is('retired_at', null)
+  // Paginate to avoid Supabase's default 1000-row cap
+  const PAGE_SIZE = 1000
+  const allRows: Array<{ metro: string; category: string }> = []
+  let offset = 0
+  let hasMore = true
 
-  const rows = all || []
+  while (hasMore) {
+    const { data: page } = await supabase
+      .from('classifieds')
+      .select('metro, category')
+      .is('retired_at', null)
+      .range(offset, offset + PAGE_SIZE - 1)
+
+    const rows = page || []
+    allRows.push(...rows)
+    offset += PAGE_SIZE
+    hasMore = rows.length === PAGE_SIZE
+  }
+
   const byMetro: Record<string, number> = {}
   const byCategory: Record<string, number> = {}
-  for (const row of rows) {
+  for (const row of allRows) {
     byMetro[row.metro] = (byMetro[row.metro] || 0) + 1
     byCategory[row.category] = (byCategory[row.category] || 0) + 1
   }
@@ -110,7 +134,7 @@ async function getCounts(): Promise<CountData> {
     byMetro,
     byCategory,
     newThisWeek: recent || [],
-    total: rows.length,
+    total: allRows.length,
   }
 }
 
@@ -148,10 +172,7 @@ async function ClassifiedsContent() {
       </div>
 
       {/* Search */}
-      <ClassifiedsSearch
-        placeholder="Search businesses across all metros..."
-        size="large"
-      />
+      <SearchWrapper />
 
       {/* Trust strip */}
       <div className="mb-14 flex flex-wrap items-center justify-center gap-6 text-xs text-muted">

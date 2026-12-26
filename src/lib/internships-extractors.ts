@@ -408,6 +408,244 @@ export function extractMajors(description: string, requirements: string): Majors
   return { majors: chips, allMajors, allMajorsSentence, orRelatedField, preferred }
 }
 
+// ─── Hours per week extraction (Day 25) ──────────────────────────────
+
+export interface HoursChip {
+  label: string            // e.g. "40 hrs/week", "up to 20 hrs/week", "Part-time (stated)"
+  sourceSentence: string
+  buckets: ('lte20' | '21_39' | '40' | 'parttime')[]  // which filter buckets this belongs to
+}
+
+/**
+ * Extract weekly hours from description + requirements text.
+ *
+ * Rules:
+ * - Only chip explicit hour numbers (1–60 range) and the word "part-time"
+ *   describing the role itself.
+ * - NEVER chip "full-time" alone — too contaminated (full-time student,
+ *   work-authorization, post-graduation uses).
+ * - Preserve qualifiers: "up to", "at least", "approximately".
+ * - Preserve ranges verbatim: "20–30 hrs/week".
+ * - Seasonal dual values: show both (e.g. "15–20 hrs/week spring · 40 hrs/week summer").
+ * - If numeric hours AND part-time both stated, the numeric chip wins (no second chip).
+ * - Sanity bound: only 1–60 hrs/week.
+ */
+export function extractHoursPerWeek(description: string, requirements: string): HoursChip[] {
+  const text = `${description || ''} ${requirements || ''}`.trim()
+  if (!text) return []
+
+  const sentences = splitSentences(text)
+  const chips: HoursChip[] = []
+  const foundLabels = new Set<string>()
+  let hasNumericHours = false
+
+  // Regex for hours patterns:
+  // "N hours per week", "N hrs/week", "N hours/week", "N-hour work week",
+  // "N to M hours per week", "N–M hours per week", "N-M hours/week"
+  // With optional qualifiers: "up to", "at least", "approximately", "about", "around"
+  const qualifierPattern = '(?:(up\\s+to|at\\s+least|approximately|about|around|minimum(?:\\s+of)?|no\\s+more\\s+than)\\s+)?'
+
+  // Range: N–M hours
+  const rangeHoursRe = new RegExp(
+    qualifierPattern +
+    '(\\d{1,2})\\s*[-–]\\s*(\\d{1,2})\\s*(?:hours?|hrs?)\\s*(?:per\\s+week|/\\s*(?:wk|week)|a\\s+week|each\\s+week|weekly)',
+    'gi'
+  )
+
+  // "N to M hours per week"
+  const toRangeHoursRe = new RegExp(
+    qualifierPattern +
+    '(\\d{1,2})\\s+to\\s+(\\d{1,2})\\s*(?:hours?|hrs?)\\s*(?:per\\s+week|/\\s*(?:wk|week)|a\\s+week|each\\s+week|weekly)',
+    'gi'
+  )
+
+  // Single: N hours per week
+  const singleHoursRe = new RegExp(
+    qualifierPattern +
+    '(\\d{1,2})\\s*(?:hours?|hrs?)\\s*(?:per\\s+week|/\\s*(?:wk|week)|a\\s+week|each\\s+week|weekly)',
+    'gi'
+  )
+
+  // "N-hour work week" or "N hour work week"
+  const workWeekRe = new RegExp(
+    qualifierPattern +
+    '(\\d{1,2})\\s*[-–]?\\s*hour\\s+work\\s*[-–]?\\s*week',
+    'gi'
+  )
+
+  // Part-time about the role itself (not "part-time during school year..." which needs special handling)
+  const partTimeRe = /\bpart[-\s]?time\b/gi
+
+  // Season labels for dual-value detection
+  const seasonRe = /\b(spring|summer|fall|winter|school\s+year|academic\s+year|semester|during\s+the\s+(?:school|academic)\s+year)\b/i
+
+  for (const sentence of sentences) {
+    const lower = sentence.toLowerCase()
+
+    // Skip sentences about credit hours, total program hours, etc.
+    if (/\bcredit\s+hours?\b/i.test(sentence)) continue
+    if (/\btotal\s+(?:program\s+)?hours?\b/i.test(sentence)) continue
+
+    // Track range match spans to avoid double-counting single values within ranges
+    const rangeSpans: [number, number][] = []
+
+    // Detect season near a match position
+    function seasonNear(pos: number): string {
+      // Look for a season label within ~40 chars after the match
+      const window = sentence.slice(pos, pos + 60)
+      const sm = window.match(seasonRe)
+      return sm ? sm[0].toLowerCase().replace(/during\s+the\s+/, '') : ''
+    }
+
+    // Try range patterns first
+    for (const re of [rangeHoursRe, toRangeHoursRe]) {
+      re.lastIndex = 0
+      let m
+      while ((m = re.exec(sentence)) !== null) {
+        const qualifier = m[1] ? m[1].toLowerCase().replace(/\s+/g, ' ') + ' ' : ''
+        const low = parseInt(m[2], 10)
+        const high = parseInt(m[3], 10)
+        if (low < 1 || high > 60 || low >= high) continue
+
+        rangeSpans.push([m.index!, m.index! + m[0].length])
+        const buckets = computeBuckets(low, high)
+        const season = seasonNear(m.index! + m[0].length)
+        const label = buildLabel(qualifier, `${low}–${high}`, season)
+        if (!foundLabels.has(label)) {
+          foundLabels.add(label)
+          chips.push({ label, sourceSentence: sentence.trim(), buckets })
+          hasNumericHours = true
+        }
+      }
+    }
+
+    // Single hours (always check, but skip overlaps with range spans)
+    for (const re of [singleHoursRe, workWeekRe]) {
+      re.lastIndex = 0
+      let m
+      while ((m = re.exec(sentence)) !== null) {
+        const matchStart = m.index!
+        const matchEnd = matchStart + m[0].length
+
+        // Skip if this match overlaps with any range span
+        if (rangeSpans.some(([rs, re]) => matchStart < re && matchEnd > rs)) continue
+
+        const qualifier = m[1] ? m[1].toLowerCase().replace(/\s+/g, ' ') + ' ' : ''
+        const n = parseInt(m[2], 10)
+        if (n < 1 || n > 60) continue
+
+        // Skip if this number is part of a range we didn't catch
+        const before = sentence.slice(Math.max(0, matchStart - 5), matchStart)
+        if (/\d\s*[-–]\s*$/.test(before)) continue
+        const afterStr = sentence.slice(matchEnd, matchEnd + 5)
+        if (/^\s*[-–]\s*\d/.test(afterStr)) continue
+
+        const buckets = computeBuckets(n, n)
+        const season = seasonNear(matchEnd)
+        const label = buildLabel(qualifier, `${n}`, season)
+        if (!foundLabels.has(label)) {
+          foundLabels.add(label)
+          chips.push({ label, sourceSentence: sentence.trim(), buckets })
+          hasNumericHours = true
+        }
+      }
+    }
+  }
+
+  // Now handle part-time — only if no numeric hours were found
+  if (!hasNumericHours) {
+    for (const sentence of sentences) {
+      if (!partTimeRe.test(sentence)) {
+        partTimeRe.lastIndex = 0
+        continue
+      }
+      partTimeRe.lastIndex = 0
+
+      const lower = sentence.toLowerCase()
+
+      // Reject: "full-time student", "authorized to work full-time"
+      // This is part-time, not full-time, so we don't reject these.
+      // But reject part-time that's about transitioning, not the role itself:
+      // e.g. "part-time during school year and full-time in summer"
+      // These get a special label, not a plain "Part-time (stated)"
+      const hasFullTime = /\bfull[-\s]?time\b/i.test(sentence)
+      const hasSeason = seasonRe.test(sentence)
+
+      if (hasFullTime && hasSeason) {
+        // Seasonal transition: "part-time school year · full-time summer"
+        const label = extractSeasonalTransition(sentence)
+        if (label && !foundLabels.has(label)) {
+          foundLabels.add(label)
+          chips.push({
+            label,
+            sourceSentence: sentence.trim(),
+            buckets: ['parttime'] // still filterable under part-time
+          })
+        }
+      } else if (!hasFullTime) {
+        // Plain part-time about the role
+        const label = 'Part-time (stated)'
+        if (!foundLabels.has(label)) {
+          foundLabels.add(label)
+          chips.push({
+            label,
+            sourceSentence: sentence.trim(),
+            buckets: ['parttime']
+          })
+        }
+      }
+      // If it has full-time but no season, skip entirely (ambiguous)
+    }
+  }
+
+  // Merge dual-value chips from different sentences into one chip when both have seasons
+  if (chips.length === 2 && chips[0].label.includes('hrs/wk') && chips[1].label.includes('hrs/wk')) {
+    const s0 = extractSeasonFromLabel(chips[0].label)
+    const s1 = extractSeasonFromLabel(chips[1].label)
+    if (s0 && s1 && s0 !== s1) {
+      const mergedBuckets = [...new Set([...chips[0].buckets, ...chips[1].buckets])] as HoursChip['buckets']
+      const mergedLabel = `${chips[0].label} · ${chips[1].label}`
+      const mergedSource = chips[0].sourceSentence === chips[1].sourceSentence
+        ? chips[0].sourceSentence
+        : `${chips[0].sourceSentence} ${chips[1].sourceSentence}`
+      return [{ label: mergedLabel, sourceSentence: mergedSource, buckets: mergedBuckets }]
+    }
+  }
+
+  return chips
+}
+
+function computeBuckets(low: number, high: number): HoursChip['buckets'] {
+  const buckets: HoursChip['buckets'] = []
+  if (low <= 20) buckets.push('lte20')
+  if ((low <= 39 && high >= 21) || (high >= 21 && high <= 39)) buckets.push('21_39')
+  if (high >= 40 && low <= 40) buckets.push('40')
+  // Also check: if range spans 21-39 bucket
+  if (low <= 39 && high >= 21 && !buckets.includes('21_39')) buckets.push('21_39')
+  return [...new Set(buckets)]
+}
+
+function buildLabel(qualifier: string, hours: string, season: string): string {
+  const seasonSuffix = season ? ` ${season}` : ''
+  return `${qualifier}${hours} hrs/wk${seasonSuffix}`
+}
+
+function extractSeasonFromLabel(label: string): string | null {
+  const m = label.match(/hrs\/wk\s+(.+)$/)
+  return m ? m[1] : null
+}
+
+function extractSeasonalTransition(sentence: string): string | null {
+  // Try to parse "part-time during the school year and full-time in summer"
+  const lower = sentence.toLowerCase()
+  const ptSeason = lower.match(/part[-\s]?time\s+(?:during\s+(?:the\s+)?)?(\w+(?:\s+year)?)/i)
+  const ftSeason = lower.match(/full[-\s]?time\s+(?:during\s+(?:the\s+)?)?(?:in\s+)?(\w+(?:\s+break)?)/i)
+  if (ptSeason && ftSeason) {
+    return `Part-time ${ptSeason[1]} · full-time ${ftSeason[1]}`
+  }
+  return 'Part-time / full-time (seasonal)'
+}
+
 // ─── Location canonicalization (Day 13) ───────────────────────────────
 
 export interface CanonicalLocation {
