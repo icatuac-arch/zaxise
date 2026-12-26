@@ -102,8 +102,8 @@ export default function AboutPage() {
                 Visit our Contact page
               </Link>{' '}
               or email us directly at{' '}
-              <a href="mailto:branade@gmail.com" className="text-[var(--accent)] hover:underline font-medium">
-                branade@gmail.com
+              <a href="mailto:hello@jayoti.com" className="text-[var(--accent)] hover:underline font-medium">
+                hello@jayoti.com
               </a>.
             </p>
           </section>
