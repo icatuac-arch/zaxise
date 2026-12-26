@@ -34,7 +34,7 @@ interface FacetRow {
   category: string | null;
   subcategory: string | null;
   city: string | null;
-  languages_spoken: string | null;
+  languages_spoken: string[] | string | null;
 }
 
 function increment(map: Record<string, number>, key: string | null) {
@@ -110,10 +110,11 @@ export async function GET(request: NextRequest) {
         increment(subcategories, row.subcategory);
         increment(cities, row.city);
 
-        // languages_spoken may be comma-separated, e.g. "Hindi, English"
+        // languages_spoken is a text[] array
         if (row.languages_spoken) {
-          for (const lang of row.languages_spoken.split(",")) {
-            increment(languages, lang.trim());
+          const langs = Array.isArray(row.languages_spoken) ? row.languages_spoken : [row.languages_spoken];
+          for (const lang of langs) {
+            if (lang) increment(languages, String(lang).trim());
           }
         }
       }
@@ -122,14 +123,15 @@ export async function GET(request: NextRequest) {
       if (data.length < PAGE_SIZE) break;
       offset += PAGE_SIZE;
     }
-  } catch (err) {
-    console.error("[api/v1/places/facets] Unexpected error:", err);
+  } catch (err: any) {
+    console.error("[api/v1/places/facets] Unexpected error:", err?.message || err);
     return NextResponse.json(
       {
         data: null,
         error: {
           code: "INTERNAL_ERROR",
           message: "An unexpected error occurred.",
+          debug: process.env.NODE_ENV === "development" ? String(err) : undefined,
         },
       },
       { status: 500 },
@@ -151,9 +153,8 @@ export async function GET(request: NextRequest) {
       total,
     },
     meta: {
-      requestId: crypto.randomUUID(),
       asOf: new Date().toISOString(),
-      metro,
+      metro: metro || "all",
     },
     error: null,
   });
