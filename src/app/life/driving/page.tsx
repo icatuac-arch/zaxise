@@ -121,22 +121,38 @@ export default function DrivingPage() {
         <h2 className="text-[18px] font-[650] mb-3">Helpful links</h2>
         <div className="grid gap-2 sm:grid-cols-2">
           <a href="https://www.usa.gov/drivers-license" target="_blank" rel="noopener noreferrer"
-            className="rounded-lg border px-4 py-3 text-[14px] font-[500] transition-all hover:shadow-sm"
+            className="rounded-lg border px-4 py-3 transition-all hover:shadow-sm"
             style={{ borderColor: "var(--line)" }}>
-            USA.gov — Driver&apos;s License ↗
+            <span className="block text-[14px] font-[500]">USA.gov — Driver&apos;s License ↗</span>
+            <span className="block text-[11px] mt-0.5" style={{ color: "var(--primary)" }}>Official source</span>
           </a>
           <a href="https://www.dmv.org/" target="_blank" rel="noopener noreferrer"
-            className="rounded-lg border px-4 py-3 text-[14px] font-[500] transition-all hover:shadow-sm"
+            className="rounded-lg border px-4 py-3 transition-all hover:shadow-sm"
             style={{ borderColor: "var(--line)" }}>
-            DMV.org — Practice Tests ↗
+            <span className="block text-[14px] font-[500]">DMV.org — Practice Tests ↗</span>
+            <span className="block text-[11px] mt-0.5" style={{ color: "var(--muted)" }}>Third-party resource (not a government site)</span>
           </a>
         </div>
       </div>
 
-      <p className="mt-8 text-[12px]" style={{ color: "var(--muted)" }}>
-        Requirements vary significantly by state. This guide covers general steps — always check your specific state DMV
-        website for current requirements, fees, and appointment availability. Jayoti does not provide legal advice.
-      </p>
+      {/* Related services */}
+      <div className="mt-10 rounded-[18px] border p-6" style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
+        <h2 className="text-[16px] font-[650] mb-3" style={{ color: "var(--ink)" }}>Find services near you</h2>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/near-me?cat=money-legal" className="rounded-full border px-4 py-2 text-[13px] font-[600] transition-all hover:shadow-sm"
+            style={{ borderColor: "var(--line)", color: "var(--primary)" }}>
+            Legal & document services →
+          </Link>
+        </div>
+      </div>
+
+      <div className="mt-6 rounded-[16px] p-5" style={{ background: "var(--tint)" }}>
+        <p className="text-[12px]" style={{ color: "var(--muted)" }}>
+          <span className="font-[650]">Disclaimer:</span> This guide is for informational purposes only and does not constitute
+          legal advice. Requirements vary significantly by state. Verify all information with your specific state DMV website
+          before making decisions. Jayoti does not provide legal advice or determine eligibility.
+        </p>
+      </div>
     </div>
   );
 }

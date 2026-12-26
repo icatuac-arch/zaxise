@@ -136,11 +136,29 @@ export default function DocumentsPage() {
         </div>
       )}
 
-      <p className="mt-8 text-[12px]" style={{ color: "var(--muted)" }}>
-        Jayoti provides official source links for reference only. We do not offer legal advice,
-        determine eligibility, or process applications. Requirements change — always verify with
-        the official agency before applying. Your checklist progress is stored locally in your browser.
-      </p>
+      {/* Related services */}
+      <div className="mt-10 rounded-[18px] border p-6" style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
+        <h2 className="text-[16px] font-[650] mb-3" style={{ color: "var(--ink)" }}>Find services near you</h2>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/near-me?cat=money-legal" className="rounded-full border px-4 py-2 text-[13px] font-[600] transition-all hover:shadow-sm"
+            style={{ borderColor: "var(--line)", color: "var(--primary)" }}>
+            Immigration attorneys →
+          </Link>
+          <Link href="/near-me?cat=money-legal" className="rounded-full border px-4 py-2 text-[13px] font-[600] transition-all hover:shadow-sm"
+            style={{ borderColor: "var(--line)", color: "var(--primary)" }}>
+            Notary services →
+          </Link>
+        </div>
+      </div>
+
+      <div className="mt-6 rounded-[16px] p-5" style={{ background: "var(--tint)" }}>
+        <p className="text-[12px]" style={{ color: "var(--muted)" }}>
+          <span className="font-[650]">Disclaimer:</span> This guide is for informational purposes only and does not constitute
+          legal advice. Verify all information with official sources before making decisions. Jayoti does not offer legal advice,
+          determine eligibility, or process applications. Requirements change — always verify with the official agency before
+          applying. Your checklist progress is stored locally in your browser.
+        </p>
+      </div>
     </div>
   );
 }

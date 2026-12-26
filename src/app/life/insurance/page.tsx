@@ -97,10 +97,28 @@ export default function InsurancePage() {
         ))}
       </div>
 
-      <p className="mt-8 text-[12px]" style={{ color: "var(--muted)" }}>
-        Costs are approximate and vary by state, age, health, and coverage level. This is educational information,
-        not insurance advice. Always compare quotes and read policy details before purchasing.
-      </p>
+      {/* Related services */}
+      <div className="mt-10 rounded-[18px] border p-6" style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
+        <h2 className="text-[16px] font-[650] mb-3" style={{ color: "var(--ink)" }}>Find services near you</h2>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/near-me?cat=money-legal" className="rounded-full border px-4 py-2 text-[13px] font-[600] transition-all hover:shadow-sm"
+            style={{ borderColor: "var(--line)", color: "var(--primary)" }}>
+            Financial advisors →
+          </Link>
+          <Link href="/near-me?cat=health-wellness" className="rounded-full border px-4 py-2 text-[13px] font-[600] transition-all hover:shadow-sm"
+            style={{ borderColor: "var(--line)", color: "var(--primary)" }}>
+            Health & wellness →
+          </Link>
+        </div>
+      </div>
+
+      <div className="mt-6 rounded-[16px] p-5" style={{ background: "var(--tint)" }}>
+        <p className="text-[12px]" style={{ color: "var(--muted)" }}>
+          <span className="font-[650]">Disclaimer:</span> This guide is for informational purposes only and does not constitute
+          financial or insurance advice. Costs are approximate and vary by state, age, health, and coverage level. Verify all
+          information with official sources before making decisions. Always compare quotes and read policy details before purchasing.
+        </p>
+      </div>
     </div>
   );
 }

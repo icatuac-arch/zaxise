@@ -118,10 +118,13 @@ export default function CreditCardsPage() {
         ))}
       </div>
 
-      <p className="mt-8 text-[12px]" style={{ color: "var(--muted)" }}>
-        Card features and eligibility change. These are not recommendations — compare current offers before applying.
-        Jayoti does not receive referral fees and does not endorse specific financial products.
-      </p>
+      <div className="mt-8 rounded-[16px] p-5" style={{ background: "var(--tint)" }}>
+        <p className="text-[12px]" style={{ color: "var(--muted)" }}>
+          <span className="font-[650]">Disclaimer:</span> This guide is for informational purposes only and does not constitute
+          financial advice. Card features and eligibility change. Verify all information with official sources before making
+          decisions. Jayoti does not receive referral fees and does not endorse specific financial products.
+        </p>
+      </div>
     </div>
   );
 }

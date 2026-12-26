@@ -96,10 +96,28 @@ export default function HousingPage() {
         ))}
       </div>
 
-      <p className="mt-8 text-[12px]" style={{ color: "var(--muted)" }}>
-        Housing laws vary by state and city. This is general guidance, not legal advice.
-        Jayoti does not endorse specific listings or landlords.
-      </p>
+      {/* Related services */}
+      <div className="mt-10 rounded-[18px] border p-6" style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
+        <h2 className="text-[16px] font-[650] mb-3" style={{ color: "var(--ink)" }}>Find services near you</h2>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/near-me?cat=real-estate" className="rounded-full border px-4 py-2 text-[13px] font-[600] transition-all hover:shadow-sm"
+            style={{ borderColor: "var(--line)", color: "var(--primary)" }}>
+            Realtors & apartments →
+          </Link>
+          <Link href="/near-me?cat=home-daily" className="rounded-full border px-4 py-2 text-[13px] font-[600] transition-all hover:shadow-sm"
+            style={{ borderColor: "var(--line)", color: "var(--primary)" }}>
+            Movers & home services →
+          </Link>
+        </div>
+      </div>
+
+      <div className="mt-6 rounded-[16px] p-5" style={{ background: "var(--tint)" }}>
+        <p className="text-[12px]" style={{ color: "var(--muted)" }}>
+          <span className="font-[650]">Disclaimer:</span> This guide is for informational purposes only and does not constitute
+          legal advice. Housing laws vary by state and city. Verify all information with official sources before making decisions.
+          Jayoti does not endorse specific listings or landlords.
+        </p>
+      </div>
     </div>
   );
 }

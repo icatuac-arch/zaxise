@@ -185,8 +185,23 @@ export default function HealthcarePage() {
         ))}
       </div>
 
+      {/* Related services */}
+      <div className="mt-10 rounded-[18px] border p-6" style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
+        <h2 className="text-[16px] font-[650] mb-3" style={{ color: "var(--ink)" }}>Find services near you</h2>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/near-me?cat=health-wellness" className="rounded-full border px-4 py-2 text-[13px] font-[600] transition-all hover:shadow-sm"
+            style={{ borderColor: "var(--line)", color: "var(--primary)" }}>
+            Doctors & dentists →
+          </Link>
+          <Link href="/near-me?cat=health-wellness" className="rounded-full border px-4 py-2 text-[13px] font-[600] transition-all hover:shadow-sm"
+            style={{ borderColor: "var(--line)", color: "var(--primary)" }}>
+            Ayurveda & wellness →
+          </Link>
+        </div>
+      </div>
+
       {/* Disclaimer */}
-      <div className="mt-8 rounded-[16px] p-5" style={{ background: "var(--tint)" }}>
+      <div className="mt-6 rounded-[16px] p-5" style={{ background: "var(--tint)" }}>
         <p className="text-[13px]" style={{ color: "var(--muted)" }}>
           <span className="font-[650]">Disclaimer:</span> This page is for informational purposes only and does not constitute medical advice.
           Always consult a qualified healthcare professional for medical decisions. Insurance details vary by plan — review your

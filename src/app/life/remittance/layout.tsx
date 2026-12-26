@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Remittance Comparison',
-  description: 'Compare remittance providers, fees, and exchange rates for sending money to India',
+  title: 'Sending Money to India — Remittance Guide | Life in America',
+  description: 'Compare remittance providers, fees, and exchange rates for sending money to India.',
   alternates: { canonical: '/life/remittance' },
 }
 

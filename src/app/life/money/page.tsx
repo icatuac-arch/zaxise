@@ -14,7 +14,7 @@ const TOPICS = [
     links: [
       { label: "Delivered amount calculator", href: "/calc/tip" },
       { label: "Delivered amount calculator", href: "/life/remittance" },
-      { label: "Compare services (external)", href: "https://wise.com/", external: true },
+      { label: "Wise — compare rates (third-party)", href: "https://wise.com/", external: true },
     ],
   },
   {
@@ -89,10 +89,28 @@ export default function MoneyPage() {
         ))}
       </div>
 
-      <p className="mt-8 text-[12px]" style={{ color: "var(--muted)" }}>
-        Jayoti does not provide financial advice, process transactions, or guarantee exchange rates.
-        All information is for educational reference. Consult a qualified professional for your specific situation.
-      </p>
+      {/* Related services */}
+      <div className="mt-10 rounded-[18px] border p-6" style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
+        <h2 className="text-[16px] font-[650] mb-3" style={{ color: "var(--ink)" }}>Find services near you</h2>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/near-me?cat=money-legal" className="rounded-full border px-4 py-2 text-[13px] font-[600] transition-all hover:shadow-sm"
+            style={{ borderColor: "var(--line)", color: "var(--primary)" }}>
+            Tax & CPA professionals →
+          </Link>
+          <Link href="/near-me?cat=money-legal" className="rounded-full border px-4 py-2 text-[13px] font-[600] transition-all hover:shadow-sm"
+            style={{ borderColor: "var(--line)", color: "var(--primary)" }}>
+            Immigration attorneys →
+          </Link>
+        </div>
+      </div>
+
+      <div className="mt-6 rounded-[16px] p-5" style={{ background: "var(--tint)" }}>
+        <p className="text-[12px]" style={{ color: "var(--muted)" }}>
+          <span className="font-[650]">Disclaimer:</span> This guide is for informational purposes only and does not constitute
+          financial advice. Verify all information with official sources before making decisions. Jayoti does not provide
+          financial advice, process transactions, or guarantee exchange rates.
+        </p>
+      </div>
     </div>
   );
 }

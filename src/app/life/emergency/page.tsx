@@ -94,11 +94,13 @@ export default function EmergencyPage() {
         </ul>
       </div>
 
-      <p className="mt-6 text-[12px]" style={{ color: "var(--muted)" }}>
-        Jurisdictions updated per MEA notification of July 15, 2025. Verify current jurisdiction
-        at cgisf.gov.in or the relevant consulate website. Always call the consulate to confirm
-        services for your specific location.
-      </p>
+      <div className="mt-8 rounded-[16px] p-5" style={{ background: "var(--tint)" }}>
+        <p className="text-[12px]" style={{ color: "var(--muted)" }}>
+          <span className="font-[650]">Disclaimer:</span> This guide is for informational purposes only. Phone numbers and
+          jurisdictions may change. Verify all information with official sources. Jurisdictions updated per MEA notification of
+          July 15, 2025. Always call the consulate to confirm services for your specific location.
+        </p>
+      </div>
     </div>
   );
 }

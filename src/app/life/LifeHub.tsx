@@ -25,7 +25,8 @@ const ALL_GUIDES: Guide[] = [
   { slug: "money",               title: "Money across borders",     desc: "Remittance, NRE/NRO accounts, cross-border tax resources, rent vs. buy.",                               href: "/life/money",                icon: "💰" },
   { slug: "taxes",               title: "Tax resources for NRIs",   desc: "W-2, 1099, FBAR, FATCA, DTAA — key forms and deadlines for US-India tax compliance.",                   href: "/life/taxes",                icon: "📊" },
   { slug: "nre-nro",             title: "NRE vs NRO accounts",      desc: "Complete comparison of NRE and NRO accounts — repatriation, tax, FBAR, and which banks offer them.",    href: "/life/nre-nro",              icon: "🏦" },
-  { slug: "credit-cards",        title: "Banking & credit",         desc: "Open a US bank account, build credit from scratch, understand FICO scores.",                            href: "/life/banking",              icon: "💳" },
+  { slug: "banking",              title: "Banking & credit",         desc: "Open a US bank account, build credit from scratch, understand FICO scores.",                            href: "/life/banking",              icon: "💳" },
+  { slug: "credit-cards",        title: "Credit cards for newcomers", desc: "Secured cards, no-SSN options, and a credit-building timeline for new arrivals.",                     href: "/life/credit-cards",         icon: "💳" },
   { slug: "remittance",          title: "Remittance",               desc: "Best ways to send money between the US and India — fees, speed, and tax implications.",                 href: "/life/remittance",           icon: "💸" },
   { slug: "family",              title: "Family & healthcare",      desc: "Schools, childcare, visiting parents, elder resources, healthcare navigation.",                          href: "/life/family",               icon: "👨‍👩‍👧‍👦" },
   { slug: "school-enrollment",   title: "School enrollment",        desc: "Public schools, enrollment requirements, ESL programs, and Indian enrichment options.",                  href: "/life/schools",              icon: "🏫" },
@@ -53,7 +54,7 @@ interface Category {
 const CATEGORIES: Category[] = [
   { label: "Arrive & Settle",       slugs: ["newcomers", "housing", "utilities", "driving", "documents"] },
   { label: "Immigration & Docs",    slugs: ["visa-immigration", "documents"] },
-  { label: "Money & Tax",           slugs: ["money", "taxes", "nre-nro", "credit-cards", "remittance"] },
+  { label: "Money & Tax",           slugs: ["money", "taxes", "nre-nro", "banking", "credit-cards", "remittance"] },
   { label: "Family & Schools",      slugs: ["family", "school-enrollment", "parents"] },
   { label: "Health",                slugs: ["healthcare", "insurance"] },
   { label: "Home & Daily Life",     slugs: ["shopping", "tipping", "cultural-tips", "pets"] },
@@ -72,8 +73,8 @@ interface Journey {
 }
 
 const JOURNEYS: Journey[] = [
-  { label: "Just landed",      slugs: ["newcomers", "documents", "credit-cards", "housing"] },
-  { label: "Student (F-1)",    slugs: ["visa-immigration", "documents", "credit-cards", "school-enrollment"] },
+  { label: "Just landed",      slugs: ["newcomers", "documents", "banking", "housing"] },
+  { label: "Student (F-1)",    slugs: ["visa-immigration", "documents", "banking", "school-enrollment"] },
   { label: "H-1B",             slugs: ["visa-immigration", "taxes", "housing", "money"] },
   { label: "H-4 Spouse",       slugs: ["visa-immigration", "documents", "driving"] },
   { label: "Parents Visiting", slugs: ["parents", "healthcare", "emergency"] },
