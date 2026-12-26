@@ -1,5 +1,11 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { TrendingDown, BarChart3, Zap, Calculator, Users, ArrowRight } from 'lucide-react';
+
+export const metadata: Metadata = {
+  title: 'How Deals Work',
+  description: 'Learn how our community-driven deal tracking works with price history, comparisons, and alerts',
+};
 
 const features = [
   {

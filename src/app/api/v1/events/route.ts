@@ -42,13 +42,13 @@ export async function GET(request: NextRequest) {
 
   // Validate limit
   const rawLimit = Number(searchParams.get("limit"));
-  if (searchParams.has("limit") && (isNaN(rawLimit) || rawLimit < 1)) {
+  if (searchParams.has("limit") && (isNaN(rawLimit) || rawLimit < 1 || !Number.isInteger(rawLimit))) {
     return NextResponse.json(
       { data: null, error: { code: "INVALID_PARAM", message: "limit must be a positive integer" } },
       { status: 400 }
     );
   }
-  const limit = Math.min(Math.floor(rawLimit) || 10, 30);
+  const limit = Math.min(rawLimit || 10, 30);
 
   const sb = getSupabaseAdmin();
   const today = new Date().toISOString().split("T")[0];
