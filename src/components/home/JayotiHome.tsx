@@ -100,16 +100,16 @@ export default function JayotiHome() {
           </div>
         </div>
 
-        {/* Internships */}
-        <SectionHead title="Internship opportunities" linkText="All internships ↗" linkHref="/internships" />
-        <InternshipsStrip internships={homeData?.internships?.data} />
-
         {/* Rent or Buy + Deals */}
         <SectionHead title="Make smarter everyday decisions" />
         <div className="grid gap-6 lg:grid-cols-2">
           <RentOrBuyMini />
           <DealsPanel deals={homeData?.deals?.data} />
         </div>
+
+        {/* Internships */}
+        <SectionHead title="Internship opportunities" linkText="All internships ↗" linkHref="/internships" />
+        <InternshipsStrip internships={homeData?.internships?.data} />
 
         {/* Popular Services */}
         <div className="mt-10">
