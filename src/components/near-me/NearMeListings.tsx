@@ -164,14 +164,15 @@ export default function NearMeListings({
     [metro, category, subcategoryHint]
   );
 
-  // Fetch on metro change or mount
+  // Fetch on metro or category change
   useEffect(() => {
     if (metro) {
       setPlaces([]);
       setCursor(null);
-      fetchPlaces(search);
+      setSearch("");
+      fetchPlaces("");
     }
-  }, [metro]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [metro, category]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Debounced search
   useEffect(() => {
