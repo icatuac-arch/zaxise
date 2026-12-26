@@ -35,7 +35,9 @@ export async function GET(request: NextRequest) {
 
   // Return a random fact
   if (random === "true") {
-    return NextResponse.json({ fact: getRandomFact() });
+    return NextResponse.json({ fact: getRandomFact() }, {
+      headers: { "Cache-Control": "no-store, no-cache, must-revalidate" },
+    });
   }
 
   // Search with optional category filter

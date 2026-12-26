@@ -45,7 +45,7 @@ export default function FactsPanel() {
     // Randomize on mount (client-side only)
     setFact(getRandomBuiltIn());
     // Fetch a random fact from the API (not daily — daily is always the same)
-    fetch("/api/facts/facts?random=1&limit=1")
+    fetch("/api/facts/facts?random=true&limit=1")
       .then((r) => r.ok ? r.json() : null)
       .then((data) => {
         if (data) {
@@ -59,7 +59,7 @@ export default function FactsPanel() {
 
   const nextFact = async () => {
     try {
-      const res = await fetch("/api/facts/facts?random=1&limit=1");
+      const res = await fetch("/api/facts/facts?random=true&limit=1");
       if (res.ok) {
         const data = await res.json();
         const facts = data.facts ?? data.data ?? [];
