@@ -89,8 +89,24 @@ async function getLatestDeals(): Promise<{
   const normalizedDeals = normalizeAllCategories(deals as TechDeal[]);
   const normalizedPrevious = normalizeAllCategories(previousDeals);
 
+  // --- Data quality filters (BUG010/011/012) ---
+  // 1. Filter out $0 price and -100% discount deals
+  let cleanDeals = normalizedDeals.filter(
+    (d) => d.price_current > 0 && d.discount_pct > -100
+  );
+
+  // 2. Deduplicate by product_url (keep first occurrence — already sorted by recency)
+  const seenUrls = new Set<string>();
+  cleanDeals = cleanDeals.filter((d) => {
+    if (!d.product_url) return true;
+    const url = d.product_url.split('?')[0]; // strip query params for dedup
+    if (seenUrls.has(url)) return false;
+    seenUrls.add(url);
+    return true;
+  });
+
   return {
-    deals: normalizedDeals,
+    deals: cleanDeals,
     feedDate,
     lastVerified,
     previousDeals: normalizedPrevious,

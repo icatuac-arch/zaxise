@@ -55,11 +55,11 @@ export async function GET(request: NextRequest) {
     .maybeSingle()
 
   // --- Travel ---
-  // Count per entity type in parallel
+  // Count per entity type in parallel (column is entity_type, not type)
   const [countries, cities, attractions] = await Promise.all([
-    supabase.from('travel_entities').select('id', { count: 'exact', head: true }).eq('type', 'country'),
-    supabase.from('travel_entities').select('id', { count: 'exact', head: true }).eq('type', 'city'),
-    supabase.from('travel_entities').select('id', { count: 'exact', head: true }).eq('type', 'attraction'),
+    supabase.from('travel_entities').select('id', { count: 'exact', head: true }).eq('entity_type', 'country'),
+    supabase.from('travel_entities').select('id', { count: 'exact', head: true }).eq('entity_type', 'city'),
+    supabase.from('travel_entities').select('id', { count: 'exact', head: true }).eq('entity_type', 'attraction'),
   ])
 
   const travelStats: { countries: number; cities: number; attractions: number; last_ingest_at: string | null } = {

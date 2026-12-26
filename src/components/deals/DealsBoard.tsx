@@ -825,7 +825,7 @@ export default function DealsBoard({
         {/* Search result count */}
         {search.trim() && (
           <p className="mt-3 text-sm font-medium text-[var(--primary)]">
-            {filtered.length} result{filtered.length !== 1 ? "s" : ""} for &lsquo;{search.trim()}&rsquo;
+            {totalFiltered} result{totalFiltered !== 1 ? "s" : ""} for &lsquo;{search.trim()}&rsquo;
           </p>
         )}
       </div>

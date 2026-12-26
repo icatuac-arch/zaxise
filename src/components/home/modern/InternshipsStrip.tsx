@@ -37,7 +37,7 @@ export default function InternshipsStrip({ internships: propData }: { internship
 
   const formatDate = (d: string) => {
     try {
-      return new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      return new Date(d + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
     } catch {
       return d;
     }

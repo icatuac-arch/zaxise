@@ -20,7 +20,7 @@ interface Internship {
 function daysUntil(date: string | null): number | null {
   if (!date) return null;
   const diff = Math.ceil(
-    (new Date(date).getTime() - Date.now()) / 86_400_000
+    (new Date(date + "T23:59:59").getTime() - Date.now()) / 86_400_000
   );
   return diff;
 }
