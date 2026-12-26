@@ -84,7 +84,7 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
             className="group block"
           >
             <div
-              className="flex h-[clamp(145px,18vw,230px)] flex-col justify-end overflow-hidden rounded-[18px] p-4 text-white"
+              className="flex h-[clamp(100px,12vw,150px)] flex-col justify-end overflow-hidden rounded-[14px] p-3 text-white"
               style={{
                 background: e.image_url
                   ? `linear-gradient(0deg, rgba(0,0,0,0.75), transparent 85%), url(${e.image_url})`
@@ -108,11 +108,10 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
                 </small>
               )}
             </div>
-            <strong className="mt-2 block text-[clamp(13px,1.5vw,17px)] font-[650] leading-[1.3]" style={{ letterSpacing: "-0.3px" }}>
-              {e.venue || "View details"}
-            </strong>
-            {e.date && (
-              <small className="text-[12px]" style={{ color: "var(--muted)" }}>{e.date}</small>
+            {e.venue && (
+              <small className="mt-1 block text-[12px] line-clamp-1" style={{ color: "var(--muted)" }}>
+                {e.venue}
+              </small>
             )}
           </a>
         ))}
