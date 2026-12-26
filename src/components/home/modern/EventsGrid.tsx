@@ -50,7 +50,7 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
   useEffect(() => {
     const region = metro ? METRO_TO_REGION[metro] || metro : "";
     const params = region ? `?metro=${encodeURIComponent(region)}` : "";
-    fetch(`/api/portal/events${params}`)
+    fetch(`/api/portal/events${params}&limit=6`)
       .then((r) => r.json())
       .then((d) => {
         const raw = d.events ?? d.data ?? [];
@@ -64,7 +64,8 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
           url: e.id ? `https://indianprograms.com/e/${e.id}` : "https://indianprograms.com/",
           image_url: e.image_url,
         }));
-        setEvents(mapped.length >= 3 ? mapped.slice(0, 3) : FALLBACK_EVENTS);
+        // Show up to 6 if available, minimum 3
+        setEvents(mapped.length >= 3 ? mapped.slice(0, 6) : FALLBACK_EVENTS);
       })
       .catch(() => setEvents(FALLBACK_EVENTS));
   }, [metro]);
@@ -73,7 +74,7 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
 
   return (
     <>
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-3 gap-3">
         {display.map((e, i) => (
           <a
             key={e.id}
@@ -98,9 +99,14 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
                   {e.category}
                 </small>
               )}
-              <span className="text-[clamp(15px,2vw,24px)] font-[650] leading-[1.12]" style={{ letterSpacing: "-0.7px" }}>
+              <span className="text-[clamp(13px,1.5vw,20px)] font-[650] leading-[1.15] line-clamp-2" style={{ letterSpacing: "-0.5px" }}>
                 {e.title}
               </span>
+              {e.date && (
+                <small className="mt-1 block text-[10px]" style={{ color: "rgba(255,255,255,0.6)" }}>
+                  {new Date(e.date + "T00:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}
+                </small>
+              )}
             </div>
             <strong className="mt-2 block text-[clamp(13px,1.5vw,17px)] font-[650] leading-[1.3]" style={{ letterSpacing: "-0.3px" }}>
               {e.venue || "View details"}
