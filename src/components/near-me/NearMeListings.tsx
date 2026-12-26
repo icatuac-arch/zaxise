@@ -246,8 +246,8 @@ export default function NearMeListings({
       {/* Search + listings */}
       {metro && (
         <>
-          {/* Search bar */}
-          <div className="mt-6 relative">
+          {/* Search bar — hidden in compact mode */}
+          {!compact && <div className="mt-6 relative">
             <input
               type="text"
               value={search}
@@ -273,11 +273,11 @@ export default function NearMeListings({
               <circle cx="11" cy="11" r="8" />
               <path d="m21 21-4.3-4.3" />
             </svg>
-          </div>
+          </div>}
 
-          {/* Count */}
+          {/* Count — single line in compact, full in normal */}
           {total !== null && !loading && (
-            <p className="mt-3 text-[13px]" style={{ color: "var(--muted)" }}>
+            <p className={compact ? "mt-1 text-[12px]" : "mt-3 text-[13px]"} style={{ color: "var(--muted)" }}>
               {places.length} of {total} listings
               {search ? ` matching "${search}"` : ""}
             </p>
