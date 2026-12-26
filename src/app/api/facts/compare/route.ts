@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAllFacts, getRandomFact } from "../../../../lib/facts";
+import { getAllFacts, getRandomFact } from "../../../../lib/facts/facts";
 import { type Fact } from "../../../../lib/schema";
 
 /* ─── Mutation helpers ─────────────────────────────────────────────────────── */

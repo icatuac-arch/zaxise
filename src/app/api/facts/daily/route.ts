@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAllFacts } from "../../../../lib/facts";
+import { getAllFacts } from "../../../../lib/facts/facts";
 import { CATEGORIES } from "../../../../lib/schema";
 
 /**

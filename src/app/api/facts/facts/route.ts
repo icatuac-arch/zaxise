@@ -2,11 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   getAllFacts,
   getFactsByCategory,
+  getFactById,
   getRandomFact,
   getTodaysFact,
   searchFacts,
   getCategoryCounts,
-} from "../../../../lib/facts";
+} from "../../../../lib/facts/facts";
 import { CATEGORIES } from "../../../../lib/schema";
 
 export async function GET(request: NextRequest) {
