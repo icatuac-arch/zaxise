@@ -9,6 +9,29 @@ import {
   getCategoryCounts,
 } from "../../../lib/facts/facts";
 import { CATEGORIES } from "../../../lib/schema";
+import { getSupabaseAdmin } from "@/lib/supabase/admin";
+
+/** Merge Supabase facts into responses where relevant */
+async function getSupabaseFacts(category?: string, limit = 50): Promise<any[]> {
+  try {
+    const sb = getSupabaseAdmin();
+    let q = sb.from("facts").select("id, category, text, explanation, source_name, tags, difficulty");
+    if (category) q = q.ilike("category", `%${category}%`);
+    q = q.limit(limit);
+    const { data } = await q;
+    return (data || []).map((f: any) => ({
+      id: f.id,
+      text: f.text,
+      explanation: f.explanation,
+      category: f.category,
+      source: { name: f.source_name },
+      tags: f.tags,
+      difficulty: f.difficulty,
+    }));
+  } catch {
+    return [];
+  }
+}
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -21,11 +44,25 @@ export async function GET(request: NextRequest) {
   const today = searchParams.get("today");
   const counts = searchParams.get("counts");
 
-  // Return category counts
+  // Return category counts (bundled + Supabase)
   if (counts === "true") {
+    const bundledCounts = getCategoryCounts();
+    const sbFacts = await getSupabaseFacts(undefined, 10000);
+    const sbCounts: Record<string, number> = {};
+    for (const f of sbFacts) {
+      const cat = f.category || "uncategorized";
+      sbCounts[cat] = (sbCounts[cat] || 0) + 1;
+    }
+    // Merge categories
+    const allCategories = [...new Set([...CATEGORIES, ...Object.keys(sbCounts)])];
+    const mergedCounts: Record<string, number> = { ...bundledCounts };
+    for (const [cat, count] of Object.entries(sbCounts)) {
+      mergedCounts[cat] = (mergedCounts[cat] || 0) + count;
+    }
     return NextResponse.json({
-      categories: CATEGORIES,
-      counts: getCategoryCounts(),
+      categories: allCategories,
+      counts: mergedCounts,
+      total: Object.values(mergedCounts).reduce((a, b) => a + b, 0),
     });
   }
 
@@ -34,25 +71,56 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ fact: getTodaysFact() });
   }
 
-  // Return a random fact
+  // Return a random fact (include Supabase facts in the pool)
   if (random === "true") {
+    // 30% chance to serve from Supabase if facts exist there
+    const useSb = Math.random() < 0.3;
+    if (useSb) {
+      const sbFacts = await getSupabaseFacts(category || undefined, 200);
+      if (sbFacts.length > 0) {
+        const fact = sbFacts[Math.floor(Math.random() * sbFacts.length)];
+        return NextResponse.json({ fact }, {
+          headers: { "Cache-Control": "no-store, no-cache, must-revalidate" },
+        });
+      }
+    }
     return NextResponse.json({ fact: getRandomFact() }, {
       headers: { "Cache-Control": "no-store, no-cache, must-revalidate" },
     });
   }
 
-  // Search with optional category filter
+  // Search with optional category filter (bundled + Supabase)
   if (query) {
     const result = searchFacts(query, category || undefined, page, limit);
+    // Also search Supabase
+    try {
+      const sb = getSupabaseAdmin();
+      const { data } = await sb.from("facts").select("id, category, text, explanation, source_name, tags")
+        .or(`text.ilike.%${query}%,category.ilike.%${query}%,explanation.ilike.%${query}%`)
+        .limit(20);
+      if (data?.length) {
+        const sbResults = data.map((f: any) => ({
+          id: f.id, text: f.text, explanation: f.explanation,
+          category: f.category, source: { name: f.source_name }, tags: f.tags,
+        }));
+        result.facts = [...result.facts, ...sbResults];
+        result.total += sbResults.length;
+      }
+    } catch {}
     return NextResponse.json({
       ...result,
       categories: [...CATEGORIES],
     });
   }
 
-  // Filter by category
+  // Filter by category (bundled + Supabase)
   if (category) {
     const result = getFactsByCategory(category, page, limit);
+    const sbFacts = await getSupabaseFacts(category, limit);
+    if (sbFacts.length > 0) {
+      result.facts = [...result.facts, ...sbFacts];
+      result.total += sbFacts.length;
+    }
     return NextResponse.json({
       ...result,
       categories: [...CATEGORIES],
@@ -61,9 +129,11 @@ export async function GET(request: NextRequest) {
 
   // Default: return all facts with pagination
   const allFacts = getAllFacts();
-  const total = allFacts.length;
+  const sbFacts = await getSupabaseFacts(undefined, 100);
+  const combined = [...allFacts, ...sbFacts];
+  const total = combined.length;
   const start = (page - 1) * limit;
-  const paginated = allFacts.slice(start, start + limit);
+  const paginated = combined.slice(start, start + limit);
 
   return NextResponse.json({
     facts: paginated,
