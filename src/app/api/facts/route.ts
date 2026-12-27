@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import {
   getAllFacts,
@@ -101,10 +102,15 @@ export async function GET(request: NextRequest) {
 
   // Return a random fact from the 40K+ bundled facts (content/facts/*.json)
   if (random === "true") {
-    // Primary: bundled 40K+ facts — diverse across 41 categories
-    let fact = getRandomFact();
+    // Use crypto.randomInt for true randomness (not Math.random which can repeat in serverless)
+    const allFacts = getAllFacts();
+    let fact = allFacts.length > 0
+      ? allFacts[crypto.randomInt(allFacts.length)]
+      : getRandomFact();
     for (let i = 0; i < 5 && (!fact || !fact.text || !fact.text.trim()); i++) {
-      fact = getRandomFact();
+      fact = allFacts.length > 0
+        ? allFacts[crypto.randomInt(allFacts.length)]
+        : getRandomFact();
     }
     if (fact?.text?.trim()) {
       return NextResponse.json({ fact }, {

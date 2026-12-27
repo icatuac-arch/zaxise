@@ -6,19 +6,34 @@ export default function DiscoverSection() {
   const [fact, setFact] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const seenRef = useState<Set<string>>(() => new Set())[0];
+
   const fetchFact = useCallback(async () => {
     setLoading(true);
-    try {
-      const res = await fetch(`/api/facts?random=true&_t=${Date.now()}`);
-      const data = await res.json();
-      if (data.fact?.text) {
-        setFact(data.fact.text);
+    // Try up to 3 times to get a fact we haven't shown yet
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const res = await fetch(`/api/facts?random=true`, { cache: 'no-store' });
+        const data = await res.json();
+        const text = data.fact?.text;
+        if (text && !seenRef.has(text)) {
+          seenRef.add(text);
+          // Keep seen set from growing too large
+          if (seenRef.size > 200) {
+            const first = seenRef.values().next().value;
+            if (first) seenRef.delete(first);
+          }
+          setFact(text);
+          setLoading(false);
+          return;
+        }
+      } catch {
+        break;
       }
-    } catch {
-      setFact("The human brain uses about 20% of the body's total energy.");
     }
+    setFact("The human brain uses about 20% of the body's total energy.");
     setLoading(false);
-  }, []);
+  }, [seenRef]);
 
   useEffect(() => {
     fetchFact();
