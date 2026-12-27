@@ -9,11 +9,10 @@ export default function DiscoverSection() {
   const fetchFact = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch(`/api/facts?random=1&limit=1&_t=${Date.now()}`);
+      const res = await fetch(`/api/facts?random=true&_t=${Date.now()}`);
       const data = await res.json();
-      const facts = data.data || data.facts || [];
-      if (facts.length > 0) {
-        setFact(facts[0].text);
+      if (data.fact?.text) {
+        setFact(data.fact.text);
       }
     } catch {
       setFact("The human brain uses about 20% of the body's total energy.");

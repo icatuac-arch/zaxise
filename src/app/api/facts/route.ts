@@ -99,26 +99,32 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ fact: getTodaysFact() });
   }
 
-  // Return a random fact (include Supabase facts in the pool)
+  // Return a random fact from the full 40K+ Supabase pool
   if (random === "true") {
-    // 50% chance to serve from Supabase (1,927 WOW/India facts)
-    const useSb = Math.random() < 0.5;
-    if (useSb) {
-      const sbFacts = await getSupabaseFacts(category || undefined, 200);
-      const validSb = sbFacts.filter(f => f.text && f.text.trim());
-      if (validSb.length > 0) {
-        const fact = validSb[Math.floor(Math.random() * validSb.length)];
-        return NextResponse.json({ fact }, {
-          headers: { "Cache-Control": "no-store, no-cache, must-revalidate" },
-        });
+    try {
+      const sb = getSupabaseAdmin();
+      // Use a random offset to get diverse facts from the full pool
+      const { count } = await sb.from("facts").select("id", { count: "exact", head: true });
+      if (count && count > 0) {
+        const offset = Math.floor(Math.random() * count);
+        const { data } = await sb.from("facts")
+          .select("id, category, text, explanation, source_name, tags, difficulty")
+          .range(offset, offset)
+          .limit(1);
+        if (data?.[0]?.text?.trim()) {
+          const f = data[0];
+          return NextResponse.json({
+            fact: { id: f.id, text: f.text, explanation: f.explanation, category: f.category, source: { name: f.source_name }, tags: f.tags, difficulty: f.difficulty },
+          }, { headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } });
+        }
       }
-    }
-    // Try up to 5 times to get a non-empty fact from bundled data
+    } catch {}
+
+    // Fallback to bundled facts if Supabase fails
     let fact = getRandomFact();
     for (let i = 0; i < 5 && (!fact || !fact.text || !fact.text.trim()); i++) {
       fact = getRandomFact();
     }
-    // Final fallback if still empty
     if (!fact || !fact.text || !fact.text.trim()) {
       fact = { ...fact, text: "The universe is estimated to be about 13.8 billion years old." } as any;
     }
