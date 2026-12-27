@@ -22,6 +22,7 @@ const NAV_LINKS = [
   { href: "/life", label: "Life in America" },
   { href: "/tools", label: "Tools" },
   { href: "/calc", label: "Calculators" },
+  { href: "/time", label: "Time & Space" },
   { href: "/explore", label: "Explore" },
 ];
 
