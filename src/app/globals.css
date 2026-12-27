@@ -444,6 +444,68 @@ select:focus-visible {
 .time-section [data-theme="mars"] .bg-\[\#1B2838\] { color: #F1F5F9 !important; }
 .time-section [data-theme="mars"] .bg-\[\#1B2838\] .text-white { color: #FFFFFF !important; }
 
+/* ══════════════════════════════════════════════════════════════════════════
+   Tools section — mymediatoolbox indigo theme (white bg, indigo accents)
+   ══════════════════════════════════════════════════════════════════════════ */
+.tools-section {
+  --color-primary: #6366F1;
+  --color-primary-dark: #4F46E5;
+  --color-secondary: #F59E0B;
+  --color-dark: #111827;
+  --color-background: #FFFFFF;
+  --color-foreground: #374151;
+  --color-card: #FFFFFF;
+  --color-card-border: #E5E7EB;
+  --color-muted: #6B7280;
+}
+.tools-section ::selection { background: rgba(99, 102, 241, 0.2); color: #111827; }
+
+/* Card hover effect for tools */
+.tools-section .card-premium { transition: all 0.3s ease; }
+.tools-section .card-premium:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08); border-color: #6366F1; }
+
+/* Tool page styling */
+.tools-section .tool-page { background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 200px); }
+.tools-section .tool-page h1 { font-weight: 800; color: #1E1B4B; }
+.tools-section .tool-page .rounded-xl, .tools-section .tool-page .rounded-2xl {
+  background: #FFFFFF; border: 1px solid #E5E7EB; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.tools-section .tool-page .border-dashed {
+  border-color: #A5B4FC; background: linear-gradient(135deg, #EEF2FF 0%, #F5F3FF 100%); border-width: 2px;
+}
+.tools-section .tool-page .border-dashed:hover {
+  border-color: #6366F1; background: linear-gradient(135deg, #E0E7FF 0%, #EDE9FE 100%);
+}
+.tools-section .tool-page input[type="range"] { accent-color: #6366F1; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Calc section — omnicalkit light theme (violet primary, white bg)
+   ══════════════════════════════════════════════════════════════════════════ */
+.calc-section {
+  --color-primary: #7C3AED;
+  --color-primary-light: #8B5CF6;
+  --color-primary-dark: #6D28D9;
+  --color-secondary: #F97316;
+  --color-dark: #111827;
+  --color-dark-light: #1F2937;
+  --color-background: #FFFFFF;
+  --color-foreground: #374151;
+  --color-card: #FFFFFF;
+  --color-card-border: #E5E7EB;
+  --color-muted: #6B7280;
+  --color-input: #FFFFFF;
+}
+.calc-section ::selection { background: rgba(124, 58, 237, 0.2); color: #111827; }
+.calc-section input, .calc-section select, .calc-section textarea {
+  background-color: #FFFFFF;
+  color: #111827;
+  border-color: #D1D5DB;
+}
+.calc-section input::placeholder, .calc-section textarea::placeholder { color: #9CA3AF; }
+.calc-section input[type="number"]::-webkit-inner-spin-button,
+.calc-section input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.calc-section input[type="number"] { -moz-appearance: textfield; }
+
 /* ── Facts section — override internal ThemeProvider themes ── */
 .facts-section [class*="theme-midnight"],
 .facts-section [class*="theme-cosmic"] {
