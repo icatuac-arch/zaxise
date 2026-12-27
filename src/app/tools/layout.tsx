@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
+import ToolsFooter from '@/components/tools/ToolsFooter'
 
 export const metadata: Metadata = {
   title: {
@@ -12,10 +13,11 @@ export const metadata: Metadata = {
 
 export default function ToolsLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="tools-section">
+    <div className="tools-section" style={{ background: '#FFFFFF', color: '#334155', fontFamily: "Inter, system-ui, sans-serif" }}>
       <Suspense fallback={<div className="min-h-screen p-8 text-center text-gray-500">Loading tool...</div>}>
         {children}
       </Suspense>
+      <ToolsFooter />
     </div>
   )
 }

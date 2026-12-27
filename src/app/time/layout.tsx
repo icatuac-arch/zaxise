@@ -1,6 +1,7 @@
 import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import ThemeProvider from '@/components/time/ThemeProvider'
+import TimeFooter from '@/components/time/TimeFooter'
 
 export const metadata: Metadata = {
   title: 'Time, Dates & Space — Jayoti',
@@ -16,6 +17,7 @@ export default function TimeLayout({ children }: { children: React.ReactNode }) 
         <Suspense fallback={<div className="min-h-screen p-8 text-center text-muted">Loading...</div>}>
           {children}
         </Suspense>
+        <TimeFooter />
       </ThemeProvider>
     </div>
   )
