@@ -113,7 +113,7 @@ export async function GET(request: NextRequest) {
   // 2. Fetch page of data — order by id for stable keyset pagination
   let query = sb
     .from("classifieds")
-    .select("id, business_name, category, subcategory, metro, city, state, address, phone, email, website, description, services_offered, languages_spoken, image_url, logo_url, verified, last_verified_at")
+    .select("id, business_name, category, subcategory, metro, city, state, address, phone, email, website, description, services_offered, languages_spoken, hours, price_range, image_url, logo_url, verified, last_verified_at")
     .eq("metro", metro)
     .order("id")
     .limit(limit);
