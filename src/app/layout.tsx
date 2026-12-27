@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import GlobalNav from "@/components/GlobalNav";
 import GlobalFooter from "@/components/GlobalFooter";
+import GlobalAds from "@/components/GlobalAds";
 import ThemeSync from "@/components/ThemeSync";
 import { MetroProvider } from "@/lib/MetroContext";
 
@@ -92,6 +93,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <GlobalNav />
           </Suspense>
           <main className="flex-1">{children}</main>
+          <Suspense>
+            <GlobalAds />
+          </Suspense>
           <Suspense>
             <GlobalFooter />
           </Suspense>
