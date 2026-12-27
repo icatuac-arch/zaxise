@@ -66,7 +66,7 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
       return;
     }
     const region = METRO_TO_REGION[metro] || metro;
-    fetch(`/api/portal/events?metro=${encodeURIComponent(region)}&limit=30`)
+    fetch(`/api/v1/events?metro=${encodeURIComponent(region)}&limit=100`)
       .then((r) => r.json())
       .then((d) => {
         const raw = d.events ?? d.data ?? [];
@@ -81,7 +81,7 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
           image_url: e.image_url,
         }));
         // Show up to 30 for auto-scroll, minimum 3
-        setEvents(mapped.length >= 3 ? mapped.slice(0, 30) : FALLBACK_EVENTS);
+        setEvents(mapped.length >= 3 ? mapped : FALLBACK_EVENTS);
       })
       .catch(() => setEvents(FALLBACK_EVENTS));
   }, [metro]);

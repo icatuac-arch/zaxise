@@ -85,7 +85,7 @@ export default function DealsPanel({ deals: propDeals }: { deals?: any[] }) {
       .then((r) => r.json())
       .then((d) => {
         if (d.deal_of_day) setDealOfDay(d.deal_of_day);
-        setDeals((d.deals ?? []).slice(0, 12));
+        setDeals(d.deals ?? []);
       })
       .catch(() => {});
   }, []);
