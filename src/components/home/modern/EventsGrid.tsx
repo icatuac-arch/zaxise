@@ -128,19 +128,19 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
         <>
           <button
             onClick={goPrev}
-            className="absolute -left-4 top-1/2 z-10 -translate-y-1/2 rounded-full p-1.5 shadow-md transition-all hover:scale-110"
-            style={{ background: "var(--surface)", border: "1px solid var(--line)", color: "var(--ink)" }}
+            className="absolute -left-5 top-1/2 z-10 -translate-y-1/2 rounded-full p-2.5 shadow-lg transition-all hover:scale-110"
+            style={{ background: "var(--primary)", color: "white", border: "none" }}
             aria-label="Previous events"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
           <button
             onClick={goNext}
-            className="absolute -right-4 top-1/2 z-10 -translate-y-1/2 rounded-full p-1.5 shadow-md transition-all hover:scale-110"
-            style={{ background: "var(--surface)", border: "1px solid var(--line)", color: "var(--ink)" }}
+            className="absolute -right-5 top-1/2 z-10 -translate-y-1/2 rounded-full p-2.5 shadow-lg transition-all hover:scale-110"
+            style={{ background: "var(--primary)", color: "white", border: "none" }}
             aria-label="Next events"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M9 18l6-6-6-6"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M9 18l6-6-6-6"/></svg>
           </button>
         </>
       )}
@@ -149,7 +149,7 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
         className="grid grid-cols-3 gap-3"
         style={{ animation: "fadeIn 0.6s ease-in-out" }}
       >
-        <style>{`@keyframes fadeIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }`}</style>
+        <style>{`@keyframes fadeIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }`}</style>
         {visible.map((e, i) => (
           <a
             key={`${e.id}-${i}`}
@@ -198,9 +198,9 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
             <button
               key={i}
               onClick={() => setPage(i)}
-              className="h-1.5 rounded-full transition-all"
+              className="h-2 rounded-full transition-all duration-300"
               style={{
-                width: i === page ? 20 : 6,
+                width: i === page ? 24 : 8,
                 background: i === page ? accentColor : "var(--line)",
               }}
               aria-label={`Page ${i + 1}`}
