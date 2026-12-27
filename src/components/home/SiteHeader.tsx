@@ -16,10 +16,10 @@ const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/deals", label: "Deals" },
   { href: "/internships", label: "Internships" },
-  { href: "https://indianprograms.com/", label: "Events ↗", external: true },
+  { href: "https://indianprograms.com/", label: "Events", external: true },
   { href: "/near-me", label: "Near me" },
   { href: "/travel", label: "Travel" },
-  { href: "/life", label: "Life in America" },
+  { href: "/life", label: "Life" },
   { href: "/tools", label: "Tools" },
   { href: "/calc", label: "Calculators" },
   { href: "/time", label: "Time & Space" },
@@ -59,7 +59,7 @@ export default function SiteHeader({ searchQuery, onSearch }: Props) {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors"
+                className="whitespace-nowrap transition-colors"
                 style={{ color: "var(--muted)" }}
                 onMouseEnter={(e) => (e.currentTarget.style.color = "var(--primary)")}
                 onMouseLeave={(e) => (e.currentTarget.style.color = "var(--muted)")}
