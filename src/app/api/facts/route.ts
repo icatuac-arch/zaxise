@@ -1,5 +1,6 @@
-import crypto from "crypto";
+import { randomInt } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
+import { getAllFactsBundled } from "@/lib/facts/all-facts-loader";
 import {
   getAllFacts,
   getFactsByCategory,
@@ -100,17 +101,12 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ fact: getTodaysFact() });
   }
 
-  // Return a random fact from the 40K+ bundled facts (content/facts/*.json)
+  // Return a random fact from the 40K+ bundled facts (imported at build time)
   if (random === "true") {
-    // Use crypto.randomInt for true randomness (not Math.random which can repeat in serverless)
-    const allFacts = getAllFacts();
-    let fact = allFacts.length > 0
-      ? allFacts[crypto.randomInt(allFacts.length)]
-      : getRandomFact();
+    const allFacts = getAllFactsBundled();
+    let fact = allFacts[randomInt(allFacts.length)];
     for (let i = 0; i < 5 && (!fact || !fact.text || !fact.text.trim()); i++) {
-      fact = allFacts.length > 0
-        ? allFacts[crypto.randomInt(allFacts.length)]
-        : getRandomFact();
+      fact = allFacts[randomInt(allFacts.length)];
     }
     if (fact?.text?.trim()) {
       return NextResponse.json({ fact }, {
