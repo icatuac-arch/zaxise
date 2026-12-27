@@ -56,14 +56,14 @@ export default function FactsPanel() {
   const [fact, setFact] = useState<Fact>(BUILT_IN_FACTS[0]);
   const [loading, setLoading] = useState(true);
 
-  // Fetch a short, punchy fact (try up to 5 times for one under 160 chars)
+  // Fetch a short, punchy fact from the 40K+ library
   const fetchShortFact = async (attempts = 5): Promise<void> => {
     for (let i = 0; i < attempts; i++) {
       try {
-        const res = await fetch(`/api/facts/facts?random=true&limit=1&_=${Date.now()}-${i}`);
+        const res = await fetch(`/api/facts?random=true&_=${Date.now()}-${i}`, { cache: 'no-store' });
         if (res.ok) {
           const data = await res.json();
-          const f = data.fact ?? (data.facts ?? data.data ?? [])[0];
+          const f = data.fact;
           if (f && f.text && f.text.length <= 160) {
             setFact(f);
             return;
