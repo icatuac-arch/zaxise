@@ -202,7 +202,7 @@ export default function DealsPanel({ deals: propDeals }: { deals?: any[] }) {
       {deals.length > 0 && (
         <div className="relative" style={{ borderTop: "1px solid var(--line)" }}>
           {totalPages > 1 && (
-            <div className="absolute right-3 top-3 z-10 flex items-center gap-1.5">
+            <div className="absolute right-3 -top-1 z-10 flex items-center gap-1.5">
               <button onClick={goPrev} className="rounded-full p-1.5 shadow-sm transition-all hover:scale-110" style={{ background: "var(--primary)", color: "white" }} aria-label="Previous deals">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M15 18l-6-6 6-6"/></svg>
               </button>
