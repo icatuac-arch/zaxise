@@ -62,7 +62,7 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
   useEffect(() => {
     const region = metro ? METRO_TO_REGION[metro] || metro : "";
     const params = region ? `?metro=${encodeURIComponent(region)}` : "";
-    fetch(`/api/portal/events${params}&limit=6`)
+    fetch(`/api/portal/events${params}&limit=30`)
       .then((r) => r.json())
       .then((d) => {
         const raw = d.events ?? d.data ?? [];
@@ -152,8 +152,8 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
                 {e.title}
               </span>
               {e.date && (
-                <small className="mt-1 block text-[10px]" style={{ color: "rgba(255,255,255,0.6)" }}>
-                  {new Date(e.date + "T00:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}
+                <small className="mt-1 block text-[11px] font-[600]" style={{ color: "rgba(255,255,255,0.85)" }}>
+                  📅 {new Date(e.date + "T00:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}
                 </small>
               )}
             </div>
