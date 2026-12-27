@@ -62,7 +62,7 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
   useEffect(() => {
     const region = metro ? METRO_TO_REGION[metro] || metro : "";
     const params = region ? `?metro=${encodeURIComponent(region)}` : "";
-    fetch(`/api/portal/events${params}&limit=30`)
+    fetch(`/api/portal/events${params ? params + "&" : "?"}limit=30`)
       .then((r) => r.json())
       .then((d) => {
         const raw = d.events ?? d.data ?? [];
@@ -76,8 +76,8 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
           url: e.id ? `https://indianprograms.com/e/${e.id}` : "https://indianprograms.com/",
           image_url: e.image_url,
         }));
-        // Show up to 6 if available, minimum 3
-        setEvents(mapped.length >= 3 ? mapped.slice(0, 6) : FALLBACK_EVENTS);
+        // Show up to 30 for auto-scroll, minimum 3
+        setEvents(mapped.length >= 3 ? mapped.slice(0, 30) : FALLBACK_EVENTS);
       })
       .catch(() => setEvents(FALLBACK_EVENTS));
   }, [metro]);
