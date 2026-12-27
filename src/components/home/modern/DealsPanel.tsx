@@ -78,12 +78,7 @@ export default function DealsPanel({ deals: propDeals }: { deals?: any[] }) {
     return () => clearInterval(id);
   }, [totalPages]);
 
-  // Fade on page change
-  useEffect(() => {
-    setFading(true);
-    const t = setTimeout(() => setFading(false), 300);
-    return () => clearTimeout(t);
-  }, [page]);
+  // No flash — smooth transition via CSS only
 
   useEffect(() => {
     fetch("/api/portal/top-deals")
@@ -217,7 +212,7 @@ export default function DealsPanel({ deals: propDeals }: { deals?: any[] }) {
               </button>
             </div>
           )}
-          <div className="transition-opacity duration-300" style={{ opacity: fading ? 0.3 : 1 }}>
+          <div className="transition-all duration-500 ease-in-out">
           {visibleDeals.map((d, i) => (
             <a
               key={d.id}

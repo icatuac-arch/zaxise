@@ -120,14 +120,6 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
 
   const goNext = () => setPage((p) => (p + 1) % totalPages);
   const goPrev = () => setPage((p) => (p - 1 + totalPages) % totalPages);
-  const [fading, setFading] = useState(false);
-
-  // Trigger fade on page change
-  useEffect(() => {
-    setFading(true);
-    const t = setTimeout(() => setFading(false), 300);
-    return () => clearTimeout(t);
-  }, [page]);
 
   return (
     <div className="relative">
@@ -152,9 +144,9 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
           </button>
         </>
       )}
+      <div className="overflow-hidden">
       <div
-        className="grid grid-cols-3 gap-3 transition-opacity duration-300"
-        style={{ opacity: fading ? 0.3 : 1 }}
+        className="grid grid-cols-3 gap-3 transition-transform duration-500 ease-in-out"
       >
         {visible.map((e, i) => (
           <a
@@ -196,6 +188,7 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
             )}
           </a>
         ))}
+      </div>
       </div>
       {/* Page dots */}
       {totalPages > 1 && (
