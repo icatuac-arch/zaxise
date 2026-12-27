@@ -61,13 +61,36 @@ function SavingsBadge({ amount }: { amount: number }) {
 export default function DealsPanel({ deals: propDeals }: { deals?: any[] }) {
   const [dealOfDay, setDealOfDay] = useState<Deal | null>(null);
   const [deals, setDeals] = useState<Deal[]>([]);
+  const [page, setPage] = useState(0);
+  const [fading, setFading] = useState(false);
+
+  const PAGE_SIZE = 3;
+  const totalPages = Math.max(1, Math.ceil(deals.length / PAGE_SIZE));
+  const visibleDeals = deals.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
+
+  const goNext = () => setPage((p) => (p + 1) % totalPages);
+  const goPrev = () => setPage((p) => (p - 1 + totalPages) % totalPages);
+
+  // Auto-scroll deals every 15 seconds
+  useEffect(() => {
+    if (totalPages <= 1) return;
+    const id = setInterval(goNext, 15000);
+    return () => clearInterval(id);
+  }, [totalPages]);
+
+  // Fade on page change
+  useEffect(() => {
+    setFading(true);
+    const t = setTimeout(() => setFading(false), 300);
+    return () => clearTimeout(t);
+  }, [page]);
 
   useEffect(() => {
     fetch("/api/portal/top-deals")
       .then((r) => r.json())
       .then((d) => {
         if (d.deal_of_day) setDealOfDay(d.deal_of_day);
-        setDeals((d.deals ?? []).slice(0, 3));
+        setDeals((d.deals ?? []).slice(0, 12));
       })
       .catch(() => {});
   }, []);
@@ -180,10 +203,22 @@ export default function DealsPanel({ deals: propDeals }: { deals?: any[] }) {
         </div>
       )}
 
-      {/* ── Supporting deals ─────────────────────────────────── */}
+      {/* ── Supporting deals with scroll ───────────────────── */}
       {deals.length > 0 && (
-        <div style={{ borderTop: "1px solid var(--line)" }}>
-          {deals.map((d, i) => (
+        <div className="relative" style={{ borderTop: "1px solid var(--line)" }}>
+          {totalPages > 1 && (
+            <div className="absolute right-2 top-2 z-10 flex items-center gap-1">
+              <button onClick={goPrev} className="rounded-full p-1" style={{ background: "var(--tint)", color: "var(--ink)" }} aria-label="Previous deals">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <span className="text-[10px] font-[600] tabular-nums" style={{ color: "var(--muted)" }}>{page + 1}/{totalPages}</span>
+              <button onClick={goNext} className="rounded-full p-1" style={{ background: "var(--tint)", color: "var(--ink)" }} aria-label="Next deals">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+          )}
+          <div className="transition-opacity duration-300" style={{ opacity: fading ? 0.3 : 1 }}>
+          {visibleDeals.map((d, i) => (
             <a
               key={d.id}
               href={d.product_url || "/deals"}
@@ -256,6 +291,7 @@ export default function DealsPanel({ deals: propDeals }: { deals?: any[] }) {
               )}
             </a>
           ))}
+          </div>
         </div>
       )}
 
