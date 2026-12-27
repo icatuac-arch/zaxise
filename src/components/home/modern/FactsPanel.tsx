@@ -56,8 +56,8 @@ export default function FactsPanel() {
   const [fact, setFact] = useState<Fact>(BUILT_IN_FACTS[0]);
   const [loading, setLoading] = useState(true);
 
-  // Fetch a short, punchy fact (try up to 3 times for one under 160 chars)
-  const fetchShortFact = async (attempts = 3): Promise<void> => {
+  // Fetch a short, punchy fact (try up to 5 times for one under 160 chars)
+  const fetchShortFact = async (attempts = 5): Promise<void> => {
     for (let i = 0; i < attempts; i++) {
       try {
         const res = await fetch(`/api/facts/facts?random=true&limit=1&_=${Date.now()}-${i}`);
@@ -76,11 +76,13 @@ export default function FactsPanel() {
   };
 
   useEffect(() => {
-    setFact(getDailyBuiltIn());
+    // Always start with a random built-in (truly random, not date-seeded)
+    setFact(getRandomBuiltIn());
+    // Then try to fetch from the 42K+ library with cache-bust
     fetchShortFact().finally(() => setLoading(false));
   }, []);
 
-  const nextFact = () => fetchShortFact(3);
+  const nextFact = () => fetchShortFact(5);
 
   return (
     <section

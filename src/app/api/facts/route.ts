@@ -101,8 +101,8 @@ export async function GET(request: NextRequest) {
 
   // Return a random fact (include Supabase facts in the pool)
   if (random === "true") {
-    // 30% chance to serve from Supabase if facts exist there
-    const useSb = Math.random() < 0.3;
+    // 50% chance to serve from Supabase (1,927 WOW/India facts)
+    const useSb = Math.random() < 0.5;
     if (useSb) {
       const sbFacts = await getSupabaseFacts(category || undefined, 200);
       const validSb = sbFacts.filter(f => f.text && f.text.trim());
