@@ -13,11 +13,11 @@ const NAV_LINKS = [
   { href: "/internships", label: "Internships" },
   { href: "https://indianprograms.com", label: "Events", external: true },
   { href: "/near-me", label: "Near me" },
-  { href: "/travel", label: "Travel" },
-  { href: "/life", label: "Life" },
   { href: "/tools", label: "Tools" },
   { href: "/calc", label: "Calculators" },
   { href: "/time", label: "Time & Space" },
+  { href: "/travel", label: "Travel" },
+  { href: "/life", label: "Life" },
   { href: "/explore", label: "Explore" },
 ];
 
