@@ -60,9 +60,13 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
   const [events, setEvents] = useState<Event[]>([]);
 
   useEffect(() => {
-    const region = metro ? METRO_TO_REGION[metro] || metro : "";
-    const params = region ? `?metro=${encodeURIComponent(region)}` : "";
-    fetch(`/api/portal/events${params ? params + "&" : "?"}limit=30`)
+    // Don't fetch until metro is known — prevents showing random events on initial load
+    if (!metro) {
+      setEvents(FALLBACK_EVENTS);
+      return;
+    }
+    const region = METRO_TO_REGION[metro] || metro;
+    fetch(`/api/portal/events?metro=${encodeURIComponent(region)}&limit=30`)
       .then((r) => r.json())
       .then((d) => {
         const raw = d.events ?? d.data ?? [];

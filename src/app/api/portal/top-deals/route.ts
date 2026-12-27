@@ -66,8 +66,8 @@ export async function GET() {
   // Deal of the Day = highest score
   const dealOfDay = scored[0] || null
 
-  // Top deals = next 5 after deal of the day
-  const topDeals = scored.slice(1, 6)
+  // Top deals = next 15 after deal of the day (for carousel)
+  const topDeals = scored.slice(1, 16)
 
   // Extract unique categories for filtering
   const categories = [...new Set(allDeals.map(d => d.category).filter(Boolean))].sort()
