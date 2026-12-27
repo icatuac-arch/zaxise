@@ -30,12 +30,20 @@ export default function RentOrBuyMini() {
   const [rate, setRate] = useState(6);
   const [result, setResult] = useState<string | null>(null);
   const [housing, setHousing] = useState<HousingData | null>(null);
+  const [insights, setInsights] = useState<Array<{ type: string; text: string; source?: string }>>([]);
 
   useEffect(() => {
     const url = metro ? `/api/v1/housing?metro=${metro}` : `/api/v1/housing`;
     fetch(url)
       .then(r => r.json())
       .then(d => { if (d.data) setHousing(d.data); })
+      .catch(() => {});
+
+    // Fetch rotating insights
+    const insightsUrl = metro ? `/api/v1/housing-insights?metro=${metro}` : `/api/v1/housing-insights`;
+    fetch(insightsUrl)
+      .then(r => r.json())
+      .then(d => { if (d.insights?.length) setInsights(d.insights); })
       .catch(() => {});
   }, [metro]);
 
@@ -227,6 +235,24 @@ export default function RentOrBuyMini() {
                   </div>
                 </div>
               )}
+            </div>
+          )}
+
+          {/* Rotating insights */}
+          {insights.length > 0 && (
+            <div className="mt-3 space-y-2">
+              {insights.map((insight, i) => {
+                const icons: Record<string, string> = { trend: '📈', tip: '💡', fact: '📊', comparison: '⚖️', news: '📰' };
+                return (
+                  <div key={i} className="rounded-lg px-3 py-2 text-[12px]" style={{ background: 'var(--tint)', borderLeft: '3px solid var(--primary)' }}>
+                    <span className="mr-1">{icons[insight.type] || '💬'}</span>
+                    <span style={{ color: 'var(--ink)' }}>{insight.text}</span>
+                    {insight.source && (
+                      <span className="ml-1 text-[10px]" style={{ color: 'var(--muted)' }}>— {insight.source}</span>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           )}
 
