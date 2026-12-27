@@ -13,6 +13,7 @@ import RentOrBuyMini from "./modern/RentOrBuyMini";
 import DealsPanel from "./modern/DealsPanel";
 import InternshipsStrip from "./modern/InternshipsStrip";
 import LifeBand from "./modern/LifeBand";
+import { AdLeaderboard, AdMobile } from "@/components/AdBanner";
 import ToolsSplit from "./modern/ToolsSplit";
 import CommunityBand from "./modern/CommunityBand";
 import TravelInspiration from "./modern/TravelInspiration";
@@ -100,6 +101,11 @@ export default function JayotiHome() {
           </div>
         </div>
 
+        {/* Ad: Leaderboard after events */}
+        <div className="mt-6 hidden md:block">
+          <AdLeaderboard />
+        </div>
+
         {/* Rent or Buy + Deals */}
         <SectionHead title="Make smarter everyday decisions" />
         <div className="grid gap-6 lg:grid-cols-2">
@@ -136,12 +142,20 @@ export default function JayotiHome() {
         <SectionHead title="Travel inspiration" linkText="Explore travel →" linkHref="/travel" />
         <TravelInspiration />
 
+        {/* Ad: Leaderboard before footer */}
+        <div className="mt-8 hidden md:block">
+          <AdLeaderboard />
+        </div>
+
         {/* Full tool + calculator directory */}
         <ToolDirectory />
 
         {/* Footer spacing */}
         <div className="mt-10" />
       </div>
+
+      {/* Ad: Mobile sticky at bottom */}
+      <AdMobile />
 
       <SiteFooter />
     </div>
