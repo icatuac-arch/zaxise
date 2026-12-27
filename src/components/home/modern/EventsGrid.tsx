@@ -144,12 +144,13 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
           </button>
         </>
       )}
+      <div style={{ overflow: "hidden" }}>
       <div
         key={page}
         className="grid grid-cols-3 gap-3"
-        style={{ animation: "fadeIn 0.6s ease-in-out" }}
+        style={{ animation: "slideIn 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)" }}
       >
-        <style>{`@keyframes fadeIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }`}</style>
+        <style>{`@keyframes slideIn { 0% { opacity: 0.2; transform: translateX(100%); } 100% { opacity: 1; transform: translateX(0); } }`}</style>
         {visible.map((e, i) => (
           <a
             key={`${e.id}-${i}`}
@@ -190,6 +191,7 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
             )}
           </a>
         ))}
+      </div>
       </div>
       {/* Page dots */}
       {totalPages > 1 && (

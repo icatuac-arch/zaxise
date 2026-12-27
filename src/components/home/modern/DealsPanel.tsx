@@ -212,7 +212,8 @@ export default function DealsPanel({ deals: propDeals }: { deals?: any[] }) {
               </button>
             </div>
           )}
-          <div className="transition-all duration-500 ease-in-out">
+          <div key={page} style={{ animation: "dealSlide 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)" }}>
+          <style>{`@keyframes dealSlide { 0% { opacity: 0.3; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }`}</style>
           {visibleDeals.map((d, i) => (
             <a
               key={d.id}
