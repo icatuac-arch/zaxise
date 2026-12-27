@@ -57,7 +57,7 @@ export default function JayotiLogo({
           </span>
           {showTagline && (
             <span
-              className="font-[500] tracking-[0.3px]"
+              className="font-[500] tracking-[0.3px] mt-[2px]"
               style={{ fontSize: s.taglineH, color: "var(--muted)" }}
             >
               Life. Simplified.
