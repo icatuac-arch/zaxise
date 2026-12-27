@@ -93,7 +93,7 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
     if (totalPages <= 1) return;
     const id = setInterval(() => {
       setPage((p) => (p + 1) % totalPages);
-    }, 5000);
+    }, 15000);
     return () => clearInterval(id);
   }, [totalPages]);
 
