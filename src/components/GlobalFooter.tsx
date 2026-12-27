@@ -6,9 +6,8 @@ import { usePathname } from "next/navigation";
 export default function GlobalFooter() {
   const pathname = usePathname();
 
-  // Don't render on homepage (has SiteFooter) or sections with their own footers
+  // Don't render on homepage — it has its own SiteFooter
   if (pathname === "/") return null;
-  if (pathname.startsWith("/time") || pathname.startsWith("/calc") || pathname.startsWith("/tools")) return null;
 
   return (
     <footer

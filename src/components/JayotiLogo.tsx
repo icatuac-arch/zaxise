@@ -10,9 +10,9 @@ interface Props {
 }
 
 const HEIGHTS = {
-  sm: 28,
-  md: 36,
-  lg: 44,
+  sm: 32,
+  md: 40,
+  lg: 52,
 };
 
 export default function JayotiLogo({
