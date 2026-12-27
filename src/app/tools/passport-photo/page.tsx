@@ -824,7 +824,7 @@ export default function PassportPhotoPage() {
     // Photo count label
     ctx.fillStyle = '#999999'
     ctx.font = '14px sans-serif'
-    ctx.fillText(`${cols * rows} photos — ${sheet.label} @ 300 DPI — mymediatoolbox.com`, startX, sheet.h - 15)
+    ctx.fillText(`${cols * rows} photos — ${sheet.label} @ 300 DPI — jayoti.com`, startX, sheet.h - 15)
 
     canvas.toBlob((blob) => {
       if (!blob) return

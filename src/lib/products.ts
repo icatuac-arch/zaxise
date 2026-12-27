@@ -130,8 +130,8 @@ export const products: Product[] = [
     category: "tools",
   },
   {
-    id: "datezonely",
-    name: "DateZonely",
+    id: "time-space",
+    name: "Time & Space",
     tagline: "Time, Dates & Astronomy",
     description:
       "Live world clocks, timezone converter, moon phases, eclipse tracking, ISS tracker, and NASA data — your window to time and space.",
@@ -144,7 +144,7 @@ export const products: Product[] = [
       "Eclipse & moon tracker",
       "ISS live position",
     ],
-    url: "https://datezonely.com",
+    url: "/time",
     category: "tools",
   },
   {

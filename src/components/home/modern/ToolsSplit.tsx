@@ -30,9 +30,9 @@ const ESSENTIALS = [
 export default function ToolsSplit() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      {/* MyMediaToolbox */}
+      {/* Free Tools */}
       <section className="rounded-[22px] p-[26px]" style={{ background: "var(--tint)" }}>
-        <h2 className="text-[20px] font-[650] mb-4" style={{ letterSpacing: "-0.8px" }}>MyMediaToolbox</h2>
+        <h2 className="text-[20px] font-[650] mb-4" style={{ letterSpacing: "-0.8px" }}>Free Tools</h2>
         <div className="grid grid-cols-3 gap-2">
           {MEDIA_TOOLS.map((t) => (
             <Link
@@ -47,19 +47,15 @@ export default function ToolsSplit() {
           ))}
         </div>
         <p className="mt-3">
-          <a href="https://mymediatoolbox.com/" target="_blank" rel="noopener noreferrer" className="text-[13px] font-[600]" style={{ color: "var(--primary)" }}>
-            Open media toolbox ↗
-          </a>
-          {" · "}
-          <Link href="/social" className="text-[13px] font-[600]" style={{ color: "var(--primary)" }}>
-            SocialMarketly
+          <Link href="/tools" className="text-[13px] font-[600]" style={{ color: "var(--primary)" }}>
+            All tools →
           </Link>
         </p>
       </section>
 
-      {/* OmniCalKit */}
+      {/* Calculators */}
       <section className="rounded-[22px] p-[26px]" style={{ background: "var(--tint)" }}>
-        <h2 className="text-[20px] font-[650] mb-1" style={{ letterSpacing: "-0.8px" }}>OmniCalKit</h2>
+        <h2 className="text-[20px] font-[650] mb-1" style={{ letterSpacing: "-0.8px" }}>Calculators</h2>
         <p className="text-[14px] mb-4" style={{ color: "var(--muted)" }}>Calculators for everyday life.</p>
         <div className="grid grid-cols-3 gap-2">
           {CALCS.map((t) => (
@@ -75,9 +71,9 @@ export default function ToolsSplit() {
           ))}
         </div>
         <p className="mt-3">
-          <a href="https://omnicalkit.com/" target="_blank" rel="noopener noreferrer" className="text-[13px] font-[600]" style={{ color: "var(--primary)" }}>
-            All calculators ↗
-          </a>
+          <Link href="/calc" className="text-[13px] font-[600]" style={{ color: "var(--primary)" }}>
+            All calculators →
+          </Link>
         </p>
       </section>
 
@@ -95,7 +91,7 @@ export default function ToolsSplit() {
               {e.label}
             </Link>
           ))}
-          <Link href="/tools-savings" className="py-2 text-[13px] font-[600]" style={{ color: "var(--primary)" }}>
+          <Link href="/tools" className="py-2 text-[13px] font-[600]" style={{ color: "var(--primary)" }}>
             All tools & calculators →
           </Link>
         </div>
