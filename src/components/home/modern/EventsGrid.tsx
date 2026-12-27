@@ -118,11 +118,43 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
   const dominantCategory = visible[0]?.category?.toLowerCase() || "";
   const accentColor = CATEGORY_COLORS[dominantCategory] || "var(--primary)";
 
+  const goNext = () => setPage((p) => (p + 1) % totalPages);
+  const goPrev = () => setPage((p) => (p - 1 + totalPages) % totalPages);
+  const [fading, setFading] = useState(false);
+
+  // Trigger fade on page change
+  useEffect(() => {
+    setFading(true);
+    const t = setTimeout(() => setFading(false), 300);
+    return () => clearTimeout(t);
+  }, [page]);
+
   return (
-    <>
+    <div className="relative">
+      {/* Prev/Next arrows */}
+      {totalPages > 1 && (
+        <>
+          <button
+            onClick={goPrev}
+            className="absolute -left-4 top-1/2 z-10 -translate-y-1/2 rounded-full p-1.5 shadow-md transition-all hover:scale-110"
+            style={{ background: "var(--surface)", border: "1px solid var(--line)", color: "var(--ink)" }}
+            aria-label="Previous events"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button
+            onClick={goNext}
+            className="absolute -right-4 top-1/2 z-10 -translate-y-1/2 rounded-full p-1.5 shadow-md transition-all hover:scale-110"
+            style={{ background: "var(--surface)", border: "1px solid var(--line)", color: "var(--ink)" }}
+            aria-label="Next events"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </>
+      )}
       <div
-        className="grid grid-cols-3 gap-3 transition-opacity duration-500"
-        style={{ opacity: 1 }}
+        className="grid grid-cols-3 gap-3 transition-opacity duration-300"
+        style={{ opacity: fading ? 0.3 : 1 }}
       >
         {visible.map((e, i) => (
           <a
@@ -182,6 +214,6 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
           ))}
         </div>
       )}
-    </>
+    </div>
   );
 }
