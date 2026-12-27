@@ -99,16 +99,22 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ fact: getTodaysFact() });
   }
 
-  // Return a random fact from the full 40K+ Supabase pool
+  // Return a random fact from Supabase (diverse categories)
   if (random === "true") {
     try {
       const sb = getSupabaseAdmin();
-      // Use a random offset to get diverse facts from the full pool
-      const { count } = await sb.from("facts").select("id", { count: "exact", head: true });
+      // Get diverse facts — exclude india-* categories to avoid bias
+      // (750 of 1927 facts are india-specific, causing 39%+ India results)
+      const { count } = await sb.from("facts")
+        .select("id", { count: "exact", head: true })
+        .not("category", "like", "india-%")
+        .neq("category", "India");
       if (count && count > 0) {
         const offset = Math.floor(Math.random() * count);
         const { data } = await sb.from("facts")
           .select("id, category, text, explanation, source_name, tags, difficulty")
+          .not("category", "like", "india-%")
+          .neq("category", "India")
           .range(offset, offset)
           .limit(1);
         if (data?.[0]?.text?.trim()) {
