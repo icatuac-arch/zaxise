@@ -103,7 +103,7 @@ export default function JayotiHome() {
 
         {/* Ad: Leaderboard after events */}
         <div className="mt-6 hidden md:block">
-          <AdLeaderboard />
+          <AdLeaderboard metro={metro || undefined} page="homepage" />
         </div>
 
         {/* Rent or Buy + Deals */}
@@ -144,7 +144,7 @@ export default function JayotiHome() {
 
         {/* Ad: Leaderboard before footer */}
         <div className="mt-8 hidden md:block">
-          <AdLeaderboard />
+          <AdLeaderboard metro={metro || undefined} page="homepage" />
         </div>
 
         {/* Full tool + calculator directory */}
@@ -155,7 +155,7 @@ export default function JayotiHome() {
       </div>
 
       {/* Ad: Mobile sticky at bottom */}
-      <AdMobile />
+      <AdMobile metro={metro || undefined} page="homepage" />
 
       <SiteFooter />
     </div>
