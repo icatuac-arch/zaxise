@@ -42,16 +42,23 @@ export async function GET(request: NextRequest) {
     });
   }
 
-  // Static fallback
+  // Static fallback with expanded fields
   return NextResponse.json({
     data: {
       median_home_price: 412000,
-      avg_mortgage_rate: 6.85,
+      avg_mortgage_rate: 7.21,
+      avg_rent_1br: 1520,
       avg_rent_2br: 1850,
+      avg_rent_3br: 2280,
       price_to_rent_ratio: 18.6,
       yoy_price_change: 4.2,
+      median_days_on_market: 42,
+      inventory_months: 3.8,
+      median_household_income: 80610,
+      affordability_income: 105000,
+      avg_down_payment_pct: 14.5,
       updated_at: "2026-12-01",
-      source: "National averages (static fallback)",
+      source: "National averages (Zillow/Freddie Mac Dec 2026)",
     },
     meta: { metro: "national", source: "static" },
   }, {

@@ -7,9 +7,17 @@ import { useMetro } from "@/lib/MetroContext";
 interface HousingData {
   median_home_price: number;
   avg_mortgage_rate: number;
+  avg_rent_1br?: number;
   avg_rent_2br: number;
+  avg_rent_3br?: number;
   price_to_rent_ratio: number;
   yoy_price_change?: number;
+  median_days_on_market?: number;
+  inventory_months?: number;
+  median_household_income?: number;
+  affordability_income?: number;
+  avg_down_payment_pct?: number;
+  new_listings_mom?: number;
   updated_at?: string;
   source?: string;
 }
@@ -120,27 +128,110 @@ export default function RentOrBuyMini() {
       {/* Housing market snapshot — dynamic from API */}
       {housing && (
         <div className="mt-5 rounded-[14px] border p-4" style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
-          <h3 className="text-[14px] font-[650] mb-2" style={{ color: "var(--ink)" }}>📊 Housing market snapshot</h3>
+          <h3 className="text-[14px] font-[650] mb-3" style={{ color: "var(--ink)" }}>
+            📊 Housing market {metro ? "in your area" : "snapshot"}
+          </h3>
+
+          {/* Row 1: Price + Rate */}
           <div className="grid grid-cols-2 gap-3 text-[12px]">
             <div>
               <span style={{ color: "var(--muted)" }}>Median home price</span>
-              <div className="text-[15px] font-[700]" style={{ color: "var(--ink)" }}>${housing.median_home_price.toLocaleString()}</div>
+              <div className="text-[15px] font-[700]" style={{ color: "var(--ink)" }}>
+                ${housing.median_home_price.toLocaleString()}
+                {housing.yoy_price_change != null && (
+                  <span className="ml-1 text-[11px] font-[600]" style={{ color: housing.yoy_price_change >= 0 ? "#16a34a" : "#dc2626" }}>
+                    {housing.yoy_price_change >= 0 ? "↑" : "↓"}{Math.abs(housing.yoy_price_change)}% YoY
+                  </span>
+                )}
+              </div>
             </div>
             <div>
-              <span style={{ color: "var(--muted)" }}>Avg. mortgage rate</span>
+              <span style={{ color: "var(--muted)" }}>30-yr mortgage rate</span>
               <div className="text-[15px] font-[700]" style={{ color: "var(--ink)" }}>{housing.avg_mortgage_rate}%</div>
             </div>
-            <div>
-              <span style={{ color: "var(--muted)" }}>Avg. rent (2BR)</span>
-              <div className="text-[15px] font-[700]" style={{ color: "var(--ink)" }}>${housing.avg_rent_2br.toLocaleString()}/mo</div>
-            </div>
-            <div>
-              <span style={{ color: "var(--muted)" }}>Price-to-rent ratio</span>
-              <div className="text-[15px] font-[700]" style={{ color: "var(--ink)" }}>{housing.price_to_rent_ratio}x</div>
-            </div>
           </div>
-          <p className="mt-2 text-[11px]" style={{ color: "var(--muted)" }}>
-            {housing.source || "National averages"}. &lt;16x favors buying, &gt;20x favors renting.
+
+          {/* Row 2: Rent range */}
+          <div className="mt-3 grid grid-cols-3 gap-2 text-[11px]">
+            {housing.avg_rent_1br != null && (
+              <div className="rounded-lg p-2 text-center" style={{ background: "var(--tint)" }}>
+                <span style={{ color: "var(--muted)" }}>1BR rent</span>
+                <div className="text-[13px] font-[700]" style={{ color: "var(--ink)" }}>${housing.avg_rent_1br.toLocaleString()}</div>
+              </div>
+            )}
+            <div className="rounded-lg p-2 text-center" style={{ background: "var(--tint)" }}>
+              <span style={{ color: "var(--muted)" }}>2BR rent</span>
+              <div className="text-[13px] font-[700]" style={{ color: "var(--ink)" }}>${housing.avg_rent_2br.toLocaleString()}</div>
+            </div>
+            {housing.avg_rent_3br != null && (
+              <div className="rounded-lg p-2 text-center" style={{ background: "var(--tint)" }}>
+                <span style={{ color: "var(--muted)" }}>3BR rent</span>
+                <div className="text-[13px] font-[700]" style={{ color: "var(--ink)" }}>${housing.avg_rent_3br.toLocaleString()}</div>
+              </div>
+            )}
+          </div>
+
+          {/* Row 3: Market health indicators */}
+          <div className="mt-3 grid grid-cols-2 gap-2 text-[11px]">
+            <div className="flex items-center gap-2">
+              <span className="text-[16px]">{housing.price_to_rent_ratio < 16 ? "🟢" : housing.price_to_rent_ratio > 20 ? "🔴" : "🟡"}</span>
+              <div>
+                <span style={{ color: "var(--muted)" }}>Price-to-rent</span>
+                <div className="text-[13px] font-[700]" style={{ color: "var(--ink)" }}>
+                  {housing.price_to_rent_ratio}x
+                  <span className="ml-1 text-[10px] font-[500]" style={{ color: "var(--muted)" }}>
+                    {housing.price_to_rent_ratio < 16 ? "favors buying" : housing.price_to_rent_ratio > 20 ? "favors renting" : "neutral"}
+                  </span>
+                </div>
+              </div>
+            </div>
+            {housing.median_days_on_market != null && (
+              <div className="flex items-center gap-2">
+                <span className="text-[16px]">{housing.median_days_on_market < 30 ? "🔥" : housing.median_days_on_market < 60 ? "⚡" : "🐢"}</span>
+                <div>
+                  <span style={{ color: "var(--muted)" }}>Days on market</span>
+                  <div className="text-[13px] font-[700]" style={{ color: "var(--ink)" }}>
+                    {housing.median_days_on_market} days
+                    <span className="ml-1 text-[10px] font-[500]" style={{ color: "var(--muted)" }}>
+                      {housing.median_days_on_market < 30 ? "hot" : housing.median_days_on_market < 60 ? "moderate" : "slow"}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Row 4: Affordability */}
+          {(housing.affordability_income || housing.median_household_income || housing.inventory_months) && (
+            <div className="mt-3 grid grid-cols-2 gap-2 text-[11px]">
+              {housing.affordability_income != null && (
+                <div>
+                  <span style={{ color: "var(--muted)" }}>Income needed for median home</span>
+                  <div className="text-[13px] font-[700]" style={{ color: "var(--ink)" }}>${housing.affordability_income.toLocaleString()}/yr</div>
+                </div>
+              )}
+              {housing.median_household_income != null && (
+                <div>
+                  <span style={{ color: "var(--muted)" }}>Median household income</span>
+                  <div className="text-[13px] font-[700]" style={{ color: "var(--ink)" }}>${housing.median_household_income.toLocaleString()}/yr</div>
+                </div>
+              )}
+              {housing.inventory_months != null && (
+                <div>
+                  <span style={{ color: "var(--muted)" }}>Housing inventory</span>
+                  <div className="text-[13px] font-[700]" style={{ color: "var(--ink)" }}>
+                    {housing.inventory_months} months
+                    <span className="ml-1 text-[10px] font-[500]" style={{ color: "var(--muted)" }}>
+                      {housing.inventory_months < 3 ? "seller's market" : housing.inventory_months > 6 ? "buyer's market" : "balanced"}
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          <p className="mt-3 text-[10px]" style={{ color: "var(--muted)" }}>
+            {housing.source || "National averages"}{housing.updated_at ? ` · Updated ${new Date(housing.updated_at).toLocaleDateString("en-US", { month: "short", year: "numeric" })}` : ""}
           </p>
           <div className="mt-2 flex gap-3">
             <Link href="/life/housing" className="text-[12px] font-[600]" style={{ color: "var(--primary)" }}>
@@ -148,6 +239,9 @@ export default function RentOrBuyMini() {
             </Link>
             <Link href="/calc/mortgage" className="text-[12px] font-[600]" style={{ color: "var(--primary)" }}>
               Mortgage calc →
+            </Link>
+            <Link href="/near-me?category=real-estate" className="text-[12px] font-[600]" style={{ color: "var(--primary)" }}>
+              Find realtors →
             </Link>
           </div>
         </div>
