@@ -24,8 +24,9 @@ export default function GlobalNav() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Don't render on homepage — it has its own SiteHeader
+  // Don't render on homepage (has SiteHeader) or sections with their own navbars
   if (pathname === "/") return null;
+  if (pathname.startsWith("/time") || pathname.startsWith("/calc") || pathname.startsWith("/tools")) return null;
 
   return (
     <header

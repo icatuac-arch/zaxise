@@ -1,417 +1,408 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import Link from 'next/link';
+import {
+  Search, Lock, Upload, ArrowRight, ChevronDown, Copy, Check,
+  FileText, Scissors, Minimize2, RotateCw, ArrowUpDown, FileSearch, Stamp, Merge,
+  Eraser, Maximize2, RefreshCw, Crop, FileCode, FileImage, Camera, Star, LayoutGrid, Smartphone, Droplets, Ratio,
+  Key, Braces, Binary, Link2, Palette, Hash, AlignLeft, Regex, Eye, GitCompare, Fingerprint, CalendarClock, FileDown,
+  CaseSensitive, Replace, Table2, SplitSquareHorizontal, Link as LinkIcon,
+  Timer, Coffee, Watch, StickyNote, CheckSquare, QrCode, Paintbrush, Square,
+  Image as ImageIcon, Code2, Type, Shield, Clock,
+  Infinity,
+} from 'lucide-react';
 
-/* ─── Tool data ─────────────────────────────────────────────────────────── */
+/* ─── Tool Data ─── */
 
-interface Tool {
-  slug: string;
-  name: string;
-  desc: string;
-}
-
-interface Category {
-  id: string;
-  label: string;
-  icon: string;
-  accentBg: string;
-  accentColor: string;
-  tools: Tool[];
-}
-
-const CATEGORIES: Category[] = [
+const CATEGORIES = [
   {
-    id: 'pdf',
-    label: 'PDF Tools',
-    icon: '📄',
-    accentBg: '#FDE8EF',
-    accentColor: 'var(--primary)',
+    name: 'PDF Tools', icon: FileText, color: '#EF4444',
+    gradient: 'from-red-500/10 to-rose-500/10', border: 'border-red-200',
+    pill: 'bg-red-50 text-red-700 hover:bg-red-100',
     tools: [
-      { slug: 'pdf-merge',    name: 'PDF Merge',      desc: 'Combine multiple PDFs into one' },
-      { slug: 'pdf-split',    name: 'PDF Split',       desc: 'Extract or split PDF pages' },
-      { slug: 'pdf-compress', name: 'PDF Compress',    desc: 'Reduce PDF file size' },
-      { slug: 'pdf-rotate',   name: 'PDF Rotate',      desc: 'Rotate PDF pages' },
-      { slug: 'pdf-reorder',  name: 'PDF Reorder',     desc: 'Drag & drop page reordering' },
-      { slug: 'pdf-to-image', name: 'PDF to Image',    desc: 'Convert PDF pages to images' },
-      { slug: 'pdf-to-text',  name: 'PDF to Text',     desc: 'Extract text from PDFs' },
-      { slug: 'pdf-watermark',name: 'PDF Watermark',   desc: 'Add watermark to PDFs' },
-      { slug: 'image-to-pdf', name: 'Image to PDF',    desc: 'Convert images to a PDF' },
+      { name: 'PDF Merge', href: '/tools/pdf-merge', desc: 'Merge multiple PDFs into one', icon: Merge },
+      { name: 'PDF Compress', href: '/tools/pdf-compress', desc: 'Reduce PDF file size', icon: Minimize2 },
+      { name: 'PDF to Image', href: '/tools/pdf-to-image', desc: 'Convert PDF pages to images', icon: FileImage },
+      { name: 'PDF Split', href: '/tools/pdf-split', desc: 'Extract or split PDF pages', icon: Scissors },
+      { name: 'PDF Rotate', href: '/tools/pdf-rotate', desc: 'Rotate individual PDF pages', icon: RotateCw },
+      { name: 'PDF to Text', href: '/tools/pdf-to-text', desc: 'Extract text content from PDFs', icon: FileSearch },
+      { name: 'PDF Reorder', href: '/tools/pdf-reorder', desc: 'Drag and drop to reorder pages', icon: ArrowUpDown },
+      { name: 'PDF Watermark', href: '/tools/pdf-watermark', desc: 'Add text watermarks to PDFs', icon: Stamp },
+      { name: 'Image to PDF', href: '/tools/image-to-pdf', desc: 'Convert images to PDF', icon: FileImage },
     ],
   },
   {
-    id: 'image',
-    label: 'Image Tools',
-    icon: '🖼️',
-    accentBg: 'var(--tint)',
-    accentColor: 'var(--primary)',
+    name: 'Image Tools', icon: ImageIcon, color: '#F59E0B',
+    gradient: 'from-amber-500/10 to-yellow-500/10', border: 'border-amber-200',
+    pill: 'bg-amber-50 text-amber-700 hover:bg-amber-100',
     tools: [
-      { slug: 'image-compress',    name: 'Image Compress',     desc: 'Reduce image file size' },
-      { slug: 'image-resize',      name: 'Image Resize',       desc: 'Resize images to any dimension' },
-      { slug: 'image-crop',        name: 'Image Crop',         desc: 'Crop images precisely' },
-      { slug: 'image-convert',     name: 'Image Convert',      desc: 'Convert between image formats' },
-      { slug: 'image-watermark',   name: 'Image Watermark',    desc: 'Overlay text or logo on images' },
-      { slug: 'image-collage',     name: 'Image Collage',      desc: 'Build collages from photos' },
-      { slug: 'remove-bg',         name: 'Remove Background',  desc: 'Cut out image backgrounds' },
-      { slug: 'passport-photo',    name: 'Passport Photo',     desc: 'Create passport-size photos' },
-      { slug: 'svg-to-png',        name: 'SVG to PNG',         desc: 'Rasterize SVG files' },
-      { slug: 'screenshot-mockup', name: 'Screenshot Mockup',  desc: 'Frame screenshots in devices' },
+      { name: 'Background Remover', href: '/tools/remove-bg', desc: 'Remove image backgrounds instantly', icon: Eraser },
+      { name: 'Image Compress', href: '/tools/image-compress', desc: 'Reduce file size with quality control', icon: Minimize2 },
+      { name: 'Image Resize', href: '/tools/image-resize', desc: 'Resize images to exact dimensions', icon: Maximize2 },
+      { name: 'Image Convert', href: '/tools/image-convert', desc: 'Convert between JPG, PNG, WebP', icon: RefreshCw },
+      { name: 'Image Crop', href: '/tools/image-crop', desc: 'Crop images precisely', icon: Crop },
+      { name: 'SVG to PNG', href: '/tools/svg-to-png', desc: 'Convert SVG to raster images', icon: FileCode },
+      { name: 'Passport Photo', href: '/tools/passport-photo', desc: 'Create passport-size photos', icon: Camera },
+      { name: 'Aspect Ratio', href: '/tools/aspect-ratio', desc: 'Calculate image & video ratios', icon: Ratio },
+      { name: 'Favicon Generator', href: '/tools/favicon', desc: 'Create favicons from images', icon: Star },
+      { name: 'Image Collage', href: '/tools/image-collage', desc: 'Combine images into a grid', icon: LayoutGrid },
+      { name: 'Image Watermark', href: '/tools/image-watermark', desc: 'Add text watermarks to images', icon: Droplets },
+      { name: 'Screenshot Mockup', href: '/tools/screenshot-mockup', desc: 'Place screenshots in device frames', icon: Smartphone },
     ],
   },
   {
-    id: 'dev',
-    label: 'Developer Tools',
-    icon: '⌨️',
-    accentBg: 'var(--tint)',
-    accentColor: 'var(--primary)',
+    name: 'Developer Tools', icon: Code2, color: '#6366F1',
+    gradient: 'from-indigo-500/10 to-violet-500/10', border: 'border-indigo-200',
+    pill: 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100',
     tools: [
-      { slug: 'json-formatter',  name: 'JSON Formatter',   desc: 'Format and validate JSON' },
-      { slug: 'base64',          name: 'Base64 Encoder',   desc: 'Encode / decode Base64' },
-      { slug: 'csv-json',        name: 'CSV ↔ JSON',       desc: 'Convert CSV and JSON' },
-      { slug: 'diff-checker',    name: 'Diff Checker',     desc: 'Compare code or text' },
-      { slug: 'regex-tester',    name: 'Regex Tester',     desc: 'Test regular expressions' },
-      { slug: 'cron-builder',    name: 'Cron Builder',     desc: 'Build cron expressions visually' },
-      { slug: 'url-encode',      name: 'URL Encoder',      desc: 'Encode / decode URLs' },
-      { slug: 'uuid-generator',  name: 'UUID Generator',   desc: 'Generate UUIDs instantly' },
-      { slug: 'color-picker',    name: 'Color Picker',     desc: 'Pick and convert colors' },
-      { slug: 'css-gradient',    name: 'CSS Gradient',     desc: 'Create CSS gradients' },
-      { slug: 'box-shadow',      name: 'Box Shadow',       desc: 'Generate box-shadow CSS' },
-      { slug: 'favicon',         name: 'Favicon Generator',desc: 'Create favicon files' },
+      { name: 'JSON Formatter', href: '/tools/json-formatter', desc: 'Format and validate JSON', icon: Braces },
+      { name: 'Color Picker', href: '/tools/color-picker', desc: 'Pick and convert colors', icon: Palette },
+      { name: 'Regex Tester', href: '/tools/regex-tester', desc: 'Test regex patterns with live highlighting', icon: Regex },
+      { name: 'Base64 Encoder', href: '/tools/base64', desc: 'Encode and decode Base64', icon: Binary },
+      { name: 'Diff Checker', href: '/tools/diff-checker', desc: 'Compare two texts side by side', icon: GitCompare },
+      { name: 'UUID Generator', href: '/tools/uuid-generator', desc: 'Generate UUIDs in bulk', icon: Fingerprint },
+      { name: 'URL Encoder', href: '/tools/url-encode', desc: 'Encode and decode URLs', icon: Link2 },
+      { name: 'Markdown Preview', href: '/tools/markdown-preview', desc: 'Live markdown editor with preview', icon: Eye },
+      { name: 'CSS Gradient', href: '/tools/css-gradient', desc: 'Build CSS gradients visually', icon: Paintbrush },
+      { name: 'Box Shadow', href: '/tools/box-shadow', desc: 'Design CSS box shadows', icon: Square },
+      { name: 'Cron Builder', href: '/tools/cron-builder', desc: 'Build and explain cron expressions', icon: CalendarClock },
+      { name: 'HTML to Markdown', href: '/tools/html-to-markdown', desc: 'Convert HTML to markdown', icon: FileDown },
     ],
   },
   {
-    id: 'text',
-    label: 'Text Tools',
-    icon: '✏️',
-    accentBg: 'var(--tint)',
-    accentColor: 'var(--primary)',
+    name: 'Text Tools', icon: Type, color: '#8B5CF6',
+    gradient: 'from-violet-500/10 to-purple-500/10', border: 'border-violet-200',
+    pill: 'bg-violet-50 text-violet-700 hover:bg-violet-100',
     tools: [
-      { slug: 'case-converter',    name: 'Case Converter',      desc: 'Change text case in one click' },
-      { slug: 'text-counter',      name: 'Text Counter',        desc: 'Count words, characters & lines' },
-      { slug: 'find-replace',      name: 'Find & Replace',      desc: 'Bulk find and replace text' },
-      { slug: 'lorem-ipsum',       name: 'Lorem Ipsum',         desc: 'Generate placeholder text' },
-      { slug: 'slug-generator',    name: 'Slug Generator',      desc: 'Create URL-friendly slugs' },
-      { slug: 'password-gen',      name: 'Password Generator',  desc: 'Generate secure passwords' },
-      { slug: 'markdown-preview',  name: 'Markdown Preview',    desc: 'Live Markdown preview' },
-      { slug: 'html-to-markdown',  name: 'HTML to Markdown',    desc: 'Convert HTML to Markdown' },
-      { slug: 'text-diff',         name: 'Text Diff',           desc: 'Side-by-side text comparison' },
+      { name: 'Text Counter', href: '/tools/text-counter', desc: 'Count words, characters, sentences', icon: Hash },
+      { name: 'Case Converter', href: '/tools/case-converter', desc: 'UPPER, lower, camelCase, snake_case...', icon: CaseSensitive },
+      { name: 'Lorem Ipsum', href: '/tools/lorem-ipsum', desc: 'Generate placeholder text', icon: AlignLeft },
+      { name: 'Find & Replace', href: '/tools/find-replace', desc: 'Bulk find and replace in text', icon: Replace },
+      { name: 'Text Diff', href: '/tools/text-diff', desc: 'Character-level text comparison', icon: SplitSquareHorizontal },
+      { name: 'Slug Generator', href: '/tools/slug-generator', desc: 'Create URL-friendly slugs', icon: LinkIcon },
+      { name: 'CSV to JSON', href: '/tools/csv-json', desc: 'Convert CSV to JSON and vice versa', icon: Table2 },
     ],
   },
   {
-    id: 'time',
-    label: 'Time Tools',
-    icon: '⏱️',
-    accentBg: 'var(--tint)',
-    accentColor: 'var(--primary)',
+    name: 'Security', icon: Shield, color: '#10B981',
+    gradient: 'from-emerald-500/10 to-green-500/10', border: 'border-emerald-200',
+    pill: 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100',
     tools: [
-      { slug: 'world-clock', name: 'World Clock',    desc: 'View time in any timezone' },
-      { slug: 'pomodoro',    name: 'Pomodoro Timer', desc: 'Focus with Pomodoro sessions' },
-      { slug: 'stopwatch',   name: 'Stopwatch',      desc: 'Track elapsed time' },
+      { name: 'Password Generator', href: '/tools/password-gen', desc: 'Generate strong, secure passwords', icon: Key },
     ],
   },
   {
-    id: 'other',
-    label: 'Other',
-    icon: '✦',
-    accentBg: 'var(--tint)',
-    accentColor: 'var(--primary)',
+    name: 'Time Tools', icon: Clock, color: '#F59E0B',
+    gradient: 'from-amber-500/10 to-orange-500/10', border: 'border-amber-200',
+    pill: 'bg-amber-50 text-amber-700 hover:bg-amber-100',
     tools: [
-      { slug: 'qr-generator', name: 'QR Generator', desc: 'Create QR codes from any text' },
-      { slug: 'checklist',    name: 'Checklist',    desc: 'Build and check off task lists' },
-      { slug: 'notes',        name: 'Notes',        desc: 'Quick scratch pad' },
-      { slug: 'aspect-ratio', name: 'Aspect Ratio', desc: 'Calculate aspect ratio values' },
+      { name: 'World Clock', href: '/tools/world-clock', desc: 'World clock and timezone converter', icon: Timer },
+      { name: 'Pomodoro Timer', href: '/tools/pomodoro', desc: 'Focus timer with work/break sessions', icon: Coffee },
+      { name: 'Stopwatch', href: '/tools/stopwatch', desc: 'Stopwatch with lap times', icon: Watch },
+    ],
+  },
+  {
+    name: 'Everyday', icon: CheckSquare, color: '#EC4899',
+    gradient: 'from-pink-500/10 to-rose-500/10', border: 'border-pink-200',
+    pill: 'bg-pink-50 text-pink-700 hover:bg-pink-100',
+    tools: [
+      { name: 'QR Code Generator', href: '/tools/qr-generator', desc: 'Create QR codes for URLs, WiFi, and more', icon: QrCode },
+      { name: 'Notes', href: '/tools/notes', desc: 'Quick notes saved locally', icon: StickyNote },
+      { name: 'Checklist', href: '/tools/checklist', desc: 'Create and manage checklists', icon: CheckSquare },
     ],
   },
 ];
 
-const TOTAL = CATEGORIES.reduce((n, c) => n + c.tools.length, 0);
+const ALL_TOOLS = CATEGORIES.flatMap((c) => c.tools.map((t) => ({ ...t, category: c.name })));
 
-/* ─── Component ─────────────────────────────────────────────────────────── */
-
-export default function ToolsIndexPage() {
-  const [query, setQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
-
-  const q = query.toLowerCase().trim();
-
-  const filtered = useMemo<Category[]>(() => {
-    return CATEGORIES
-      .filter((c) => !activeCategory || c.id === activeCategory)
-      .map((c) => ({
-        ...c,
-        tools: q
-          ? c.tools.filter(
-              (t) =>
-                t.name.toLowerCase().includes(q) ||
-                t.desc.toLowerCase().includes(q) ||
-                t.slug.includes(q)
-            )
-          : c.tools,
-      }))
-      .filter((c) => c.tools.length > 0);
-  }, [q, activeCategory]);
-
-  const totalVisible = filtered.reduce((n, c) => n + c.tools.length, 0);
+/* ─── Hero with Drop Zone ─── */
+function DropZoneHero({ search, setSearch }: { search: string; setSearch: (s: string) => void }) {
+  const [isDragOver, setIsDragOver] = useState(false);
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
-      
+    <section className="relative overflow-hidden bg-gradient-to-br from-indigo-600 via-indigo-700 to-purple-700">
+      <div className="absolute top-0 left-1/4 w-64 h-64 bg-purple-400/15 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-indigo-300/15 rounded-full blur-3xl" />
 
-      <div className="mx-auto max-w-[1260px] px-6 pb-16 pt-8">
+      <div className="relative mx-auto max-w-5xl px-4 py-8 md:py-10 text-center">
+        <h1 className="text-3xl md:text-5xl font-extrabold text-white mb-3 tracking-tight">
+          Drop a File. We&apos;ll Find the Right Tool.
+        </h1>
+        <p className="text-base text-indigo-200 max-w-2xl mx-auto mb-6">
+          {ALL_TOOLS.length} browser-based tools for images, PDFs, developers, and more. 100% private.
+        </p>
 
-        {/* ── Page hero ── */}
-        <div className="mb-8">
-          <div className="flex items-baseline gap-3 flex-wrap">
-            <h1
-              className="text-[38px] font-[850] leading-[1.1]"
-              style={{ letterSpacing: '-1.4px' }}
-            >
-              Tool<b style={{ color: 'var(--primary)' }}>s</b>
-            </h1>
-            <span className="text-[14px] font-[650] text-muted">
-              {TOTAL} free, browser-based utilities
-            </span>
-          </div>
-          <p className="mt-2 text-[14px] text-muted max-w-xl">
-            Everything runs in your browser — no uploads to any server, no accounts required.
-          </p>
+        <div
+          onDragOver={(e) => { e.preventDefault(); setIsDragOver(true); }}
+          onDragLeave={() => setIsDragOver(false)}
+          onDrop={(e) => { e.preventDefault(); setIsDragOver(false); }}
+          className={`mx-auto max-w-2xl rounded-2xl border-2 border-dashed p-6 mb-5 transition-all duration-300 cursor-pointer ${
+            isDragOver ? 'border-white bg-white/20 scale-[1.02]' : 'border-indigo-300/50 bg-white/5 hover:bg-white/10 hover:border-indigo-300/80'
+          }`}
+        >
+          <Upload className={`mx-auto h-10 w-10 mb-3 transition-all duration-300 ${isDragOver ? 'text-white scale-110' : 'text-indigo-300'}`} />
+          {isDragOver ? (
+            <p className="text-white font-semibold text-lg animate-pulse">Drop to find the right tool!</p>
+          ) : (
+            <p className="text-indigo-200 text-sm">Drop an image, PDF, or any file here — or search below</p>
+          )}
         </div>
 
-        {/* ── Search + category filters ── */}
-        <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-          <div className="relative flex-1 max-w-md">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted text-[16px] pointer-events-none select-none">
-              ⌕
-            </span>
-            <input
-              type="text"
-              placeholder="Search tools…"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              className="w-full rounded-[14px] border border-[var(--line)] bg-white pl-9 pr-4 py-[10px] text-[14px] outline-none transition-all focus:border-[var(--focus-ring)] focus:ring-2 focus:ring-[var(--focus-ring)20]"
-              aria-label="Search tools"
-            />
-            {query && (
-              <button
-                onClick={() => setQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted text-lg leading-none hover:text-ink transition-colors"
-                aria-label="Clear search"
-              >
-                ×
-              </button>
-            )}
-          </div>
-
-          {/* Category pills */}
-          <div className="flex flex-wrap gap-2">
-            <button
-              onClick={() => setActiveCategory(null)}
-              className={`rounded-full px-4 py-[6px] text-[13px] font-[650] transition-all border ${
-                activeCategory === null
-                  ? 'bg-[var(--primary)] text-white border-[var(--primary)]'
-                  : 'bg-white text-ink border-[var(--line)] hover:border-[var(--focus-ring)]'
-              }`}
-            >
-              All
-            </button>
-            {CATEGORIES.map((c) => (
-              <button
-                key={c.id}
-                onClick={() => setActiveCategory(activeCategory === c.id ? null : c.id)}
-                className={`rounded-full px-4 py-[6px] text-[13px] font-[650] transition-all border ${
-                  activeCategory === c.id
-                    ? 'bg-[var(--primary)] text-white border-[var(--primary)]'
-                    : 'bg-white text-ink border-[var(--line)] hover:border-[var(--focus-ring)]'
-                }`}
-              >
-                {c.icon}&nbsp; {c.label}
-              </button>
-            ))}
-          </div>
+        <div className="relative max-w-xl mx-auto mb-5">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+          <input
+            type="text"
+            placeholder="Search tools... (e.g. 'compress pdf', 'resize image')"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="w-full rounded-2xl border-0 bg-white py-3 pl-11 pr-4 text-sm text-gray-900 placeholder:text-gray-400 focus:ring-4 focus:ring-white/30 focus:outline-none shadow-2xl shadow-black/20"
+          />
         </div>
 
-        {/* ── Results summary when searching ── */}
-        {q && (
-          <p className="mb-5 text-[13px] text-muted">
-            {totalVisible === 0
-              ? 'No tools matched your search.'
-              : `${totalVisible} tool${totalVisible !== 1 ? 's' : ''} matched "${query}"`}
-          </p>
-        )}
+        <div className="flex items-center justify-center gap-6 text-sm text-indigo-200">
+          <span className="flex items-center gap-1.5"><span className="font-bold text-white">{ALL_TOOLS.length}</span> Tools</span>
+          <span className="w-1 h-1 rounded-full bg-indigo-400" />
+          <span className="flex items-center gap-1.5"><span className="font-bold text-white">100%</span> Free</span>
+          <span className="w-1 h-1 rounded-full bg-indigo-400" />
+          <span className="flex items-center gap-1.5"><Lock className="h-3.5 w-3.5" /> Works in Your Browser</span>
+        </div>
+      </div>
+    </section>
+  );
+}
 
-        {/* ── Category sections ── */}
-        {filtered.length === 0 ? (
-          <div className="mt-8 rounded-[20px] border border-[var(--line)] bg-white p-10 text-center text-muted">
-            <div className="text-4xl mb-3">🔍</div>
-            <p className="font-[650]">No tools found</p>
-            <p className="text-sm mt-1">Try a different search term or clear the filter.</p>
-            <button
-              onClick={() => { setQuery(''); setActiveCategory(null); }}
-              className="mt-4 rounded-[12px] bg-[var(--primary)] px-5 py-2.5 text-[13px] font-[700] text-white hover:bg-[var(--primary-hover)] transition-colors"
-            >
-              Show all tools
-            </button>
-          </div>
-        ) : (
-          <div className="space-y-10">
-            {filtered.map((cat) => (
-              <section key={cat.id}>
-                {/* Section header */}
-                <div className="mb-4 flex items-center gap-3">
-                  <span
-                    className="grid place-items-center w-9 h-9 rounded-[11px] text-[18px]"
-                    style={{ background: cat.accentBg }}
-                  >
-                    {cat.icon}
-                  </span>
-                  <div>
-                    <h2
-                      className="text-[20px] font-[800] leading-tight"
-                      style={{ letterSpacing: '-0.5px' }}
-                    >
-                      {cat.label}
-                    </h2>
-                    <span className="text-[12px] text-muted font-[600]">
-                      {cat.tools.length} tool{cat.tools.length !== 1 ? 's' : ''}
-                    </span>
-                  </div>
-                  <div className="flex-1 h-px bg-[var(--line)] ml-2" />
-                </div>
+/* ─── Bento Grid ─── */
+function BentoGrid() {
+  const items = [
+    { name: 'PDF Merge', href: '/tools/pdf-merge', className: 'md:col-span-2 md:row-span-2', bg: 'bg-gradient-to-br from-red-500 to-rose-600',
+      visual: <div className="flex items-center justify-center gap-3"><div className="flex flex-col gap-1"><div className="w-12 h-16 rounded-md bg-white/30 border-2 border-white/50 flex items-center justify-center"><FileText className="h-6 w-6 text-white/80" /></div><div className="w-12 h-16 rounded-md bg-white/30 border-2 border-white/50 flex items-center justify-center"><FileText className="h-6 w-6 text-white/80" /></div></div><ArrowRight className="h-8 w-8 text-white/70" /><div className="w-16 h-20 rounded-md bg-white/40 border-2 border-white/70 flex items-center justify-center shadow-lg"><FileText className="h-8 w-8 text-white" /></div></div> },
+    { name: 'Background Remover', href: '/tools/remove-bg', className: 'md:col-span-1 md:row-span-1', bg: 'bg-gradient-to-br from-amber-500 to-orange-600',
+      visual: <Eraser className="h-10 w-10 text-white/80 mx-auto" /> },
+    { name: 'Image Resize', href: '/tools/image-resize', className: 'md:col-span-1 md:row-span-2', bg: 'bg-gradient-to-br from-sky-500 to-cyan-600',
+      visual: <div className="flex flex-col items-center gap-2"><div className="relative w-16 h-16 border-2 border-dashed border-white/50 rounded-md flex items-center justify-center"><ImageIcon className="h-6 w-6 text-white/70" /></div><div className="text-white/80 text-xs font-mono">1920 x 1080</div></div> },
+    { name: 'Color Picker', href: '/tools/color-picker', className: 'md:col-span-1 md:row-span-1', bg: 'bg-gradient-to-br from-violet-500 to-purple-600',
+      visual: <div className="flex gap-0.5 h-8 rounded-lg overflow-hidden mx-auto w-full max-w-[120px]">{['bg-red-400','bg-orange-400','bg-yellow-400','bg-green-400','bg-blue-400','bg-indigo-400','bg-purple-400'].map(c => <div key={c} className={`flex-1 ${c}`} />)}</div> },
+    { name: 'JSON Formatter', href: '/tools/json-formatter', className: 'md:col-span-1 md:row-span-1', bg: 'bg-gradient-to-br from-indigo-500 to-blue-600',
+      visual: <div className="font-mono text-xs text-left max-w-[120px] mx-auto leading-relaxed"><span className="text-yellow-300">{'{'}</span><br/><span className="text-white/50">{'  '}</span><span className="text-cyan-300">&quot;key&quot;</span><span className="text-white/70">: </span><span className="text-green-300">&quot;val&quot;</span><br/><span className="text-yellow-300">{'}'}</span></div> },
+    { name: 'QR Code Generator', href: '/tools/qr-generator', className: 'md:col-span-1 md:row-span-1', bg: 'bg-gradient-to-br from-emerald-500 to-teal-600',
+      visual: <QrCode className="h-10 w-10 text-white/80 mx-auto" /> },
+  ];
 
-                {/* Tool grid */}
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
-                  {cat.tools.map((tool) => (
-                    <ToolCard key={tool.slug} tool={tool} cat={cat} />
-                  ))}
-                </div>
-              </section>
-            ))}
-          </div>
-        )}
-
-        {/* ── Bottom stats strip ── */}
-        {!q && !activeCategory && (
-          <div
-            className="mt-14 rounded-[22px] border border-[var(--line)] bg-white px-7 py-5"
-            style={{ boxShadow: '0 6px 24px var(--primary)08' }}
-          >
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <p className="text-[22px] font-[800]" style={{ letterSpacing: '-0.6px' }}>
-                  {TOTAL} tools,{' '}
-                  <span style={{ color: 'var(--primary)' }}>zero installs.</span>
-                </p>
-                <p className="text-[13px] text-muted mt-1">
-                  Every tool runs entirely in your browser. Nothing is stored or sent.
-                </p>
+  return (
+    <section className="mx-auto max-w-6xl px-4 py-16">
+      <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Most Popular</h2>
+      <p className="text-gray-500 mb-8">The tools people reach for every day</p>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[160px]">
+        {items.map((item) => (
+          <Link key={item.href} href={item.href} className={`group relative rounded-2xl ${item.bg} ${item.className} p-6 overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl`}>
+            <div className="relative z-10 h-full flex flex-col justify-between">
+              <div className="flex-1 flex items-center justify-center">{item.visual}</div>
+              <div className="flex items-center justify-between mt-3">
+                <span className="text-white font-semibold text-sm md:text-base">{item.name}</span>
+                <span className="text-white/0 group-hover:text-white/90 text-xs font-medium transition-all duration-300 flex items-center gap-1">Open <ArrowRight className="h-3 w-3" /></span>
               </div>
-              <div className="flex gap-5 text-center">
-                {CATEGORIES.map((c) => (
-                  <button
-                    key={c.id}
-                    onClick={() => setActiveCategory(c.id)}
-                    className="group transition-opacity hover:opacity-70"
-                  >
-                    <div className="text-[22px] font-[800]" style={{ color: c.accentColor }}>
-                      {c.tools.length}
-                    </div>
-                    <div className="text-[11px] font-[650] text-muted whitespace-nowrap">
-                      {c.label.replace(' Tools', '')}
-                    </div>
-                  </button>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ─── Category Strips ─── */
+function CategoryStrips() {
+  return (
+    <section className="mx-auto max-w-6xl px-4 pb-16">
+      <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Browse by Category</h2>
+      <p className="text-gray-500 mb-8">Find exactly the tool you need</p>
+      <div className="space-y-4">
+        {CATEGORIES.map((cat) => (
+          <div key={cat.name} className={`rounded-2xl bg-gradient-to-r ${cat.gradient} border ${cat.border} p-5 md:p-6`}>
+            <div className="flex items-start md:items-center gap-4 flex-col md:flex-row">
+              <div className="flex items-center gap-2.5 flex-shrink-0 min-w-[160px]">
+                <cat.icon className="h-5 w-5" style={{ color: cat.color }} />
+                <span className="font-bold text-gray-900 text-sm">{cat.name}</span>
+              </div>
+              <div className="flex gap-2 flex-wrap">
+                {cat.tools.map((tool) => (
+                  <Link key={tool.href} href={tool.href} className={`${cat.pill} px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 whitespace-nowrap hover:shadow-sm`}>
+                    {tool.name}
+                  </Link>
                 ))}
               </div>
             </div>
           </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ─── Live Demos ─── */
+function LiveDemos() {
+  const [color, setColor] = useState('#6366f1');
+  const [text, setText] = useState('');
+  const [password, setPassword] = useState('');
+  const [copied, setCopied] = useState(false);
+
+  const generatePassword = useCallback(() => {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*';
+    let pw = '';
+    for (let i = 0; i < 20; i++) pw += chars.charAt(Math.floor(Math.random() * chars.length));
+    setPassword(pw); setCopied(false);
+  }, []);
+
+  useEffect(() => { generatePassword(); }, [generatePassword]);
+
+  const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
+  const hexToRgb = (hex: string) => { const r = parseInt(hex.slice(1, 3), 16); const g = parseInt(hex.slice(3, 5), 16); const b = parseInt(hex.slice(5, 7), 16); return `${r}, ${g}, ${b}`; };
+
+  return (
+    <section className="bg-gray-50 border-t border-gray-200">
+      <div className="mx-auto max-w-6xl px-4 py-16">
+        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Try it Right Here</h2>
+        <p className="text-gray-500 mb-10">Mini tools that work instantly</p>
+        <div className="grid gap-6 md:grid-cols-3">
+          {/* Color Picker */}
+          <div className="rounded-2xl bg-white border border-gray-200 p-6 shadow-sm">
+            <div className="flex items-center gap-2 mb-4"><Palette className="h-5 w-5 text-indigo-600" /><h3 className="font-semibold text-gray-900">Color Picker</h3></div>
+            <div className="flex items-center gap-4 mb-4">
+              <input type="color" value={color} onChange={(e) => setColor(e.target.value)} className="w-16 h-16 rounded-xl border-2 border-gray-200 cursor-pointer appearance-none bg-transparent [&::-webkit-color-swatch-wrapper]:p-0 [&::-webkit-color-swatch]:rounded-lg [&::-webkit-color-swatch]:border-0" />
+              <div className="flex-1 h-16 rounded-xl border border-gray-200" style={{ backgroundColor: color }} />
+            </div>
+            <div className="space-y-1.5">
+              <div className="flex justify-between text-sm"><span className="text-gray-500">HEX</span><span className="font-mono font-medium text-gray-900">{color.toUpperCase()}</span></div>
+              <div className="flex justify-between text-sm"><span className="text-gray-500">RGB</span><span className="font-mono font-medium text-gray-900">{hexToRgb(color)}</span></div>
+            </div>
+            <Link href="/tools/color-picker" className="mt-4 block text-center text-xs text-indigo-600 font-medium hover:text-indigo-800">Full Color Picker →</Link>
+          </div>
+
+          {/* Text Counter */}
+          <div className="rounded-2xl bg-white border border-gray-200 p-6 shadow-sm">
+            <div className="flex items-center gap-2 mb-4"><Hash className="h-5 w-5 text-violet-600" /><h3 className="font-semibold text-gray-900">Text Counter</h3></div>
+            <textarea value={text} onChange={(e) => setText(e.target.value)} placeholder="Start typing to count words and characters..." className="w-full h-28 rounded-xl border border-gray-200 p-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-violet-400 focus:ring-2 focus:ring-violet-400/20 focus:outline-none resize-none" />
+            <div className="flex gap-4 mt-3">
+              <div className="flex-1 rounded-xl bg-violet-50 p-3 text-center"><div className="text-2xl font-bold text-violet-700">{wordCount}</div><div className="text-xs text-violet-500 mt-0.5">words</div></div>
+              <div className="flex-1 rounded-xl bg-violet-50 p-3 text-center"><div className="text-2xl font-bold text-violet-700">{text.length}</div><div className="text-xs text-violet-500 mt-0.5">characters</div></div>
+            </div>
+            <Link href="/tools/text-counter" className="mt-4 block text-center text-xs text-violet-600 font-medium hover:text-violet-800">Full Text Counter →</Link>
+          </div>
+
+          {/* Password Generator */}
+          <div className="rounded-2xl bg-white border border-gray-200 p-6 shadow-sm">
+            <div className="flex items-center gap-2 mb-4"><Key className="h-5 w-5 text-emerald-600" /><h3 className="font-semibold text-gray-900">Password Generator</h3></div>
+            <div className="rounded-xl bg-gray-900 p-4 mb-4"><p className="font-mono text-sm text-emerald-400 break-all leading-relaxed min-h-[3rem]">{password}</p></div>
+            <div className="flex gap-2">
+              <button onClick={generatePassword} className="flex-1 rounded-xl bg-emerald-50 text-emerald-700 py-2.5 text-sm font-medium hover:bg-emerald-100 transition-colors">Generate New</button>
+              <button onClick={() => { navigator.clipboard.writeText(password); setCopied(true); setTimeout(() => setCopied(false), 2000); }} className="flex items-center gap-1.5 rounded-xl bg-gray-100 text-gray-700 px-4 py-2.5 text-sm font-medium hover:bg-gray-200 transition-colors">
+                {copied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}{copied ? 'Copied!' : 'Copy'}
+              </button>
+            </div>
+            <Link href="/tools/password-gen" className="mt-4 block text-center text-xs text-emerald-600 font-medium hover:text-emerald-800">Full Password Generator →</Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ─── Trust Section ─── */
+function TrustSection() {
+  return (
+    <section className="mx-auto max-w-6xl px-4 py-16">
+      <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-2">Why JayotiTools?</h2>
+      <p className="text-gray-500 text-center mb-10">Built for privacy, speed, and simplicity</p>
+      <div className="grid gap-6 md:grid-cols-3">
+        <div className="rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-sm hover:shadow-md transition-shadow">
+          <div className="mx-auto mb-5 w-20 h-20 rounded-2xl bg-indigo-50 flex items-center justify-center"><Lock className="h-8 w-8 text-indigo-600" /></div>
+          <h3 className="font-bold text-gray-900 mb-2 text-lg">100% Private</h3>
+          <p className="text-sm text-gray-500">Everything runs in your browser. Your files are never uploaded to any server.</p>
+        </div>
+        <div className="rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-sm hover:shadow-md transition-shadow">
+          <div className="mx-auto mb-5 w-20 h-20 rounded-2xl bg-amber-50 flex items-center justify-center"><Infinity className="h-10 w-10 text-amber-500" /></div>
+          <h3 className="font-bold text-gray-900 mb-2 text-lg">No Limits</h3>
+          <p className="text-sm text-gray-500">No file size limits, no daily caps, no watermarks. Use as much as you need, completely free.</p>
+        </div>
+        <div className="rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-sm hover:shadow-md transition-shadow">
+          <div className="mx-auto mb-5 w-20 h-20 rounded-2xl bg-violet-50 flex items-center justify-center"><Smartphone className="h-8 w-8 text-violet-600" /></div>
+          <h3 className="font-bold text-gray-900 mb-2 text-lg">Any Device</h3>
+          <p className="text-sm text-gray-500">Works on any device with a modern browser. No app downloads or installations required.</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ─── All Tools A-Z ─── */
+function AllToolsList() {
+  const [isOpen, setIsOpen] = useState(false);
+  const sorted = [...ALL_TOOLS].sort((a, b) => a.name.localeCompare(b.name));
+
+  return (
+    <section className="border-t border-gray-200 bg-white">
+      <div className="mx-auto max-w-6xl px-4 py-12">
+        <button onClick={() => setIsOpen(!isOpen)} className="w-full flex items-center justify-between group">
+          <div>
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-left">All {ALL_TOOLS.length} Tools A-Z</h2>
+            <p className="text-gray-500 text-sm mt-1 text-left">Click to {isOpen ? 'collapse' : 'expand'} the full list</p>
+          </div>
+          <ChevronDown className={`h-6 w-6 text-gray-400 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
+        </button>
+        {isOpen && (
+          <div className="mt-8 grid gap-x-8 gap-y-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            {sorted.map((tool) => (
+              <Link key={tool.href} href={tool.href} className="group flex items-center gap-2 py-2 text-sm text-gray-700 hover:text-indigo-600 transition-colors">
+                <tool.icon className="h-4 w-4 text-gray-400 group-hover:text-indigo-500 flex-shrink-0" />
+                <span className="truncate">{tool.name}</span>
+                <span className="text-xs text-gray-400 ml-auto flex-shrink-0 hidden sm:inline">{tool.category}</span>
+              </Link>
+            ))}
+          </div>
         )}
       </div>
-
-
-    </div>
+    </section>
   );
 }
 
-/* ─── Tool card sub-component ───────────────────────────────────────────── */
+/* ─── Main Page ─── */
+export default function ToolsHomePage() {
+  const [search, setSearch] = useState('');
 
-function ToolCard({ tool, cat }: { tool: Tool; cat: Category }) {
+  const filtered = search.trim()
+    ? ALL_TOOLS.filter((t) => t.name.toLowerCase().includes(search.toLowerCase()) || t.desc.toLowerCase().includes(search.toLowerCase()) || t.category.toLowerCase().includes(search.toLowerCase()))
+    : null;
+
   return (
-    <Link
-      href={`/tools/${tool.slug}`}
-      className="group flex flex-col gap-2 rounded-[16px] border border-[var(--line)] bg-white p-4 transition-all duration-200 hover:-translate-y-[3px] hover:border-[var(--focus-ring)] hover:shadow-[0_14px_32px_var(--primary)12]"
-    >
-      {/* Slug-based icon badge */}
-      <span
-        className="w-9 h-9 rounded-[10px] grid place-items-center text-[13px] font-[700] shrink-0 select-none"
-        style={{ background: cat.accentBg, color: cat.accentColor }}
-        aria-hidden
-      >
-        {getToolGlyph(tool.slug)}
-      </span>
-
-      <div className="flex-1 min-w-0">
-        <p className="text-[13px] font-[700] leading-snug text-ink group-hover:text-[var(--primary)] transition-colors">
-          {tool.name}
-        </p>
-        <p className="mt-0.5 text-[11px] text-muted leading-snug line-clamp-2">
-          {tool.desc}
-        </p>
-      </div>
-    </Link>
+    <>
+      <DropZoneHero search={search} setSearch={setSearch} />
+      {filtered ? (
+        <section className="mx-auto max-w-6xl px-4 py-12">
+          <h2 className="text-xl font-semibold text-gray-900 mb-6">{filtered.length} result{filtered.length !== 1 ? 's' : ''} for &ldquo;{search}&rdquo;</h2>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((t) => (
+              <Link key={t.href} href={t.href} className="group rounded-xl border border-gray-200 bg-white p-5 shadow-sm hover:shadow-md hover:border-indigo-300 transition-all">
+                <div className="flex items-start gap-3">
+                  <div className="rounded-lg bg-indigo-50 p-2"><t.icon className="h-5 w-5 text-indigo-600" /></div>
+                  <div>
+                    <h3 className="font-semibold text-gray-900 group-hover:text-indigo-600 transition-colors">{t.name}</h3>
+                    <p className="text-sm text-gray-500 mt-1">{t.desc}</p>
+                    <span className="text-xs text-gray-400 mt-1 block">{t.category}</span>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : (
+        <>
+          <BentoGrid />
+          <CategoryStrips />
+          <LiveDemos />
+          <TrustSection />
+          <AllToolsList />
+        </>
+      )}
+    </>
   );
-}
-
-/* ─── Glyph helper ───────────────────────────────────────────────────────── */
-
-const GLYPHS: Record<string, string> = {
-  'pdf-merge':       '⊕',
-  'pdf-split':       '⊘',
-  'pdf-compress':    '⇩',
-  'pdf-rotate':      '↻',
-  'pdf-reorder':     '⇅',
-  'pdf-to-image':    '⬚',
-  'pdf-to-text':     'T',
-  'pdf-watermark':   '◈',
-  'image-to-pdf':    '⊞',
-  'image-compress':  '⇩',
-  'image-resize':    '⤡',
-  'image-crop':      '⌗',
-  'image-convert':   '⇄',
-  'image-watermark': '◈',
-  'image-collage':   '⊟',
-  'remove-bg':       '✂',
-  'passport-photo':  '◫',
-  'svg-to-png':      'S',
-  'screenshot-mockup':'⬜',
-  'json-formatter':  '{}',
-  'base64':          'B6',
-  'csv-json':        '⇌',
-  'diff-checker':    '±',
-  'regex-tester':    '.*',
-  'cron-builder':    '⏲',
-  'url-encode':      '%',
-  'uuid-generator':  '#',
-  'color-picker':    '◉',
-  'css-gradient':    '▤',
-  'box-shadow':      '□',
-  'favicon':         '⚑',
-  'case-converter':  'Aa',
-  'text-counter':    '123',
-  'find-replace':    '⇆',
-  'lorem-ipsum':     'Li',
-  'slug-generator':  '⌘',
-  'password-gen':    '🔑',
-  'markdown-preview':'M↓',
-  'html-to-markdown':'</>',
-  'text-diff':       '≠',
-  'world-clock':     '🌐',
-  'pomodoro':        '◷',
-  'stopwatch':       '⏱',
-  'qr-generator':    '▦',
-  'checklist':       '✓',
-  'notes':           '✎',
-  'aspect-ratio':    '⬛',
-};
-
-function getToolGlyph(slug: string): string {
-  return GLYPHS[slug] ?? slug.slice(0, 2).toUpperCase();
 }
