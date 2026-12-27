@@ -99,12 +99,22 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ fact: getTodaysFact() });
   }
 
-  // Return a random fact from Supabase (diverse categories)
+  // Return a random fact from the 40K+ bundled facts (content/facts/*.json)
   if (random === "true") {
+    // Primary: bundled 40K+ facts — diverse across 41 categories
+    let fact = getRandomFact();
+    for (let i = 0; i < 5 && (!fact || !fact.text || !fact.text.trim()); i++) {
+      fact = getRandomFact();
+    }
+    if (fact?.text?.trim()) {
+      return NextResponse.json({ fact }, {
+        headers: { "Cache-Control": "no-store, no-cache, must-revalidate" },
+      });
+    }
+
+    // Fallback: Supabase (non-India categories)
     try {
       const sb = getSupabaseAdmin();
-      // Get diverse facts — exclude india-* categories to avoid bias
-      // (750 of 1927 facts are india-specific, causing 39%+ India results)
       const { count } = await sb.from("facts")
         .select("id", { count: "exact", head: true })
         .not("category", "like", "india-%")
@@ -120,23 +130,15 @@ export async function GET(request: NextRequest) {
         if (data?.[0]?.text?.trim()) {
           const f = data[0];
           return NextResponse.json({
-            fact: { id: f.id, text: f.text, explanation: f.explanation, category: f.category, source: { name: f.source_name }, tags: f.tags, difficulty: f.difficulty },
+            fact: { id: f.id, text: f.text, explanation: f.explanation, category: f.category },
           }, { headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } });
         }
       }
     } catch {}
 
-    // Fallback to bundled facts if Supabase fails
-    let fact = getRandomFact();
-    for (let i = 0; i < 5 && (!fact || !fact.text || !fact.text.trim()); i++) {
-      fact = getRandomFact();
-    }
-    if (!fact || !fact.text || !fact.text.trim()) {
-      fact = { ...fact, text: "The universe is estimated to be about 13.8 billion years old." } as any;
-    }
-    return NextResponse.json({ fact }, {
-      headers: { "Cache-Control": "no-store, no-cache, must-revalidate" },
-    });
+    return NextResponse.json({
+      fact: { text: "The universe is estimated to be about 13.8 billion years old.", category: "Space" },
+    }, { headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } });
   }
 
   // Search with optional category filter (bundled + Supabase)
