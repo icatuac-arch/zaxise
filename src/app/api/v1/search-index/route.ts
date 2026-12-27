@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
         title: e.title,
         description: `${e.venue || ""} ${e.city || ""} ${e.date || ""}`.trim(),
         keywords: `${e.category || ""} event concert festival show`,
-        url: `https://indianprograms.com/e/${e.id}`,
+        url: `https://indianprograms.com/e/${e.id.replace(/-/g, '').substring(0, 7)}`,
         metro: e.metro_region,
         category: e.category,
         image_url: e.image_url,

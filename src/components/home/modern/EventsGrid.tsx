@@ -77,7 +77,7 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
           category: e.category,
           date: e.date,
           venue: e.venue ? `${e.venue}${e.city ? `, ${e.city}` : ""}` : e.city || undefined,
-          url: e.id ? `https://indianprograms.com/e/${e.id}` : "https://indianprograms.com/",
+          url: e.id ? `https://indianprograms.com/e/${e.id.replace(/-/g, '').substring(0, 7)}` : "https://indianprograms.com/",
           image_url: e.image_url,
         }));
         // Show up to 30 for auto-scroll, minimum 3
