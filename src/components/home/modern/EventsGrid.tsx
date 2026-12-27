@@ -144,13 +144,15 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
           </button>
         </>
       )}
-      <div className="overflow-hidden">
       <div
-        className="grid grid-cols-3 gap-3 transition-transform duration-500 ease-in-out"
+        key={page}
+        className="grid grid-cols-3 gap-3"
+        style={{ animation: "fadeIn 0.6s ease-in-out" }}
       >
+        <style>{`@keyframes fadeIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }`}</style>
         {visible.map((e, i) => (
           <a
-            key={`${e.id}-${page}-${i}`}
+            key={`${e.id}-${i}`}
             href={e.url || "https://indianprograms.com/"}
             target="_blank"
             rel="noopener noreferrer"
@@ -188,7 +190,6 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
             )}
           </a>
         ))}
-      </div>
       </div>
       {/* Page dots */}
       {totalPages > 1 && (
