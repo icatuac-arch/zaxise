@@ -126,6 +126,7 @@
   --color-dark-bg: var(--paper);
   --color-secondary: var(--primary-light);
   --font-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-heading: 'Outfit', system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-serif: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
@@ -341,30 +342,107 @@ select:focus-visible {
 .section-shell .bg-navy { background-color: var(--primary) !important; }
 .section-shell .text-navy { color: var(--primary) !important; }
 
-/* ── Time section — force light on ThemeProvider dark backgrounds ───────── */
+/* ══════════════════════════════════════════════════════════════════════════
+   Time section — datezonely dark theme (overrides Jayoti light tokens)
+   ══════════════════════════════════════════════════════════════════════════ */
+.time-section {
+  --color-primary: #4F46E5;
+  --color-primary-hover: #4338CA;
+  --color-secondary: #06B6D4;
+  --color-dark-bg: #030712;
+  --color-card-bg: #0F172A;
+  --color-card-border: #1E293B;
+  --color-muted: #94A3B8;
+  --color-muted-dark: #64748B;
+}
 
-/* ── Time section — force light on internal ThemeProvider dark backgrounds ── */
-.time-section [data-theme="galaxy"],
-.time-section [data-theme="aurora"],
-.time-section [data-theme="default"],
-.time-section [data-theme="mars"] {
-  background: var(--paper) !important;
-}
-.time-section [class*="bg-dark"] {
-  background: var(--paper) !important;
-}
-.time-section [style*="background: #0a1628"],
-.time-section [style*="background:#0a1628"],
-.time-section [style*="background: #030712"],
-.time-section [style*="background:#030712"],
-.time-section [style*="background: #0F172A"],
-.time-section [style*="background:#0F172A"],
-.time-section [style*="background: #0B1426"],
-.time-section [style*="background:#0B1426"],
-.time-section [style*="background: #050A18"],
-.time-section [style*="background:#050A18"] {
-  background: var(--paper) !important;
-}
+/* ── Time section: scrollbar hide ── */
+.time-section { scrollbar-width: none; -ms-overflow-style: none; }
+.time-section::-webkit-scrollbar { display: none; }
+.time-section * { scrollbar-width: none; -ms-overflow-style: none; }
+.time-section *::-webkit-scrollbar { display: none; }
+
+/* ── Time section: selection color ── */
+.time-section ::selection { background: rgba(79, 70, 229, 0.4); color: #fff; }
+
+/* ══ Time section — Mars (white/Chase) theme ══ */
+.time-section [data-theme="mars"] { --color-primary: #005EB8; --color-secondary: #06B6D4; }
+.time-section [data-theme="mars"] .text-white { color: #101820 !important; }
+.time-section [data-theme="mars"] .text-white\/90 { color: rgba(16, 24, 32, 0.9) !important; }
+.time-section [data-theme="mars"] .text-white\/80 { color: rgba(16, 24, 32, 0.8) !important; }
+.time-section [data-theme="mars"] .text-slate-200 { color: #101820 !important; }
+.time-section [data-theme="mars"] .text-slate-300 { color: #333F48 !important; }
+.time-section [data-theme="mars"] .text-slate-400 { color: #676C6F !important; }
+.time-section [data-theme="mars"] .text-muted { color: #676C6F !important; }
+.time-section [data-theme="mars"] .text-muted-dark { color: #676C6F !important; }
+.time-section [data-theme="mars"] .text-primary { color: #005EB8 !important; }
+.time-section [data-theme="mars"] .bg-primary { background: #005EB8 !important; }
+.time-section [data-theme="mars"] .bg-primary .text-white,
+.time-section [data-theme="mars"] .bg-primary.text-white { color: #FFFFFF !important; }
+.time-section [data-theme="mars"] .bg-dark-bg,
+.time-section [data-theme="mars"] .bg-dark-bg\/80,
+.time-section [data-theme="mars"] .bg-dark-bg\/60,
+.time-section [data-theme="mars"] .bg-dark-bg\/40 { background: #F5F7F8 !important; }
+.time-section [data-theme="mars"] .bg-card-bg { background: #FFFFFF !important; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.15) !important; border: 1px solid #E5E7EB !important; }
+.time-section [data-theme="mars"] .bg-card-bg\/40,
+.time-section [data-theme="mars"] .bg-card-bg\/30 { background: rgba(255,255,255,0.8) !important; }
+.time-section [data-theme="mars"] .border-card-border,
+.time-section [data-theme="mars"] .border-card-border\/60,
+.time-section [data-theme="mars"] .border-card-border\/40 { border-color: #E5E7EB !important; }
+.time-section [data-theme="mars"] input,
+.time-section [data-theme="mars"] select,
+.time-section [data-theme="mars"] textarea { background: #FFFFFF !important; color: #101820 !important; border-color: #D1D5DB !important; }
+.time-section [data-theme="mars"] input::placeholder,
+.time-section [data-theme="mars"] textarea::placeholder { color: #85888A !important; }
+.time-section [data-theme="mars"] .hover\:bg-card-bg\/60:hover,
+.time-section [data-theme="mars"] .hover\:bg-card-bg:hover { background: #F5F7F8 !important; }
+.time-section [data-theme="mars"] .hover\:text-white:hover { color: #005EB8 !important; }
+.time-section [data-theme="mars"] .bg-card-border { background-color: #D1D5DB !important; }
+.time-section [data-theme="mars"] .from-violet-950\/40 { --tw-gradient-from: transparent !important; }
+.time-section [data-theme="mars"] .to-indigo-950\/40 { --tw-gradient-to: transparent !important; }
+.time-section [data-theme="mars"] .bg-black\/40,
+.time-section [data-theme="mars"] .bg-black\/50 { background: rgba(245,247,248,0.8) !important; }
+.time-section [data-theme="mars"] .backdrop-blur-xl { backdrop-filter: none !important; }
+.time-section [data-theme="mars"] .text-yellow-400 { color: #CA8A04 !important; }
+.time-section [data-theme="mars"] .text-green-400 { color: #16A34A !important; }
+.time-section [data-theme="mars"] .text-orange-400 { color: #EA580C !important; }
+.time-section [data-theme="mars"] .text-cyan-400 { color: #0891B2 !important; }
+.time-section [data-theme="mars"] .text-purple-400 { color: #7C3AED !important; }
+.time-section [data-theme="mars"] .text-violet-400 { color: #7C3AED !important; }
+.time-section [data-theme="mars"] .text-amber-400 { color: #D97706 !important; }
+.time-section [data-theme="mars"] .text-emerald-400 { color: #059669 !important; }
+.time-section [data-theme="mars"] .text-sky-400 { color: #0284C7 !important; }
+.time-section [data-theme="mars"] .text-red-400 { color: #DC2626 !important; }
+.time-section [data-theme="mars"] .text-blue-400 { color: #2563EB !important; }
+.time-section [data-theme="mars"] .text-indigo-400 { color: #4F46E5 !important; }
+
+/* Mars header */
+.time-section [data-theme="mars"] header { background: #FFFFFF !important; border-bottom: 1px solid #E5E7EB !important; box-shadow: 0 1px 3px rgba(0,0,0,0.08) !important; }
+.time-section [data-theme="mars"] header * { color: #101820; }
+.time-section [data-theme="mars"] header .text-primary { color: #005EB8 !important; }
+.time-section [data-theme="mars"] header .bg-primary { background: #005EB8 !important; }
+.time-section [data-theme="mars"] header .bg-primary .text-white { color: #FFFFFF !important; }
+.time-section [data-theme="mars"] header .bg-primary\/20 { background: rgba(0,94,184,0.15) !important; }
+.time-section [data-theme="mars"] header .bg-dark-bg\/80 { background: #FFFFFF !important; }
+.time-section [data-theme="mars"] header .bg-dark-bg\/95 { background: #FFFFFF !important; }
+.time-section [data-theme="mars"] header .bg-dark-bg\/60 { background: #F5F7F8 !important; }
+.time-section [data-theme="mars"] header .border-card-border\/60 { border-color: #E5E7EB !important; }
+.time-section [data-theme="mars"] header .hover\:bg-card-bg:hover { background: #F5F7F8 !important; }
+.time-section [data-theme="mars"] header .hover\:text-white:hover { color: #005EB8 !important; }
+
+/* Mars footer */
+.time-section [data-theme="mars"] footer { background: #F5F7F8 !important; border-top: 1px solid #E5E7EB !important; }
+.time-section [data-theme="mars"] footer .text-white { color: #101820 !important; }
+.time-section [data-theme="mars"] footer .text-muted { color: #676C6F !important; }
+.time-section [data-theme="mars"] footer .text-muted-dark { color: #676C6F !important; }
+.time-section [data-theme="mars"] footer .hover\:text-white:hover { color: #005EB8 !important; }
+
+/* Mars sub-nav */
+.time-section [data-theme="mars"] .bg-dark-bg\/60.backdrop-blur-md { background: #F5F7F8 !important; }
+
+/* Mars hero dark block keeps white text */
+.time-section [data-theme="mars"] .bg-\[\#1B2838\] { color: #F1F5F9 !important; }
+.time-section [data-theme="mars"] .bg-\[\#1B2838\] .text-white { color: #FFFFFF !important; }
 
 /* ── Facts section — override internal ThemeProvider themes ── */
 .facts-section [class*="theme-midnight"],
