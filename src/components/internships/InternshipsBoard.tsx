@@ -652,7 +652,8 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
 
   return (
     <div>
-      {/* Header */}
+      {/* Header — hidden when searching */}
+      {!search.trim() && (
       <div className="mb-6">
         <div className="flex items-center gap-3 mb-2">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ background: "var(--tint)" }}>
@@ -667,6 +668,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
           </Link>
         </p>
       </div>
+      )}
 
       {/* Keyword Search Box — prominent, above all sections */}
       <div className="mb-6">
@@ -851,8 +853,9 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
         </div>
       )}
 
-      {/* Filters — collapsed to just search when actively searching */}
-      <div className={`mb-6 rounded-2xl border p-5 ${search.trim() ? 'pb-3' : ''}`} style={{ borderColor: "var(--line)", background: "var(--paper)" }}>
+      {/* Filters — hidden when searching */}
+      {!search.trim() && (
+      <div className="mb-6 rounded-2xl border p-5" style={{ borderColor: "var(--line)", background: "var(--paper)" }}>
         <div className="flex items-center gap-2 mb-4">
           <Filter className="h-4 w-4" style={{ color: "var(--primary)" }} />
           <span className="text-sm font-bold" style={{ color: "var(--ink)" }}>Filters</span>
@@ -873,8 +876,6 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
           )}
         </div>
 
-        {/* Filter rows — hidden when search is active to show results immediately */}
-        {!search.trim() && (<>
         {/* Filter row 1: Vertical chips */}
         <div className="mb-3">
           <p className="text-xs font-semibold mb-2" style={{ color: "var(--muted)" }}>Vertical</p>
@@ -1179,10 +1180,11 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
             </button>
           )}
         </div>
-        </>)}
       </div>
+      )}
 
-      {/* Results summary + Sort controls */}
+      {/* Results summary + Sort controls — hidden when searching */}
+      {!search.trim() && (
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <p className="text-sm font-semibold" style={{ color: "var(--muted)" }}>
@@ -1222,6 +1224,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
           ))}
         </div>
       </div>
+      )}
 
       {/* Postings */}
       {filtered.length === 0 ? (

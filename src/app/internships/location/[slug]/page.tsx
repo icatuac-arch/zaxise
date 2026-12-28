@@ -50,6 +50,11 @@ export const metadata: Metadata = {
 async function LocationContent({ slug }: { slug: string }) {
   await connection();
 
+  // Validate slug format: must be lowercase alphanumeric with hyphens only
+  if (!slug || !/^[a-z0-9-]+$/.test(slug)) {
+    notFound();
+  }
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) return <div className="min-h-screen bg-paper"><div className="mx-auto max-w-7xl px-4 py-24 text-center"><p className="text-lg text-muted">Location page unavailable.</p></div></div>;
@@ -94,8 +99,19 @@ async function LocationContent({ slug }: { slug: string }) {
   } else if (isBucket) {
     locationName = slug === "multiple-locations" ? "Multiple Locations" : "Remote";
   } else {
-    // Unknown slug → 404
-    notFound();
+    // Try to derive a human-readable name from the slug (e.g. "los-gatos-ca" → "Los Gatos, CA")
+    const parts = slug.split("-");
+    if (parts.length >= 2) {
+      const lastPart = parts[parts.length - 1].toUpperCase();
+      if (lastPart.length === 2) {
+        const cityParts = parts.slice(0, -1);
+        locationName = cityParts.map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ") + ", " + lastPart;
+      }
+    }
+    // If we still couldn't derive a name, 404
+    if (!locationName) {
+      notFound();
+    }
   }
 
   // Compute vertical breakdown

@@ -333,9 +333,10 @@ export default function DealsBoard({
     const lowPart = lowCount > 0 ? `${lowCount} are at a new low` : '';
     const rosePart = roseCount > 0 ? `${roseCount} cost more than earlier this month` : '';
     const statsParts = [lowPart, rosePart].filter(Boolean).join(' and ');
+    const dealWord = total === 1 ? 'deal' : 'deals';
     const statsLine = statsParts
-      ? `Of today\u2019s ${total} verified deals, ${statsParts}.`
-      : `${total} verified deals today.`;
+      ? `Of today\u2019s ${total} verified ${dealWord}, ${statsParts}.`
+      : `${total} verified ${dealWord} today.`;
 
     if (daysToBF > 0) {
       return `Black Friday is in ${daysToBF} day${daysToBF !== 1 ? 's' : ''}. ${statsLine} We\u2019ll re-verify every price on Black Friday morning.`;
@@ -761,7 +762,7 @@ export default function DealsBoard({
               </p>
             </div>
             <p className="text-muted">
-              {totalFiltered} verified deals for{" "}
+              {totalFiltered} verified {totalFiltered === 1 ? "deal" : "deals"} for{" "}
               {new Date(feedDate + "T12:00:00").toLocaleDateString("en-US", {
                 weekday: "long",
                 month: "long",

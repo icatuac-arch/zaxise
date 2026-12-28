@@ -370,6 +370,7 @@ select:focus-visible {
 .time-section [data-theme="mars"] .text-white { color: #101820 !important; }
 .time-section [data-theme="mars"] .text-white\/90 { color: rgba(16, 24, 32, 0.9) !important; }
 .time-section [data-theme="mars"] .text-white\/80 { color: rgba(16, 24, 32, 0.8) !important; }
+.time-section [data-theme="mars"] .text-slate-100 { color: #101820 !important; }
 .time-section [data-theme="mars"] .text-slate-200 { color: #101820 !important; }
 .time-section [data-theme="mars"] .text-slate-300 { color: #333F48 !important; }
 .time-section [data-theme="mars"] .text-slate-400 { color: #676C6F !important; }
@@ -701,6 +702,13 @@ select:focus-visible {
   border-radius: 1rem;
   margin-bottom: 2rem;
 }
+.rob-section .hero-section .text-white,
+.rob-section .hero-section h1 {
+  color: #FFFFFF !important;
+}
+.rob-section .hero-section [class*="text-white\\/"] {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
 
 /* ── Deals section ── */
 .deals-section {
@@ -726,6 +734,8 @@ select:focus-visible {
 .section-shell [class*="bg-green"] .text-white,
 .section-shell [class*="bg-red"] .text-white,
 .section-shell [class*="bg-amber"] .text-white,
+.section-shell [class*="bg-accent"] .text-white,
+.section-shell [class*="bg-emerald"] .text-white,
 .section-shell [style*="background: var(--primary)"] .text-white,
 .section-shell [style*="background:var(--primary)"] .text-white,
 .section-shell [style*="background: var(--dark)"] .text-white,
@@ -744,6 +754,8 @@ select:focus-visible {
 .section-shell [class*="bg-blue"].text-white,
 .section-shell [class*="bg-green"].text-white,
 .section-shell [class*="bg-red"].text-white,
+.section-shell [class*="bg-accent"].text-white,
+.section-shell [class*="bg-emerald"].text-white,
 .section-shell [style*="background: var(--primary)"].text-white,
 .section-shell [style*="background:var(--primary)"].text-white {
   color: white !important;
