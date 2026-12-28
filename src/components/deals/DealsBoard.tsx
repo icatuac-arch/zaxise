@@ -93,24 +93,46 @@ function levenshtein(a: string, b: string): number {
 
 function fuzzyMatch(query: string, target: string): boolean {
   const q = query.toLowerCase();
-  const t = target.toLowerCase();
+  // Normalize target: strip quotes, special chars for matching
+  const t = target.toLowerCase().replace(/["""'']/g, ' ').replace(/[^\w\s]/g, ' ');
   // Exact substring match
   if (t.includes(q)) return true;
   // Check each word in query against each word in target
   const qWords = q.split(/\s+/).filter(Boolean);
-  const tWords = t.split(/[\s\-_/]+/).filter(Boolean);
+  const tWords = t.split(/\s+/).filter(Boolean);
   return qWords.every(qw => {
-    // Direct substring match against full target
+    // Direct substring match against normalized target
     if (t.includes(qw)) return true;
     // Check each target word for fuzzy match
     return tWords.some(tw => {
-      // Substring match within word
       if (tw.includes(qw) || qw.includes(tw)) return true;
       // Levenshtein distance tolerance: 1 for short words, 2 for longer
       const maxDist = qw.length <= 4 ? 1 : 2;
       return levenshtein(qw, tw) <= maxDist;
     });
   });
+}
+
+/** Score a deal's relevance to a query — higher = better match */
+function relevanceScore(query: string, deal: { product_name: string; brand: string; category: string }): number {
+  const q = query.toLowerCase();
+  const name = deal.product_name.toLowerCase();
+  const brand = deal.brand.toLowerCase();
+  // Exact name match
+  if (name === q) return 100;
+  // Name starts with query
+  if (name.startsWith(q)) return 90;
+  // Name contains query as substring
+  if (name.includes(q)) return 80;
+  // Brand match
+  if (brand.includes(q)) return 70;
+  // All query words in name
+  const qWords = q.split(/\s+/);
+  const nameNorm = name.replace(/["""'']/g, ' ');
+  const allInName = qWords.every(w => nameNorm.includes(w));
+  if (allInName) return 60;
+  // Fuzzy match
+  return 10;
 }
 
 /** Parse natural language price constraints from search query.
@@ -554,10 +576,12 @@ export default function DealsBoard({
 
   if (parsedQuery.trim()) {
     const q = parsedQuery.trim().toLowerCase();
-    filtered = filtered.filter((d) => {
-      const target = `${d.product_name} ${d.brand} ${d.model || ''} ${d.retailer} ${d.category}`;
-      return fuzzyMatch(q, target);
-    });
+    filtered = filtered
+      .filter((d) => {
+        const target = `${d.product_name} ${d.brand} ${d.model || ''} ${d.retailer} ${d.category}`;
+        return fuzzyMatch(q, target);
+      })
+      .sort((a, b) => relevanceScore(q, b) - relevanceScore(q, a));
   }
 
   // Apply inline price constraint from search query (e.g. "laptop under $800")
