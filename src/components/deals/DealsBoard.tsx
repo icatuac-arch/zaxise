@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { motion } from "framer-motion";
 import {
   Search,
@@ -20,6 +20,9 @@ import {
   ChevronDown,
   ChevronUp,
   Check,
+  ArrowUpDown,
+  Clock,
+  Sparkles,
 } from "lucide-react";
 import {
   type TechDeal,
@@ -65,7 +68,74 @@ interface DealsBoardProps {
 }
 
 type FilterMode = "all" | "historical-low" | "biggest-savings" | "christmas-delivery";
-type PriceBand = null | "under50" | "under100" | "under250" | "250plus";
+type PriceBand = null | "under50" | "under100" | "under300" | "under500" | "under1000" | "1000plus";
+type SortMode = "relevance" | "best-deal" | "price-low" | "price-high" | "newest";
+
+// ── Fuzzy search helpers ──────────────────────────────────────────
+function levenshtein(a: string, b: string): number {
+  const m = a.length, n = b.length;
+  if (m === 0) return n;
+  if (n === 0) return m;
+  // Optimization: skip if lengths differ too much
+  if (Math.abs(m - n) > 3) return Math.max(m, n);
+  const dp: number[] = Array.from({ length: n + 1 }, (_, i) => i);
+  for (let i = 1; i <= m; i++) {
+    let prev = i - 1;
+    dp[0] = i;
+    for (let j = 1; j <= n; j++) {
+      const temp = dp[j];
+      dp[j] = a[i - 1] === b[j - 1] ? prev : 1 + Math.min(prev, dp[j], dp[j - 1]);
+      prev = temp;
+    }
+  }
+  return dp[n];
+}
+
+function fuzzyMatch(query: string, target: string): boolean {
+  const q = query.toLowerCase();
+  const t = target.toLowerCase();
+  // Exact substring match
+  if (t.includes(q)) return true;
+  // Check each word in query against each word in target
+  const qWords = q.split(/\s+/).filter(Boolean);
+  const tWords = t.split(/[\s\-_/]+/).filter(Boolean);
+  return qWords.every(qw => {
+    // Direct substring match against full target
+    if (t.includes(qw)) return true;
+    // Check each target word for fuzzy match
+    return tWords.some(tw => {
+      // Substring match within word
+      if (tw.includes(qw) || qw.includes(tw)) return true;
+      // Levenshtein distance tolerance: 1 for short words, 2 for longer
+      const maxDist = qw.length <= 4 ? 1 : 2;
+      return levenshtein(qw, tw) <= maxDist;
+    });
+  });
+}
+
+/** Parse natural language price constraints from search query.
+ *  Returns { cleanQuery, maxPrice } where cleanQuery has price terms removed. */
+function parseSearchPrice(query: string): { cleanQuery: string; maxPrice: number | null } {
+  let maxPrice: number | null = null;
+  let cleanQuery = query;
+  // Match patterns like "under $500", "under 500", "below $800", "< $1000", "<$1000"
+  const pricePattern = /(?:under|below|less than|cheaper than|<)\s*\$?\s*(\d+(?:,\d{3})*)/gi;
+  let match;
+  while ((match = pricePattern.exec(query)) !== null) {
+    const price = parseFloat(match[1].replace(/,/g, ''));
+    if (!maxPrice || price < maxPrice) maxPrice = price;
+    cleanQuery = cleanQuery.replace(match[0], '');
+  }
+  // Also match "$500 or less", "$500 and under"
+  const suffixPattern = /\$?\s*(\d+(?:,\d{3})*)\s*(?:or less|and under|or under|max)/gi;
+  while ((match = suffixPattern.exec(query)) !== null) {
+    const price = parseFloat(match[1].replace(/,/g, ''));
+    if (!maxPrice || price < maxPrice) maxPrice = price;
+    cleanQuery = cleanQuery.replace(match[0], '');
+  }
+  cleanQuery = cleanQuery.replace(/\s+/g, ' ').trim();
+  return { cleanQuery, maxPrice };
+}
 
 export default function DealsBoard({
   deals,
@@ -76,6 +146,13 @@ export default function DealsBoard({
   giftBundles = [],
 }: DealsBoardProps) {
   const [search, setSearch] = useState("");
+  const [sortMode, setSortMode] = useState<SortMode>("relevance");
+  const [showSortMenu, setShowSortMenu] = useState(false);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const [selectedSuggestion, setSelectedSuggestion] = useState(-1);
+  const searchRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const sortRef = useRef<HTMLDivElement>(null);
   const [filterMode, setFilterMode] = useState<FilterMode>("all");
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [activePriceBand, setActivePriceBand] = useState<PriceBand>(null);
@@ -93,6 +170,20 @@ export default function DealsBoard({
   // Pagination — show 48 at a time with "Load More"
   const DEALS_PER_PAGE = 48;
   const [visibleCount, setVisibleCount] = useState(DEALS_PER_PAGE);
+
+  // Close dropdowns on click outside
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (searchRef.current && !searchRef.current.contains(e.target as Node)) {
+        setShowSuggestions(false);
+      }
+      if (sortRef.current && !sortRef.current.contains(e.target as Node)) {
+        setShowSortMenu(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const handleCompareToggle = useCallback((deal: TechDeal) => {
     setCompareIds((prev) => {
@@ -120,7 +211,7 @@ export default function DealsBoard({
   // Reset pagination when filters change
   useEffect(() => {
     setVisibleCount(DEALS_PER_PAGE);
-  }, [search, filterMode, activeCategory, activePriceBand, pickupFilter, priceAdjFilter]);
+  }, [search, filterMode, activeCategory, activePriceBand, pickupFilter, priceAdjFilter, sortMode]);
 
   // Load watched deals and gift list from localStorage on mount
   useEffect(() => {
@@ -420,19 +511,56 @@ export default function DealsBoard({
   // Cheapest on the board map (Day 18)
   const cheapestMap = useMemo(() => findCheapestOnBoard(deals), [deals]);
 
+  // ── Smart search: parse price constraints and apply fuzzy matching ──
+  const { cleanQuery: parsedQuery, maxPrice: searchMaxPrice } = useMemo(
+    () => parseSearchPrice(search),
+    [search]
+  );
+
+  // Autocomplete suggestions — top 6 matching product names
+  const suggestions = useMemo(() => {
+    const q = parsedQuery.trim();
+    if (q.length < 2) return [];
+    const seen = new Set<string>();
+    const results: { name: string; brand: string; price: number; category: string }[] = [];
+    // Exact substring matches first
+    for (const d of deals) {
+      if (seen.has(d.product_name)) continue;
+      if (d.product_name.toLowerCase().includes(q.toLowerCase())) {
+        seen.add(d.product_name);
+        results.push({ name: d.product_name, brand: d.brand, price: d.price_current, category: d.category });
+      }
+      if (results.length >= 6) break;
+    }
+    // Then fuzzy matches
+    if (results.length < 6) {
+      for (const d of deals) {
+        if (seen.has(d.product_name)) continue;
+        const target = `${d.product_name} ${d.brand} ${d.category}`;
+        if (fuzzyMatch(q, target)) {
+          seen.add(d.product_name);
+          results.push({ name: d.product_name, brand: d.brand, price: d.price_current, category: d.category });
+        }
+        if (results.length >= 6) break;
+      }
+    }
+    return results;
+  }, [parsedQuery, deals]);
+
   // Apply filters
   let filtered = deals;
 
-  if (search.trim()) {
-    const q = search.toLowerCase();
-    filtered = filtered.filter(
-      (d) =>
-        d.product_name.toLowerCase().includes(q) ||
-        d.brand.toLowerCase().includes(q) ||
-        (d.model && d.model.toLowerCase().includes(q)) ||
-        d.retailer.toLowerCase().includes(q) ||
-        d.category.toLowerCase().includes(q)
-    );
+  if (parsedQuery.trim()) {
+    const q = parsedQuery.trim().toLowerCase();
+    filtered = filtered.filter((d) => {
+      const target = `${d.product_name} ${d.brand} ${d.model || ''} ${d.retailer} ${d.category}`;
+      return fuzzyMatch(q, target);
+    });
+  }
+
+  // Apply inline price constraint from search query (e.g. "laptop under $800")
+  if (searchMaxPrice !== null) {
+    filtered = filtered.filter((d) => d.price_current > 0 && d.price_current <= searchMaxPrice);
   }
 
   if (filterMode === "historical-low") {
@@ -451,10 +579,14 @@ export default function DealsBoard({
     filtered = filtered.filter((d) => d.price_current > 0 && d.price_current < 50);
   } else if (activePriceBand === "under100") {
     filtered = filtered.filter((d) => d.price_current > 0 && d.price_current < 100);
-  } else if (activePriceBand === "under250") {
-    filtered = filtered.filter((d) => d.price_current > 0 && d.price_current < 250);
-  } else if (activePriceBand === "250plus") {
-    filtered = filtered.filter((d) => d.price_current >= 250);
+  } else if (activePriceBand === "under300") {
+    filtered = filtered.filter((d) => d.price_current >= 100 && d.price_current < 300);
+  } else if (activePriceBand === "under500") {
+    filtered = filtered.filter((d) => d.price_current >= 300 && d.price_current < 500);
+  } else if (activePriceBand === "under1000") {
+    filtered = filtered.filter((d) => d.price_current >= 500 && d.price_current < 1000);
+  } else if (activePriceBand === "1000plus") {
+    filtered = filtered.filter((d) => d.price_current >= 1000);
   }
 
   // Day 25: Pickup filter
@@ -465,6 +597,21 @@ export default function DealsBoard({
   // Day 27: Price adjustment filter
   if (priceAdjFilter) {
     filtered = filtered.filter((d) => d.price_adjustment_offered === true);
+  }
+
+  // ── Sort ──────────────────────────────────────────────────────────
+  if (sortMode === "best-deal") {
+    filtered = [...filtered].sort((a, b) => b.discount_pct - a.discount_pct);
+  } else if (sortMode === "price-low") {
+    filtered = [...filtered].sort((a, b) => a.price_current - b.price_current);
+  } else if (sortMode === "price-high") {
+    filtered = [...filtered].sort((a, b) => b.price_current - a.price_current);
+  } else if (sortMode === "newest") {
+    filtered = [...filtered].sort((a, b) => {
+      const aDate = a.first_posted_at || '0000-00-00';
+      const bDate = b.first_posted_at || '0000-00-00';
+      return bDate.localeCompare(aDate);
+    });
   }
 
   // Pagination: slice filtered for display, track total for "Load More"
@@ -795,29 +942,123 @@ export default function DealsBoard({
             </p>
           </div>
 
-          {/* Search */}
-          <div className="relative w-full sm:w-96">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-            <input
-              type="text"
-              placeholder={`Search ${totalFiltered} deals...`}
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-xl border border-border bg-surface py-2.5 pl-10 pr-10 text-sm text-foreground placeholder:text-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
-            />
-            {search && (
+          {/* Search with autocomplete */}
+          <div className="flex items-center gap-2 w-full sm:w-auto">
+            <div ref={searchRef} className="relative w-full sm:w-96">
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+              <input
+                ref={inputRef}
+                type="text"
+                placeholder={`Search ${deals.length} deals — try "laptop under $800"...`}
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setShowSuggestions(true);
+                  setSelectedSuggestion(-1);
+                }}
+                onFocus={() => search.trim().length >= 2 && setShowSuggestions(true)}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    setSelectedSuggestion(prev => Math.min(prev + 1, suggestions.length - 1));
+                  } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    setSelectedSuggestion(prev => Math.max(prev - 1, -1));
+                  } else if (e.key === 'Enter' && selectedSuggestion >= 0 && suggestions[selectedSuggestion]) {
+                    e.preventDefault();
+                    setSearch(suggestions[selectedSuggestion].name);
+                    setShowSuggestions(false);
+                  } else if (e.key === 'Escape') {
+                    setShowSuggestions(false);
+                  }
+                }}
+                className="w-full rounded-xl border border-border bg-surface py-2.5 pl-10 pr-10 text-sm text-foreground placeholder:text-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+              />
+              {search && (
+                <button
+                  onClick={() => { setSearch(""); setShowSuggestions(false); }}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-muted hover:bg-surface-hover hover:text-foreground transition-colors"
+                  aria-label="Clear search"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+
+              {/* Autocomplete dropdown */}
+              {showSuggestions && suggestions.length > 0 && search.trim().length >= 2 && (
+                <div className="absolute z-50 mt-1 w-full rounded-xl border border-border bg-surface shadow-xl overflow-hidden">
+                  {suggestions.map((s, i) => (
+                    <button
+                      key={s.name}
+                      onMouseDown={(e) => {
+                        e.preventDefault();
+                        setSearch(s.name);
+                        setShowSuggestions(false);
+                      }}
+                      className={`w-full text-left px-4 py-2.5 flex items-center gap-3 text-sm transition-colors ${
+                        i === selectedSuggestion
+                          ? "bg-[var(--tint)] text-[var(--primary)]"
+                          : "hover:bg-surface-hover text-foreground"
+                      }`}
+                    >
+                      <Search className="h-3.5 w-3.5 flex-shrink-0 text-muted" />
+                      <div className="flex-1 min-w-0">
+                        <p className="truncate font-medium text-xs">{s.name}</p>
+                        <p className="text-[10px] text-muted truncate">{s.brand} &middot; {s.category} &middot; {formatPrice(s.price)}</p>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Sort dropdown */}
+            <div ref={sortRef} className="relative">
               <button
-                onClick={() => setSearch("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-muted hover:bg-surface-hover hover:text-foreground transition-colors"
-                aria-label="Clear search"
+                onClick={() => setShowSortMenu(!showSortMenu)}
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-medium transition-all whitespace-nowrap ${
+                  sortMode !== "relevance"
+                    ? "border-[var(--primary)] bg-[var(--tint)] text-[var(--primary)]"
+                    : "border-border bg-surface text-muted hover:text-foreground hover:bg-surface-hover"
+                }`}
+                aria-label="Sort deals"
               >
-                <X className="h-4 w-4" />
+                <ArrowUpDown className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">
+                  {sortMode === "relevance" ? "Sort" : sortMode === "best-deal" ? "Best deal" : sortMode === "price-low" ? "Price: Low" : sortMode === "price-high" ? "Price: High" : "Newest"}
+                </span>
+                <ChevronDown className="h-3 w-3" />
               </button>
-            )}
+              {showSortMenu && (
+                <div className="absolute right-0 z-50 mt-1 w-48 rounded-xl border border-border bg-surface shadow-xl overflow-hidden">
+                  {([
+                    { key: "relevance" as SortMode, label: "Relevance", icon: <Sparkles className="h-3.5 w-3.5" /> },
+                    { key: "best-deal" as SortMode, label: "Best deal (% off)", icon: <TrendingDown className="h-3.5 w-3.5" /> },
+                    { key: "price-low" as SortMode, label: "Price: Low to High", icon: <ArrowDown className="h-3.5 w-3.5" /> },
+                    { key: "price-high" as SortMode, label: "Price: High to Low", icon: <TrendingUp className="h-3.5 w-3.5" /> },
+                    { key: "newest" as SortMode, label: "Newest first", icon: <Clock className="h-3.5 w-3.5" /> },
+                  ]).map(({ key, label, icon }) => (
+                    <button
+                      key={key}
+                      onClick={() => { setSortMode(key); setShowSortMenu(false); }}
+                      className={`w-full text-left px-4 py-2.5 flex items-center gap-2.5 text-xs transition-colors ${
+                        sortMode === key
+                          ? "bg-[var(--tint)] text-[var(--primary)] font-semibold"
+                          : "hover:bg-surface-hover text-foreground"
+                      }`}
+                    >
+                      {icon}
+                      {label}
+                      {sortMode === key && <Check className="h-3 w-3 ml-auto" />}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </motion.div>
 
-        {/* Freshness line (spec §4) */}
+        {/* Freshness line (spec $4) */}
         {lastVerified && (
           <p className="mt-3 text-xs text-muted">
             Prices verified {formatVerifiedDate(lastVerified)} — prices and
@@ -825,11 +1066,23 @@ export default function DealsBoard({
           </p>
         )}
 
-        {/* Search result count */}
+        {/* Search result count with parsed info */}
         {search.trim() && (
-          <p className="mt-3 text-sm font-medium text-[var(--primary)]">
-            {`${totalFiltered} ${totalFiltered !== 1 ? "results" : "result"} for`} &lsquo;{search.trim()}&rsquo;
-          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <p className="text-sm font-medium text-[var(--primary)]">
+              {`${totalFiltered} ${totalFiltered !== 1 ? "results" : "result"} for`} &lsquo;{search.trim()}&rsquo;
+            </p>
+            {searchMaxPrice !== null && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
+                <DollarSign className="h-3 w-3" /> Under {formatPrice(searchMaxPrice)}
+              </span>
+            )}
+            {parsedQuery.trim() !== search.trim() && parsedQuery.trim() && (
+              <span className="text-xs text-muted">
+                Searching: &ldquo;{parsedQuery.trim()}&rdquo;
+              </span>
+            )}
+          </div>
         )}
       </div>
 
@@ -1372,10 +1625,11 @@ export default function DealsBoard({
             <DollarSign className="h-3 w-3" /> Price:
           </span>
           {([
-            { key: "under50" as PriceBand, label: "Under $50" },
             { key: "under100" as PriceBand, label: "Under $100" },
-            { key: "under250" as PriceBand, label: "Under $250" },
-            { key: "250plus" as PriceBand, label: "$250+" },
+            { key: "under300" as PriceBand, label: "$100 - $300" },
+            { key: "under500" as PriceBand, label: "$300 - $500" },
+            { key: "under1000" as PriceBand, label: "$500 - $1000" },
+            { key: "1000plus" as PriceBand, label: "$1000+" },
           ]).map(({ key, label }) => (
             <button
               key={key}
@@ -1422,11 +1676,70 @@ export default function DealsBoard({
 
       {/* Deals grid grouped by category */}
       {totalFiltered === 0 ? (
-        <div className="rounded-2xl border border-border bg-surface py-20 text-center">
-          <p className="text-lg font-semibold text-muted">No deals found</p>
-          <p className="mt-1 text-sm text-muted">
-            Try a different search or filter
-          </p>
+        <div className="rounded-2xl border border-border bg-surface py-16 px-6 text-center">
+          <div className="text-4xl mb-4">🔍</div>
+          <p className="text-lg font-semibold text-foreground">No deals match your search</p>
+          {search.trim() && (
+            <p className="mt-2 text-sm text-muted max-w-md mx-auto">
+              We couldn&apos;t find deals matching &ldquo;{search.trim()}&rdquo;
+              {searchMaxPrice !== null && <> under {formatPrice(searchMaxPrice)}</>}
+              {activeCategory && <> in {activeCategory}</>}.
+            </p>
+          )}
+          <div className="mt-5 space-y-3">
+            <p className="text-xs font-medium text-muted uppercase tracking-wider">Try these instead</p>
+            <div className="flex flex-wrap justify-center gap-2">
+              {search.trim() && (
+                <button
+                  onClick={() => setSearch("")}
+                  className="rounded-full bg-[var(--tint)] px-4 py-2 text-xs font-medium text-[var(--primary)] hover:bg-[var(--primary)] hover:text-white transition-colors"
+                >
+                  Clear search
+                </button>
+              )}
+              {activeCategory && (
+                <button
+                  onClick={() => setActiveCategory(null)}
+                  className="rounded-full bg-[var(--tint)] px-4 py-2 text-xs font-medium text-[var(--primary)] hover:bg-[var(--primary)] hover:text-white transition-colors"
+                >
+                  All categories
+                </button>
+              )}
+              {activePriceBand && (
+                <button
+                  onClick={() => setActivePriceBand(null)}
+                  className="rounded-full bg-[var(--tint)] px-4 py-2 text-xs font-medium text-[var(--primary)] hover:bg-[var(--primary)] hover:text-white transition-colors"
+                >
+                  Any price
+                </button>
+              )}
+              {filterMode !== "all" && (
+                <button
+                  onClick={() => setFilterMode("all")}
+                  className="rounded-full bg-[var(--tint)] px-4 py-2 text-xs font-medium text-[var(--primary)] hover:bg-[var(--primary)] hover:text-white transition-colors"
+                >
+                  All deals
+                </button>
+              )}
+            </div>
+            {/* Popular categories as suggestions */}
+            {search.trim() && (
+              <div className="mt-4">
+                <p className="text-xs text-muted mb-2">Browse by category</p>
+                <div className="flex flex-wrap justify-center gap-2">
+                  {allCategories.slice(0, 6).map((cat) => (
+                    <button
+                      key={cat}
+                      onClick={() => { setSearch(""); setActiveCategory(cat); }}
+                      className="rounded-full bg-surface-hover px-3 py-1.5 text-xs font-medium text-foreground hover:bg-[var(--tint)] hover:text-[var(--primary)] transition-colors"
+                    >
+                      {CATEGORY_ICONS[cat] || "📦"} {cat}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       ) : activeCategory ? (
         // Single category — flat grid
