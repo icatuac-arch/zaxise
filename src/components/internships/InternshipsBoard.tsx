@@ -698,8 +698,8 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
         )}
       </div>
 
-      {/* New Today strip */}
-      {stripPostings.length > 0 && (
+      {/* New Today strip — hidden when searching */}
+      {!search.trim() && stripPostings.length > 0 && (
         <div className="mb-6 rounded-2xl border p-5" style={{ borderColor: "var(--line)", background: "linear-gradient(135deg, var(--tint), #fff, var(--tint))" }}>
           <div className="flex items-center gap-2 mb-3">
             <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-white" style={{ background: "var(--primary)" }}>
@@ -745,8 +745,8 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
         </div>
       )}
 
-      {/* Closing Soon section */}
-      {closingSoon.length > 0 && (
+      {/* Closing Soon section — hidden when searching */}
+      {!search.trim() && closingSoon.length > 0 && (
         <div className="mb-6 rounded-2xl border-2 p-5" style={{ borderColor: "#d97706", background: "linear-gradient(135deg, #FFFBEB, #FFF, #FFFBEB)" }}>
           <div className="flex items-center gap-2 mb-3">
             <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-white" style={{ background: "#d97706" }}>
@@ -807,8 +807,8 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
         </div>
       )}
 
-      {/* New This Week section */}
-      {newThisWeek.length > 0 && (
+      {/* New This Week section — hidden when searching */}
+      {!search.trim() && newThisWeek.length > 0 && (
         <div className="mb-6 rounded-2xl border-2 p-5" style={{ borderColor: "#16a34a", background: "linear-gradient(135deg, #F0FDF4, #FFF, #F0FDF4)" }}>
           <div className="flex items-center gap-2 mb-3">
             <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-white" style={{ background: "#16a34a" }}>
