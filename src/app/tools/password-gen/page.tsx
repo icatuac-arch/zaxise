@@ -102,7 +102,16 @@ export default function PasswordGenPage() {
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null)
   const [showQR, setShowQR] = useState(false)
 
+  const [charError, setCharError] = useState('')
+
   const generate = useCallback(() => {
+    if (mode === 'random' && !lower && !upper && !digits && !symbols) {
+      setCharError('Please enable at least one character type.')
+      setPassword('')
+      setBulkPasswords([])
+      return
+    }
+    setCharError('')
     const passwords: string[] = []
     for (let i = 0; i < bulkCount; i++) {
       if (mode === 'passphrase') {
@@ -189,6 +198,11 @@ export default function PasswordGenPage() {
           </div>
         </div>
 
+        {/* Error display */}
+        {charError && (
+          <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-3 mb-4 text-sm text-red-600">{charError}</div>
+        )}
+
         {/* Main Password Display */}
         <div className="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-5 mb-4">
           <div className="flex items-center gap-2 mb-3">
@@ -204,7 +218,7 @@ export default function PasswordGenPage() {
           <div>
             <div className="flex items-center justify-between text-xs mb-1">
               <span className="text-gray-400">Strength</span>
-              <span style={{ color: strength.color }}>{strength.label}</span>
+              <span style={{ color: password ? strength.color : '#6B7280' }}>{password ? strength.label : 'No password'}</span>
             </div>
             <div className="h-2 bg-[var(--line)] rounded-full overflow-hidden">
               <div className="h-full transition-all" style={{ width: `${strength.score}%`, backgroundColor: strength.color }} />

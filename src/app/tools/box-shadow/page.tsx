@@ -124,7 +124,7 @@ export default function BoxShadowPage() {
             <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Copy CSS</span>
           </div>
-          <p className="text-center text-xs text-gray-500">&var(--green); <strong>Tip:</strong> Stack multiple shadows for depth.</p>
+          <p className="text-center text-xs text-gray-500"><strong className="text-gray-400">Tip:</strong> Stack multiple shadows for depth.</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

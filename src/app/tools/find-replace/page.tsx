@@ -125,7 +125,7 @@ export default function FindReplacePage() {
             <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Apply changes</span>
           </div>
-          <p className="text-center text-xs text-gray-500">&var(--green); <strong>Tip:</strong> Supports regex and case-sensitive search.</p>
+          <p className="text-center text-xs text-gray-500"><strong className="text-gray-400">Tip:</strong> Supports regex and case-sensitive search.</p>
         </div>
 
         {/* Source text */}

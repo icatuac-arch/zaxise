@@ -62,8 +62,8 @@ export default function TextCounterPage() {
     const sentences = text.split(/[.!?]+/).filter(s => s.trim()).length
     const paragraphs = text.split(/\n\s*\n/).filter(p => p.trim()).length
     const lines = text.split('\n').length
-    const readingMinutes = Math.max(1, Math.ceil(wordCount / 200)) // 200 wpm
-    const speakingMinutes = Math.max(1, Math.ceil(wordCount / 130)) // 130 wpm
+    const readingMinutes = wordCount === 0 ? 0 : Math.max(1, Math.ceil(wordCount / 200)) // 200 wpm
+    const speakingMinutes = wordCount === 0 ? 0 : Math.max(1, Math.ceil(wordCount / 130)) // 130 wpm
 
     // Average word length
     const avgWordLength = wordCount > 0 ? (words.reduce((s, w) => s + w.replace(/[^a-zA-Z0-9]/g, '').length, 0) / wordCount).toFixed(1) : '0'

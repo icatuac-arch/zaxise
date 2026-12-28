@@ -424,7 +424,7 @@ export default function HomeLoanPage() {
             <div className="bg-primary/10 rounded-xl p-4 text-center">
               <div className="text-xs text-muted mb-1">Total Monthly Payment</div>
               <div className="text-2xl font-bold font-mono text-primary">${fmt(calcs.totalMonthly)}</div>
-              <div className="text-xs text-muted">P&I + Tax + Ins + PMI + HOA</div>
+              <div className="text-xs text-muted">P&amp;I + Tax + Ins + PMI + HOA + Maint.</div>
             </div>
           </div>
 

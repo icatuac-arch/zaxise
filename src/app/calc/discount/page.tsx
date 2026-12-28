@@ -6,8 +6,12 @@ export default function DiscountPage() {
   const [originalPrice, setOriginalPrice] = useState('100');
   const [discountPercent, setDiscountPercent] = useState('25');
 
-  const price = parseFloat(originalPrice) || 0;
-  const discount = parseFloat(discountPercent) || 0;
+  const rawPrice = parseFloat(originalPrice) || 0;
+  const rawDiscount = parseFloat(discountPercent) || 0;
+  const priceError = rawPrice < 0 ? 'Price cannot be negative.' : '';
+  const discountError = rawDiscount < 0 ? 'Discount cannot be negative.' : rawDiscount > 100 ? 'Discount cannot exceed 100%.' : '';
+  const price = priceError ? 0 : rawPrice;
+  const discount = discountError ? 0 : rawDiscount;
   const savings = price * (discount / 100);
   const salePrice = price - savings;
 
@@ -33,6 +37,7 @@ export default function DiscountPage() {
               className="w-full px-4 py-3 border border-card-border rounded-lg text-xl font-mono focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
               placeholder="100"
             />
+            {priceError && <p className="text-red-500 text-xs mt-1">{priceError}</p>}
           </div>
           <div>
             <label className="block text-sm font-medium text-muted mb-2">Discount (%)</label>
@@ -43,6 +48,7 @@ export default function DiscountPage() {
               className="w-full px-4 py-3 border border-card-border rounded-lg text-xl font-mono focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
               placeholder="25"
             />
+            {discountError && <p className="text-red-500 text-xs mt-1">{discountError}</p>}
             <div className="flex flex-wrap gap-2 mt-2">
               {quickDiscounts.map((d) => (
                 <button
@@ -59,7 +65,7 @@ export default function DiscountPage() {
           </div>
         </div>
 
-        {price > 0 && (
+        {price > 0 && !priceError && !discountError && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="bg-green-50 rounded-xl p-4 text-center">
               <div className="text-sm text-muted mb-1">Sale Price</div>

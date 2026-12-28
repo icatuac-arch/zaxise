@@ -200,14 +200,16 @@ function QuickConverter({ id }: { id: string }) {
 
   const handleA = (raw: string) => {
     setValA(raw)
+    if (raw.trim() === '') { setValB(''); return }
     const n = parseFloat(raw)
-    setValB(raw === '' || isNaN(n) ? '' : conv.toB(n).toFixed(2))
+    setValB(isNaN(n) ? '' : conv.toB(n).toFixed(2))
   }
 
   const handleB = (raw: string) => {
     setValB(raw)
+    if (raw.trim() === '') { setValA(''); return }
     const n = parseFloat(raw)
-    setValA(raw === '' || isNaN(n) ? '' : conv.toA(n).toFixed(2))
+    setValA(isNaN(n) ? '' : conv.toA(n).toFixed(2))
   }
 
   return (

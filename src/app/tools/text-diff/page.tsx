@@ -189,7 +189,7 @@ export default function TextDiffPage() {
             <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>See character differences</span>
           </div>
-          <p className="text-center text-xs text-gray-500">&var(--green); <strong>Tip:</strong> Character-level diff, not just line-level.</p>
+          <p className="text-center text-xs text-gray-500"><strong className="text-gray-400">Tip:</strong> Character-level diff, not just line-level.</p>
         </div>
 
         {/* Diff level toggle */}

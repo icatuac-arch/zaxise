@@ -132,7 +132,7 @@ export default function DiffCheckerPage() {
             <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>See differences</span>
           </div>
-          <p className="text-center text-xs text-gray-500">&var(--green); <strong>Tip:</strong> Highlights additions, deletions, and changes line by line.</p>
+          <p className="text-center text-xs text-gray-500"><strong className="text-gray-400">Tip:</strong> Highlights additions, deletions, and changes line by line.</p>
         </div>
 
         {/* Controls */}

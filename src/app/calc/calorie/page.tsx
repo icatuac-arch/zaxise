@@ -126,7 +126,7 @@ export default function CaloriePage() {
       <div className="bg-card border border-card-border rounded-xl p-6">
         <h2 className="text-lg font-semibold text-dark mb-3">Formula (Mifflin-St Jeor)</h2>
         <div className="space-y-2">
-          <div className="bg-background rounded-lg p-3 font-mono text-sm text-dark-light">Male BMR = 10 x weight(kg) + 6.25 x height(cm) - 5 x age - 5</div>
+          <div className="bg-background rounded-lg p-3 font-mono text-sm text-dark-light">Male BMR = 10 x weight(kg) + 6.25 x height(cm) - 5 x age + 5</div>
           <div className="bg-background rounded-lg p-3 font-mono text-sm text-dark-light">Female BMR = 10 x weight(kg) + 6.25 x height(cm) - 5 x age - 161</div>
           <div className="bg-background rounded-lg p-3 font-mono text-sm text-dark-light">TDEE = BMR x Activity Multiplier</div>
         </div>

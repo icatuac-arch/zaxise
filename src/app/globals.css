@@ -460,6 +460,38 @@ select:focus-visible {
 }
 .tools-section ::selection { background: rgba(99, 102, 241, 0.2); color: #111827; }
 
+/* Force dark-theme text classes to dark text on light tools background */
+.tools-section .text-white { color: #1F2937 !important; }
+.tools-section .text-slate-200,
+.tools-section .text-slate-300,
+.tools-section .text-gray-300 { color: #374151 !important; }
+.tools-section .text-gray-400 { color: #6B7280 !important; }
+.tools-section .text-gray-500 { color: #9CA3AF !important; }
+.tools-section .text-gray-600 { color: #9CA3AF !important; }
+
+/* Preserve white text on explicitly dark/gradient backgrounds */
+.tools-section [class*="bg-gradient-to"] .text-white,
+.tools-section [class*="bg-indigo"] .text-white,
+.tools-section [class*="bg-violet"] .text-white,
+.tools-section [class*="bg-purple"] .text-white,
+.tools-section [class*="bg-green"] .text-white,
+.tools-section [class*="bg-red"] .text-white,
+.tools-section [class*="bg-amber"] .text-white,
+.tools-section [class*="bg-blue"] .text-white,
+.tools-section [class*="bg-pink"] .text-white,
+.tools-section [class*="bg-emerald"] .text-white,
+.tools-section [class*="bg-slate-6"] .text-white,
+.tools-section [class*="bg-slate-7"] .text-white,
+.tools-section [class*="bg-slate-8"] .text-white { color: #FFFFFF !important; }
+
+/* Tools section inputs — ensure readable text */
+.tools-section input,
+.tools-section select,
+.tools-section textarea { color: #1F2937 !important; }
+.tools-section input::placeholder,
+.tools-section textarea::placeholder { color: #9CA3AF !important; }
+.tools-section option { color: #1F2937 !important; background: #FFFFFF !important; }
+
 /* Card hover effect for tools */
 .tools-section .card-premium { transition: all 0.3s ease; }
 .tools-section .card-premium:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08); border-color: #6366F1; }

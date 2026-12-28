@@ -9,7 +9,9 @@ export default function TipPage() {
 
   const billAmt = parseFloat(bill) || 0;
   const tipPct = parseFloat(tipPercent) || 0;
-  const numPeople = Math.max(1, parseInt(people) || 1);
+  const rawPeople = parseInt(people) || 0;
+  const peopleError = rawPeople <= 0 && people.trim() !== '' ? 'Number of people must be at least 1.' : '';
+  const numPeople = rawPeople > 0 ? rawPeople : 1;
 
   const tipAmount = billAmt * (tipPct / 100);
   const total = billAmt + tipAmount;
@@ -72,10 +74,11 @@ export default function TipPage() {
               className="w-full px-4 py-3 border border-card-border rounded-lg text-xl font-mono focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
               placeholder="1"
             />
+            {peopleError && <p className="text-red-500 text-xs mt-1">{peopleError}</p>}
           </div>
         </div>
 
-        {billAmt > 0 && (
+        {billAmt > 0 && !peopleError && (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="bg-primary/10 rounded-xl p-4 text-center">
               <div className="text-xs text-muted mb-1">Tip Amount</div>

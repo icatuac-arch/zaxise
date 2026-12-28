@@ -7,6 +7,7 @@ export default function HeartRatePage() {
   const [restingHR, setRestingHR] = useState('60');
 
   const a = parseFloat(age) || 0;
+  const ageError = a > 120 ? 'Age cannot exceed 120.' : a < 0 ? 'Age cannot be negative.' : '';
   const rhr = parseFloat(restingHR) || 60;
   const maxHR = 220 - a;
 
@@ -33,6 +34,7 @@ export default function HeartRatePage() {
           <div>
             <label className="block text-sm font-medium text-muted mb-2">Age</label>
             <input type="number" value={age} onChange={(e) => setAge(e.target.value)} className="w-full px-4 py-3 border border-card-border rounded-lg text-xl font-mono focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" />
+            {ageError && <p className="text-red-500 text-xs mt-1">{ageError}</p>}
           </div>
           <div>
             <label className="block text-sm font-medium text-muted mb-2">Resting Heart Rate (bpm)</label>
@@ -40,7 +42,7 @@ export default function HeartRatePage() {
           </div>
         </div>
 
-        {a > 0 && (
+        {a > 0 && !ageError && (
           <>
             <div className="bg-primary/10 rounded-xl p-4 text-center mb-6">
               <div className="text-sm text-muted mb-1">Maximum Heart Rate</div>

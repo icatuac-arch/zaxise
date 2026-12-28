@@ -14,10 +14,23 @@ export default function NumberBasePage() {
     if (!val) {
       decimalValue = 0;
     } else {
-      decimalValue = parseInt(val, parseInt(inputBase));
-      if (isNaN(decimalValue)) {
+      // Validate that all characters are valid for the selected base
+      const validChars: Record<string, RegExp> = {
+        '2': /^-?[01]+$/,
+        '8': /^-?[0-7]+$/,
+        '10': /^-?[0-9]+$/,
+        '16': /^-?[0-9a-fA-F]+$/,
+      };
+      const pattern = validChars[inputBase];
+      if (pattern && !pattern.test(val)) {
         parseError = true;
         decimalValue = 0;
+      } else {
+        decimalValue = parseInt(val, parseInt(inputBase));
+        if (isNaN(decimalValue)) {
+          parseError = true;
+          decimalValue = 0;
+        }
       }
     }
   } catch {
@@ -68,7 +81,7 @@ export default function NumberBasePage() {
               className="w-full px-4 py-3 border border-card-border rounded-lg text-xl font-mono focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
               placeholder={inputBase === '2' ? '11111111' : inputBase === '16' ? 'FF' : inputBase === '8' ? '377' : '255'}
             />
-            {parseError && <div className="text-red-500 text-xs mt-1">Invalid input for selected base</div>}
+            {parseError && <div className="text-red-500 text-xs mt-1">Invalid input for base {inputBase}. {inputBase === '2' ? 'Use only 0-1.' : inputBase === '8' ? 'Use only 0-7.' : inputBase === '10' ? 'Use only 0-9.' : 'Use only 0-9 and A-F.'}</div>}
           </div>
         </div>
 

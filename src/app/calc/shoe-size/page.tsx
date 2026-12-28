@@ -41,6 +41,12 @@ export default function ShoeSizePage() {
     return diff < closestDiff ? row : closest;
   }, sizeChart[0]);
 
+  // Check if input is out of range
+  const minSize = sizeChart[0][system] as number;
+  const maxSize = sizeChart[sizeChart.length - 1][system] as number;
+  const outOfRange = inputSize > 0 && (inputSize < minSize || inputSize > maxSize);
+  const systemLabel = system === 'usMen' ? 'US Men' : system === 'usWomen' ? 'US Women' : system === 'uk' ? 'UK' : system === 'eu' ? 'EU' : 'CM';
+
   const systems = [
     { label: 'US Men', value: 'usMen' as const },
     { label: 'US Women', value: 'usWomen' as const },
@@ -72,7 +78,12 @@ export default function ShoeSizePage() {
           </div>
         </div>
 
-        {inputSize > 0 && (
+        {outOfRange && (
+          <div className="mb-4 px-4 py-3 bg-amber-50 border border-amber-300 rounded-lg text-sm text-amber-800">
+            Size {sizeValue} {systemLabel} is out of range. Supported range: {minSize} &ndash; {maxSize} {systemLabel}.
+          </div>
+        )}
+        {inputSize > 0 && !outOfRange && (
           <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
             <div className={`rounded-xl p-4 text-center ${system === 'usMen' ? 'bg-primary/10 ring-2 ring-primary' : 'bg-background'}`}>
               <div className="text-xs text-muted mb-1">US Men</div>

@@ -19,8 +19,11 @@ export default function RecipeScalerPage() {
     { name: 'Milk', amount: '1.5', unit: 'cups' },
   ]);
 
-  const origServ = parseFloat(originalServings) || 1;
-  const desServ = parseFloat(desiredServings) || 1;
+  const origServRaw = parseFloat(originalServings) || 0;
+  const desServRaw = parseFloat(desiredServings) || 0;
+  const servingsError = origServRaw <= 0 ? 'Original servings must be greater than 0.' : desServRaw <= 0 ? 'Desired servings must be greater than 0.' : '';
+  const origServ = origServRaw > 0 ? origServRaw : 1;
+  const desServ = desServRaw > 0 ? desServRaw : 1;
   const multiplier = desServ / origServ;
 
   const updateIngredient = (index: number, field: keyof Ingredient, value: string) => {
@@ -65,7 +68,11 @@ export default function RecipeScalerPage() {
           </div>
           <div className="bg-primary/10 rounded-xl p-4 flex flex-col items-center justify-center">
             <div className="text-sm text-muted mb-1">Multiplier</div>
-            <div className="text-2xl font-bold font-mono text-primary">{multiplier.toFixed(2)}x</div>
+            {servingsError ? (
+              <div className="text-sm font-semibold text-red-600">{servingsError}</div>
+            ) : (
+              <div className="text-2xl font-bold font-mono text-primary">{multiplier.toFixed(2)}x</div>
+            )}
           </div>
         </div>
 

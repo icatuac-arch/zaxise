@@ -28,22 +28,29 @@ export default function FractionPage() {
   const [simpDen, setSimpDen] = useState('18');
 
   const n1 = parseInt(num1) || 0;
-  const d1 = parseInt(den1) || 1;
+  const d1 = parseInt(den1) || 0;
   const n2 = parseInt(num2) || 0;
-  const d2 = parseInt(den2) || 1;
+  const d2 = parseInt(den2) || 0;
+
+  const den1Zero = d1 === 0;
+  const den2Zero = d2 === 0;
+  const divByZero = op === '/' && n2 === 0;
+  const fractionError = den1Zero ? 'First denominator cannot be zero.' : den2Zero ? 'Second denominator cannot be zero.' : divByZero ? 'Cannot divide by zero (second numerator is 0).' : '';
 
   let resultNum = 0;
   let resultDen = 1;
 
-  switch (op) {
-    case '+': resultNum = n1 * d2 + n2 * d1; resultDen = d1 * d2; break;
-    case '-': resultNum = n1 * d2 - n2 * d1; resultDen = d1 * d2; break;
-    case '*': resultNum = n1 * n2; resultDen = d1 * d2; break;
-    case '/': resultNum = n1 * d2; resultDen = d1 * n2; break;
+  if (!fractionError) {
+    switch (op) {
+      case '+': resultNum = n1 * d2 + n2 * d1; resultDen = d1 * d2; break;
+      case '-': resultNum = n1 * d2 - n2 * d1; resultDen = d1 * d2; break;
+      case '*': resultNum = n1 * n2; resultDen = d1 * d2; break;
+      case '/': resultNum = n1 * d2; resultDen = d1 * n2; break;
+    }
   }
 
-  const [simpResultNum, simpResultDen] = resultDen !== 0 ? simplify(resultNum, resultDen) : [0, 0];
-  const decimal = resultDen !== 0 ? (resultNum / resultDen) : 0;
+  const [simpResultNum, simpResultDen] = !fractionError && resultDen !== 0 ? simplify(resultNum, resultDen) : [0, 0];
+  const decimal = !fractionError && resultDen !== 0 ? (resultNum / resultDen) : 0;
 
   // Simplify standalone
   const sn = parseInt(simpNum) || 0;
@@ -95,14 +102,20 @@ export default function FractionPage() {
 
           {/* Result */}
           <div className="flex flex-col items-center gap-1 bg-primary/10 rounded-xl p-3 min-w-[100px]">
-            <div className="text-2xl font-bold font-mono text-primary">{simpResultNum}</div>
-            {simpResultDen !== 1 && simpResultDen !== 0 && (
+            {fractionError ? (
+              <div className="text-sm font-semibold text-red-600">{fractionError}</div>
+            ) : (
               <>
-                <div className="w-12 h-px bg-primary"></div>
-                <div className="text-2xl font-bold font-mono text-primary">{simpResultDen}</div>
+                <div className="text-2xl font-bold font-mono text-primary">{simpResultNum}</div>
+                {simpResultDen !== 1 && simpResultDen !== 0 && (
+                  <>
+                    <div className="w-12 h-px bg-primary"></div>
+                    <div className="text-2xl font-bold font-mono text-primary">{simpResultDen}</div>
+                  </>
+                )}
+                <div className="text-xs text-muted mt-1">= {decimal.toFixed(6).replace(/\.?0+$/, '')}</div>
               </>
             )}
-            <div className="text-xs text-muted mt-1">= {decimal.toFixed(6).replace(/\.?0+$/, '')}</div>
           </div>
         </div>
       </div>

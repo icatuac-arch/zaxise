@@ -117,6 +117,19 @@ export default function PdfSplitPage() {
         return
       }
 
+      // Validate that at least some pages are within range
+      const hasValidPages = ranges.some(([start, end]) => {
+        for (let p = start; p <= end; p++) {
+          if (p >= 1 && p <= pageCount) return true
+        }
+        return false
+      })
+      if (!hasValidPages) {
+        setError(`All requested pages are out of range. This PDF only has ${pageCount} page${pageCount !== 1 ? 's' : ''}.`)
+        setSplitting(false)
+        return
+      }
+
       let i = 0
       for (const [start, end] of ranges) {
         i++

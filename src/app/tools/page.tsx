@@ -226,12 +226,11 @@ export default function ToolsHomePage() {
 
   const filtered = useMemo(() => {
     if (!search.trim()) return null
-    return ALL_TOOLS.filter(
-      (t) =>
-        t.name.toLowerCase().includes(search.toLowerCase()) ||
-        t.desc.toLowerCase().includes(search.toLowerCase()) ||
-        (t.category && t.category.toLowerCase().includes(search.toLowerCase()))
-    )
+    const words = search.toLowerCase().trim().split(/\s+/).filter(Boolean)
+    return ALL_TOOLS.filter((t) => {
+      const haystack = `${t.name} ${t.desc} ${t.category || ''}`.toLowerCase()
+      return words.every((word) => haystack.includes(word))
+    })
   }, [search])
 
   const popularTools = useMemo(() => {

@@ -52,8 +52,8 @@ function buildContent(
   event: EventData,
 ): string {
   switch (tab) {
-    case 'url': return url || 'https://example.com'
-    case 'text': return text || 'Hello World'
+    case 'url': return (url && url !== 'https://' && url !== 'http://') ? url : ''
+    case 'text': return text || ''
     case 'wifi': {
       const hidden = wifi.hidden ? 'H:true' : ''
       return `WIFI:T:${wifi.encryption};S:${wifi.ssid};P:${wifi.password};${hidden};`

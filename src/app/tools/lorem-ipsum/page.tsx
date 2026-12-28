@@ -72,11 +72,11 @@ export default function LoremIpsumPage() {
       for (let i = 0; i < count; i++) result.push(genParagraph())
     }
     let text = result.join('\n\n')
-    if (startWithLorem && style === 'latin') {
+    if (startWithLorem && style === 'latin' && unit !== 'words') {
       text = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. ' + text
     }
     if (htmlWrap && unit === 'paragraphs') {
-      text = result.map(p => `<p>${startWithLorem && style === 'latin' && result.indexOf(p) === 0 ? 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. ' + p : p}</p>`).join('\n\n')
+      text = result.map((p, i) => `<p>${startWithLorem && style === 'latin' && i === 0 ? 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. ' + p : p}</p>`).join('\n\n')
     }
     setOutput(text)
   }

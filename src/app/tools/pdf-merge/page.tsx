@@ -50,11 +50,17 @@ export default function PdfMergePage() {
     try { localStorage.setItem(HISTORY_KEY, JSON.stringify(updated)) } catch {}
   }
 
+  const [fileError, setFileError] = useState('')
+
   const addFiles = async (files: FileList | File[]) => {
     const { PDFDocument } = await import('pdf-lib')
     const newItems: PDFItem[] = []
+    const rejected: string[] = []
     for (const file of Array.from(files)) {
-      if (file.type !== 'application/pdf') continue
+      if (file.type !== 'application/pdf') {
+        rejected.push(file.name)
+        continue
+      }
       let pageCount: number | null = null
       try {
         const bytes = await file.arrayBuffer()
@@ -65,6 +71,11 @@ export default function PdfMergePage() {
     }
     setItems(prev => [...prev, ...newItems])
     setTotalMergedPages(null)
+    if (rejected.length > 0) {
+      setFileError(`Skipped non-PDF file${rejected.length > 1 ? 's' : ''}: ${rejected.join(', ')}. Only PDF files are supported.`)
+    } else {
+      setFileError('')
+    }
   }
 
   const move = (id: string, dir: 'up' | 'down') => {
@@ -195,6 +206,10 @@ export default function PdfMergePage() {
             <p className="text-xs text-gray-500 mt-1">Files will be merged in the order shown below</p>
           </label>
         </div>
+
+        {fileError && (
+          <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-3 mb-4 text-sm text-red-600">{fileError}</div>
+        )}
 
         {items.length > 0 && (
           <>

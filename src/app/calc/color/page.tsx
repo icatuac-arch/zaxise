@@ -62,9 +62,12 @@ export default function ColorPage() {
   const [l, setL] = useState('60');
   const [activeInput, setActiveInput] = useState<'hex' | 'rgb' | 'hsl'>('hex');
 
+  const [hexError, setHexError] = useState('');
+
   const syncFromHex = (hexVal: string) => {
     const rgb = hexToRgb(hexVal);
     if (rgb) {
+      setHexError('');
       setR(rgb.r.toString());
       setG(rgb.g.toString());
       setB(rgb.b.toString());
@@ -72,6 +75,13 @@ export default function ColorPage() {
       setH(hsl.h.toString());
       setS(hsl.s.toString());
       setL(hsl.l.toString());
+    } else {
+      const stripped = hexVal.replace('#', '');
+      if (stripped.length >= 6) {
+        setHexError('Invalid hex color. Use 0-9 and A-F only.');
+      } else {
+        setHexError('');
+      }
     }
   };
 
@@ -127,9 +137,10 @@ export default function ColorPage() {
               value={hex}
               onChange={(e) => { setHex(e.target.value); setActiveInput('hex'); syncFromHex(e.target.value); }}
               onFocus={() => setActiveInput('hex')}
-              className="w-full px-4 py-3 border border-card-border rounded-lg text-xl font-mono focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+              className={`w-full px-4 py-3 border rounded-lg text-xl font-mono focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent ${hexError ? 'border-red-400' : 'border-card-border'}`}
               placeholder="#3B82F6"
             />
+            {hexError && <p className="text-red-500 text-xs mt-1">{hexError}</p>}
           </div>
 
           {/* RGB */}
