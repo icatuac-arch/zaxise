@@ -104,16 +104,22 @@ function fuzzyMatch(query: string, target: string): boolean {
   const qWords = q.split(/\s+/).filter(Boolean);
   const tWords = t.split(/\s+/).filter(Boolean);
   return qWords.every(qw => {
-    // Direct substring match against normalized target
-    if (t.includes(qw)) return true;
-    // Check each target word for fuzzy match
-    return tWords.some(tw => {
-      if (tw.includes(qw) || qw.includes(tw)) return true;
-      // Levenshtein: only for words 4+ chars, tolerance 1 for 4-6, 2 for 7+
-      if (qw.length < 4) return false; // short words must match exactly
-      const maxDist = qw.length <= 6 ? 1 : 2;
-      return levenshtein(qw, tw) <= maxDist;
-    });
+    // Direct substring match — query word must be 3+ chars to substring match
+    if (qw.length >= 3 && t.includes(qw)) return true;
+    // Exact word match
+    if (tWords.some(tw => tw === qw)) return true;
+    // Fuzzy: only for query words 4+ chars, target word must be similar length
+    if (qw.length >= 4) {
+      return tWords.some(tw => {
+        // Target word must be within 2 chars length of query word
+        if (Math.abs(tw.length - qw.length) > 2) return false;
+        // Target word contains query word (e.g. "airpod" in "airpods")
+        if (tw.includes(qw)) return true;
+        const maxDist = qw.length <= 6 ? 1 : 2;
+        return levenshtein(qw, tw) <= maxDist;
+      });
+    }
+    return false;
   });
 }
 
