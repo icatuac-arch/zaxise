@@ -61,7 +61,7 @@ export default function PdfRotatePage() {
   }
 
   const renderThumbnail = async (pdfjsLib: any, data: ArrayBuffer, pageNum: number, rot: number): Promise<string> => {
-    const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(data) }).promise
+    const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(data.slice(0)) }).promise
     const page = await pdf.getPage(pageNum)
     const scale = 0.5
     const viewport = page.getViewport({ scale, rotation: rot })
@@ -84,13 +84,14 @@ export default function PdfRotatePage() {
       const bytes = await f.arrayBuffer()
       setPdfBytes(bytes.slice(0))
       const pdfjsLib = await loadPdfJs()
-      const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(bytes) }).promise
+      const safeCopy = bytes.slice(0)
+      const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(safeCopy) }).promise
       const total = pdf.numPages
       pdf.destroy()
 
       const infos: PageInfo[] = []
       for (let i = 0; i < total; i++) {
-        const thumb = await renderThumbnail(pdfjsLib, bytes, i + 1, 0)
+        const thumb = await renderThumbnail(pdfjsLib, safeCopy, i + 1, 0)
         infos.push({ index: i, rotation: 0, thumbnail: thumb })
       }
       setPages(infos)

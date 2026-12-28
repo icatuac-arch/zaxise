@@ -1133,12 +1133,12 @@ export default function MarsHome() {
         <h2 className="text-xl font-bold text-gray-900 mb-5">Most Popular Tools</h2>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           {[
-            { emoji: '\u{1F550}', title: 'World Clock', desc: 'Current time in cities worldwide', href: '/world-clock', border: 'border-l-blue-500' },
-            { emoji: '\u{1F504}', title: 'Time Zone Converter', desc: 'Convert between any time zones', href: '/timezone-compare', border: 'border-l-purple-500' },
-            { emoji: '\u{1F382}', title: 'Age Calculator', desc: 'Calculate your exact age', href: '/age-calculator', border: 'border-l-pink-500' },
-            { emoji: '\u{1F4C5}', title: 'Date Calculator', desc: 'Days between any two dates', href: '/date-difference', border: 'border-l-green-500' },
-            { emoji: '\u23F1\uFE0F', title: 'Countdown Timer', desc: 'Count down to any date', href: '/countdown', border: 'border-l-amber-500' },
-            { emoji: '\u{1F305}', title: 'Sunrise & Sunset', desc: 'Sun times for your location', href: '/sunrise-sunset', border: 'border-l-orange-500' },
+            { emoji: '\u{1F550}', title: 'World Clock', desc: 'Current time in cities worldwide', href: '/time/world-clock', border: 'border-l-blue-500' },
+            { emoji: '\u{1F504}', title: 'Time Zone Converter', desc: 'Convert between any time zones', href: '/time/timezone-compare', border: 'border-l-purple-500' },
+            { emoji: '\u{1F382}', title: 'Age Calculator', desc: 'Calculate your exact age', href: '/time/age-calculator', border: 'border-l-pink-500' },
+            { emoji: '\u{1F4C5}', title: 'Date Calculator', desc: 'Days between any two dates', href: '/time/date-difference', border: 'border-l-green-500' },
+            { emoji: '\u23F1\uFE0F', title: 'Countdown Timer', desc: 'Count down to any date', href: '/time/countdown', border: 'border-l-amber-500' },
+            { emoji: '\u{1F305}', title: 'Sunrise & Sunset', desc: 'Sun times for your location', href: '/time/sunrise-sunset', border: 'border-l-orange-500' },
           ].map((tool) => (
             <Link
               key={tool.href}
@@ -1418,10 +1418,10 @@ export default function MarsHome() {
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { emoji: '\u{1F6F0}\uFE0F', title: 'ISS Tracker', desc: 'Track the International Space Station live', href: '/iss-tracker', color: 'bg-cyan-50 border-cyan-200', textColor: 'text-cyan-700' },
-            { emoji: '\u{1F311}', title: 'Eclipse Calendar', desc: 'Upcoming solar & lunar eclipses', href: '/eclipses', color: 'bg-gray-50 border-gray-200', textColor: 'text-gray-700' },
-            { emoji: '\u{1FA90}', title: 'Solar System', desc: 'Explore planets and their details', href: '/solar-system', color: 'bg-orange-50 border-orange-200', textColor: 'text-orange-700' },
-            { emoji: '\u{1F320}', title: 'Meteor Showers', desc: 'Next meteor shower dates', href: '/meteor-showers', color: 'bg-indigo-50 border-indigo-200', textColor: 'text-indigo-700' },
+            { emoji: '\u{1F6F0}\uFE0F', title: 'ISS Tracker', desc: 'Track the International Space Station live', href: '/time/iss-tracker', color: 'bg-cyan-50 border-cyan-200', textColor: 'text-cyan-700' },
+            { emoji: '\u{1F311}', title: 'Eclipse Calendar', desc: 'Upcoming solar & lunar eclipses', href: '/time/eclipses', color: 'bg-gray-50 border-gray-200', textColor: 'text-gray-700' },
+            { emoji: '\u{1FA90}', title: 'Solar System', desc: 'Explore planets and their details', href: '/time/solar-system', color: 'bg-orange-50 border-orange-200', textColor: 'text-orange-700' },
+            { emoji: '\u{1F320}', title: 'Meteor Showers', desc: 'Next meteor shower dates', href: '/time/meteor-showers', color: 'bg-indigo-50 border-indigo-200', textColor: 'text-indigo-700' },
           ].map((card) => (
             <Link
               key={card.href}
@@ -1446,11 +1446,11 @@ export default function MarsHome() {
         </h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
           {[
-            { emoji: '\u{1F30D}', title: 'Timezone Challenge', href: '/quiz/timezone', bg: 'bg-blue-500' },
-            { emoji: '\u{1F680}', title: 'Space Trivia', href: '/quiz/space', bg: 'bg-orange-500' },
-            { emoji: '\u{1F3C1}', title: 'Flags & Countries', href: '/quiz/flags', bg: 'bg-green-500' },
-            { emoji: '\u{1F319}', title: 'Moon & Eclipse', href: '/quiz/moon', bg: 'bg-yellow-500' },
-            { emoji: '\u{1F52D}', title: 'Astronomy', href: '/quiz/astronomy', bg: 'bg-cyan-500' },
+            { emoji: '\u{1F30D}', title: 'Timezone Challenge', href: '/time/quiz/timezone', bg: 'bg-blue-500' },
+            { emoji: '\u{1F680}', title: 'Space Trivia', href: '/time/quiz/space', bg: 'bg-orange-500' },
+            { emoji: '\u{1F3C1}', title: 'Flags & Countries', href: '/time/quiz/flags', bg: 'bg-green-500' },
+            { emoji: '\u{1F319}', title: 'Moon & Eclipse', href: '/time/quiz/moon', bg: 'bg-yellow-500' },
+            { emoji: '\u{1F52D}', title: 'Astronomy', href: '/time/quiz/astronomy', bg: 'bg-cyan-500' },
           ].map((quiz) => (
             <Link
               key={quiz.href}
@@ -1472,14 +1472,14 @@ export default function MarsHome() {
         </h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {[
-            { icon: Clock, title: 'Clocks & Timers', desc: 'World clock, stopwatch, alarms', href: '/world-clock', color: 'text-blue-600' },
-            { icon: ArrowLeftRight, title: 'Time Zones', desc: 'Convert, compare, find zones', href: '/timezone-map', color: 'text-purple-600' },
-            { icon: CalendarDays, title: 'Dates & Calendar', desc: 'Calendars, holidays, date math', href: '/calendar', color: 'text-green-600' },
-            { icon: Telescope, title: 'Astronomy', desc: 'Sun, moon, eclipses, stars', href: '/astronomy', color: 'text-orange-600' },
-            { icon: Rocket, title: 'Space', desc: 'Planets, ISS, exploration', href: '/solar-system', color: 'text-red-600' },
-            { icon: Zap, title: 'Quizzes', desc: 'Test your knowledge', href: '/quiz/timezone', color: 'text-yellow-600' },
-            { icon: Calculator, title: 'Converters', desc: 'Unix time, Julian date, more', href: '/unix-timestamp', color: 'text-cyan-600' },
-            { icon: Sparkles, title: 'Fun & More', desc: 'Random facts, space news', href: '/news', color: 'text-pink-600' },
+            { icon: Clock, title: 'Clocks & Timers', desc: 'World clock, stopwatch, alarms', href: '/time/world-clock', color: 'text-blue-600' },
+            { icon: ArrowLeftRight, title: 'Time Zones', desc: 'Convert, compare, find zones', href: '/time/timezone-map', color: 'text-purple-600' },
+            { icon: CalendarDays, title: 'Dates & Calendar', desc: 'Calendars, holidays, date math', href: '/time/calendar', color: 'text-green-600' },
+            { icon: Telescope, title: 'Astronomy', desc: 'Sun, moon, eclipses, stars', href: '/time/astronomy', color: 'text-orange-600' },
+            { icon: Rocket, title: 'Space', desc: 'Planets, ISS, exploration', href: '/time/solar-system', color: 'text-red-600' },
+            { icon: Zap, title: 'Quizzes', desc: 'Test your knowledge', href: '/time/quiz/timezone', color: 'text-yellow-600' },
+            { icon: Calculator, title: 'Converters', desc: 'Unix time, Julian date, more', href: '/time/unix-timestamp', color: 'text-cyan-600' },
+            { icon: Sparkles, title: 'Fun & More', desc: 'Random facts, space news', href: '/time/news', color: 'text-pink-600' },
           ].map(({ icon: Icon, title, desc, href, color }) => (
             <Link
               key={href}

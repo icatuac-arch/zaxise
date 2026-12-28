@@ -457,6 +457,19 @@ select:focus-visible {
   --color-card: #FFFFFF;
   --color-card-border: #E5E7EB;
   --color-muted: #6B7280;
+  /* Force light theme variables so dark Jayoti themes don't leak in */
+  --paper: #F8FAFC;
+  --ink: #1F2937;
+  --line: #E5E7EB;
+  --surface: #FFFFFF;
+  --tint: #F1F5F9;
+  --muted: #6B7280;
+  --primary: #6366F1;
+  --primary-hover: #4F46E5;
+  --focus-ring: rgba(99, 102, 241, 0.3);
+  --card-bg: #FFFFFF;
+  --card-border: #E5E7EB;
+  --dark-bg: #F8FAFC;
 }
 .tools-section ::selection { background: rgba(99, 102, 241, 0.2); color: #111827; }
 
