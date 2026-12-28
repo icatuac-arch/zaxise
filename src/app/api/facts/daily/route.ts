@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAllFacts } from "../../../../lib/facts/facts";
-import { CATEGORIES } from "../../../../lib/schema";
+import { getAllFactsBundled } from "@/lib/facts/all-facts-loader";
 
 /**
  * Deterministic integer hash of a string (djb2 variant).
@@ -19,7 +18,7 @@ function hashString(str: string): number {
  * The selection is fully deterministic — same date always yields the same 5 facts.
  */
 function getDailyFacts(dateStr: string) {
-  const allFacts = getAllFacts();
+  const allFacts = getAllFactsBundled();
 
   // Build a category → facts map
   const byCategory: Record<string, typeof allFacts> = {};
@@ -28,8 +27,8 @@ function getDailyFacts(dateStr: string) {
     byCategory[fact.category].push(fact);
   }
 
-  const availableCategories = CATEGORIES.filter(
-    (c) => (byCategory[c]?.length ?? 0) > 0
+  const availableCategories = Object.keys(byCategory).filter(
+    (c) => byCategory[c].length > 0
   );
 
   // Pick 5 distinct categories using the date hash + a per-slot seed
