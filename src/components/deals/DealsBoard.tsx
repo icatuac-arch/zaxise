@@ -146,6 +146,8 @@ export default function DealsBoard({
   giftBundles = [],
 }: DealsBoardProps) {
   const [search, setSearch] = useState("");
+  const [fromPrice, setFromPrice] = useState("");
+  const [toPrice, setToPrice] = useState("");
   const [sortMode, setSortMode] = useState<SortMode>("relevance");
   const [showSortMenu, setShowSortMenu] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -561,6 +563,16 @@ export default function DealsBoard({
   // Apply inline price constraint from search query (e.g. "laptop under $800")
   if (searchMaxPrice !== null) {
     filtered = filtered.filter((d) => d.price_current > 0 && d.price_current <= searchMaxPrice);
+  }
+
+  // Apply visible From/To price range
+  const fromPriceNum = fromPrice ? parseFloat(fromPrice) : null;
+  const toPriceNum = toPrice ? parseFloat(toPrice) : null;
+  if (fromPriceNum !== null && !isNaN(fromPriceNum)) {
+    filtered = filtered.filter((d) => d.price_current >= fromPriceNum);
+  }
+  if (toPriceNum !== null && !isNaN(toPriceNum)) {
+    filtered = filtered.filter((d) => d.price_current > 0 && d.price_current <= toPriceNum);
   }
 
   if (filterMode === "historical-low") {
@@ -1012,6 +1024,44 @@ export default function DealsBoard({
               )}
             </div>
 
+            {/* From/To Price */}
+            <div className="flex items-center gap-1.5">
+              <div className="relative">
+                <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-muted">$</span>
+                <input
+                  type="number"
+                  min={0}
+                  placeholder="From"
+                  value={fromPrice}
+                  onChange={(e) => setFromPrice(e.target.value)}
+                  className="w-20 sm:w-24 rounded-xl border border-border bg-surface py-2.5 pl-6 pr-2 text-sm text-foreground placeholder:text-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                  aria-label="From price"
+                />
+              </div>
+              <span className="text-xs text-muted">–</span>
+              <div className="relative">
+                <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-muted">$</span>
+                <input
+                  type="number"
+                  min={0}
+                  placeholder="To"
+                  value={toPrice}
+                  onChange={(e) => setToPrice(e.target.value)}
+                  className="w-20 sm:w-24 rounded-xl border border-border bg-surface py-2.5 pl-6 pr-2 text-sm text-foreground placeholder:text-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                  aria-label="To price"
+                />
+              </div>
+              {(fromPrice || toPrice) && (
+                <button
+                  onClick={() => { setFromPrice(""); setToPrice(""); }}
+                  className="rounded-lg p-1.5 text-muted hover:text-foreground hover:bg-surface-hover transition-colors"
+                  aria-label="Clear price range"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+
             {/* Sort dropdown */}
             <div ref={sortRef} className="relative">
               <button
@@ -1066,21 +1116,35 @@ export default function DealsBoard({
           </p>
         )}
 
-        {/* Search result count with parsed info */}
-        {search.trim() && (
+        {/* Search result count with active filters */}
+        {(search.trim() || fromPrice || toPrice) && (
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <p className="text-sm font-medium text-[var(--primary)]">
-              {`${totalFiltered} ${totalFiltered !== 1 ? "results" : "result"} for`} &lsquo;{search.trim()}&rsquo;
+              {totalFiltered} {totalFiltered !== 1 ? "results" : "result"}
+              {search.trim() && <> for &lsquo;{search.trim()}&rsquo;</>}
             </p>
             {searchMaxPrice !== null && (
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
                 <DollarSign className="h-3 w-3" /> Under {formatPrice(searchMaxPrice)}
               </span>
             )}
-            {parsedQuery.trim() !== search.trim() && parsedQuery.trim() && (
-              <span className="text-xs text-muted">
-                Searching: &ldquo;{parsedQuery.trim()}&rdquo;
+            {fromPriceNum !== null && !isNaN(fromPriceNum) && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-700">
+                From {formatPrice(fromPriceNum)}
               </span>
+            )}
+            {toPriceNum !== null && !isNaN(toPriceNum) && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-700">
+                Up to {formatPrice(toPriceNum)}
+              </span>
+            )}
+            {(search.trim() || fromPrice || toPrice) && (
+              <button
+                onClick={() => { setSearch(""); setFromPrice(""); setToPrice(""); }}
+                className="text-xs text-muted hover:text-[var(--primary)] underline"
+              >
+                Clear all
+              </button>
             )}
           </div>
         )}
