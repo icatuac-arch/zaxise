@@ -960,7 +960,7 @@ export default function MarsHome() {
             </div>
 
             <span className="text-gray-600">·</span>
-            <span className="text-gray-400">Week {weekNumber} of 52</span>
+            <span className="text-gray-400">Week {weekNumber}</span>
 
             {/* Weather */}
             {weather && (
