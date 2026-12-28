@@ -851,8 +851,8 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
         </div>
       )}
 
-      {/* Filters */}
-      <div className="mb-6 rounded-2xl border p-5" style={{ borderColor: "var(--line)", background: "var(--paper)" }}>
+      {/* Filters — collapsed to just search when actively searching */}
+      <div className={`mb-6 rounded-2xl border p-5 ${search.trim() ? 'pb-3' : ''}`} style={{ borderColor: "var(--line)", background: "var(--paper)" }}>
         <div className="flex items-center gap-2 mb-4">
           <Filter className="h-4 w-4" style={{ color: "var(--primary)" }} />
           <span className="text-sm font-bold" style={{ color: "var(--ink)" }}>Filters</span>
@@ -873,6 +873,8 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
           )}
         </div>
 
+        {/* Filter rows — hidden when search is active to show results immediately */}
+        {!search.trim() && (<>
         {/* Filter row 1: Vertical chips */}
         <div className="mb-3">
           <p className="text-xs font-semibold mb-2" style={{ color: "var(--muted)" }}>Vertical</p>
@@ -1177,6 +1179,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
             </button>
           )}
         </div>
+        </>)}
       </div>
 
       {/* Results summary + Sort controls */}
