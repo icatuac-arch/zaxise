@@ -605,7 +605,10 @@ export default function DealsBoard({
       }
     }
     // Sort by relevance so category matches rank higher, take top 6
-    return results.sort((a, b) => relevanceScore(q, b) - relevanceScore(q, a)).slice(0, 6);
+    return results.sort((a, b) =>
+      relevanceScore(q, { product_name: b.name, brand: b.brand, category: b.category }) -
+      relevanceScore(q, { product_name: a.name, brand: a.brand, category: a.category })
+    ).slice(0, 6);
   }, [parsedQuery, deals, fromPrice, toPrice]);
 
   // Apply filters
