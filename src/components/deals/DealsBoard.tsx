@@ -109,8 +109,9 @@ function fuzzyMatch(query: string, target: string): boolean {
     // Check each target word for fuzzy match
     return tWords.some(tw => {
       if (tw.includes(qw) || qw.includes(tw)) return true;
-      // Levenshtein distance tolerance: 1 for short words, 2 for longer
-      const maxDist = qw.length <= 4 ? 1 : 2;
+      // Levenshtein: only for words 4+ chars, tolerance 1 for 4-6, 2 for 7+
+      if (qw.length < 4) return false; // short words must match exactly
+      const maxDist = qw.length <= 6 ? 1 : 2;
       return levenshtein(qw, tw) <= maxDist;
     });
   });
@@ -658,6 +659,9 @@ export default function DealsBoard({
   const paginatedFiltered = filtered.slice(0, visibleCount);
   const hasMore = visibleCount < totalFiltered;
 
+  // When user is actively filtering, show flat list (no category grouping, no rails)
+  const isFiltering = !!(search.trim() || fromPrice || toPrice || activeCategory || activePriceBand);
+
   const grouped = groupByCategory(paginatedFiltered);
   const presentCategories = Array.from(grouped.keys());
 
@@ -704,8 +708,8 @@ export default function DealsBoard({
       {/* SR-only h1 for heading hierarchy — visible h1 appears in the main header below */}
       <h1 className="sr-only">Tech Deals</h1>
 
-      {/* Deal of the Day hero */}
-      {dealOfTheDay && (
+      {/* Deal of the Day hero — hidden when filtering */}
+      {!isFiltering && dealOfTheDay && (
         <div
           className="mb-8 rounded-2xl border-2 p-6 shadow-lg"
           style={{
@@ -800,8 +804,8 @@ export default function DealsBoard({
         </div>
       )}
 
-      {/* Moved Overnight rail */}
-      {sortedMovedDeals.length > 0 && previousFeedDate && (
+      {/* Moved Overnight rail — hidden when filtering */}
+      {!isFiltering && sortedMovedDeals.length > 0 && previousFeedDate && (
         <div className="mb-6 rounded-2xl border bg-gradient-to-r from-[var(--tint)] via-white to-[var(--tint)] p-5">
           <div className="flex items-center gap-2 mb-1">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--ink)] px-3 py-1 text-xs font-bold text-white">
@@ -865,8 +869,8 @@ export default function DealsBoard({
         </div>
       )}
 
-      {/* Hold List rail — deals priced above their recent low */}
-      {holdListDeals.length >= 2 && (
+      {/* Hold List rail — hidden when filtering */}
+      {!isFiltering && holdListDeals.length >= 2 && (
         <div className="mb-6 rounded-2xl border border-amber-300 bg-gradient-to-r from-amber-50 via-amber-50/30 to-amber-50 p-5">
           <div className="flex items-center gap-2 mb-1">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-600 px-3 py-1 text-xs font-bold text-white">
@@ -1179,7 +1183,7 @@ export default function DealsBoard({
 
       {/* Hide non-essential sections when user is actively filtering */}
       {/* "Gone since yesterday" strip */}
-      {!search.trim() && !fromPrice && !toPrice && !activeCategory && !activePriceBand && goneDeals.length > 0 && previousFeedDate && (
+      {!isFiltering && goneDeals.length > 0 && previousFeedDate && (
         <div className="mb-4 rounded-xl border bg-[var(--tint)] px-4 py-2.5 flex items-center gap-2">
           <span className="text-sm">📉</span>
           <p className="text-xs font-medium text-[var(--primary)]/80">
@@ -1189,7 +1193,7 @@ export default function DealsBoard({
       )}
 
       {/* New Today / Latest Additions strip — hidden when filtering */}
-      {!search.trim() && !fromPrice && !toPrice && !activeCategory && !activePriceBand && stripDeals.length > 0 && (
+      {!isFiltering && stripDeals.length > 0 && (
         <div className="mb-6 rounded-2xl border bg-gradient-to-r from-[var(--tint)] via-white to-[var(--tint)] p-5">
           <div className="flex items-center gap-2 mb-3">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-3 py-1 text-xs font-bold text-white">
@@ -1240,7 +1244,7 @@ export default function DealsBoard({
       )}
 
       {/* Hide all discovery rails when user is actively filtering */}
-      {!search.trim() && !fromPrice && !toPrice && !activeCategory && !activePriceBand && (<>
+      {!isFiltering && (<>
       {/* Lowest Ever rail */}
       {(() => {
         const lowestEver = deals
@@ -1837,8 +1841,8 @@ export default function DealsBoard({
             )}
           </div>
         </div>
-      ) : activeCategory ? (
-        // Single category — flat grid
+      ) : (activeCategory || isFiltering) ? (
+        // Flat grid when filtering or single category
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {paginatedFiltered.map((deal) => (
             <DealCard key={deal.id} deal={deal} isNew={newDealIds.has(deal.id)} feedDate={feedDate} isWatched={!!watchedDeals[deal.product_name]} onWatch={handleWatch} overnightMove={overnightMoveMap.get(`${deal.product_name}|||${deal.retailer}`) || null} isHold={holdDealIds.has(deal.id)} isComparing={compareIds.has(deal.id)} onCompareToggle={handleCompareToggle} compareCount={compareIds.size} isOnGiftList={!!giftListItems[`${deal.product_name}|||${deal.retailer}`]} onGiftToggle={handleGiftToggle} isCheapest={!!cheapestMap.get(deal.id)} cheapestOthers={cheapestMap.get(deal.id)?.otherPrices} />
