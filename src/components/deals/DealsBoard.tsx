@@ -1150,8 +1150,9 @@ export default function DealsBoard({
         )}
       </div>
 
+      {/* Hide non-essential sections when user is actively filtering */}
       {/* "Gone since yesterday" strip */}
-      {goneDeals.length > 0 && previousFeedDate && (
+      {!search.trim() && !fromPrice && !toPrice && !activeCategory && !activePriceBand && goneDeals.length > 0 && previousFeedDate && (
         <div className="mb-4 rounded-xl border bg-[var(--tint)] px-4 py-2.5 flex items-center gap-2">
           <span className="text-sm">📉</span>
           <p className="text-xs font-medium text-[var(--primary)]/80">
@@ -1160,8 +1161,8 @@ export default function DealsBoard({
         </div>
       )}
 
-      {/* New Today / Latest Additions strip */}
-      {stripDeals.length > 0 && (
+      {/* New Today / Latest Additions strip — hidden when filtering */}
+      {!search.trim() && !fromPrice && !toPrice && !activeCategory && !activePriceBand && stripDeals.length > 0 && (
         <div className="mb-6 rounded-2xl border bg-gradient-to-r from-[var(--tint)] via-white to-[var(--tint)] p-5">
           <div className="flex items-center gap-2 mb-3">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-3 py-1 text-xs font-bold text-white">
