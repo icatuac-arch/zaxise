@@ -35,6 +35,7 @@ const nextConfig: NextConfig = {
       { source: '/time/eclipse-calendar', destination: '/time/eclipses', permanent: true },
       { source: '/eclipse-calendar', destination: '/time/eclipses', permanent: true },
       { source: '/travel/country/united-arab-emirates', destination: '/travel/country/uae', permanent: true },
+      { source: '/housing-insights', destination: '/life/housing', permanent: false },
     ];
   },
   async headers() {
@@ -48,3 +49,4 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+// housing-insights redirect added at runtime
