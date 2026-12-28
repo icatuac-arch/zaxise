@@ -895,8 +895,8 @@ export default function DealsBoard({
           </div>
         </motion.div>
 
-        {/* Freshness line (spec $4) */}
-        {lastVerified && (
+        {/* Freshness line — hidden when filtering to save viewport */}
+        {!isFiltering && lastVerified && (
           <p className="mt-3 text-xs text-muted">
             Prices verified {formatVerifiedDate(lastVerified)} — prices and
             stock can change; the retailer&apos;s page is final.
@@ -1152,7 +1152,7 @@ export default function DealsBoard({
       )}
 
       {/* Black Friday strip */}
-      {bfMessage && (
+      {!isFiltering && bfMessage && (
         <div className="mb-6 rounded-2xl border border-[var(--primary)] bg-gradient-to-r from-[var(--tint)] via-white to-[var(--tint)] px-5 py-4">
           <div className="flex items-start gap-3">
             <span className="mt-0.5 text-lg flex-shrink-0">{daysToBF > 0 ? '\uD83D\uDDD3\uFE0F' : '\uD83C\uDF1F'}</span>
