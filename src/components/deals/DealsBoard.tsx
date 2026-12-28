@@ -597,7 +597,7 @@ export default function DealsBoard({
     const q = parsedQuery.trim().toLowerCase();
     filtered = filtered
       .filter((d) => {
-        const target = `${d.product_name} ${d.brand} ${d.model || ''} ${d.retailer} ${d.category}`;
+        const target = `${d.product_name} ${d.brand} ${d.category}`;
         return fuzzyMatch(q, target);
       })
       .sort((a, b) => relevanceScore(q, b) - relevanceScore(q, a));
