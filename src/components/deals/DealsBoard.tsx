@@ -1236,6 +1236,8 @@ export default function DealsBoard({
         </div>
       )}
 
+      {/* Hide all discovery rails when user is actively filtering */}
+      {!search.trim() && !fromPrice && !toPrice && !activeCategory && !activePriceBand && (<>
       {/* Lowest Ever rail */}
       {(() => {
         const lowestEver = deals
@@ -1626,6 +1628,8 @@ export default function DealsBoard({
           </p>
         </div>
       )}
+
+      </>)}
 
       {/* Filter bar */}
       <div className="mb-6 space-y-3">
