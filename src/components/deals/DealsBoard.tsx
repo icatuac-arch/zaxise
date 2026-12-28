@@ -714,6 +714,229 @@ export default function DealsBoard({
       {/* SR-only h1 for heading hierarchy — visible h1 appears in the main header below */}
       <h1 className="sr-only">Tech Deals</h1>
 
+      {/* Header */}
+      <div className="mb-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+        >
+          <div>
+            <div className="flex items-center gap-3 mb-2">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-yellow-500 to-orange-500">
+                <Tag className="h-5 w-5 text-white" />
+              </div>
+              <p className="text-3xl font-extrabold sm:text-4xl" aria-hidden="true">
+                Tech <span className="gradient-text">Deals</span>
+              </p>
+            </div>
+            <p className="text-muted">
+              {totalFiltered} verified deals for{" "}
+              {new Date(feedDate + "T12:00:00").toLocaleDateString("en-US", {
+                weekday: "long",
+                month: "long",
+                day: "numeric",
+                year: "numeric",
+              })}
+            </p>
+          </div>
+
+          {/* Search with autocomplete */}
+          <div className="flex items-center gap-2 w-full sm:w-auto">
+            <div ref={searchRef} className="relative w-full sm:w-96">
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+              <input
+                ref={inputRef}
+                type="text"
+                placeholder={`Search ${deals.length} deals — try "laptop under $800"...`}
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setShowSuggestions(true);
+                  setSelectedSuggestion(-1);
+                }}
+                onFocus={() => search.trim().length >= 2 && setShowSuggestions(true)}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    setSelectedSuggestion(prev => Math.min(prev + 1, suggestions.length - 1));
+                  } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    setSelectedSuggestion(prev => Math.max(prev - 1, -1));
+                  } else if (e.key === 'Enter' && selectedSuggestion >= 0 && suggestions[selectedSuggestion]) {
+                    e.preventDefault();
+                    setSearch(suggestions[selectedSuggestion].name);
+                    setShowSuggestions(false);
+                  } else if (e.key === 'Escape') {
+                    setShowSuggestions(false);
+                  }
+                }}
+                className="w-full rounded-xl border border-border bg-surface py-2.5 pl-10 pr-10 text-sm text-foreground placeholder:text-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+              />
+              {search && (
+                <button
+                  onClick={() => { setSearch(""); setShowSuggestions(false); }}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-muted hover:bg-surface-hover hover:text-foreground transition-colors"
+                  aria-label="Clear search"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+
+              {/* Autocomplete dropdown */}
+              {showSuggestions && suggestions.length > 0 && search.trim().length >= 2 && (
+                <div className="absolute z-50 mt-1 w-full rounded-xl border border-border bg-surface shadow-xl overflow-hidden">
+                  {suggestions.map((s, i) => (
+                    <button
+                      key={s.name}
+                      onMouseDown={(e) => {
+                        e.preventDefault();
+                        setSearch(s.name);
+                        setShowSuggestions(false);
+                      }}
+                      className={`w-full text-left px-4 py-2.5 flex items-center gap-3 text-sm transition-colors ${
+                        i === selectedSuggestion
+                          ? "bg-[var(--tint)] text-[var(--primary)]"
+                          : "hover:bg-surface-hover text-foreground"
+                      }`}
+                    >
+                      <Search className="h-3.5 w-3.5 flex-shrink-0 text-muted" />
+                      <div className="flex-1 min-w-0">
+                        <p className="truncate font-medium text-xs">{s.name}</p>
+                        <p className="text-[10px] text-muted truncate">{s.brand} &middot; {s.category} &middot; {formatPrice(s.price)}</p>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* From/To Price */}
+            <div className="flex items-center gap-1.5">
+              <div className="relative">
+                <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-muted">$</span>
+                <input
+                  type="number"
+                  min={0}
+                  placeholder="From"
+                  value={fromPrice}
+                  onChange={(e) => setFromPrice(e.target.value)}
+                  className="w-20 sm:w-24 rounded-xl border border-border bg-surface py-2.5 pl-6 pr-2 text-sm text-foreground placeholder:text-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                  aria-label="From price"
+                />
+              </div>
+              <span className="text-xs text-muted">–</span>
+              <div className="relative">
+                <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-muted">$</span>
+                <input
+                  type="number"
+                  min={0}
+                  placeholder="To"
+                  value={toPrice}
+                  onChange={(e) => setToPrice(e.target.value)}
+                  className="w-20 sm:w-24 rounded-xl border border-border bg-surface py-2.5 pl-6 pr-2 text-sm text-foreground placeholder:text-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                  aria-label="To price"
+                />
+              </div>
+              {(fromPrice || toPrice) && (
+                <button
+                  onClick={() => { setFromPrice(""); setToPrice(""); }}
+                  className="rounded-lg p-1.5 text-muted hover:text-foreground hover:bg-surface-hover transition-colors"
+                  aria-label="Clear price range"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+
+            {/* Sort dropdown */}
+            <div ref={sortRef} className="relative">
+              <button
+                onClick={() => setShowSortMenu(!showSortMenu)}
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-medium transition-all whitespace-nowrap ${
+                  sortMode !== "relevance"
+                    ? "border-[var(--primary)] bg-[var(--tint)] text-[var(--primary)]"
+                    : "border-border bg-surface text-muted hover:text-foreground hover:bg-surface-hover"
+                }`}
+                aria-label="Sort deals"
+              >
+                <ArrowUpDown className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">
+                  {sortMode === "relevance" ? "Sort" : sortMode === "best-deal" ? "Best deal" : sortMode === "price-low" ? "Price: Low" : sortMode === "price-high" ? "Price: High" : "Newest"}
+                </span>
+                <ChevronDown className="h-3 w-3" />
+              </button>
+              {showSortMenu && (
+                <div className="absolute right-0 z-50 mt-1 w-48 rounded-xl border border-border bg-surface shadow-xl overflow-hidden">
+                  {([
+                    { key: "relevance" as SortMode, label: "Relevance", icon: <Sparkles className="h-3.5 w-3.5" /> },
+                    { key: "best-deal" as SortMode, label: "Best deal (% off)", icon: <TrendingDown className="h-3.5 w-3.5" /> },
+                    { key: "price-low" as SortMode, label: "Price: Low to High", icon: <ArrowDown className="h-3.5 w-3.5" /> },
+                    { key: "price-high" as SortMode, label: "Price: High to Low", icon: <TrendingUp className="h-3.5 w-3.5" /> },
+                    { key: "newest" as SortMode, label: "Newest first", icon: <Clock className="h-3.5 w-3.5" /> },
+                  ]).map(({ key, label, icon }) => (
+                    <button
+                      key={key}
+                      onClick={() => { setSortMode(key); setShowSortMenu(false); }}
+                      className={`w-full text-left px-4 py-2.5 flex items-center gap-2.5 text-xs transition-colors ${
+                        sortMode === key
+                          ? "bg-[var(--tint)] text-[var(--primary)] font-semibold"
+                          : "hover:bg-surface-hover text-foreground"
+                      }`}
+                    >
+                      {icon}
+                      {label}
+                      {sortMode === key && <Check className="h-3 w-3 ml-auto" />}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Freshness line (spec $4) */}
+        {lastVerified && (
+          <p className="mt-3 text-xs text-muted">
+            Prices verified {formatVerifiedDate(lastVerified)} — prices and
+            stock can change; the retailer&apos;s page is final.
+          </p>
+        )}
+
+        {/* Search result count with active filters */}
+        {(search.trim() || fromPrice || toPrice) && (
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <p className="text-sm font-medium text-[var(--primary)]">
+              {totalFiltered} {totalFiltered !== 1 ? "results" : "result"}
+              {search.trim() && <> for &lsquo;{search.trim()}&rsquo;</>}
+            </p>
+            {searchMaxPrice !== null && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
+                <DollarSign className="h-3 w-3" /> Under {formatPrice(searchMaxPrice)}
+              </span>
+            )}
+            {fromPriceNum !== null && !isNaN(fromPriceNum) && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-700">
+                From {formatPrice(fromPriceNum)}
+              </span>
+            )}
+            {toPriceNum !== null && !isNaN(toPriceNum) && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-700">
+                Up to {formatPrice(toPriceNum)}
+              </span>
+            )}
+            {(search.trim() || fromPrice || toPrice) && (
+              <button
+                onClick={() => { setSearch(""); setFromPrice(""); setToPrice(""); }}
+                className="text-xs text-muted hover:text-[var(--primary)] underline"
+              >
+                Clear all
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+
       {/* Deal of the Day hero — hidden when filtering */}
       {!isFiltering && dealOfTheDay && (
         <div
@@ -963,229 +1186,6 @@ export default function DealsBoard({
           </div>
         </div>
       )}
-
-      {/* Header */}
-      <div className="mb-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
-        >
-          <div>
-            <div className="flex items-center gap-3 mb-2">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-yellow-500 to-orange-500">
-                <Tag className="h-5 w-5 text-white" />
-              </div>
-              <p className="text-3xl font-extrabold sm:text-4xl" aria-hidden="true">
-                Tech <span className="gradient-text">Deals</span>
-              </p>
-            </div>
-            <p className="text-muted">
-              {totalFiltered} verified deals for{" "}
-              {new Date(feedDate + "T12:00:00").toLocaleDateString("en-US", {
-                weekday: "long",
-                month: "long",
-                day: "numeric",
-                year: "numeric",
-              })}
-            </p>
-          </div>
-
-          {/* Search with autocomplete */}
-          <div className="flex items-center gap-2 w-full sm:w-auto">
-            <div ref={searchRef} className="relative w-full sm:w-96">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-              <input
-                ref={inputRef}
-                type="text"
-                placeholder={`Search ${deals.length} deals — try "laptop under $800"...`}
-                value={search}
-                onChange={(e) => {
-                  setSearch(e.target.value);
-                  setShowSuggestions(true);
-                  setSelectedSuggestion(-1);
-                }}
-                onFocus={() => search.trim().length >= 2 && setShowSuggestions(true)}
-                onKeyDown={(e) => {
-                  if (e.key === 'ArrowDown') {
-                    e.preventDefault();
-                    setSelectedSuggestion(prev => Math.min(prev + 1, suggestions.length - 1));
-                  } else if (e.key === 'ArrowUp') {
-                    e.preventDefault();
-                    setSelectedSuggestion(prev => Math.max(prev - 1, -1));
-                  } else if (e.key === 'Enter' && selectedSuggestion >= 0 && suggestions[selectedSuggestion]) {
-                    e.preventDefault();
-                    setSearch(suggestions[selectedSuggestion].name);
-                    setShowSuggestions(false);
-                  } else if (e.key === 'Escape') {
-                    setShowSuggestions(false);
-                  }
-                }}
-                className="w-full rounded-xl border border-border bg-surface py-2.5 pl-10 pr-10 text-sm text-foreground placeholder:text-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
-              />
-              {search && (
-                <button
-                  onClick={() => { setSearch(""); setShowSuggestions(false); }}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-muted hover:bg-surface-hover hover:text-foreground transition-colors"
-                  aria-label="Clear search"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              )}
-
-              {/* Autocomplete dropdown */}
-              {showSuggestions && suggestions.length > 0 && search.trim().length >= 2 && (
-                <div className="absolute z-50 mt-1 w-full rounded-xl border border-border bg-surface shadow-xl overflow-hidden">
-                  {suggestions.map((s, i) => (
-                    <button
-                      key={s.name}
-                      onMouseDown={(e) => {
-                        e.preventDefault();
-                        setSearch(s.name);
-                        setShowSuggestions(false);
-                      }}
-                      className={`w-full text-left px-4 py-2.5 flex items-center gap-3 text-sm transition-colors ${
-                        i === selectedSuggestion
-                          ? "bg-[var(--tint)] text-[var(--primary)]"
-                          : "hover:bg-surface-hover text-foreground"
-                      }`}
-                    >
-                      <Search className="h-3.5 w-3.5 flex-shrink-0 text-muted" />
-                      <div className="flex-1 min-w-0">
-                        <p className="truncate font-medium text-xs">{s.name}</p>
-                        <p className="text-[10px] text-muted truncate">{s.brand} &middot; {s.category} &middot; {formatPrice(s.price)}</p>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* From/To Price */}
-            <div className="flex items-center gap-1.5">
-              <div className="relative">
-                <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-muted">$</span>
-                <input
-                  type="number"
-                  min={0}
-                  placeholder="From"
-                  value={fromPrice}
-                  onChange={(e) => setFromPrice(e.target.value)}
-                  className="w-20 sm:w-24 rounded-xl border border-border bg-surface py-2.5 pl-6 pr-2 text-sm text-foreground placeholder:text-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
-                  aria-label="From price"
-                />
-              </div>
-              <span className="text-xs text-muted">–</span>
-              <div className="relative">
-                <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-muted">$</span>
-                <input
-                  type="number"
-                  min={0}
-                  placeholder="To"
-                  value={toPrice}
-                  onChange={(e) => setToPrice(e.target.value)}
-                  className="w-20 sm:w-24 rounded-xl border border-border bg-surface py-2.5 pl-6 pr-2 text-sm text-foreground placeholder:text-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
-                  aria-label="To price"
-                />
-              </div>
-              {(fromPrice || toPrice) && (
-                <button
-                  onClick={() => { setFromPrice(""); setToPrice(""); }}
-                  className="rounded-lg p-1.5 text-muted hover:text-foreground hover:bg-surface-hover transition-colors"
-                  aria-label="Clear price range"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              )}
-            </div>
-
-            {/* Sort dropdown */}
-            <div ref={sortRef} className="relative">
-              <button
-                onClick={() => setShowSortMenu(!showSortMenu)}
-                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-medium transition-all whitespace-nowrap ${
-                  sortMode !== "relevance"
-                    ? "border-[var(--primary)] bg-[var(--tint)] text-[var(--primary)]"
-                    : "border-border bg-surface text-muted hover:text-foreground hover:bg-surface-hover"
-                }`}
-                aria-label="Sort deals"
-              >
-                <ArrowUpDown className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">
-                  {sortMode === "relevance" ? "Sort" : sortMode === "best-deal" ? "Best deal" : sortMode === "price-low" ? "Price: Low" : sortMode === "price-high" ? "Price: High" : "Newest"}
-                </span>
-                <ChevronDown className="h-3 w-3" />
-              </button>
-              {showSortMenu && (
-                <div className="absolute right-0 z-50 mt-1 w-48 rounded-xl border border-border bg-surface shadow-xl overflow-hidden">
-                  {([
-                    { key: "relevance" as SortMode, label: "Relevance", icon: <Sparkles className="h-3.5 w-3.5" /> },
-                    { key: "best-deal" as SortMode, label: "Best deal (% off)", icon: <TrendingDown className="h-3.5 w-3.5" /> },
-                    { key: "price-low" as SortMode, label: "Price: Low to High", icon: <ArrowDown className="h-3.5 w-3.5" /> },
-                    { key: "price-high" as SortMode, label: "Price: High to Low", icon: <TrendingUp className="h-3.5 w-3.5" /> },
-                    { key: "newest" as SortMode, label: "Newest first", icon: <Clock className="h-3.5 w-3.5" /> },
-                  ]).map(({ key, label, icon }) => (
-                    <button
-                      key={key}
-                      onClick={() => { setSortMode(key); setShowSortMenu(false); }}
-                      className={`w-full text-left px-4 py-2.5 flex items-center gap-2.5 text-xs transition-colors ${
-                        sortMode === key
-                          ? "bg-[var(--tint)] text-[var(--primary)] font-semibold"
-                          : "hover:bg-surface-hover text-foreground"
-                      }`}
-                    >
-                      {icon}
-                      {label}
-                      {sortMode === key && <Check className="h-3 w-3 ml-auto" />}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Freshness line (spec $4) */}
-        {lastVerified && (
-          <p className="mt-3 text-xs text-muted">
-            Prices verified {formatVerifiedDate(lastVerified)} — prices and
-            stock can change; the retailer&apos;s page is final.
-          </p>
-        )}
-
-        {/* Search result count with active filters */}
-        {(search.trim() || fromPrice || toPrice) && (
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <p className="text-sm font-medium text-[var(--primary)]">
-              {totalFiltered} {totalFiltered !== 1 ? "results" : "result"}
-              {search.trim() && <> for &lsquo;{search.trim()}&rsquo;</>}
-            </p>
-            {searchMaxPrice !== null && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
-                <DollarSign className="h-3 w-3" /> Under {formatPrice(searchMaxPrice)}
-              </span>
-            )}
-            {fromPriceNum !== null && !isNaN(fromPriceNum) && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-700">
-                From {formatPrice(fromPriceNum)}
-              </span>
-            )}
-            {toPriceNum !== null && !isNaN(toPriceNum) && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-700">
-                Up to {formatPrice(toPriceNum)}
-              </span>
-            )}
-            {(search.trim() || fromPrice || toPrice) && (
-              <button
-                onClick={() => { setSearch(""); setFromPrice(""); setToPrice(""); }}
-                className="text-xs text-muted hover:text-[var(--primary)] underline"
-              >
-                Clear all
-              </button>
-            )}
-          </div>
-        )}
-      </div>
 
       {/* Hide non-essential sections when user is actively filtering */}
       {/* "Gone since yesterday" strip */}
@@ -1695,35 +1695,37 @@ export default function DealsBoard({
           )}
         </div>
 
-        {/* Category chips */}
-        <div className="flex flex-wrap gap-2">
-          <button
-            onClick={() => setActiveCategory(null)}
-            className={`rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
-              !activeCategory
-                ? "bg-[var(--primary)] text-white"
-                : "bg-surface text-muted hover:text-foreground hover:bg-surface-hover"
-            }`}
-          >
-            All Categories
-          </button>
-          {allCategories.map((cat) => (
+        {/* Category chips — hidden when filtering since results are already filtered */}
+        {!isFiltering && (
+          <div className="flex flex-wrap gap-2">
             <button
-              key={cat}
-              onClick={() =>
-                setActiveCategory(activeCategory === cat ? null : cat)
-              }
+              onClick={() => setActiveCategory(null)}
               className={`rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
-                activeCategory === cat
+                !activeCategory
                   ? "bg-[var(--primary)] text-white"
                   : "bg-surface text-muted hover:text-foreground hover:bg-surface-hover"
               }`}
             >
-              {CATEGORY_ICONS[cat] || "📦"} {cat} (
-              {categoryCounts.get(cat) || 0})
+              All Categories
             </button>
-          ))}
-        </div>
+            {allCategories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() =>
+                  setActiveCategory(activeCategory === cat ? null : cat)
+                }
+                className={`rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
+                  activeCategory === cat
+                    ? "bg-[var(--primary)] text-white"
+                    : "bg-surface text-muted hover:text-foreground hover:bg-surface-hover"
+                }`}
+              >
+                {CATEGORY_ICONS[cat] || "📦"} {cat} (
+                {categoryCounts.get(cat) || 0})
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Price band chips */}
         <div className="flex flex-wrap gap-2">
