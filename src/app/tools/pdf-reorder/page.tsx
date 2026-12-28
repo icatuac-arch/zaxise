@@ -21,7 +21,7 @@ const HISTORY_KEY = 'pdf-reorder-history'
 
 export default function PdfReorderPage() {
   const [file, setFile] = useState<File | null>(null)
-  const [pdfBytes, setPdfBytes] = useState<ArrayBuffer | null>(null)
+  const [pdfBytes, setPdfBytes] = useState<Uint8Array | null>(null)
   const [pages, setPages] = useState<PageInfo[]>([])
   const [originalOrder, setOriginalOrder] = useState<PageInfo[]>([])
   const [loading, setLoading] = useState(false)
@@ -61,8 +61,8 @@ export default function PdfReorderPage() {
     })
   }
 
-  const renderThumbnail = async (pdfjsLib: any, data: ArrayBuffer, pageNum: number): Promise<string> => {
-    const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(data.slice(0)) }).promise
+  const renderThumbnail = async (pdfjsLib: any, data: Uint8Array, pageNum: number): Promise<string> => {
+    const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(data) }).promise
     const page = await pdf.getPage(pageNum)
     const scale = 0.4
     const viewport = page.getViewport({ scale })
@@ -81,17 +81,17 @@ export default function PdfReorderPage() {
     setFile(f)
     setLoading(true)
     try {
-      const bytes = await f.arrayBuffer()
-      setPdfBytes(bytes.slice(0))
+      const bytes = new Uint8Array(await f.arrayBuffer())
+      setPdfBytes(bytes)
       const pdfjsLib = await loadPdfJs()
       const safeCopy = bytes.slice(0)
-      const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(safeCopy) }).promise
+      const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(bytes) }).promise
       const total = pdf.numPages
       pdf.destroy()
 
       const infos: PageInfo[] = []
       for (let i = 0; i < total; i++) {
-        const thumb = await renderThumbnail(pdfjsLib, safeCopy, i + 1)
+        const thumb = await renderThumbnail(pdfjsLib, bytes, i + 1)
         infos.push({ originalIndex: i, thumbnail: thumb })
       }
       setPages(infos)
@@ -196,7 +196,7 @@ export default function PdfReorderPage() {
     setProcessing(true)
     try {
       const { PDFDocument } = await import('pdf-lib')
-      const src = await PDFDocument.load(pdfBytes.slice(0))
+      const src = await PDFDocument.load(pdfBytes.buffer.slice(pdfBytes.byteOffset, pdfBytes.byteOffset + pdfBytes.byteLength) as ArrayBuffer)
       const newDoc = await PDFDocument.create()
       const indices = pages.map(p => p.originalIndex)
       const copiedPages = await newDoc.copyPages(src, indices)
