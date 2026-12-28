@@ -64,19 +64,40 @@ export default function DealsPanel({ deals: propDeals }: { deals?: any[] }) {
   const [page, setPage] = useState(0);
   const [fading, setFading] = useState(false);
 
+  // Quick search filters
+  const [searchName, setSearchName] = useState("");
+  const [priceFrom, setPriceFrom] = useState("");
+  const [priceTo, setPriceTo] = useState("");
+
+  const hasFilter = searchName !== "" || priceFrom !== "" || priceTo !== "";
+
+  const filteredDeals = hasFilter
+    ? deals.filter((d) => {
+        if (searchName && !d.product_name.toLowerCase().includes(searchName.toLowerCase())) return false;
+        if (priceFrom && d.price_current != null && d.price_current < Number(priceFrom)) return false;
+        if (priceTo && d.price_current != null && d.price_current > Number(priceTo)) return false;
+        return true;
+      })
+    : deals;
+
   const PAGE_SIZE = 3;
-  const totalPages = Math.max(1, Math.ceil(deals.length / PAGE_SIZE));
-  const visibleDeals = deals.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
+  const totalPages = Math.max(1, Math.ceil(filteredDeals.length / PAGE_SIZE));
+  const visibleDeals = filteredDeals.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
 
   const goNext = () => setPage((p) => (p + 1) % totalPages);
   const goPrev = () => setPage((p) => (p - 1 + totalPages) % totalPages);
 
-  // Auto-scroll deals every 15 seconds
+  // Reset page when filters change
   useEffect(() => {
-    if (totalPages <= 1) return;
+    setPage(0);
+  }, [searchName, priceFrom, priceTo]);
+
+  // Auto-scroll deals every 15 seconds (pause when filtering)
+  useEffect(() => {
+    if (totalPages <= 1 || hasFilter) return;
     const id = setInterval(goNext, 15000);
     return () => clearInterval(id);
-  }, [totalPages]);
+  }, [totalPages, hasFilter]);
 
   // No flash — smooth transition via CSS only
 
@@ -198,8 +219,81 @@ export default function DealsPanel({ deals: propDeals }: { deals?: any[] }) {
         </div>
       )}
 
-      {/* ── Supporting deals with scroll ───────────────────── */}
+      {/* ── Quick search row ────────────────────────────────── */}
       {deals.length > 0 && (
+        <div
+          className="flex flex-wrap items-center gap-2 px-4 py-2"
+          style={{ borderTop: "1px solid var(--line)", background: "var(--tint)" }}
+        >
+          <label className="text-[11px] font-[600] shrink-0" style={{ color: "var(--muted)" }}>Name:</label>
+          <input
+            type="text"
+            value={searchName}
+            onChange={(e) => setSearchName(e.target.value)}
+            placeholder="Search deals..."
+            className="min-w-0 flex-1 rounded-md px-2 py-1 text-[12px] outline-none"
+            style={{
+              background: "var(--surface)",
+              border: "1px solid var(--line)",
+              color: "var(--ink)",
+              maxWidth: 180,
+            }}
+          />
+          <label className="text-[11px] font-[600] shrink-0" style={{ color: "var(--muted)" }}>Price:</label>
+          <span className="flex items-center gap-1">
+            <span className="text-[11px]" style={{ color: "var(--muted)" }}>From</span>
+            <input
+              type="number"
+              value={priceFrom}
+              onChange={(e) => setPriceFrom(e.target.value)}
+              placeholder="$"
+              min="0"
+              className="w-[60px] rounded-md px-2 py-1 text-[12px] outline-none"
+              style={{
+                background: "var(--surface)",
+                border: "1px solid var(--line)",
+                color: "var(--ink)",
+              }}
+            />
+          </span>
+          <span className="flex items-center gap-1">
+            <span className="text-[11px]" style={{ color: "var(--muted)" }}>To</span>
+            <input
+              type="number"
+              value={priceTo}
+              onChange={(e) => setPriceTo(e.target.value)}
+              placeholder="$"
+              min="0"
+              className="w-[60px] rounded-md px-2 py-1 text-[12px] outline-none"
+              style={{
+                background: "var(--surface)",
+                border: "1px solid var(--line)",
+                color: "var(--ink)",
+              }}
+            />
+          </span>
+          {hasFilter && (
+            <button
+              onClick={() => { setSearchName(""); setPriceFrom(""); setPriceTo(""); }}
+              className="rounded-full px-2 py-0.5 text-[11px] font-[600] transition-opacity hover:opacity-70"
+              style={{ background: "var(--line)", color: "var(--ink)" }}
+            >
+              Clear ✕
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* ── Supporting deals with scroll ───────────────────── */}
+      {deals.length > 0 && filteredDeals.length === 0 && hasFilter && (
+        <div
+          className="px-4 py-6 text-center text-[13px] font-[500]"
+          style={{ color: "var(--muted)", borderTop: "1px solid var(--line)" }}
+        >
+          No matching deals
+        </div>
+      )}
+      {filteredDeals.length > 0 && (
         <div className="relative" style={{ borderTop: "1px solid var(--line)" }}>
           {totalPages > 1 && (
             <div className="absolute right-3 -top-1 z-10 flex items-center gap-1.5">
