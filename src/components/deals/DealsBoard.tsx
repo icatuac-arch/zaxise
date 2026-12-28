@@ -128,21 +128,38 @@ function relevanceScore(query: string, deal: { product_name: string; brand: stri
   const q = query.toLowerCase();
   const name = deal.product_name.toLowerCase();
   const brand = deal.brand.toLowerCase();
+  const cat = deal.category.toLowerCase();
+  let score = 0;
+
+  // Category match is a strong signal (laptop → Laptops category)
+  const qWords = q.split(/\s+/).filter(Boolean);
+  const catMatch = qWords.some(w => cat.includes(w) || w.includes(cat.replace(/s$/, '')));
+  if (catMatch) score += 50;
+
   // Exact name match
-  if (name === q) return 100;
+  if (name === q) return score + 100;
   // Name starts with query
-  if (name.startsWith(q)) return 90;
-  // Name contains query as substring
-  if (name.includes(q)) return 80;
+  if (name.startsWith(q)) return score + 90;
+  // Name contains query as substring (but check it's not just in "compatible with" context)
+  if (name.includes(q)) {
+    // Penalize if match is in a "compatible with" clause
+    const compatIdx = name.indexOf('compatible');
+    const matchIdx = name.indexOf(q);
+    if (compatIdx >= 0 && matchIdx > compatIdx) return score + 20;
+    return score + 80;
+  }
   // Brand match
-  if (brand.includes(q)) return 70;
-  // All query words in name
-  const qWords = q.split(/\s+/);
+  if (brand.includes(q)) return score + 70;
+  // All query words in primary name (before "compatible" or comma lists)
+  const primaryName = name.split(/,|compatible/i)[0];
+  const allInPrimary = qWords.every(w => primaryName.includes(w));
+  if (allInPrimary) return score + 60;
+  // All query words anywhere in name
   const nameNorm = name.replace(/["""'']/g, ' ');
   const allInName = qWords.every(w => nameNorm.includes(w));
-  if (allInName) return 60;
-  // Fuzzy match
-  return 10;
+  if (allInName) return score + 30;
+  // Fuzzy match only
+  return score + 10;
 }
 
 /** Parse natural language price constraints from search query.
