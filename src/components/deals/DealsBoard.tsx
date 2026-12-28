@@ -589,10 +589,10 @@ export default function DealsBoard({
         seen.add(d.product_name);
         results.push({ name: d.product_name, brand: d.brand, price: d.price_current, category: d.category });
       }
-      if (results.length >= 6) break;
+      if (results.length >= 12) break;
     }
     // Then fuzzy matches
-    if (results.length < 6) {
+    if (results.length < 12) {
       for (const d of deals) {
         if (seen.has(d.product_name)) continue;
         if (!priceOk(d.price_current)) continue;
@@ -601,10 +601,11 @@ export default function DealsBoard({
           seen.add(d.product_name);
           results.push({ name: d.product_name, brand: d.brand, price: d.price_current, category: d.category });
         }
-        if (results.length >= 6) break;
+        if (results.length >= 12) break;
       }
     }
-    return results;
+    // Sort by relevance so category matches rank higher, take top 6
+    return results.sort((a, b) => relevanceScore(q, b) - relevanceScore(q, a)).slice(0, 6);
   }, [parsedQuery, deals, fromPrice, toPrice]);
 
   // Apply filters
