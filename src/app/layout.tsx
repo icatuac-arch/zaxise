@@ -26,9 +26,6 @@ export const metadata: Metadata = {
   description:
     "Discover Indian events across America, stay connected to home, find useful tools and make everyday life a little easier.",
   metadataBase: new URL("https://jayoti.com"),
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     title: "Jayoti — Life. Simplified.",
     description:

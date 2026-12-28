@@ -34,6 +34,7 @@ const nextConfig: NextConfig = {
       { source: '/classic', destination: '/', permanent: true },
       { source: '/time/eclipse-calendar', destination: '/time/eclipses', permanent: true },
       { source: '/eclipse-calendar', destination: '/time/eclipses', permanent: true },
+      { source: '/travel/country/united-arab-emirates', destination: '/travel/country/uae', permanent: true },
     ];
   },
   async headers() {
