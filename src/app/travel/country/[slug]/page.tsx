@@ -276,7 +276,14 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
                 value: country.safetyRating,
                 className: safetyColors[country.safetyRating?.toLowerCase()] || '',
               },
-              { icon: <Ticket className="w-5 h-5 text-[var(--primary)]" />, label: 'Visa', value: country.visaInfo?.[0]?.requirement || 'Check embassy' },
+              { icon: <Ticket className="w-5 h-5 text-[var(--primary)]" />, label: 'Visa', value: (() => {
+                const usVisa = country.visaInfo?.find((v: any) => v.passport === 'US' || v.passport === 'USA');
+                const indiaVisa = country.visaInfo?.find((v: any) => v.passport === 'India' || v.passport === 'Indian');
+                if (usVisa && indiaVisa) return `US: ${usVisa.requirement} · India: ${indiaVisa.requirement}`;
+                if (indiaVisa) return `India: ${indiaVisa.requirement}`;
+                if (usVisa) return `US: ${usVisa.requirement}`;
+                return country.visaInfo?.[0]?.requirement ? `${country.visaInfo[0].passport || ''}: ${country.visaInfo[0].requirement}` : 'Check embassy';
+              })() },
             ].map((fact, i) => (
               <div
                 key={i}
