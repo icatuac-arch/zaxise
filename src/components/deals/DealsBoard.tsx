@@ -551,15 +551,23 @@ export default function DealsBoard({
     [search]
   );
 
-  // Autocomplete suggestions — top 6 matching product names
+  // Autocomplete suggestions — top 6 matching product names, respecting From/To price
   const suggestions = useMemo(() => {
     const q = parsedQuery.trim();
     if (q.length < 2) return [];
     const seen = new Set<string>();
     const results: { name: string; brand: string; price: number; category: string }[] = [];
+    const minP = fromPrice ? parseFloat(fromPrice) : null;
+    const maxP = toPrice ? parseFloat(toPrice) : null;
+    const priceOk = (p: number) => {
+      if (minP !== null && !isNaN(minP) && p < minP) return false;
+      if (maxP !== null && !isNaN(maxP) && p > maxP) return false;
+      return true;
+    };
     // Exact substring matches first
     for (const d of deals) {
       if (seen.has(d.product_name)) continue;
+      if (!priceOk(d.price_current)) continue;
       if (d.product_name.toLowerCase().includes(q.toLowerCase())) {
         seen.add(d.product_name);
         results.push({ name: d.product_name, brand: d.brand, price: d.price_current, category: d.category });
@@ -570,6 +578,7 @@ export default function DealsBoard({
     if (results.length < 6) {
       for (const d of deals) {
         if (seen.has(d.product_name)) continue;
+        if (!priceOk(d.price_current)) continue;
         const target = `${d.product_name} ${d.brand} ${d.category}`;
         if (fuzzyMatch(q, target)) {
           seen.add(d.product_name);
