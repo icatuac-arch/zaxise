@@ -588,7 +588,7 @@ export default function DealsBoard({
       }
     }
     return results;
-  }, [parsedQuery, deals]);
+  }, [parsedQuery, deals, fromPrice, toPrice]);
 
   // Apply filters
   let filtered = deals;
