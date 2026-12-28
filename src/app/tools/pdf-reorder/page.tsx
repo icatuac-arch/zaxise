@@ -82,7 +82,7 @@ export default function PdfReorderPage() {
     setLoading(true)
     try {
       const bytes = await f.arrayBuffer()
-      setPdfBytes(bytes)
+      setPdfBytes(bytes.slice(0))
       const pdfjsLib = await loadPdfJs()
       const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(bytes) }).promise
       const total = pdf.numPages
@@ -195,7 +195,7 @@ export default function PdfReorderPage() {
     setProcessing(true)
     try {
       const { PDFDocument } = await import('pdf-lib')
-      const src = await PDFDocument.load(pdfBytes)
+      const src = await PDFDocument.load(pdfBytes.slice(0))
       const newDoc = await PDFDocument.create()
       const indices = pages.map(p => p.originalIndex)
       const copiedPages = await newDoc.copyPages(src, indices)

@@ -28,7 +28,7 @@ const COLOR_PRESETS = [
   { label: 'Blue', value: '#2563EB' },
   { label: 'Gray', value: '#6B7280' },
   { label: 'Black', value: '#1F2937' },
-  { label: 'Gold', value: 'var(--primary)' },
+  { label: 'Gold', value: '#D4A017' },
 ]
 
 function formatBytes(bytes: number) {
@@ -43,7 +43,7 @@ export default function PdfWatermarkPage() {
   const [pageCount, setPageCount] = useState(0)
   const [text, setText] = useState('WATERMARK')
   const [fontSize, setFontSize] = useState(40)
-  const [color, setColor] = useState('var(--primary)')
+  const [color, setColor] = useState('#DC2626')
   const [opacity, setOpacity] = useState(0.3)
   const [rotation, setRotation] = useState(-45)
   const [position, setPosition] = useState<Position>('diagonal')
@@ -75,15 +75,32 @@ export default function PdfWatermarkPage() {
     if (f.type !== 'application/pdf') return
     setFile(f)
     const bytes = await f.arrayBuffer()
-    setPdfBytes(bytes)
+    setPdfBytes(bytes.slice(0))
     try {
       const { PDFDocument } = await import('pdf-lib')
-      const pdf = await PDFDocument.load(bytes)
+      const pdf = await PDFDocument.load(bytes.slice(0))
       setPageCount(pdf.getPageCount())
     } catch {}
   }
 
   const hexToRgb = (hex: string) => {
+    // If it's a CSS variable or not a valid hex, resolve to a fallback
+    if (!hex.startsWith('#') || hex.length < 7) {
+      // Try to resolve CSS variable at runtime
+      if (typeof document !== 'undefined' && hex.startsWith('var(')) {
+        const varName = hex.replace(/var\(([^)]+)\)/, '$1').trim()
+        const resolved = getComputedStyle(document.documentElement).getPropertyValue(varName).trim()
+        if (resolved.startsWith('#') && resolved.length >= 7) {
+          return {
+            r: parseInt(resolved.slice(1, 3), 16) / 255,
+            g: parseInt(resolved.slice(3, 5), 16) / 255,
+            b: parseInt(resolved.slice(5, 7), 16) / 255,
+          }
+        }
+      }
+      // Default to dark gray if resolution fails
+      return { r: 0.4, g: 0.4, b: 0.4 }
+    }
     const r = parseInt(hex.slice(1, 3), 16) / 255
     const g = parseInt(hex.slice(3, 5), 16) / 255
     const b = parseInt(hex.slice(5, 7), 16) / 255

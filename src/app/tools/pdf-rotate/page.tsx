@@ -82,7 +82,7 @@ export default function PdfRotatePage() {
     setSelectedPages(new Set())
     try {
       const bytes = await f.arrayBuffer()
-      setPdfBytes(bytes)
+      setPdfBytes(bytes.slice(0))
       const pdfjsLib = await loadPdfJs()
       const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(bytes) }).promise
       const total = pdf.numPages
@@ -167,7 +167,7 @@ export default function PdfRotatePage() {
     setProcessing(true)
     try {
       const { PDFDocument, degrees } = await import('pdf-lib')
-      const doc = await PDFDocument.load(pdfBytes)
+      const doc = await PDFDocument.load(pdfBytes.slice(0))
       const pdfPages = doc.getPages()
       for (let i = 0; i < pages.length; i++) {
         if (pages[i].rotation !== 0) {

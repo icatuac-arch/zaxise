@@ -582,7 +582,7 @@ export default function SunriseSunsetPage() {
             <span>{friendlyDate(selectedDate)}</span>
             <span className="text-slate-600">|</span>
             <span>
-              {selectedCity.lat.toFixed(2)}N, {selectedCity.lng.toFixed(2)}E
+              {Math.abs(selectedCity.lat).toFixed(2)}{selectedCity.lat >= 0 ? 'N' : 'S'}, {Math.abs(selectedCity.lng).toFixed(2)}{selectedCity.lng >= 0 ? 'E' : 'W'}
             </span>
           </div>
 

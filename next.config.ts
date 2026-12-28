@@ -32,6 +32,8 @@ const nextConfig: NextConfig = {
       { source: '/quiz', destination: '/time/quiz', permanent: true },
       { source: '/quiz/:slug', destination: '/time/quiz/:slug', permanent: true },
       { source: '/classic', destination: '/', permanent: true },
+      { source: '/time/eclipse-calendar', destination: '/time/eclipses', permanent: true },
+      { source: '/eclipse-calendar', destination: '/time/eclipses', permanent: true },
     ];
   },
   async headers() {

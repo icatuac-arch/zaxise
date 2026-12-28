@@ -266,9 +266,9 @@ export default function CalcIndexPage() {
   const [bmiUnit, setBmiUnit] = useState<'metric' | 'imperial'>('imperial')
   const [heightCm, setHeightCm] = useState('')
   const [weightKg, setWeightKg] = useState('')
-  const [heightFt, setHeightFt] = useState('')
-  const [heightIn, setHeightIn] = useState('')
-  const [weightLbs, setWeightLbs] = useState('')
+  const [heightFt, setHeightFt] = useState('5')
+  const [heightIn, setHeightIn] = useState('7')
+  const [weightLbs, setWeightLbs] = useState('154')
   const bmiResult = useMemo(() => {
     if (bmiUnit === 'metric') {
       const h = parseFloat(heightCm)

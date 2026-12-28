@@ -2062,18 +2062,18 @@ function HomeMeetingPlanner() {
 
 // ─── Tool Cards ──────────────────────────────────────────────
 const quickTools = [
-  { href: "/world-clock", icon: Globe, title: "World Clock", desc: "Current time in any city", color: "from-primary/20 to-primary/5", iconColor: "text-primary" },
-  { href: "/timezone-compare", icon: ArrowLeftRight, title: "Time Zone Converter", desc: "Convert between time zones", color: "from-pink-500/20 to-pink-500/5", iconColor: "text-pink-400" },
-  { href: "/meeting-planner", icon: Users, title: "Meeting Planner", desc: "Find overlap across zones", color: "from-violet-500/20 to-violet-500/5", iconColor: "text-violet-400" },
-  { href: "/countdown", icon: Timer, title: "Countdown Timer", desc: "Count down to any event", color: "from-rose-500/20 to-rose-500/5", iconColor: "text-rose-400" },
-  { href: "/calendar", icon: CalendarDays, title: "Calendar", desc: "Monthly view with holidays", color: "from-amber-500/20 to-amber-500/5", iconColor: "text-amber-400" },
+  { href: "/time/world-clock", icon: Globe, title: "World Clock", desc: "Current time in any city", color: "from-primary/20 to-primary/5", iconColor: "text-primary" },
+  { href: "/time/timezone-compare", icon: ArrowLeftRight, title: "Time Zone Converter", desc: "Convert between time zones", color: "from-pink-500/20 to-pink-500/5", iconColor: "text-pink-400" },
+  { href: "/time/meeting-planner", icon: Users, title: "Meeting Planner", desc: "Find overlap across zones", color: "from-violet-500/20 to-violet-500/5", iconColor: "text-violet-400" },
+  { href: "/time/countdown", icon: Timer, title: "Countdown Timer", desc: "Count down to any event", color: "from-rose-500/20 to-rose-500/5", iconColor: "text-rose-400" },
+  { href: "/time/calendar", icon: CalendarDays, title: "Calendar", desc: "Monthly view with holidays", color: "from-amber-500/20 to-amber-500/5", iconColor: "text-amber-400" },
 ];
 
 const exploreCategories = [
-  { href: "/astronomy", icon: Telescope, title: "Astronomy", desc: "Moon phases, planets, APOD", color: "text-purple-400" },
-  { href: "/iss-tracker", icon: Satellite, title: "Space", desc: "ISS tracker, launches, news", color: "text-emerald-400" },
-  { href: "/eclipses", icon: Moon, title: "Eclipses", desc: "Upcoming solar & lunar", color: "text-amber-400" },
-  { href: "/launches", icon: Rocket, title: "Launches", desc: "Upcoming rocket launches", color: "text-orange-400" },
+  { href: "/time/astronomy", icon: Telescope, title: "Astronomy", desc: "Moon phases, planets, APOD", color: "text-purple-400" },
+  { href: "/time/iss-tracker", icon: Satellite, title: "Space", desc: "ISS tracker, launches, news", color: "text-emerald-400" },
+  { href: "/time/eclipses", icon: Moon, title: "Eclipses", desc: "Upcoming solar & lunar", color: "text-amber-400" },
+  { href: "/time/launches", icon: Rocket, title: "Launches", desc: "Upcoming rocket launches", color: "text-orange-400" },
 ];
 
 // ─── Inline Age Calculator ──────────────────────────────────

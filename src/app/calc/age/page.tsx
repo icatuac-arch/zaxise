@@ -7,7 +7,7 @@ export default function AgePage() {
   const defaultDate = `${today.getFullYear() - 25}-01-15`;
   const [birthdate, setBirthdate] = useState(defaultDate);
 
-  const birth = new Date(birthdate);
+  const birth = new Date(birthdate + 'T00:00:00');
   const isValid = birthdate && !isNaN(birth.getTime()) && birth < today;
 
   let years = 0, months = 0, days = 0;
