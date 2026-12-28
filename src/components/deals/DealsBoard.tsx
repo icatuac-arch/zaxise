@@ -92,9 +92,12 @@ function levenshtein(a: string, b: string): number {
 }
 
 function fuzzyMatch(query: string, target: string): boolean {
-  const q = query.toLowerCase();
+  // Pre-process query: "inch" after a number means screen size — match against " or -inch in product names
+  const q = query.toLowerCase()
+    .replace(/(\d+)\s*inch/g, '$1')  // "65 inch" → "65" (the " in product names already stripped)
+    .replace(/\s+/g, ' ').trim();
   // Normalize target: strip quotes, special chars for matching
-  const t = target.toLowerCase().replace(/["""'']/g, ' ').replace(/[^\w\s]/g, ' ');
+  const t = target.toLowerCase().replace(/["""''″]/g, ' ').replace(/[^\w\s]/g, ' ').replace(/\s+/g, ' ');
   // Exact substring match
   if (t.includes(q)) return true;
   // Check each word in query against each word in target
