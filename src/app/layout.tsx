@@ -42,6 +42,13 @@ export const metadata: Metadata = {
     title: "Jayoti — Life. Simplified.",
     description: "The everyday digital companion for Indian-Americans.",
   },
+  icons: {
+    icon: [
+      { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/brand/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
   other: {
     "application-name": "Jayoti",
   },
