@@ -1853,7 +1853,7 @@ export default function DealsBoard({
         // Flat grid when filtering or single category
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {paginatedFiltered.map((deal) => (
-            <DealCard key={deal.id} deal={deal} isNew={newDealIds.has(deal.id)} feedDate={feedDate} isWatched={!!watchedDeals[deal.product_name]} onWatch={handleWatch} overnightMove={overnightMoveMap.get(`${deal.product_name}|||${deal.retailer}`) || null} isHold={holdDealIds.has(deal.id)} isComparing={compareIds.has(deal.id)} onCompareToggle={handleCompareToggle} compareCount={compareIds.size} isOnGiftList={!!giftListItems[`${deal.product_name}|||${deal.retailer}`]} onGiftToggle={handleGiftToggle} isCheapest={!!cheapestMap.get(deal.id)} cheapestOthers={cheapestMap.get(deal.id)?.otherPrices} />
+            <DealCard key={deal.id} deal={deal} isNew={newDealIds.has(deal.id)} feedDate={feedDate} isWatched={!!watchedDeals[deal.product_name]} onWatch={handleWatch} overnightMove={overnightMoveMap.get(`${deal.product_name}|||${deal.retailer}`) || null} isHold={holdDealIds.has(deal.id)} isComparing={compareIds.has(deal.id)} onCompareToggle={handleCompareToggle} compareCount={compareIds.size} isOnGiftList={!!giftListItems[`${deal.product_name}|||${deal.retailer}`]} onGiftToggle={handleGiftToggle} isCheapest={!!cheapestMap.get(deal.id)} cheapestOthers={cheapestMap.get(deal.id)?.otherPrices} compact={isFiltering} />
           ))}
         </div>
       ) : (

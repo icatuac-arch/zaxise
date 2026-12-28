@@ -55,6 +55,7 @@ interface DealCardProps {
   onGiftToggle?: (deal: TechDeal) => void;
   isCheapest?: boolean;
   cheapestOthers?: { retailer: string; price: number }[];
+  compact?: boolean;
 }
 
 function getPriceVerdict(deal: TechDeal): { label: string; color: string } | null {
@@ -68,7 +69,7 @@ function getPriceVerdict(deal: TechDeal): { label: string; color: string } | nul
   return null;
 }
 
-export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, overnightMove, isHold, isComparing, onCompareToggle, compareCount = 0, isOnGiftList, onGiftToggle, isCheapest, cheapestOthers }: DealCardProps) {
+export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, overnightMove, isHold, isComparing, onCompareToggle, compareCount = 0, isOnGiftList, onGiftToggle, isCheapest, cheapestOthers, compact }: DealCardProps) {
   const [expanded, setExpanded] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const hintTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -87,7 +88,7 @@ export default function DealCard({ deal, isNew, feedDate, isWatched, onWatch, ov
   return (
     <div className="group relative flex flex-col overflow-hidden rounded-2xl border bg-white transition-all hover:shadow-xl" style={{ borderColor: "var(--line)" }}>
       {/* Image */}
-      <div className="relative h-48 flex items-center justify-center p-4" style={{ background: "var(--tint)" }}>
+      <div className={`relative ${compact ? 'h-28' : 'h-48'} flex items-center justify-center p-4`} style={{ background: "var(--tint)" }}>
         <img
           src={proxyImg(deal.image_url)}
           alt={deal.product_name}
