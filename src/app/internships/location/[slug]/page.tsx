@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { Suspense } from "react";
 import { connection } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import Link from "next/link";
@@ -241,5 +242,9 @@ async function LocationPageInner({ params }: { params: Promise<{ slug: string }>
 }
 
 export default function LocationPage(props: { params: Promise<{ slug: string }> }) {
-  return <LocationPageInner {...props} />;
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-paper"><div className="py-24 text-center text-muted">Loading location...</div></div>}>
+      <LocationPageInner {...props} />
+    </Suspense>
+  );
 }
