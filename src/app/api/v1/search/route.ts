@@ -213,18 +213,15 @@ export async function GET(request: NextRequest) {
       if (titleLower.split(/\s+/).includes(term)) score += 2;
     }
 
-    // Ensure URL path segments are properly encoded (e.g. "Culture & Faith" → "Culture%20%26%20Faith")
-    const rawUrl = row.url || "";
-    let safeUrl = rawUrl;
-    if (rawUrl && !rawUrl.startsWith("http")) {
-      // Split path from query string, only encode path segments
-      const [pathPart, ...queryParts] = rawUrl.split("?");
-      const encodedPath = pathPart
-        .split("/")
-        .map((seg, i) => (i === 0 && seg === "" ? seg : encodeURIComponent(decodeURIComponent(seg))))
-        .join("/");
-      safeUrl = queryParts.length > 0 ? `${encodedPath}?${queryParts.join("?")}` : encodedPath;
+    // Fix classified URLs: /near-me/{Category Name} → /near-me?category={slug}
+    let rawUrl = row.url || "";
+    if (rawUrl.startsWith("/near-me/") && !rawUrl.includes("?")) {
+      const catPart = decodeURIComponent(rawUrl.replace("/near-me/", ""));
+      // Convert display name to slug
+      const slug = catPart.toLowerCase().replace(/[&,]+/g, "-").replace(/\s+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
+      rawUrl = `/near-me?category=${slug}`;
     }
+    let safeUrl = rawUrl;
 
     return {
       type: row.source_type,
