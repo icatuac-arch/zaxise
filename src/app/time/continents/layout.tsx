@@ -45,6 +45,7 @@ export const metadata: Metadata = {
     description:
       "Browse all 7 continents, 196+ countries, capitals, flags, and time zones. Search any country instantly.",
   },
+  alternates: { canonical: '/time/continents' },
 };
 
 export default function ContinentsLayout({

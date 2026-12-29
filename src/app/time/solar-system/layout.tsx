@@ -45,6 +45,7 @@ export const metadata: Metadata = {
     description:
       "Explore every planet with stats, fun facts, comparisons, dwarf planets, and belt explainers.",
   },
+  alternates: { canonical: '/time/solar-system' },
 };
 
 export default function SolarSystemLayout({

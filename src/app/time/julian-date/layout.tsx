@@ -35,6 +35,7 @@ export const metadata: Metadata = {
     description:
       "Convert between calendar dates and Julian Day Numbers. Astronomy, military, and satellite tracking.",
   },
+  alternates: { canonical: '/time/julian-date' },
 };
 
 export default function JulianDateLayout({

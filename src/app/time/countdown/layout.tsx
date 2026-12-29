@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     description:
       "Create beautiful custom countdown timers for any event. Save, share, and celebrate.",
   },
+  alternates: { canonical: '/time/countdown' },
 };
 
 export default function CountdownLayout({

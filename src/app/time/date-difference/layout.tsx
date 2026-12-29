@@ -34,6 +34,7 @@ export const metadata: Metadata = {
     description:
       "Calculate the exact difference between two dates in every unit imaginable.",
   },
+  alternates: { canonical: '/time/date-difference' },
 };
 
 export default function DateDifferenceLayout({

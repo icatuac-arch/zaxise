@@ -34,7 +34,7 @@ function discoverStaticRoutes(dir: string, basePath = ''): string[] {
   for (const entry of entries) {
     if (!entry.isDirectory()) continue
     // Skip dynamic segments, api routes, and underscore dirs
-    if (entry.name.startsWith('[') || entry.name.startsWith('_') || entry.name === 'api' || entry.name === 'admin') continue
+    if (entry.name.startsWith('[') || entry.name.startsWith('_') || entry.name === 'api' || entry.name === 'admin' || entry.name === 'advertiser' || entry.name === 'social') continue
     routes.push(...discoverStaticRoutes(path.join(dir, entry.name), `${basePath}/${entry.name}`))
   }
 
@@ -53,7 +53,6 @@ function getChangeFrequency(
   if (route.startsWith('/deals-community')) return 'daily'
   if (route.startsWith('/travel')) return 'weekly'
   if (route.startsWith('/facts')) return 'weekly'
-  if (route.startsWith('/social')) return 'weekly'
   if (route.startsWith('/time')) return 'monthly'
   if (route.startsWith('/tools')) return 'monthly'
   if (route.startsWith('/calc')) return 'monthly'
@@ -65,11 +64,10 @@ function getChangeFrequency(
 function getPriority(route: string): number {
   if (route === '/') return 1.0
   if (route === '/deals' || route === '/internships') return 0.9
-  if (route === '/travel' || route === '/social' || route === '/facts' || route === '/time') return 0.8
+  if (route === '/travel' || route === '/facts' || route === '/time') return 0.8
   if (route.startsWith('/deals-community')) return 0.8
   if (route.startsWith('/travel')) return 0.7
   if (route.startsWith('/facts')) return 0.7
-  if (route.startsWith('/social')) return 0.7
   if (route.startsWith('/time')) return 0.6
   if (route.startsWith('/tools') || route.startsWith('/calc')) return 0.6
   if (route.startsWith('/rent-or-buy')) return 0.6

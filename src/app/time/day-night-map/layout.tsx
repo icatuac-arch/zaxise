@@ -35,6 +35,7 @@ export const metadata: Metadata = {
     description:
       "Real-time visualization of day and night across Earth with solar terminator line.",
   },
+  alternates: { canonical: '/time/day-night-map' },
 };
 
 export default function DayNightMapLayout({

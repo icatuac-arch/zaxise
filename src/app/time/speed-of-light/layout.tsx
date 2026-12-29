@@ -19,6 +19,7 @@ export const metadata: Metadata = {
       'How long does light take to reach Mars? The Moon? Proxima Centauri? Calculate light travel time for any distance.',
     type: 'website',
   },
+  alternates: { canonical: '/time/speed-of-light' },
 }
 
 export default function SpeedOfLightLayout({

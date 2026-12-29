@@ -25,6 +25,7 @@ export const metadata: Metadata = {
       'The most comprehensive free time tools on the internet. World clock, timezone converter, calendars, calculators, and more.',
     type: 'website',
   },
+  alternates: { canonical: '/time/world-clock' },
 }
 
 export default function WorldClockLayout({

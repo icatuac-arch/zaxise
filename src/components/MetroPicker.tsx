@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { MapPin } from "lucide-react";
 import { useMetro } from "@/lib/MetroContext";
 
 const METROS = [
@@ -38,7 +39,10 @@ export default function MetroPicker({ compact = false }: Props) {
   const { metro, setMetro, metroLabel } = useMetro();
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
+  const [mounted, setMounted] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => { setMounted(true); }, []);
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
@@ -71,8 +75,8 @@ export default function MetroPicker({ compact = false }: Props) {
           color: metro ? "var(--primary)" : "var(--muted)",
         }}
       >
-        <span>⌖</span>
-        {compact ? (selectedLabel?.split(",")[0] || "Metro") : (selectedLabel || "Choose metro")}
+        <MapPin size={14} />
+        {!mounted ? "\u00A0" : compact ? (selectedLabel?.split(",")[0] || "All") : (selectedLabel || "All metros")}
       </button>
 
       {open && (

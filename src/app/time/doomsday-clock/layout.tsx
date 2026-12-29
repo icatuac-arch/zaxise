@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     description:
       "The Doomsday Clock stands at 89 seconds to midnight. Explore the full history and what it means.",
   },
+  alternates: { canonical: '/time/doomsday-clock' },
 };
 
 export default function DoomsdayClockLayout({

@@ -20,6 +20,7 @@ export const metadata: Metadata = {
       'Exact current time with milliseconds, atomic clock explainer, history of timekeeping, and UTC vs TAI vs GPS time.',
     type: 'website',
   },
+  alternates: { canonical: '/time/atomic-clock' },
 }
 
 export default function AtomicClockLayout({

@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     description:
       "Browse stunning space photography from NASA. Public domain imagery of the cosmos.",
   },
+  alternates: { canonical: '/time/space-gallery' },
 };
 
 export default function SpaceGalleryLayout({

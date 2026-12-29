@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     description:
       "How old are you on Mars? What would you weigh on Jupiter? Find out with our free planet calculator.",
   },
+  alternates: { canonical: '/time/planet-age' },
 };
 
 export default function PlanetAgeLayout({

@@ -253,7 +253,7 @@ function BrowseContent() {
         {/* Confetti */}
         {showConfetti && <ConfettiBurst />}
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10" style={{ scrollMarginTop: "80px" }}>
           {/* Title */}
           <div className="text-center mb-10">
             <h1 className="text-4xl sm:text-5xl font-bold mb-3" style={{ color: "var(--text, #fff)" }}>
@@ -273,7 +273,7 @@ function BrowseContent() {
               placeholder="&#128269; Search 40,000+ facts..."
               value={searchInput}
               onChange={(e) => { setSearchInput(e.target.value); if (e.target.value) setCategory("All"); }}
-              className="w-full pl-12 pr-4 py-4 rounded-2xl text-lg font-medium focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
+              className="w-full pl-12 pr-4 py-4 rounded-2xl text-lg font-medium focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all placeholder:text-gray-400"
               style={{
                 background: "var(--surface, var(--dark))",
                 border: "2px solid rgba(124,58,237,0.3)",

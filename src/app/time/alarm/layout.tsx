@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     description:
       "Set free online alarms with snooze, pleasant tones, and quick presets. No install needed.",
   },
+  alternates: { canonical: '/time/alarm' },
 };
 
 export default function AlarmLayout({

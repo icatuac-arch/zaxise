@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     description:
       "Calculate your exact age in every unit. Heartbeats, breaths, life stats, and more.",
   },
+  alternates: { canonical: '/time/age-calculator' },
 };
 
 export default function AgeCalculatorLayout({

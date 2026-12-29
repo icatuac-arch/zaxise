@@ -165,6 +165,10 @@ async function MetroContent({ metroSlug }: { metroSlug: string }) {
 export default async function MetroPage({ params }: Props) {
   const { metro: metroSlug } = await params
 
+  // Return a proper 404 before hitting Suspense so the HTTP status is 404
+  const metro = getMetroBySlug(metroSlug)
+  if (!metro) notFound()
+
   return (
     <div className="min-h-screen bg-paper">
       <Suspense fallback={<div className="py-24 text-center text-muted">Loading listings...</div>}>

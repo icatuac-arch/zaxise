@@ -74,6 +74,14 @@ export async function GET(request: NextRequest) {
         { status: 400 }
       );
     }
+    // JS Date auto-corrects invalid dates (Feb 30 → Mar 2). Verify roundtrip.
+    const roundtrip = `${parsed.getUTCFullYear()}-${String(parsed.getUTCMonth() + 1).padStart(2, "0")}-${String(parsed.getUTCDate()).padStart(2, "0")}`;
+    if (roundtrip !== dateParam) {
+      return NextResponse.json(
+        { error: { code: "INVALID_DATE", message: `${dateParam} is not a valid calendar date (did you mean ${roundtrip}?)` } },
+        { status: 400 }
+      );
+    }
     // Reject future dates (more than 1 day ahead UTC to allow timezone slack)
     const tomorrow = new Date();
     tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
@@ -87,7 +95,9 @@ export async function GET(request: NextRequest) {
     dateStr = dateParam;
   } else {
     const now = new Date();
-    dateStr = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}-${String(now.getUTCDate()).padStart(2, "0")}`;
+    const ptStr = now.toLocaleDateString("en-US", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" });
+    const [m, d, y] = ptStr.split("/");
+    dateStr = `${y}-${m}-${d}`;
   }
 
   const facts = getDailyFacts(dateStr);

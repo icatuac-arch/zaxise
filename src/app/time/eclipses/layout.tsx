@@ -40,6 +40,7 @@ export const metadata: Metadata = {
     description:
       "Complete eclipse calendar with countdowns, visibility maps, and safety tips. Never miss an eclipse.",
   },
+  alternates: { canonical: '/time/eclipses' },
 };
 
 export default function EclipsesLayout({

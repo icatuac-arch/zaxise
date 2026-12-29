@@ -124,7 +124,7 @@ export default function TextCounterPage() {
         <div className="mb-8 rounded-2xl border border-[var(--line)] bg-gradient-to-r from-[var(--paper)] to-[var(--paper)] p-6">
           <div className="flex items-center justify-center gap-3 sm:gap-5 mb-4">
             <div className="flex flex-col items-center gap-1">
-              <div className="w-auto px-3 h-10 rounded-lg border-2 border-[var(--primary)]/60 bg-[var(--primary)]/10 flex items-center justify-center text-[var(--primary)] text-xs font-bold">142 words &middot; 823 chars</div>
+              <div className="w-auto px-3 h-10 rounded-lg border-2 border-[var(--primary)]/60 bg-[var(--primary)]/10 flex items-center justify-center text-[var(--primary)] text-xs font-bold">Words &middot; Characters &middot; Sentences</div>
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3 flex-wrap">

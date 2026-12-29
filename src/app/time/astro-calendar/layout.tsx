@@ -37,6 +37,7 @@ export const metadata: Metadata = {
     description:
       "Complete 2026 astronomical calendar: eclipses, meteor showers, full moons, solstices, and planet events.",
   },
+  alternates: { canonical: '/time/astro-calendar' },
 };
 
 export default function AstroCalendarLayout({

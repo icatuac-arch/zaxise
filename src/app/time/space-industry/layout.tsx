@@ -46,6 +46,7 @@ export const metadata: Metadata = {
     description:
       "Explore the global space industry: top companies, career links, job boards, and resources for aerospace professionals.",
   },
+  alternates: { canonical: '/time/space-industry' },
 };
 
 export default function SpaceIndustryLayout({

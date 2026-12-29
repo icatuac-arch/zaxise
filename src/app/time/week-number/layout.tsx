@@ -34,6 +34,7 @@ export const metadata: Metadata = {
     description:
       "Find the current week number, look up any date, and explore ISO vs US week numbering.",
   },
+  alternates: { canonical: '/time/week-number' },
 };
 
 export default function WeekNumberLayout({

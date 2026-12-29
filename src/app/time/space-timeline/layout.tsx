@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     description:
       "Explore 13.8 billion years of cosmic history on a zoomable visual timeline.",
   },
+  alternates: { canonical: '/time/space-timeline' },
 };
 
 export default function SpaceTimelineLayout({

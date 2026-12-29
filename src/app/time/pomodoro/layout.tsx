@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     description:
       "Free Pomodoro timer with configurable sessions, progress ring, and daily stats.",
   },
+  alternates: { canonical: '/time/pomodoro' },
 };
 
 export default function PomodoroLayout({

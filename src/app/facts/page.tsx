@@ -119,7 +119,7 @@ export default function FactsHome() {
             marginBottom: 24, color: 'rgba(255,255,255,.85)',
           }}>
             <span style={{ display: 'inline-block', width: 7, height: 7, borderRadius: '50%', background: 'var(--accent)' }} />
-            {totalFacts !== null ? `${totalFacts.toLocaleString()}+` : ''} verified facts
+            {totalFacts !== null ? `${totalFacts.toLocaleString()}+` : '40,000+'} verified facts
           </div>
 
           <h1 style={{

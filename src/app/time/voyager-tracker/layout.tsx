@@ -38,6 +38,7 @@ export const metadata: Metadata = {
     description:
       "Track Voyager 1 in real-time — the farthest human-made object, now over 24.5 billion km from Earth.",
   },
+  alternates: { canonical: '/time/voyager-tracker' },
 };
 
 export default function VoyagerTrackerLayout({

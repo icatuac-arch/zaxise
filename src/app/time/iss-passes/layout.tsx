@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     description:
       "Find out when the ISS will fly over your location. Viewing tips, live position, and NASA alert sign-up.",
   },
+  alternates: { canonical: '/time/iss-passes' },
 };
 
 export default function ISSPassesLayout({

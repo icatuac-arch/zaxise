@@ -35,6 +35,7 @@ export const metadata: Metadata = {
     description:
       "Convert between Unix timestamps and human-readable dates with timezone support.",
   },
+  alternates: { canonical: '/time/unix-timestamp' },
 };
 
 export default function UnixTimestampLayout({

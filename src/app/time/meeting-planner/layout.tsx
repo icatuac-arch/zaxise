@@ -34,6 +34,7 @@ export const metadata: Metadata = {
     description:
       "Visual meeting planner for global teams. Find overlapping working hours instantly.",
   },
+  alternates: { canonical: '/time/meeting-planner' },
 };
 
 export default function MeetingPlannerLayout({

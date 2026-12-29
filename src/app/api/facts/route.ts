@@ -83,12 +83,21 @@ export async function GET(request: NextRequest) {
         from += pageSize;
       }
     } catch {}
-    // Merge categories
-    const allCategories = [...new Set([...CATEGORIES, ...Object.keys(sbCounts)])];
+    // Merge categories — normalize case (Supabase may have lowercase)
+    const canonicalMap = new Map<string, string>();
+    for (const c of CATEGORIES) canonicalMap.set(c.toLowerCase(), c);
+
     const mergedCounts: Record<string, number> = { ...bundledCounts };
     for (const [cat, count] of Object.entries(sbCounts)) {
-      mergedCounts[cat] = (mergedCounts[cat] || 0) + count;
+      const canonical = canonicalMap.get(cat.toLowerCase()) || cat;
+      // Skip zero-count or empty categories
+      if (count === 0) continue;
+      mergedCounts[canonical] = (mergedCounts[canonical] || 0) + count;
     }
+    // Filter out categories with 0 facts
+    const allCategories = [...new Set([...CATEGORIES, ...Object.keys(mergedCounts)])]
+      .filter(c => (mergedCounts[c] || 0) > 0);
+
     return NextResponse.json({
       categories: allCategories,
       counts: mergedCounts,

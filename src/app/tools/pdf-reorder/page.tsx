@@ -62,7 +62,8 @@ export default function PdfReorderPage() {
   }
 
   const renderThumbnail = async (pdfjsLib: any, data: Uint8Array, pageNum: number): Promise<string> => {
-    const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(data) }).promise
+    const copy = new Uint8Array(data)
+    const pdf = await pdfjsLib.getDocument({ data: copy }).promise
     const page = await pdf.getPage(pageNum)
     const scale = 0.4
     const viewport = page.getViewport({ scale })
@@ -84,7 +85,6 @@ export default function PdfReorderPage() {
       const bytes = new Uint8Array(await f.arrayBuffer())
       setPdfBytes(bytes)
       const pdfjsLib = await loadPdfJs()
-      const safeCopy = bytes.slice(0)
       const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(bytes) }).promise
       const total = pdf.numPages
       pdf.destroy()

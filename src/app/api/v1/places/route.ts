@@ -72,8 +72,23 @@ export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
   const rawMetro = searchParams.get("metro");
   const category = searchParams.get("category");
-  const q = searchParams.get("q");
+  const rawQ = searchParams.get("q");
+  // Escape SQL ILIKE wildcards in search query
+  const q = rawQ ? rawQ.replace(/[%_]/g, "\\$&") : null;
   const cursor = searchParams.get("cursor");
+
+  // Validate offset param
+  const rawOffset = searchParams.get("offset");
+  if (rawOffset !== null) {
+    const off = Number(rawOffset);
+    if (isNaN(off) || off < 0 || !Number.isInteger(off)) {
+      return NextResponse.json(
+        { data: null, error: { code: "INVALID_PARAM", message: "offset must be a non-negative integer. Use cursor-based pagination (nextCursor) for best results." } },
+        { status: 400 }
+      );
+    }
+  }
+  const offset = rawOffset !== null ? Number(rawOffset) : 0;
 
   // Validate limit
   const rawLimit = Number(searchParams.get("limit"));
@@ -124,7 +139,11 @@ export async function GET(request: NextRequest) {
     query = query.eq("category", category);
   }
   if (q) query = query.ilike("business_name", `%${q}%`);
-  if (cursor) query = query.gt("id", cursor);
+  if (cursor) {
+    query = query.gt("id", cursor);
+  } else if (offset > 0) {
+    query = query.range(offset, offset + limit - 1);
+  }
 
   const { data, error } = await query;
 

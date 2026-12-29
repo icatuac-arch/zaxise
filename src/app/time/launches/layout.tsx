@@ -42,6 +42,7 @@ export const metadata: Metadata = {
     description:
       "Track upcoming space launches worldwide with live countdown timers. SpaceX, Rocket Lab, ULA, and more.",
   },
+  alternates: { canonical: '/time/launches' },
 };
 
 export default function LaunchesLayout({

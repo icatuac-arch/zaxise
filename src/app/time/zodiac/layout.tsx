@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     description:
       "Find your Western zodiac, Chinese zodiac, birth moon phase, and cosmic birthday stats. Fun and free on Jayoti.",
   },
+  alternates: { canonical: '/time/zodiac' },
 };
 
 export default function ZodiacLayout({

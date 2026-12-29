@@ -34,6 +34,7 @@ export const metadata: Metadata = {
     description:
       "Challenge yourself with fun quizzes about timezones, space, flags, the moon, and astronomy.",
   },
+  alternates: { canonical: '/time/quiz' },
 };
 
 export default function QuizLayout({

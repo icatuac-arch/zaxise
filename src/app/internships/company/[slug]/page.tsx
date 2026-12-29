@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { Suspense } from "react";
 import { connection } from "next/server";
+import { notFound } from "next/navigation";
 import { createClient } from "@supabase/supabase-js";
 import Link from "next/link";
 import { Briefcase, MapPin, Clock, ExternalLink, Calendar, DollarSign, ArrowLeft, Building2 } from "lucide-react";
@@ -104,6 +105,11 @@ async function CompanyContent({ slug }: { slug: string }) {
   const allPostings = data || [];
   const postings = allPostings.filter((p) => companyToSlug(p.company) === slug);
 
+  // No postings matched this slug — it's a bogus company
+  if (postings.length === 0) {
+    notFound();
+  }
+
   // Sort: nearest deadline first, nulls last, then newest first_seen_at
   postings.sort((a, b) => {
     const dA = a.application_deadline;
@@ -147,15 +153,7 @@ async function CompanyContent({ slug }: { slug: string }) {
         </div>
 
         {/* Postings */}
-        {postings.length === 0 ? (
-          <div className="rounded-2xl border bg-white py-16 text-center" style={{ borderColor: "var(--line)" }}>
-            <p className="text-lg font-semibold" style={{ color: "var(--muted)" }}>No open internships at this company right now</p>
-            <Link href="/internships" className="mt-3 inline-block text-sm font-medium" style={{ color: "var(--primary)" }}>
-              Browse all internships
-            </Link>
-          </div>
-        ) : (
-          <div className="space-y-3">
+        <div className="space-y-3">
             {postings.map((p) => (
               <a
                 key={p.id}
@@ -202,7 +200,6 @@ async function CompanyContent({ slug }: { slug: string }) {
               </a>
             ))}
           </div>
-        )}
       </div>
     </div>
   );

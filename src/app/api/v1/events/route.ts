@@ -51,6 +51,21 @@ export async function GET(request: NextRequest) {
   const dateFrom = searchParams.get("from");
   const dateTo = searchParams.get("to");
 
+  // Validate date params
+  const dateRe = /^\d{4}-\d{2}-\d{2}$/;
+  if (dateFrom && (!dateRe.test(dateFrom) || isNaN(Date.parse(dateFrom)))) {
+    return NextResponse.json(
+      { data: null, error: { code: "INVALID_PARAM", message: "from must be a valid date (YYYY-MM-DD)" } },
+      { status: 400 }
+    );
+  }
+  if (dateTo && (!dateRe.test(dateTo) || isNaN(Date.parse(dateTo)))) {
+    return NextResponse.json(
+      { data: null, error: { code: "INVALID_PARAM", message: "to must be a valid date (YYYY-MM-DD)" } },
+      { status: 400 }
+    );
+  }
+
   // Validate limit
   const rawLimit = Number(searchParams.get("limit"));
   if (searchParams.has("limit") && (isNaN(rawLimit) || rawLimit < 1 || !Number.isInteger(rawLimit))) {

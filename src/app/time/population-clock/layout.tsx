@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     description:
       "See the world population ticking up live. Births, deaths, and growth stats in real-time.",
   },
+  alternates: { canonical: '/time/population-clock' },
 };
 
 export default function PopulationClockLayout({

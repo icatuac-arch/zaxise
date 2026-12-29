@@ -33,6 +33,7 @@ export const metadata: Metadata = {
     description:
       "Find the best time to call across time zones with a visual comparison tool.",
   },
+  alternates: { canonical: '/time/call-planner' },
 };
 
 export default function CallPlannerLayout({

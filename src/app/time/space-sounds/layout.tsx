@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     description:
       "From Jupiter's radio emissions to black hole pressure waves. Explore space sounds captured by NASA.",
   },
+  alternates: { canonical: '/time/space-sounds' },
 };
 
 export default function SpaceSoundsLayout({

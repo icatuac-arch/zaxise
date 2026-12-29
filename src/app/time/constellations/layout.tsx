@@ -39,6 +39,7 @@ export const metadata: Metadata = {
     description:
       "Discover seasonal constellations, zodiac star patterns, and stargazing tips with our free interactive guide.",
   },
+  alternates: { canonical: '/time/constellations' },
 };
 
 export default function ConstellationsLayout({

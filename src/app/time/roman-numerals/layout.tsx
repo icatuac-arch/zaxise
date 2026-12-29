@@ -34,6 +34,7 @@ export const metadata: Metadata = {
     description:
       "Convert numbers to Roman numerals instantly. Charts, rules, and date conversions.",
   },
+  alternates: { canonical: '/time/roman-numerals' },
 };
 
 export default function RomanNumeralsLayout({

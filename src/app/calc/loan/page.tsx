@@ -28,9 +28,9 @@ export default function LoanPage() {
   const fmt = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-dark mb-2">Loan / Mortgage Calculator</h1>
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12" style={{ scrollMarginTop: '5rem' }}>
+      <div className="mb-8" style={{ paddingTop: '1rem' }}>
+        <h1 className="text-3xl font-bold text-dark mb-2" style={{ scrollMarginTop: '5rem' }}>Loan / Mortgage Calculator</h1>
         <p className="text-muted">Calculate your monthly payment, total interest, and total cost for any loan or mortgage.</p>
       </div>
 

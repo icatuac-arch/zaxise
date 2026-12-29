@@ -24,7 +24,14 @@ interface Fact {
 
 function todayISO(): string {
   const now = new Date();
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  const ptStr = now.toLocaleDateString("en-US", {
+    timeZone: "America/Los_Angeles",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  });
+  const [m, d, y] = ptStr.split("/");
+  return `${y}-${m}-${d}`;
 }
 
 function offsetDate(base: string, days: number): string {

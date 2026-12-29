@@ -52,13 +52,50 @@ const CITIES: City[] = [
   { name: 'Johannesburg', country: 'S. Africa', timezone: 'Africa/Johannesburg' },
 ]
 
-function getHourInTimezone(baseHour: number, timezone: string, referenceDate: Date): number {
-  // Create a date at the baseHour in UTC, then convert
+/** Returns { hour, minute } for a given UTC hour in the target timezone */
+function getTimeInTimezone(baseHour: number, timezone: string, referenceDate: Date): { hour: number; minute: number } {
   const d = new Date(referenceDate)
   d.setUTCHours(baseHour, 0, 0, 0)
-  const timeStr = d.toLocaleString('en-US', { timeZone: timezone, hour: 'numeric', hour12: false })
-  const h = parseInt(timeStr, 10)
-  return h === 24 ? 0 : h
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: timezone,
+    hour: 'numeric',
+    minute: 'numeric',
+    hour12: false,
+  }).formatToParts(d)
+  let hour = 0
+  let minute = 0
+  for (const p of parts) {
+    if (p.type === 'hour') hour = parseInt(p.value, 10)
+    if (p.type === 'minute') minute = parseInt(p.value, 10)
+  }
+  if (hour === 24) hour = 0
+  return { hour, minute }
+}
+
+/** Returns the total-minutes offset from UTC for a timezone at a reference date */
+function getTimezoneOffsetMinutes(timezone: string, referenceDate: Date): number {
+  const d = new Date(referenceDate)
+  d.setUTCHours(12, 0, 0, 0) // use midday to avoid date-boundary issues
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: timezone,
+    hour: 'numeric',
+    minute: 'numeric',
+    hour12: false,
+  }).formatToParts(d)
+  let hour = 0
+  let minute = 0
+  for (const p of parts) {
+    if (p.type === 'hour') hour = parseInt(p.value, 10)
+    if (p.type === 'minute') minute = parseInt(p.value, 10)
+  }
+  if (hour === 24) hour = 0
+  // UTC 12:00 -> local hour:minute, so offset = (local - 12:00) in minutes
+  const localMinutes = hour * 60 + minute
+  let offsetMin = localMinutes - 12 * 60
+  // Normalize to -720..+840
+  if (offsetMin < -720) offsetMin += 1440
+  if (offsetMin > 840) offsetMin -= 1440
+  return offsetMin
 }
 
 function getCurrentHourInTimezone(timezone: string): number {
@@ -66,6 +103,13 @@ function getCurrentHourInTimezone(timezone: string): number {
   const timeStr = now.toLocaleString('en-US', { timeZone: timezone, hour: 'numeric', hour12: false })
   const h = parseInt(timeStr, 10)
   return h === 24 ? 0 : h
+}
+
+function formatTime(hour: number, minute: number): string {
+  const h12 = hour === 0 ? 12 : hour > 12 ? hour - 12 : hour
+  const ampm = hour < 12 ? 'AM' : 'PM'
+  if (minute === 0) return `${h12} ${ampm}`
+  return `${h12}:${minute.toString().padStart(2, '0')} ${ampm}`
 }
 
 function formatHour(hour: number): string {
@@ -148,14 +192,14 @@ function CityPicker({
         )}
       </div>
       {isOpen && (
-        <div className="absolute z-50 mt-1 w-full rounded-lg bg-[var(--dark)] border border-card-border shadow-2xl max-h-60 overflow-hidden">
-          <div className="p-2 border-b border-card-border">
+        <div className="absolute z-50 mt-1 w-full rounded-lg bg-[#1a1a2e] border border-slate-600 shadow-2xl max-h-60 overflow-hidden">
+          <div className="p-2 border-b border-slate-600">
             <input
               type="text"
               placeholder="Search cities..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full px-3 py-1.5 rounded-md bg-dark-bg border border-card-border text-slate-200 text-sm placeholder:text-muted focus:outline-none focus:border-primary/40"
+              className="w-full px-3 py-1.5 rounded-md bg-[#0f0f1a] border border-slate-600 text-slate-100 text-sm placeholder:text-slate-400 focus:outline-none focus:border-primary/60"
               autoFocus
             />
           </div>
@@ -168,14 +212,14 @@ function CityPicker({
                   setIsOpen(false)
                   setSearch('')
                 }}
-                className={`w-full text-left px-3 py-2 text-sm hover:bg-primary/10 transition-colors ${
+                className={`w-full text-left px-3 py-2 text-sm hover:bg-primary/20 transition-colors ${
                   city.name === selectedCity.name
-                    ? 'text-primary bg-primary/5'
-                    : 'text-slate-300'
+                    ? 'text-primary bg-primary/10'
+                    : 'text-slate-100'
                 }`}
               >
                 {city.name},{' '}
-                <span className="text-muted">{city.country}</span>
+                <span className="text-slate-400">{city.country}</span>
               </button>
             ))}
           </div>
@@ -226,23 +270,30 @@ export default function TimezoneComparePage() {
 
   // ─── Compute 24-hour grid ───────────────────────────────
   const grid = useMemo(() => {
-    const rows: { baseHour: number; hours: number[]; isCurrentHour: boolean }[] = []
+    const rows: { baseHour: number; times: { hour: number; minute: number }[]; hours: number[]; isCurrentHour: boolean }[] = []
     const currentHourFirst = getCurrentHourInTimezone(selectedCities[0].timezone)
+    const refDate = new Date(now)
+    refDate.setUTCHours(0, 0, 0, 0)
+
+    // Get minute-accurate offsets from first city using Intl API
+    const firstOffset = getTimezoneOffsetMinutes(selectedCities[0].timezone, refDate)
+    const cityOffsets = selectedCities.map((city) => {
+      const off = getTimezoneOffsetMinutes(city.timezone, refDate)
+      return off - firstOffset // relative offset in minutes from first city
+    })
 
     for (let h = 0; h < 24; h++) {
-      const hours = selectedCities.map((city) => {
-        // Calculate offset from first city
-        const refDate = new Date(now)
-        refDate.setUTCHours(0, 0, 0, 0)
-
-        const hour0 = getHourInTimezone(0, selectedCities[0].timezone, refDate)
-        const hourCity = getHourInTimezone(0, city.timezone, refDate)
-        const offset = hourCity - hour0
-        return ((h + offset) % 24 + 24) % 24
+      const times = selectedCities.map((_, ci) => {
+        const totalMinutes = h * 60 + cityOffsets[ci]
+        const normalizedMinutes = ((totalMinutes % 1440) + 1440) % 1440
+        return { hour: Math.floor(normalizedMinutes / 60), minute: normalizedMinutes % 60 }
       })
+      // hours array for working-hour / sleeping-hour checks (uses the hour part)
+      const hours = times.map((t) => t.hour)
 
       rows.push({
         baseHour: h,
+        times,
         hours,
         isCurrentHour: h === currentHourFirst,
       })
@@ -253,13 +304,13 @@ export default function TimezoneComparePage() {
   // ─── Overlap & Best Meeting Times ───────────────────────
   const overlapInfo = useMemo(() => {
     let overlapCount = 0
-    const bestSlots: { hour: number; hours: number[] }[] = []
+    const bestSlots: { hour: number; times: { hour: number; minute: number }[] }[] = []
 
     for (const row of grid) {
       const allWorking = row.hours.every(isWorkingHour)
       if (allWorking) {
         overlapCount++
-        bestSlots.push({ hour: row.baseHour, hours: row.hours })
+        bestSlots.push({ hour: row.baseHour, times: row.times })
       }
     }
 
@@ -366,7 +417,7 @@ export default function TimezoneComparePage() {
                       >
                         <span className="text-muted">{city.name}</span>
                         <span className="text-slate-200 font-mono">
-                          {formatHour(slot.hours[ci])}
+                          {formatTime(slot.times[ci].hour, slot.times[ci].minute)}
                         </span>
                       </div>
                     ))}
@@ -417,15 +468,15 @@ export default function TimezoneComparePage() {
                           : ''
                       }`}
                     >
-                      {row.hours.map((hour, ci) => (
+                      {row.times.map((time, ci) => (
                         <td
                           key={ci}
                           className={`px-4 py-2.5 font-mono text-sm ${getHourTextColor(
-                            hour
+                            time.hour
                           )} ${ci === 0 ? 'font-medium' : ''}`}
                         >
                           <div className="flex items-center gap-2">
-                            {formatHour(hour)}
+                            {formatTime(time.hour, time.minute)}
                             {row.isCurrentHour && ci === 0 && (
                               <span className="inline-block w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
                             )}

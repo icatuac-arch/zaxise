@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 
 /**
- * GET /api/v1/search?q=...&type=...&metro=...&limit=40
+ * GET /api/v1/search?q=...&type=...&metro=...&limit=40&offset=0
  *
  * Unified search across the search_index table.
  * Uses full-text search (tsvector) when the fts column is populated,
@@ -12,8 +12,37 @@ export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
   const q = searchParams.get("q")?.trim();
   const type = searchParams.get("type");
-  const metro = searchParams.get("metro");
-  const limit = Math.min(Number(searchParams.get("limit")) || 40, 100);
+  const rawMetro = searchParams.get("metro");
+  // Normalize metro: try both slug and display name forms
+  const metro = rawMetro ? rawMetro.trim().toLowerCase().replace(/\s+/g, "-") : null;
+
+  // Validate limit: must be a positive integer 1-100
+  const rawLimit = searchParams.get("limit");
+  let limit = 40; // default
+  if (rawLimit !== null) {
+    const parsed = Number(rawLimit);
+    if (!Number.isInteger(parsed) || parsed < 1 || parsed > 100) {
+      return NextResponse.json(
+        { data: [], error: { code: "INVALID_LIMIT", message: "limit must be an integer between 1 and 100" } },
+        { status: 400 }
+      );
+    }
+    limit = parsed;
+  }
+
+  // Validate offset: must be a non-negative integer
+  const rawOffset = searchParams.get("offset");
+  let offset = 0; // default
+  if (rawOffset !== null) {
+    const parsed = Number(rawOffset);
+    if (!Number.isInteger(parsed) || parsed < 0) {
+      return NextResponse.json(
+        { data: [], error: { code: "INVALID_OFFSET", message: "offset must be a non-negative integer" } },
+        { status: 400 }
+      );
+    }
+    offset = parsed;
+  }
 
   if (!q) {
     return NextResponse.json(
@@ -42,7 +71,7 @@ export async function GET(request: NextRequest) {
       .limit(limit);
 
     if (type) query = query.eq("source_type", type);
-    if (metro) query = query.eq("metro", metro);
+    if (metro) query = query.or(`metro.eq.${metro},metro.ilike.${rawMetro}`);
 
     const result = await query;
     if (result.data && result.data.length > 0) {
@@ -64,7 +93,7 @@ export async function GET(request: NextRequest) {
         .limit(limit);
 
       if (type) query = query.eq("source_type", type);
-      if (metro) query = query.eq("metro", metro);
+      if (metro) query = query.or(`metro.eq.${metro},metro.ilike.${rawMetro}`);
 
       const result = await query;
       data = result.data;
@@ -74,7 +103,8 @@ export async function GET(request: NextRequest) {
   }
 
   // Also search internships table (not in search_index)
-  if (!type || type === "internship") {
+  // Skip when metro filter is active — internships don't have metro data
+  if ((!type || type === "internship") && !metro) {
     try {
       const today = new Date().toISOString().split("T")[0];
       const pattern = `%${q}%`;
@@ -106,6 +136,65 @@ export async function GET(request: NextRequest) {
     }
   }
 
+  // Also search tech_deals table (not always in search_index)
+  // Skip when metro filter is active — deals don't have metro data
+  if ((!type || type === "deal") && !metro) {
+    try {
+      const pattern = `%${q}%`;
+      const { data: deals } = await sb
+        .from("tech_deals")
+        .select("id, product_name, brand, category, retailer, price_current, price_list, discount_pct, image_url, product_url")
+        .gt("price_current", 0)
+        .or(`product_name.ilike.${pattern},brand.ilike.${pattern},category.ilike.${pattern}`)
+        .limit(20);
+
+      if (deals && deals.length > 0) {
+        // Deduplicate: skip deals already in search_index results
+        const existingIds = new Set((data || []).filter((r) => r.source_type === "deal").map((r) => r.source_id));
+        const dealRows: Row[] = deals
+          .filter((d) => !existingIds.has(d.id))
+          .map((d) => ({
+            source_type: "deal",
+            source_id: d.id,
+            title: d.product_name,
+            description: `${d.brand || ""} ${d.retailer || ""} $${d.price_current}${d.discount_pct ? ` (${d.discount_pct}% off)` : ""}`,
+            keywords: `deal discount ${d.category || ""} ${d.brand || ""} ${d.retailer || ""} technology`,
+            url: `/deals?search=${encodeURIComponent(d.product_name)}`,
+            metro: null,
+            category: d.category,
+            image_url: d.image_url,
+            metadata: { price: d.price_current, list_price: d.price_list, discount: d.discount_pct, retailer: d.retailer },
+          }));
+        data = [...(data || []), ...dealRows];
+      }
+    } catch {
+      // tech_deals table may not exist — continue
+    }
+  }
+
+  // Add static page results for common queries that aren't in search_index
+  const qCheck = q.toLowerCase();
+  const staticPages: Row[] = [];
+  if (/hous|rent|buy|mortgage|real.estate|property/i.test(qCheck)) {
+    staticPages.push(
+      { source_type: "page", source_id: "life-housing", title: "Housing Insights", description: "Metro-specific housing data, prices, and market trends.", keywords: "housing rent buy mortgage property real estate market", url: "/life/housing", metro: null, category: "Life", image_url: null, metadata: null },
+      { source_type: "page", source_id: "rent-or-buy", title: "Rent or Buy Calculator", description: "Compare the costs of renting vs buying a home in your area.", keywords: "rent buy calculator mortgage housing", url: "/rent-or-buy", metro: null, category: "Calculator", image_url: null, metadata: null },
+    );
+  }
+  if (/visa|immigrat|passport|green.card|h1b|h-1b/i.test(qCheck)) {
+    staticPages.push(
+      { source_type: "page", source_id: "life-visa", title: "Visa & Immigration Guide", description: "Comprehensive guide to US visa types, green cards, and immigration.", keywords: "visa immigration h1b green card passport", url: "/life/immigration", metro: null, category: "Life", image_url: null, metadata: null },
+    );
+  }
+  if (/tax|filing|irs|w-?2|1099/i.test(qCheck)) {
+    staticPages.push(
+      { source_type: "page", source_id: "life-tax", title: "Money & Tax Resources", description: "Tax filing guides, financial planning, and resources for US residents.", keywords: "tax filing irs w2 1099 deduction money", url: "/life/money", metro: null, category: "Life", image_url: null, metadata: null },
+    );
+  }
+  if (staticPages.length > 0) {
+    data = [...(data || []), ...staticPages];
+  }
+
   // Score and format results
   const qLower = q.toLowerCase();
   const terms = qLower.split(/\s+/).filter(Boolean);
@@ -124,12 +213,25 @@ export async function GET(request: NextRequest) {
       if (titleLower.split(/\s+/).includes(term)) score += 2;
     }
 
+    // Ensure URL path segments are properly encoded (e.g. "Culture & Faith" → "Culture%20%26%20Faith")
+    const rawUrl = row.url || "";
+    let safeUrl = rawUrl;
+    if (rawUrl && !rawUrl.startsWith("http")) {
+      // Split path from query string, only encode path segments
+      const [pathPart, ...queryParts] = rawUrl.split("?");
+      const encodedPath = pathPart
+        .split("/")
+        .map((seg, i) => (i === 0 && seg === "" ? seg : encodeURIComponent(decodeURIComponent(seg))))
+        .join("/");
+      safeUrl = queryParts.length > 0 ? `${encodedPath}?${queryParts.join("?")}` : encodedPath;
+    }
+
     return {
       type: row.source_type,
       id: row.source_id,
       title: row.title || "",
       description: row.description || "",
-      url: row.url || "",
+      url: safeUrl,
       category: row.category || "",
       metro: row.metro || "",
       image_url: row.image_url || "",
@@ -140,15 +242,21 @@ export async function GET(request: NextRequest) {
 
   results.sort((a, b) => b.score - a.score);
 
+  const totalCount = results.length;
+  const paged = results.slice(offset, offset + limit);
+
   return NextResponse.json({
-    data: results,
+    data: paged,
     meta: {
       requestId: crypto.randomUUID(),
       asOf: new Date().toISOString(),
       query: q,
       type: type || null,
       metro: metro || null,
-      count: results.length,
+      totalCount,
+      count: paged.length,
+      limit,
+      offset,
       method: usedFts ? "fts" : "ilike",
     },
     error: null,

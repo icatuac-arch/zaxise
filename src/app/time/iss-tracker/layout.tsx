@@ -38,6 +38,7 @@ export const metadata: Metadata = {
     description:
       "Track the ISS in real time. See its position, speed, altitude, people in space, and fascinating facts.",
   },
+  alternates: { canonical: '/time/iss-tracker' },
 };
 
 export default function ISSTrackerLayout({

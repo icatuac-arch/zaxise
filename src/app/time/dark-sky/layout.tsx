@@ -38,6 +38,7 @@ export const metadata: Metadata = {
     description:
       "Complete stargazing guide with the Bortle Scale, 12 dark sky parks, equipment recommendations, and tonight's sky.",
   },
+  alternates: { canonical: '/time/dark-sky' },
 };
 
 export default function DarkSkyLayout({

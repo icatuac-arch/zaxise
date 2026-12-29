@@ -214,9 +214,9 @@ export default function PdfRotatePage() {
   return (
     <div className="min-h-screen flex flex-col bg-[var(--paper)] text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>
       
-      <main className="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+      <main className="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full" style={{ scrollMarginTop: '5rem' }}>
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+          <h1 className="text-3xl font-bold text-[var(--primary)] flex items-center gap-2" style={{ fontFamily: 'Playfair Display, serif', scrollMarginTop: '5rem' }}>
             <RotateCw size={28} /> PDF Page Rotate
           </h1>
           <p className="text-gray-400 mt-1 text-sm">Rotate individual or all pages in your PDF. Runs entirely in your browser.</p>
@@ -230,7 +230,7 @@ export default function PdfRotatePage() {
               <span className="text-[10px] text-gray-500">Page</span>
             </div>
             <div className="flex flex-col items-center">
-              <span className="text-[var(--primary)] text-2xl">&#8635;</span>
+              <RotateCw size={24} className="text-[var(--primary)]" />
               <span className="text-[10px] text-gray-500">90&deg;</span>
             </div>
             <div className="flex flex-col items-center gap-1">

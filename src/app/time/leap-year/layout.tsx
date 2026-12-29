@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     description:
       "Is your year a leap year? Check any year, learn the rules, and discover fun leap year facts.",
   },
+  alternates: { canonical: '/time/leap-year' },
 };
 
 export default function LeapYearLayout({

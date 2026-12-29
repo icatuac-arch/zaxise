@@ -41,6 +41,7 @@ export const metadata: Metadata = {
     description:
       "Complete 2026 meteor shower calendar with countdowns, rates, and viewing tips. Never miss a shooting star.",
   },
+  alternates: { canonical: '/time/meteor-showers' },
 };
 
 export default function MeteorShowersLayout({

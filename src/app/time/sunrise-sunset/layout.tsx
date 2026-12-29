@@ -25,6 +25,7 @@ export const metadata: Metadata = {
       "Calculate sunrise, sunset, twilight, golden hour, and day length for 50+ cities worldwide. Visual timeline and 7-day forecast.",
     type: "website",
   },
+  alternates: { canonical: '/time/sunrise-sunset' },
 };
 
 export default function SunriseSunsetLayout({

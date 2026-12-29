@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     description:
       "Track moon phases, upcoming eclipses, planet visibility, NASA APOD, and space news.",
   },
+  alternates: { canonical: '/time/astronomy' },
 };
 
 export default function AstronomyLayout({

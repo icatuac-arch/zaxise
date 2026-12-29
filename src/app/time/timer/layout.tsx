@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     description:
       "Free countdown timer with presets, multiple timers, labels, and audio alerts.",
   },
+  alternates: { canonical: '/time/timer' },
 };
 
 export default function TimerLayout({

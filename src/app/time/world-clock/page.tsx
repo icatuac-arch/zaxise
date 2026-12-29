@@ -101,7 +101,7 @@ const CITIES: City[] = [
 
   // UTC+0
   { name: 'Accra', country: 'Ghana', timezone: 'Africa/Accra', utcOffset: 'UTC+0', offsetMinutes: 0, lat: 5.56, lng: -0.19, region: 'Africa', flag: '\u{1F1EC}\u{1F1ED}' },
-  { name: 'Casablanca', country: 'Morocco', timezone: 'Africa/Casablanca', utcOffset: 'UTC+0', offsetMinutes: 0, lat: 33.57, lng: -7.59, region: 'Africa', flag: '\u{1F1F2}\u{1F1E6}' },
+  { name: 'Casablanca', country: 'Morocco', timezone: 'Africa/Casablanca', utcOffset: 'UTC+1', offsetMinutes: 60, lat: 33.57, lng: -7.59, region: 'Africa', flag: '\u{1F1F2}\u{1F1E6}' },
   { name: 'Dakar', country: 'Senegal', timezone: 'Africa/Dakar', utcOffset: 'UTC+0', offsetMinutes: 0, lat: 14.69, lng: -17.44, region: 'Africa', flag: '\u{1F1F8}\u{1F1F3}' },
   { name: 'Dublin', country: 'Ireland', timezone: 'Europe/Dublin', utcOffset: 'UTC+0', offsetMinutes: 0, lat: 53.35, lng: -6.26, region: 'Europe', flag: '\u{1F1EE}\u{1F1EA}' },
   { name: 'Lisbon', country: 'Portugal', timezone: 'Europe/Lisbon', utcOffset: 'UTC+0', offsetMinutes: 0, lat: 38.72, lng: -9.14, region: 'Europe', flag: '\u{1F1F5}\u{1F1F9}' },
@@ -750,14 +750,14 @@ export default function WorldClockPage() {
               <div className="flex rounded-lg overflow-hidden" style={{ border: '1px solid var(--muted)' }}>
                 <button
                   className="px-4 py-2 text-sm font-medium transition-colors flex items-center gap-1.5"
-                  style={viewMode === 'offset' ? { background: 'var(--primary)', color: '#fff' } : { background: 'var(--dark)', color: 'var(--ink)' }}
+                  style={viewMode === 'offset' ? { background: 'var(--primary)', color: '#fff' } : { background: 'var(--dark)', color: '#ccc' }}
                   onClick={() => setViewMode('offset')}
                 >
                   <Clock size={14} /> By Time Zone
                 </button>
                 <button
                   className="px-4 py-2 text-sm font-medium transition-colors flex items-center gap-1.5"
-                  style={viewMode === 'region' ? { background: 'var(--primary)', color: '#fff' } : { background: 'var(--dark)', color: 'var(--ink)' }}
+                  style={viewMode === 'region' ? { background: 'var(--primary)', color: '#fff' } : { background: 'var(--dark)', color: '#ccc' }}
                   onClick={() => setViewMode('region')}
                 >
                   <Globe size={14} /> By Region

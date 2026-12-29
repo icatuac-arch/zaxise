@@ -47,6 +47,7 @@ export const metadata: Metadata = {
     description:
       "Explore the complete history of space exploration from Sputnik to JWST. Moon landings, Mars rovers, astronauts, and more.",
   },
+  alternates: { canonical: '/time/space-missions' },
 };
 
 export default function SpaceMissionsLayout({

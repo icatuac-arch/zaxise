@@ -238,8 +238,8 @@ function normalizeTerm(raw: string): string {
 
 const PAGE_SIZE = 48;
 
-export default function InternshipsBoard({ postings, feedDate, totalCount }: { postings: Posting[]; feedDate: string; totalCount?: number }) {
-  const [search, setSearch] = useState("");
+export default function InternshipsBoard({ postings, feedDate, totalCount, initialSearch = "" }: { postings: Posting[]; feedDate: string; totalCount?: number; initialSearch?: string }) {
+  const [search, setSearch] = useState(initialSearch);
   const [vertical, setVertical] = useState("");
   const [workMode, setWorkMode] = useState("");
   const [location, setLocation] = useState("");

@@ -52,6 +52,7 @@ export const metadata: Metadata = {
     description:
       "Explore satellite orbits from LEO to GEO, famous satellites, space agencies, and the challenge of space debris.",
   },
+  alternates: { canonical: '/time/satellites' },
 };
 
 export default function SatellitesLayout({

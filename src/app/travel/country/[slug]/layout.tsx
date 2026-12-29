@@ -14,12 +14,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     return { title: 'Country Not Found' };
   }
 
-  const topAttractions = country.states
-    .flatMap((s) => s.cities.flatMap((c) => c.attractions || []))
-    .filter((a) => a.countryRank && a.countryRank <= 5)
-    .sort((a, b) => (a.countryRank || 99) - (b.countryRank || 99))
-    .slice(0, 5)
-    .map((a) => a.name);
+  const topAttractions = [...new Set(
+    country.states
+      .flatMap((s) => s.cities.flatMap((c) => c.attractions || []))
+      .filter((a) => a.countryRank && a.countryRank <= 5)
+      .sort((a, b) => (a.countryRank || 99) - (b.countryRank || 99))
+      .map((a) => a.name)
+  )].slice(0, 5);
 
   const attractionMention = topAttractions.length > 0
     ? ` Top attractions include ${topAttractions.join(', ')}.`

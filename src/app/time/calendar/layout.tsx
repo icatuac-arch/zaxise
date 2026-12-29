@@ -19,6 +19,7 @@ export const metadata: Metadata = {
       'Monthly calendar with moon phases, astronomical events, week numbers, and mini 3-month view.',
     type: 'website',
   },
+  alternates: { canonical: '/time/calendar' },
 }
 
 export default function CalendarLayout({

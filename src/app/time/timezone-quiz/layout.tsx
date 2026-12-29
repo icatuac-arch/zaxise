@@ -34,6 +34,7 @@ export const metadata: Metadata = {
     description:
       "Think you know world timezones? Take the quiz and test your knowledge!",
   },
+  alternates: { canonical: '/time/timezone-quiz' },
 };
 
 export default function TimezoneQuizLayout({

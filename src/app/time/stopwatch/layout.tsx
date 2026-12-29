@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     description:
       "Free online stopwatch with millisecond precision, lap times, and keyboard shortcuts.",
   },
+  alternates: { canonical: '/time/stopwatch' },
 };
 
 export default function StopwatchLayout({

@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     description:
       "What happened in space on this day? Explore historic launches, landings, and discoveries for every day of the year.",
   },
+  alternates: { canonical: '/time/this-day-in-space' },
 };
 
 export default function ThisDayInSpaceLayout({

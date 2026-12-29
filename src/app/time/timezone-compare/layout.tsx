@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     description:
       "Find overlapping working hours and best meeting times across multiple time zones.",
   },
+  alternates: { canonical: '/time/timezone-compare' },
 };
 
 export default function TimezoneCompareLayout({

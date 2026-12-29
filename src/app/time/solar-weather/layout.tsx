@@ -39,6 +39,7 @@ export const metadata: Metadata = {
     description:
       "Live Kp index, aurora forecast, Solar Cycle 25 data, and top aurora viewing destinations worldwide.",
   },
+  alternates: { canonical: '/time/solar-weather' },
 };
 
 export default function SolarWeatherLayout({

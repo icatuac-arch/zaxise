@@ -18,6 +18,7 @@ export const metadata: Metadata = {
       'Interactive world time zone map with live clocks for every UTC offset. Explore countries and cities across all time zones.',
     type: 'website',
   },
+  alternates: { canonical: '/time/timezone-map' },
 }
 
 export default function TimezoneMapLayout({

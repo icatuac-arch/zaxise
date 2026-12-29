@@ -35,6 +35,7 @@ export const metadata: Metadata = {
     description:
       "Calculate planetary hours for any location using the ancient Chaldean order.",
   },
+  alternates: { canonical: '/time/planetary-hours' },
 };
 
 export default function PlanetaryHoursLayout({

@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     description:
       "Convert between light-years, parsecs, AU, solar masses, speed of light, and more.",
   },
+  alternates: { canonical: '/time/space-units' },
 };
 
 export default function SpaceUnitsLayout({

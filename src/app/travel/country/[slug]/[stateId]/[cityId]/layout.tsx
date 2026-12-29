@@ -17,8 +17,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!city) return { title: 'City Not Found' };
 
   const canonicalPath = `/travel/country/${slug}/${stateId}/${cityId}`;
-  const title = `${city.name}, ${state.name} — ${country.name} Travel Guide`;
-  const description = `Explore ${city.name} in ${state.name}, ${country.name}: top attractions, things to do, weather, accommodation tips, and travel planning.`;
+  const title = city.name === state.name
+    ? `${city.name} — ${country.name} Travel Guide`
+    : `${city.name}, ${state.name} — ${country.name} Travel Guide`;
+  const description = city.name === state.name
+    ? `Explore ${city.name}, ${country.name}: top attractions, things to do, weather, accommodation tips, and travel planning.`
+    : `Explore ${city.name} in ${state.name}, ${country.name}: top attractions, things to do, weather, accommodation tips, and travel planning.`;
 
   return {
     title,

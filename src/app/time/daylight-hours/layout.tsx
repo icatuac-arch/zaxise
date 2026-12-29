@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     description:
       "Visualize how daylight hours vary by latitude. Compare cities and explore solstice extremes.",
   },
+  alternates: { canonical: '/time/daylight-hours' },
 };
 
 export default function DaylightHoursLayout({

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/internships" },
 };
 
-async function InternshipsContent() {
+async function InternshipsContent({ initialSearch }: { initialSearch: string }) {
   await connection(); // opt into dynamic rendering
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -101,16 +101,22 @@ async function InternshipsContent() {
         </div>
       )}
 
-      <InternshipsBoard postings={postings} feedDate={today} totalCount={totalCount ?? postings.length} />
+      <InternshipsBoard postings={postings} feedDate={today} totalCount={totalCount ?? postings.length} initialSearch={initialSearch} />
     </div>
   );
 }
 
-export default function InternshipsPage() {
+async function InternshipsPageInner({ searchParams }: { searchParams: Promise<{ search?: string }> }) {
+  await connection();
+  const { search: initialSearch } = await searchParams;
+  return <InternshipsContent initialSearch={initialSearch ?? ""} />;
+}
+
+export default function InternshipsPage({ searchParams }: { searchParams: Promise<{ search?: string }> }) {
   return (
     <div className="min-h-screen bg-paper">
       <Suspense fallback={<div className="py-24 text-center text-muted">Loading internships...</div>}>
-        <InternshipsContent />
+        <InternshipsPageInner searchParams={searchParams} />
       </Suspense>
     </div>
   );

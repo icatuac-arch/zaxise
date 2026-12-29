@@ -41,6 +41,7 @@ export const metadata: Metadata = {
     description:
       "Complete 2026 full moon calendar with traditional names, countdowns, and moon phase guide.",
   },
+  alternates: { canonical: '/time/full-moon' },
 };
 
 export default function FullMoonLayout({
