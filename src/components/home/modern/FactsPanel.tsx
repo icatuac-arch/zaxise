@@ -10,44 +10,30 @@ interface Fact {
 }
 
 /**
- * Daily Discovery — shows ONE fact per day, deterministic.
- * Source: /api/facts/daily which picks 5 facts from 40K+ using a date hash.
- * "Surprise me" cycles through the 5 daily facts (no random fetches).
+ * Daily Discovery — fetches a random fact from 40K+ library on each load.
+ * "Surprise me" fetches another random one.
  */
 export default function FactsPanel() {
-  const [facts, setFacts] = useState<Fact[]>([]);
-  const [index, setIndex] = useState(0);
+  const [fact, setFact] = useState<Fact | null>(null);
   const [loaded, setLoaded] = useState(false);
 
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        const res = await fetch("/api/facts/daily", { cache: "no-store" });
-        if (!res.ok) throw new Error("API error");
-        const data = await res.json();
-        if (!cancelled && data.facts?.length > 0) {
-          setFacts(data.facts);
-          setLoaded(true);
-        }
-      } catch {
-        // Fallback: single hardcoded fact so the card isn't blank
-        if (!cancelled) {
-          setFacts([{ text: "A day on Venus is longer than its year.", explanation: "Venus takes about 243 Earth days to rotate once, but only 225 to orbit the Sun.", category: "Space" }]);
-          setLoaded(true);
-        }
+  const fetchRandom = useCallback(async () => {
+    try {
+      const res = await fetch(`/api/facts?random=true&_=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error("API error");
+      const data = await res.json();
+      if (data.fact?.text) {
+        setFact(data.fact);
+        setLoaded(true);
+        return;
       }
-    })();
-    return () => { cancelled = true; };
+    } catch {}
+    // Fallback
+    setFact({ text: "A day on Venus is longer than its year.", explanation: "Venus takes about 243 Earth days to rotate once, but only 225 to orbit the Sun.", category: "Space" });
+    setLoaded(true);
   }, []);
 
-  const nextFact = useCallback(() => {
-    if (facts.length > 1) {
-      setIndex((prev) => (prev + 1) % facts.length);
-    }
-  }, [facts.length]);
-
-  const fact = facts[index];
+  useEffect(() => { fetchRandom(); }, [fetchRandom]);
 
   return (
     <section
@@ -58,7 +44,6 @@ export default function FactsPanel() {
         isolation: "isolate",
       }}
     >
-      {/* Decorative orb */}
       <div
         className="absolute right-6 top-4 h-[135px] w-[135px] rounded-full"
         style={{
@@ -68,10 +53,7 @@ export default function FactsPanel() {
         }}
       />
 
-      <div
-        className="text-[11px] font-[700] uppercase tracking-[1.4px]"
-        style={{ color: "var(--accent)" }}
-      >
+      <div className="text-[11px] font-[700] uppercase tracking-[1.4px]" style={{ color: "var(--accent)" }}>
         The Jayoti Daily Discovery
       </div>
       <h2 className="mt-1.5 mb-3 text-[15px] font-[650]" style={{ letterSpacing: ".1px" }}>
@@ -82,11 +64,7 @@ export default function FactsPanel() {
         <>
           <h3
             className="mb-3 font-[650] leading-[1.12]"
-            style={{
-              letterSpacing: "-1.7px",
-              maxWidth: 470,
-              fontSize: "clamp(28px,3.5vw,43px)",
-            }}
+            style={{ letterSpacing: "-1.7px", maxWidth: 470, fontSize: "clamp(28px,3.5vw,43px)" }}
           >
             {fact.text}
           </h3>
@@ -104,9 +82,8 @@ export default function FactsPanel() {
 
       <div className="flex items-center gap-3">
         <button
-          onClick={nextFact}
-          disabled={facts.length <= 1}
-          className="rounded-full px-[18px] py-[11px] text-[13px] font-[650] disabled:opacity-50"
+          onClick={fetchRandom}
+          className="rounded-full px-[18px] py-[11px] text-[13px] font-[650]"
           style={{ background: "white", color: "var(--dark)", border: "none", cursor: "pointer" }}
         >
           Surprise me
@@ -117,8 +94,7 @@ export default function FactsPanel() {
       </div>
 
       <p className="mt-3 text-[11px]" style={{ color: "rgba(255,255,255,0.5)" }}>
-        {fact?.category && <span>{fact.category} · </span>}
-        {loaded ? `${index + 1} of ${facts.length} today` : ""} · From the Jayoti fact library · 40,000+ facts
+        {fact?.category && <span>{fact.category} · </span>}From the Jayoti fact library · 40,000+ facts
       </p>
     </section>
   );

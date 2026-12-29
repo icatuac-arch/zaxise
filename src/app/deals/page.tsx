@@ -117,7 +117,17 @@ async function getLatestDeals(): Promise<{
 }
 
 async function DealsContent({ initialSearch = "" }: { initialSearch?: string }) {
-  const { deals, feedDate, lastVerified, previousDeals, previousFeedDate, giftBundles } = await getLatestDeals();
+  const { deals: allDeals, feedDate, lastVerified, previousDeals, previousFeedDate, giftBundles } = await getLatestDeals();
+
+  // When search is active, pre-filter deals server-side to reduce SSR payload
+  const deals = initialSearch.trim()
+    ? allDeals.filter((d) => {
+        const q = initialSearch.toLowerCase();
+        return d.product_name.toLowerCase().includes(q) ||
+          d.brand?.toLowerCase().includes(q) ||
+          d.category?.toLowerCase().includes(q);
+      })
+    : allDeals;
 
   if (deals.length === 0) {
     return (
