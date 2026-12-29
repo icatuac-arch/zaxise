@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react'
 
-
+import { loadPdfJs } from '@/lib/pdf-loader'
 import { Upload, Download, Droplets, Eye, Clock, Keyboard } from 'lucide-react'
 
 type Position = 'center' | 'diagonal' | 'tiled'
@@ -213,21 +213,6 @@ export default function PdfWatermarkPage() {
     }
     setPreviewLoading(false)
   }, [pdfBytes, applyWatermark, text])
-
-  const loadPdfJs = async () => {
-    if ((window as any).pdfjsLib) return (window as any).pdfjsLib
-    return new Promise<any>((resolve, reject) => {
-      const script = document.createElement('script')
-      script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'
-      script.onload = () => {
-        const lib = (window as any).pdfjsLib
-        lib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
-        resolve(lib)
-      }
-      script.onerror = reject
-      document.head.appendChild(script)
-    })
-  }
 
   useEffect(() => {
     if (pdfBytes && text.trim()) {

@@ -2,14 +2,8 @@
 
 import { useState, useEffect } from 'react'
 
-
+import { loadPdfJs } from '@/lib/pdf-loader'
 import { Upload, Download, FileText, Loader2, Clock, Keyboard, Zap } from 'lucide-react'
-
-declare global {
-  interface Window {
-    pdfjsLib?: any
-  }
-}
 
 interface HistoryEntry {
   name: string
@@ -51,8 +45,6 @@ export default function PdfCompressPage() {
   const [showHistory, setShowHistory] = useState(false)
   const [showShortcuts, setShowShortcuts] = useState(false)
 
-  const [libReady, setLibReady] = useState(false)
-
   // Load history
   useEffect(() => {
     try {
@@ -66,24 +58,6 @@ export default function PdfCompressPage() {
     setHistory(updated)
     try { localStorage.setItem(HISTORY_KEY, JSON.stringify(updated)) } catch {}
   }
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-    if (window.pdfjsLib) { setLibReady(true); return }
-
-    const loader = document.createElement('script')
-    loader.type = 'module'
-    loader.textContent = `
-      import * as pdfjsLib from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.0.379/build/pdf.min.mjs'
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.0.379/build/pdf.worker.min.mjs'
-      window.pdfjsLib = pdfjsLib
-      window.dispatchEvent(new CustomEvent('pdfjs-loaded'))
-    `
-    document.head.appendChild(loader)
-    const handler = () => setLibReady(true)
-    window.addEventListener('pdfjs-loaded', handler)
-    return () => window.removeEventListener('pdfjs-loaded', handler)
-  }, [])
 
   const handleFile = async (f: File) => {
     if (f.type !== 'application/pdf') {
@@ -115,14 +89,14 @@ export default function PdfCompressPage() {
     setCompressed(null)
     setProgressPercent(0)
     try {
-      if (!window.pdfjsLib) { alert('PDF library still loading'); setProcessing(false); return }
+      const pdfjsLib = await loadPdfJs()
       const { PDFDocument } = await import('pdf-lib')
 
       const effectiveQuality = usePreset ? COMPRESSION_PRESETS[compressionLevel].quality : quality
       const effectiveScale = usePreset ? COMPRESSION_PRESETS[compressionLevel].scale : scale
 
       const arrayBuffer = await file.arrayBuffer()
-      const sourcePdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise
+      const sourcePdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise
       const newPdf = await PDFDocument.create()
 
       for (let i = 1; i <= sourcePdf.numPages; i++) {
@@ -383,7 +357,7 @@ export default function PdfCompressPage() {
             )}
 
             <div className="flex flex-wrap gap-2 items-center">
-              <button onClick={compress} disabled={processing || !libReady} className="px-5 py-2.5 rounded-lg bg-[var(--primary)] text-black font-medium hover:opacity-90 disabled:opacity-50">
+              <button onClick={compress} disabled={processing} className="px-5 py-2.5 rounded-lg bg-[var(--primary)] text-black font-medium hover:opacity-90 disabled:opacity-50">
                 {processing ? <><Loader2 size={14} className="inline mr-1 animate-spin" />{progress}</> : 'Compress PDF'}
               </button>
               {compressed && (

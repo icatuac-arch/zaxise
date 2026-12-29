@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 
-
+import { loadPdfJs } from '@/lib/pdf-loader'
 import { Upload, Download, ArrowUp, ArrowDown, Trash2, GripVertical, ListOrdered, Clock, Keyboard, ArrowUpToLine, ArrowDownToLine, RotateCcw } from 'lucide-react'
 
 interface PageInfo {
@@ -44,21 +44,6 @@ export default function PdfReorderPage() {
     const updated = [entry, ...history].slice(0, 5)
     setHistory(updated)
     try { localStorage.setItem(HISTORY_KEY, JSON.stringify(updated)) } catch {}
-  }
-
-  const loadPdfJs = async () => {
-    if ((window as any).pdfjsLib) return (window as any).pdfjsLib
-    return new Promise<any>((resolve, reject) => {
-      const script = document.createElement('script')
-      script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'
-      script.onload = () => {
-        const lib = (window as any).pdfjsLib
-        lib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
-        resolve(lib)
-      }
-      script.onerror = reject
-      document.head.appendChild(script)
-    })
   }
 
   const renderThumbnail = async (pdfjsLib: any, data: Uint8Array, pageNum: number): Promise<string> => {

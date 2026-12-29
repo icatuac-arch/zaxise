@@ -2,19 +2,13 @@
 
 import { useState, useEffect } from 'react'
 
-
+import { loadPdfJs } from '@/lib/pdf-loader'
 import { Upload, Download, Image as ImageIcon, Loader2, Clock, Keyboard, FileText, Settings } from 'lucide-react'
 
 interface PageImage {
   pageNum: number
   dataUrl: string
   blob: Blob
-}
-
-declare global {
-  interface Window {
-    pdfjsLib?: any
-  }
 }
 
 interface HistoryEntry {
@@ -47,7 +41,6 @@ export default function PdfToImagePage() {
   const [progressPercent, setProgressPercent] = useState(0)
   const [scale, setScale] = useState(2)
   const [format, setFormat] = useState<'png' | 'jpeg'>('png')
-  const [libReady, setLibReady] = useState(false)
   const [pageCount, setPageCount] = useState(0)
   const [history, setHistory] = useState<HistoryEntry[]>([])
   const [showHistory, setShowHistory] = useState(false)
@@ -66,33 +59,6 @@ export default function PdfToImagePage() {
     setHistory(updated)
     try { localStorage.setItem(HISTORY_KEY, JSON.stringify(updated)) } catch {}
   }
-
-  // Load pdf.js from CDN
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-    if (window.pdfjsLib) {
-      setLibReady(true)
-      return
-    }
-
-    const script = document.createElement('script')
-    script.src = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.0.379/build/pdf.min.mjs'
-    script.type = 'module'
-
-    const loader = document.createElement('script')
-    loader.type = 'module'
-    loader.textContent = `
-      import * as pdfjsLib from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.0.379/build/pdf.min.mjs'
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.0.379/build/pdf.worker.min.mjs'
-      window.pdfjsLib = pdfjsLib
-      window.dispatchEvent(new CustomEvent('pdfjs-loaded'))
-    `
-    document.head.appendChild(loader)
-
-    const handler = () => setLibReady(true)
-    window.addEventListener('pdfjs-loaded', handler)
-    return () => window.removeEventListener('pdfjs-loaded', handler)
-  }, [])
 
   const handleFile = async (f: File) => {
     if (f.type !== 'application/pdf') {
@@ -117,13 +83,14 @@ export default function PdfToImagePage() {
   }
 
   const convert = async () => {
-    if (!file || !window.pdfjsLib) return
+    if (!file) return
     setProcessing(true)
     setPages([])
     setProgressPercent(0)
     try {
+      const pdfjsLib = await loadPdfJs()
       const arrayBuffer = await file.arrayBuffer()
-      const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise
+      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise
       const newPages: PageImage[] = []
 
       for (let i = 1; i <= pdf.numPages; i++) {
@@ -246,9 +213,6 @@ export default function PdfToImagePage() {
               <p className="text-white font-medium">Upload a PDF</p>
               <p className="text-xs text-gray-500 mt-1">All processing happens in your browser</p>
             </label>
-            {!libReady && (
-              <div className="mt-4 text-center text-xs text-[var(--primary)]">Loading PDF library...</div>
-            )}
           </div>
         ) : (
           <>
@@ -342,7 +306,7 @@ export default function PdfToImagePage() {
 
             {/* Action buttons */}
             <div className="flex flex-wrap gap-2 mb-4 items-center">
-              <button onClick={convert} disabled={processing || !libReady} className="px-5 py-2 rounded-lg bg-[var(--primary)] text-black font-medium hover:opacity-90 disabled:opacity-50">
+              <button onClick={convert} disabled={processing} className="px-5 py-2 rounded-lg bg-[var(--primary)] text-black font-medium hover:opacity-90 disabled:opacity-50">
                 {processing ? <><Loader2 size={14} className="inline mr-1 animate-spin" />{progress}</> : 'Convert to Images'}
               </button>
               {pages.length > 0 && (
