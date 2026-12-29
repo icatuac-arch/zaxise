@@ -635,6 +635,11 @@ export default function DealsBoard({
     const q = parsedQuery.trim().toLowerCase();
     filtered = filtered
       .filter((d) => {
+        // Exact product name match (for links from search results with full titles)
+        if (d.product_name.toLowerCase() === q) return true;
+        // Substring match in product name
+        if (d.product_name.toLowerCase().includes(q)) return true;
+        // Fuzzy match across all fields
         const target = `${d.product_name} ${d.brand} ${d.category}`;
         return fuzzyMatch(q, target);
       })
