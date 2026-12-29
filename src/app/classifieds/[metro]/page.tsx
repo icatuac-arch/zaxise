@@ -76,7 +76,12 @@ async function getMetroListings(metroSlug: string): Promise<{ listings: Listing[
     .is('retired_at', null)
     .order('first_seen_at', { ascending: false })
 
-  const listings = (data || []) as Listing[]
+  // Strip internal ingest tags from listings
+  const internalTagPattern = /^thin-|^batch-|^ingest-|^metro\d/;
+  const listings = ((data || []) as Listing[]).map(l => ({
+    ...l,
+    tags: Array.isArray(l.tags) ? l.tags.filter(t => !internalTagPattern.test(t)) : l.tags,
+  }));
   const categoryCounts: Record<string, number> = {}
   for (const l of listings) {
     categoryCounts[l.category] = (categoryCounts[l.category] || 0) + 1
