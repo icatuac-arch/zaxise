@@ -99,7 +99,7 @@ interface ApiResponse {
 
 interface NearMeListingsProps {
   /** Category slug to filter on (e.g. "professional", "food-grocery") */
-  category: string;
+  category?: string | null;
   /** Optional search query placeholder text */
   searchPlaceholder?: string;
   /** If set, only show listings whose subcategory matches */
@@ -112,6 +112,8 @@ interface NearMeListingsProps {
   backLabel?: string;
   /** If true, skip heading/back/padding (used when embedded in another page) */
   compact?: boolean;
+  /** Initial search query from URL param */
+  initialSearch?: string;
 }
 
 /* ------------------------------------------------------------------ */
@@ -128,12 +130,13 @@ export default function NearMeListings({
   subtitle,
   backLabel = "Near Me",
   compact = false,
+  initialSearch = "",
 }: NearMeListingsProps) {
   const { metro, metroLabel } = useMetro();
   const [places, setPlaces] = useState<Place[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(initialSearch);
   const [cursor, setCursor] = useState<string | null>(null);
   const [hasMore, setHasMore] = useState(false);
   const [total, setTotal] = useState<number | null>(null);
@@ -145,7 +148,8 @@ export default function NearMeListings({
       setLoading(true);
       setError(null);
       try {
-        const params = new URLSearchParams({ metro, category, limit: String(PAGE_SIZE) });
+        const params = new URLSearchParams({ metro, limit: String(PAGE_SIZE) });
+        if (category) params.set("category", category);
         if (q) params.set("q", q);
         if (append && nextCursor) params.set("cursor", nextCursor);
 

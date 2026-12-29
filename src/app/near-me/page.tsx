@@ -146,6 +146,7 @@ function NearMePageInner() {
   const searchParams = useSearchParams();
   const selectedCategory = searchParams.get("category");
   const urlMetro = searchParams.get("metro");
+  const urlQuery = searchParams.get("q");
 
   // Sync URL metro param to MetroContext if set and different
   useEffect(() => {
@@ -304,8 +305,21 @@ function NearMePageInner() {
         </div>
       )}
 
-      {/* Category grid — hidden when a category is selected */}
-      {!selectedCategory && (!loading || !metro) && (
+      {/* Search results — shown when ?q= is present */}
+      {!selectedCategory && urlQuery && (
+        <div className="mt-6">
+          <NearMeListings
+            heading={`Results for "${urlQuery}"`}
+            subtitle={`Searching listings for "${urlQuery}"`}
+            compact
+            initialSearch={urlQuery}
+            searchPlaceholder={`Search near ${metroLabel || "you"}\u2026`}
+          />
+        </div>
+      )}
+
+      {/* Category grid — hidden when a category or search is active */}
+      {!selectedCategory && !urlQuery && (!loading || !metro) && (
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visibleCategories.map((cat) => {
             const count = cardCounts[cat.slug] ?? 0;
