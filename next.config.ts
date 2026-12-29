@@ -36,7 +36,7 @@ const nextConfig: NextConfig = {
       { source: '/time/eclipse-calendar', destination: '/time/eclipses', permanent: true },
       { source: '/eclipse-calendar', destination: '/time/eclipses', permanent: true },
       { source: '/travel/country/united-arab-emirates', destination: '/travel/country/uae', permanent: true },
-      { source: '/housing-insights', destination: '/life/housing', permanent: false },
+      { source: '/housing-insights', destination: '/life/housing-insights', permanent: false },
       { source: '/calc/rent-or-buy', destination: '/rent-or-buy', permanent: true },
       // /near-me/search handled by src/app/near-me/search/page.tsx (preserves query params)
       { source: '/life/visa-immigration', destination: '/life/immigration', permanent: true },

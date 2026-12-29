@@ -7,6 +7,7 @@ import { getSupabaseAdmin } from "@/lib/supabase/admin";
  */
 export async function GET(request: NextRequest) {
   const metro = request.nextUrl.searchParams.get("metro") || "national";
+  const all = request.nextUrl.searchParams.get("all") === "1";
   const sb = getSupabaseAdmin();
 
   // Try metro-specific insights
@@ -30,9 +31,10 @@ export async function GET(request: NextRequest) {
     insights = national?.value?.insights || [];
   }
 
-  // Shuffle and pick 3 random insights
-  const shuffled = [...insights].sort(() => Math.random() - 0.5);
-  const picked = shuffled.slice(0, 3);
+  // If all=1, return every insight; otherwise shuffle and pick 3
+  const picked = all
+    ? insights
+    : [...insights].sort(() => Math.random() - 0.5).slice(0, 3);
 
   return NextResponse.json({
     metro,

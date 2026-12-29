@@ -70,6 +70,7 @@ export const CATEGORY_SLUG_TO_DB: Record<string, string[]> = {
   "wedding-events": ["Wedding & Events"],
   "home-daily": ["Home & Daily Life"],
   "electronics": ["Electronics & Repair"],
+  "electronics-repair": ["Electronics & Repair"],
   "real-estate": ["Real Estate"],
   "beauty": ["Beauty & Personal"],
   "faith-community": ["Faith & Community"],

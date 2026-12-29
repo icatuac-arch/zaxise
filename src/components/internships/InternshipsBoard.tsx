@@ -764,7 +764,7 @@ export default function InternshipsBoard({ postings, feedDate, totalCount, initi
             </span>
           </div>
           <div className="space-y-2">
-            {closingSoon.map((p) => {
+            {closingSoon.slice(0, 5).map((p) => {
               const days = daysUntil(p.application_deadline);
               return (
                 <div
