@@ -70,8 +70,11 @@ export default function DealsPanel({ deals: propDeals }: { deals?: any[] }) {
   const [priceTo, setPriceTo] = useState("");
 
   const hasFilter = searchName !== "" || priceFrom !== "" || priceTo !== "";
+  const [apiSearchResults, setApiSearchResults] = useState<Deal[]>([]);
+  const [apiSearching, setApiSearching] = useState(false);
 
-  const filteredDeals = hasFilter
+  // Client-side filter from loaded deals
+  const clientFiltered = hasFilter
     ? deals.filter((d) => {
         if (searchName && !d.product_name.toLowerCase().includes(searchName.toLowerCase())) return false;
         if (priceFrom && d.price_current != null && d.price_current < Number(priceFrom)) return false;
@@ -79,6 +82,34 @@ export default function DealsPanel({ deals: propDeals }: { deals?: any[] }) {
         return true;
       })
     : deals;
+
+  // If client filter returns 0 for a name search, try API
+  useEffect(() => {
+    if (searchName.length >= 3 && clientFiltered.length === 0 && !apiSearching) {
+      setApiSearching(true);
+      fetch(`/api/v1/search?q=${encodeURIComponent(searchName)}&type=deal&limit=6`)
+        .then(r => r.json())
+        .then(d => {
+          const results = (d.data || []).map((r: any) => ({
+            id: r.id,
+            product_name: r.title,
+            brand: r.metadata?.retailer || "",
+            price_current: r.metadata?.price || 0,
+            discount_pct: r.metadata?.discount || 0,
+            image_url: r.image_url || "",
+            product_url: r.url || "/deals",
+            category: r.category || "",
+          }));
+          setApiSearchResults(results);
+        })
+        .catch(() => {})
+        .finally(() => setApiSearching(false));
+    } else if (clientFiltered.length > 0 || searchName.length < 3) {
+      setApiSearchResults([]);
+    }
+  }, [searchName, clientFiltered.length]);
+
+  const filteredDeals = clientFiltered.length > 0 ? clientFiltered : apiSearchResults;
 
   const PAGE_SIZE = 3;
   const totalPages = Math.max(1, Math.ceil(filteredDeals.length / PAGE_SIZE));
