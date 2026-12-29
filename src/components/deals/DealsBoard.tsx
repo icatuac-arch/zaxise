@@ -1683,9 +1683,10 @@ export default function DealsBoard({
             onClick={() => setFilterMode("all")}
             className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all ${
               filterMode === "all"
-                ? "bg-accent text-white shadow-lg shadow-accent/25"
+                ? "shadow-lg"
                 : "bg-surface text-muted hover:text-foreground hover:bg-surface-hover"
             }`}
+            style={filterMode === "all" ? { background: "var(--primary)", color: "#FFFFFF" } : undefined}
           >
             <Zap className="h-3.5 w-3.5" />
             All Deals
@@ -1694,9 +1695,10 @@ export default function DealsBoard({
             onClick={() => setFilterMode("historical-low")}
             className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all ${
               filterMode === "historical-low"
-                ? "bg-emerald-600 text-white shadow-lg shadow-emerald-600/25"
+                ? "shadow-lg"
                 : "bg-surface text-muted hover:text-foreground hover:bg-surface-hover"
             }`}
+            style={filterMode === "historical-low" ? { background: "#059669", color: "#FFFFFF" } : undefined}
           >
             <TrendingDown className="h-3.5 w-3.5" />
             Historical Lows
