@@ -52,7 +52,7 @@ export default function CssGradientPage() {
   const [radialShape, setRadialShape] = useState<'circle' | 'ellipse'>('circle')
   const [radialPosition, setRadialPosition] = useState('center')
   const [stops, setStops] = useState<ColorStop[]>([
-    { color: 'var(--primary)', position: 0, id: 1 },
+    { color: '#4f46e5', position: 0, id: 1 },
     { color: '#7c3aed', position: 100, id: 2 },
   ])
   const [copied, setCopied] = useState(false)
