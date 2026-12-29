@@ -129,7 +129,7 @@ async function DealsContent({ initialSearch = "" }: { initialSearch?: string }) 
       })
     : allDeals;
 
-  if (deals.length === 0) {
+  if (deals.length === 0 && !initialSearch.trim()) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
         <div
@@ -146,6 +146,29 @@ async function DealsContent({ initialSearch = "" }: { initialSearch?: string }) 
           <p className="mt-2" style={{ color: "var(--muted)" }}>
             Verified daily tech deals will appear here once the first feed is
             pushed. Check back soon!
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (deals.length === 0 && initialSearch.trim()) {
+    return (
+      <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+        <div
+          className="rounded-[14px] py-16 text-center"
+          style={{ background: "var(--surface)", border: "1px solid var(--line)" }}
+        >
+          <p className="text-4xl mb-4">🔍</p>
+          <h1
+            className="text-2xl font-[650]"
+            style={{ color: "var(--ink)", fontFamily: "system-ui, sans-serif" }}
+          >
+            No deals match &ldquo;{initialSearch}&rdquo;
+          </h1>
+          <p className="mt-2" style={{ color: "var(--muted)" }}>
+            Try a different search term, or{" "}
+            <a href="/deals" className="underline font-semibold" style={{ color: "var(--primary)" }}>browse all deals</a>.
           </p>
         </div>
       </div>
