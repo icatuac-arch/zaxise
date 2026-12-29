@@ -49,6 +49,9 @@ export default function TemperaturePage() {
     }
   };
 
+  const kelvinVal = parseFloat(kelvin);
+  const belowAbsoluteZero = !isNaN(kelvinVal) && kelvinVal < 0 && kelvin !== '';
+
   const examples = [
     { celsius: '0', fahrenheit: '32', kelvin: '273.15', label: 'Freezing point of water' },
     { celsius: '100', fahrenheit: '212', kelvin: '373.15', label: 'Boiling point of water' },
@@ -80,6 +83,11 @@ export default function TemperaturePage() {
             <input type="number" value={kelvin} onChange={(e) => updateFromKelvin(e.target.value)} className="w-full px-4 py-3 border border-card-border rounded-lg text-xl font-mono focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="K" />
           </div>
         </div>
+        {belowAbsoluteZero && (
+          <div className="mt-4 px-4 py-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
+            This temperature is below absolute zero (0 K / -273.15 °C). No physical temperature can be this cold.
+          </div>
+        )}
       </div>
 
       <div className="bg-card border border-card-border rounded-xl p-6 mb-8">

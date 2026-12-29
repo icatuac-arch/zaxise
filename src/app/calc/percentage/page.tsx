@@ -13,6 +13,7 @@ export default function PercentagePage() {
   // X is what % of Y?
   const [whatPercent_x, setWhatPercent_x] = useState('');
   const [whatPercent_y, setWhatPercent_y] = useState('');
+  const whatPercent_divByZero = whatPercent_x !== '' && whatPercent_y !== '' && parseFloat(whatPercent_y) === 0;
   const whatPercent_result = whatPercent_x && whatPercent_y && parseFloat(whatPercent_y) !== 0
     ? (parseFloat(whatPercent_x) / parseFloat(whatPercent_y) * 100).toFixed(4).replace(/\.?0+$/, '')
     : '';
@@ -20,6 +21,7 @@ export default function PercentagePage() {
   // Percentage change from X to Y
   const [change_from, setChange_from] = useState('');
   const [change_to, setChange_to] = useState('');
+  const change_divByZero = change_from !== '' && change_to !== '' && parseFloat(change_from) === 0;
   const change_result = change_from && change_to && parseFloat(change_from) !== 0
     ? ((parseFloat(change_to) - parseFloat(change_from)) / parseFloat(change_from) * 100).toFixed(4).replace(/\.?0+$/, '')
     : '';
@@ -80,8 +82,8 @@ export default function PercentagePage() {
             placeholder="Y"
           />
           <span className="text-muted">=</span>
-          <div className="px-4 py-2 bg-primary/10 rounded-lg text-lg font-mono font-semibold text-primary min-w-[80px] text-center">
-            {whatPercent_result ? `${whatPercent_result}%` : '—'}
+          <div className={`px-4 py-2 rounded-lg text-lg font-mono font-semibold min-w-[80px] text-center ${whatPercent_divByZero ? 'bg-red-50 text-red-600' : 'bg-primary/10 text-primary'}`}>
+            {whatPercent_divByZero ? 'Cannot divide by zero' : whatPercent_result ? `${whatPercent_result}%` : '—'}
           </div>
         </div>
         <p className="text-xs text-muted mt-3 font-mono">Formula: result = (X ÷ Y) × 100</p>
@@ -109,9 +111,9 @@ export default function PercentagePage() {
           />
           <span className="text-muted">=</span>
           <div className={`px-4 py-2 rounded-lg text-lg font-mono font-semibold min-w-[80px] text-center ${
-            change_result && parseFloat(change_result) >= 0 ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'
+            change_divByZero ? 'bg-red-50 text-red-600' : change_result && parseFloat(change_result) >= 0 ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'
           }`}>
-            {change_result ? `${parseFloat(change_result) >= 0 ? '+' : ''}${change_result}%` : '—'}
+            {change_divByZero ? 'Cannot divide by zero' : change_result ? `${parseFloat(change_result) >= 0 ? '+' : ''}${change_result}%` : '—'}
           </div>
         </div>
         <p className="text-xs text-muted mt-3 font-mono">Formula: result = ((New - Old) ÷ Old) × 100</p>

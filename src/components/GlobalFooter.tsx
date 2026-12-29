@@ -18,7 +18,7 @@ export default function GlobalFooter() {
       <div className="mx-auto max-w-[1260px]">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-center gap-2">
-            <img src="/brand/logo-full.png" alt="Jayoti" className="h-8 w-auto brightness-110" />
+            <img src="/brand/logo-full.png" alt="Jayoti" className="h-8 w-auto brightness-0 invert" />
           </div>
 
           <nav className="flex flex-wrap gap-x-4 gap-y-1 text-[12px]">

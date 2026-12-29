@@ -337,7 +337,7 @@ export default function JsonFormatterPage() {
           </div>
         </div>
 
-        {error && <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-3 text-sm text-red-300 mt-3">{error}</div>}
+        {error && <div className="bg-red-900/30 border border-red-500/40 rounded-xl p-3 text-sm text-red-200 font-medium mt-3">{error}</div>}
 
         <div className="flex flex-wrap items-center gap-2 mt-4">
           <button onClick={format} className="px-4 py-2 rounded-lg bg-[var(--primary)] text-black font-medium text-sm"><Wand2 size={14} className="inline mr-1" />Format</button>

@@ -222,7 +222,7 @@ export default function DealsBoard({
   const DEALS_PER_PAGE = 48;
   const [visibleCount, setVisibleCount] = useState(DEALS_PER_PAGE);
 
-  // Close dropdowns on click outside
+  // Close dropdowns on click outside or scroll
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
       if (searchRef.current && !searchRef.current.contains(e.target as Node)) {
@@ -232,8 +232,15 @@ export default function DealsBoard({
         setShowSortMenu(false);
       }
     }
+    function handleScroll() {
+      setShowSuggestions(false);
+    }
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   const handleCompareToggle = useCallback((deal: TechDeal) => {
@@ -847,7 +854,7 @@ export default function DealsBoard({
 
               {/* Autocomplete dropdown */}
               {showSuggestions && suggestions.length > 0 && search.trim().length >= 2 && (
-                <div className="absolute z-50 mt-1 w-full rounded-xl border border-border bg-surface shadow-xl overflow-hidden">
+                <div className="absolute z-[60] mt-1 w-full rounded-xl border border-border bg-surface shadow-2xl overflow-hidden">
                   {suggestions.map((s, i) => (
                     <button
                       key={s.name}
@@ -907,6 +914,17 @@ export default function DealsBoard({
                   aria-label="Clear price range"
                 >
                   <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+              {/* Inverted range warning */}
+              {fromPrice && toPrice && parseFloat(fromPrice) > parseFloat(toPrice) && (
+                <button
+                  onClick={() => { setFromPrice(toPrice); setToPrice(fromPrice); }}
+                  className="flex items-center gap-1 rounded-lg bg-amber-500/15 px-2 py-1 text-[10px] font-medium text-amber-400 hover:bg-amber-500/25 transition-colors whitespace-nowrap"
+                  title="Click to swap values"
+                >
+                  <ArrowUpDown className="h-3 w-3" />
+                  Range inverted — tap to swap
                 </button>
               )}
             </div>

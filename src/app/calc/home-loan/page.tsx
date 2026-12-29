@@ -74,8 +74,16 @@ export default function HomeLoanPage() {
   const loanSumDiff = hasSecondLoan ? (firstMortgage + secondMortgage - amountToFinance) : 0;
   const loansMatch = Math.abs(loanSumDiff) < 1;
 
-  const fmt = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const fmtInt = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  const fmt = (v: number) => isFinite(v) ? v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '$0.00';
+  const fmtInt = (v: number) => isFinite(v) ? v.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) : '0';
+
+  const validationErrors: string[] = [];
+  if (price <= 0 && purchasePrice !== '') validationErrors.push('Purchase price must be greater than 0.');
+  if (down < 0) validationErrors.push('Down payment cannot be negative.');
+  if (down > price && price > 0) validationErrors.push('Down payment cannot exceed purchase price.');
+  if ((parseFloat(rate1) || 0) < 0) validationErrors.push('Interest rate cannot be negative.');
+  if ((parseFloat(borrowerIncome) || 0) <= 0 && borrowerIncome !== '') validationErrors.push('Borrower income must be greater than 0.');
+  const hasValidationErrors = validationErrors.length > 0;
 
   const calcs = useMemo(() => {
     const r1 = (parseFloat(rate1) || 0) / 100 / 12;
@@ -389,6 +397,15 @@ export default function HomeLoanPage() {
           </div>
         </div>
 
+        {/* Input validation errors */}
+        {hasValidationErrors && (
+          <div className="rounded-xl p-4 border-2 border-red-300 bg-red-50">
+            {validationErrors.map((err, i) => (
+              <p key={i} className="text-red-700 text-sm">{err}</p>
+            ))}
+          </div>
+        )}
+
         {/* Hide results if loan split doesn't add up */}
         {hasSecondLoan && !loansMatch && (
           <div className="rounded-xl p-6 border-2 border-amber-300 bg-amber-50 text-center">
@@ -397,7 +414,7 @@ export default function HomeLoanPage() {
           </div>
         )}
 
-        {(!hasSecondLoan || loansMatch) && <>
+        {!hasValidationErrors && (!hasSecondLoan || loansMatch) && <>
         {/* SECTION 5: Loan Summary Results */}
         <div className="bg-card border border-card-border rounded-2xl p-6 shadow-sm">
           <h2 className="text-sm font-bold text-dark uppercase tracking-wide mb-4 flex items-center gap-2">

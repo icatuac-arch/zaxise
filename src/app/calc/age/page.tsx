@@ -9,6 +9,7 @@ export default function AgePage() {
 
   const birth = new Date(birthdate + 'T00:00:00');
   const isValid = birthdate && !isNaN(birth.getTime()) && birth < today;
+  const isFuture = birthdate && !isNaN(birth.getTime()) && birth >= today;
 
   let years = 0, months = 0, days = 0;
   let totalDays = 0, totalWeeks = 0, totalMonths = 0, totalHours = 0;
@@ -61,6 +62,7 @@ export default function AgePage() {
           <label className="block text-sm font-medium text-muted mb-2">Date of Birth</label>
           <input type="date" value={birthdate} onChange={(e) => setBirthdate(e.target.value)} className="w-full max-w-xs px-4 py-3 border border-card-border rounded-lg text-lg font-mono focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" />
           {dayBorn && <div className="text-sm text-muted mt-1">Born on a {dayBorn}</div>}
+          {isFuture && <div className="text-sm text-red-600 mt-2">Date of birth cannot be in the future.</div>}
         </div>
 
         {isValid && (

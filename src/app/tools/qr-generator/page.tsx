@@ -338,7 +338,7 @@ export default function QRGeneratorPage() {
 
   // Generate QR modules when content or EC level changes
   useEffect(() => {
-    if (!content) return
+    if (!content) { setModules(null); return }
     const generate = async () => {
       try {
         // Use qrcode library to create segments then get the modules

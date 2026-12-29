@@ -335,7 +335,18 @@ function BrowseContent() {
 
           {/* Category grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
-            {CATEGORY_NAMES.map((cat, idx) => {
+            {CATEGORY_NAMES.filter((cat) => {
+              if (!searchInput.trim()) return true;
+              const q = searchInput.trim().toLowerCase();
+              // Match category name
+              if (cat.toLowerCase().includes(q)) return true;
+              // Match teaser fact text
+              if (teaserFacts[cat] && teaserFacts[cat].toLowerCase().includes(q)) return true;
+              // Match category tagline
+              const catMeta = getCategoryMeta(cat);
+              if (catMeta.tagline && catMeta.tagline.toLowerCase().includes(q)) return true;
+              return false;
+            }).map((cat, idx) => {
               const catMeta = getCategoryMeta(cat);
               const catImm = catMeta.immersive;
               const count = categoryCounts[cat] || 0;
@@ -392,6 +403,26 @@ function BrowseContent() {
               );
             })}
           </div>
+
+          {/* No matching categories */}
+          {searchInput.trim() && CATEGORY_NAMES.filter((cat) => {
+            const q = searchInput.trim().toLowerCase();
+            if (cat.toLowerCase().includes(q)) return true;
+            if (teaserFacts[cat] && teaserFacts[cat].toLowerCase().includes(q)) return true;
+            const catMeta = getCategoryMeta(cat);
+            if (catMeta.tagline && catMeta.tagline.toLowerCase().includes(q)) return true;
+            return false;
+          }).length === 0 && (
+            <div className="text-center py-16">
+              <p className="text-2xl mb-2">&#128269;</p>
+              <p className="text-lg font-medium" style={{ color: "var(--muted, #aaa)" }}>
+                No categories match &ldquo;{searchInput.trim()}&rdquo;
+              </p>
+              <p className="text-sm mt-1 opacity-60" style={{ color: "var(--muted, #aaa)" }}>
+                Try a different search term, or tap a category to search within it
+              </p>
+            </div>
+          )}
         </div>
 
         <style>{`

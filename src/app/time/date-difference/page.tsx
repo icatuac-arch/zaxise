@@ -163,10 +163,14 @@ export default function DateDifferencePage() {
     const diffMs = e.getTime() - s.getTime() + (includeEnd ? 86400000 : 0);
     const totalDays = Math.floor(diffMs / 86400000);
     const totalWeeks = totalDays / 7;
-    const totalMonths =
+    // Calculate total complete months: subtract 1 if end day < start day (incomplete month)
+    let totalMonths =
       (e.getFullYear() - s.getFullYear()) * 12 +
-      (e.getMonth() - s.getMonth()) +
-      (includeEnd ? 0 : 0);
+      (e.getMonth() - s.getMonth());
+    if (e.getDate() < s.getDate()) {
+      totalMonths--;
+    }
+    if (totalMonths < 0) totalMonths = 0;
     const totalHours = totalDays * 24;
     const totalMinutes = totalHours * 60;
     const totalSeconds = totalMinutes * 60;

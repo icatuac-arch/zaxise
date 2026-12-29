@@ -30,14 +30,20 @@ const CITIES = [
   { name: 'Auckland', tz: 'Pacific/Auckland' },
 ];
 
-function getHourInTz(tz: string, baseDate: Date, utcHour: number): number {
+function getHourMinuteInTz(tz: string, baseDate: Date, utcHour: number): { hour: number; minute: number } {
   const d = new Date(baseDate);
   d.setUTCHours(utcHour, 0, 0, 0);
-  // Use hour12: false to get 0-23 range
-  const parts = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', hour12: false }).formatToParts(d);
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(d);
   const hourPart = parts.find(p => p.type === 'hour');
-  const h = parseInt(hourPart?.value || '0');
-  return h === 24 ? 0 : h;
+  const minPart = parts.find(p => p.type === 'minute');
+  let h = parseInt(hourPart?.value || '0');
+  if (h === 24) h = 0;
+  const m = parseInt(minPart?.value || '0');
+  return { hour: h, minute: m };
+}
+
+function getHourInTz(tz: string, baseDate: Date, utcHour: number): number {
+  return getHourMinuteInTz(tz, baseDate, utcHour).hour;
 }
 
 function getHourColor(hour: number): string {
@@ -57,20 +63,22 @@ function getHourBg(hour: number): string {
   return '#1e293b';
 }
 
-function formatHour(h: number): string {
+function formatHour(h: number, m = 0): string {
   const hour = ((h % 24) + 24) % 24;
-  if (hour === 0) return '12am';
-  if (hour < 12) return `${hour}am`;
-  if (hour === 12) return '12pm';
-  return `${hour - 12}pm`;
+  const minStr = m > 0 ? `:${m.toString().padStart(2, '0')}` : '';
+  if (hour === 0) return `12${minStr}a`;
+  if (hour < 12) return `${hour}${minStr}a`;
+  if (hour === 12) return `12${minStr}p`;
+  return `${hour - 12}${minStr}p`;
 }
 
-function formatHourFull(h: number): string {
+function formatHourFull(h: number, m = 0): string {
   const hour = ((h % 24) + 24) % 24;
-  if (hour === 0) return '12:00 AM';
-  if (hour < 12) return `${hour}:00 AM`;
-  if (hour === 12) return '12:00 PM';
-  return `${hour - 12}:00 PM`;
+  const minStr = m.toString().padStart(2, '0');
+  if (hour === 0) return `12:${minStr} AM`;
+  if (hour < 12) return `${hour}:${minStr} AM`;
+  if (hour === 12) return `12:${minStr} PM`;
+  return `${hour - 12}:${minStr} PM`;
 }
 
 export default function MeetingPlannerPage() {
@@ -139,17 +147,20 @@ export default function MeetingPlannerPage() {
 
   // Find hours where ALL cities are in business hours (green = 9-18)
   // Also find "acceptable" hours (yellow = 7-21, everyone awake)
+  // Uses fractional hours (h + m/60) to correctly handle half-hour timezones
   const { bestHours, okHours } = useMemo(() => {
     const best = new Set<number>();
     const ok = new Set<number>();
     for (let utcH = 0; utcH < 24; utcH++) {
       const allBusiness = selectedCities.every(tz => {
-        const localH = getHourInTz(tz, baseDate, utcH);
-        return localH >= 9 && localH < 18;
+        const { hour, minute } = getHourMinuteInTz(tz, baseDate, utcH);
+        const fractional = hour + minute / 60;
+        return fractional >= 9 && fractional < 18;
       });
       const allAwake = selectedCities.every(tz => {
-        const localH = getHourInTz(tz, baseDate, utcH);
-        return localH >= 7 && localH < 21;
+        const { hour, minute } = getHourMinuteInTz(tz, baseDate, utcH);
+        const fractional = hour + minute / 60;
+        return fractional >= 7 && fractional < 21;
       });
       if (allBusiness) best.add(utcH);
       else if (allAwake) ok.add(utcH);
@@ -198,10 +209,10 @@ export default function MeetingPlannerPage() {
               <p className="text-xs text-green-400/80">
                 {(() => {
                   const hours = Array.from(bestHours).sort((a, b) => a - b);
-                  const first = getHourInTz(selectedCities[0], baseDate, hours[0]);
-                  const last = getHourInTz(selectedCities[0], baseDate, hours[hours.length - 1]);
+                  const firstHm = getHourMinuteInTz(selectedCities[0], baseDate, hours[0]);
+                  const lastHm = getHourMinuteInTz(selectedCities[0], baseDate, hours[hours.length - 1]);
                   const cityName = CITIES.find(c => c.tz === selectedCities[0])?.name || selectedCities[0].split('/').pop();
-                  return `${formatHourFull(first)} – ${formatHourFull(last + 1)} ${cityName} time`;
+                  return `${formatHourFull(firstHm.hour, firstHm.minute)} – ${formatHourFull(lastHm.hour + 1, lastHm.minute)} ${cityName} time`;
                 })()}
               </p>
               {okHours.size > 0 && (
@@ -220,10 +231,10 @@ export default function MeetingPlannerPage() {
               <p className="text-xs text-yellow-400/80">
                 {(() => {
                   const hours = Array.from(okHours).sort((a, b) => a - b);
-                  const first = getHourInTz(selectedCities[0], baseDate, hours[0]);
-                  const last = getHourInTz(selectedCities[0], baseDate, hours[hours.length - 1]);
+                  const firstHm = getHourMinuteInTz(selectedCities[0], baseDate, hours[0]);
+                  const lastHm = getHourMinuteInTz(selectedCities[0], baseDate, hours[hours.length - 1]);
                   const cityName = CITIES.find(c => c.tz === selectedCities[0])?.name || selectedCities[0].split('/').pop();
-                  return `${formatHourFull(first)} – ${formatHourFull(last + 1)} ${cityName} time (early morning or evening for some)`;
+                  return `${formatHourFull(firstHm.hour, firstHm.minute)} – ${formatHourFull(lastHm.hour + 1, lastHm.minute)} ${cityName} time (early morning or evening for some)`;
                 })()}
               </p>
             </div>
@@ -276,7 +287,7 @@ export default function MeetingPlannerPage() {
                 {/* 24 hour tiles */}
                 <div className="flex-1 flex">
                   {Array.from({ length: 24 }).map((_, utcHour) => {
-                    const localHour = getHourInTz(tz, baseDate, utcHour);
+                    const { hour: localHour, minute: localMinute } = getHourMinuteInTz(tz, baseDate, utcHour);
                     // eslint-disable-next-line @typescript-eslint/no-unused-vars
                     const isNow = Math.floor(nowUtcHour) === utcHour;
                     const isHovered = hoveredHour === utcHour;
@@ -286,9 +297,9 @@ export default function MeetingPlannerPage() {
                         className={`flex-1 flex items-center justify-center text-[10px] sm:text-xs py-3 cursor-pointer transition-all ${bestHours.has(utcHour) ? 'bg-green-500/50 text-white font-bold border-x border-green-400/80 shadow-[inset_0_2px_0_0_rgba(74,222,128,0.9),inset_0_-2px_0_0_rgba(74,222,128,0.9)]' : okHours.has(utcHour) ? 'bg-yellow-500/30 text-yellow-100 font-medium border-x border-yellow-400/50 shadow-[inset_0_2px_0_0_rgba(234,179,8,0.6),inset_0_-2px_0_0_rgba(234,179,8,0.6)]' : `border-r border-card-border/20 ${getHourColor(localHour)}`} ${isHovered ? 'brightness-150' : ''}`}
                         onMouseEnter={() => setHoveredHour(utcHour)}
                         onMouseLeave={() => setHoveredHour(null)}
-                        title={`${cityInfo.name}: ${formatHourFull(localHour)}`}
+                        title={`${cityInfo.name}: ${formatHourFull(localHour, localMinute)}`}
                       >
-                        <span className="hidden sm:inline">{formatHour(localHour)}</span>
+                        <span className="hidden sm:inline">{formatHour(localHour, localMinute)}</span>
                       </div>
                     );
                   })}

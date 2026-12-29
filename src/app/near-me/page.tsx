@@ -258,7 +258,7 @@ function NearMePageInner() {
               if (e.key === "Enter") {
                 const val = (e.target as HTMLInputElement).value.trim();
                 if (val) {
-                  window.location.href = `/near-me/search?q=${encodeURIComponent(val)}${metro ? `&metro=${metro}` : ""}`;
+                  window.location.href = `/near-me?q=${encodeURIComponent(val)}${metro ? `&metro=${metro}` : ""}${selectedCategory ? `&category=${selectedCategory}` : ""}`;
                 }
               }
             }}

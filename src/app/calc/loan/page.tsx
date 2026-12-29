@@ -9,7 +9,11 @@ export default function LoanPage() {
 
   const p = parseFloat(principal) || 0;
   const r = (parseFloat(rate) || 0) / 100 / 12;
-  const n = (parseFloat(years) || 0) * 12;
+  const yearsNum = parseFloat(years) || 0;
+  const n = yearsNum * 12;
+  const invalidTerm = years !== '' && yearsNum <= 0;
+  const invalidRate = rate !== '' && (parseFloat(rate) || 0) < 0;
+  const invalidPrincipal = principal !== '' && p <= 0;
 
   let monthly = 0;
   let totalPayment = 0;
@@ -68,6 +72,22 @@ export default function LoanPage() {
             />
           </div>
         </div>
+
+        {invalidTerm && (
+          <div className="mb-4 px-4 py-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
+            Loan term must be greater than 0 years.
+          </div>
+        )}
+        {invalidPrincipal && (
+          <div className="mb-4 px-4 py-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
+            Loan amount must be greater than 0.
+          </div>
+        )}
+        {invalidRate && (
+          <div className="mb-4 px-4 py-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
+            Interest rate cannot be negative.
+          </div>
+        )}
 
         {monthly > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
