@@ -361,7 +361,7 @@ async function ClassifiedsContent() {
             return (
               <Link
                 key={cat.slug}
-                href={`/classifieds?category=${cat.slug}`}
+                href={`/near-me?category=${cat.slug}`}
                 className={`group relative rounded-2xl border-2 bg-white p-5 transition-all duration-300 overflow-hidden ${
                   isServiceFirst
                     ? 'border-[var(--accent)]/10 hover:border-[var(--accent)]/30 hover:shadow-lg hover:shadow-[var(--accent)]/5'

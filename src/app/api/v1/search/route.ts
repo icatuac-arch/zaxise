@@ -141,18 +141,35 @@ export async function GET(request: NextRequest) {
   if ((!type || type === "deal") && !metro) {
     try {
       const pattern = `%${q}%`;
-      const { data: deals } = await sb
+      // Get latest feed date first
+      const { data: feedDates } = await sb
+        .from("tech_deals_feeds")
+        .select("feed_date")
+        .order("feed_date", { ascending: false })
+        .limit(1);
+      const latestFeed = feedDates?.[0]?.feed_date;
+
+      let dealsQuery = sb
         .from("tech_deals")
         .select("id, product_name, brand, category, retailer, price_current, price_list, discount_pct, image_url, product_url")
         .gt("price_current", 0)
         .or(`product_name.ilike.${pattern},brand.ilike.${pattern},category.ilike.${pattern}`)
         .limit(20);
+      if (latestFeed) dealsQuery = dealsQuery.eq("feed_date", latestFeed);
+      const { data: deals } = await dealsQuery;
 
       if (deals && deals.length > 0) {
-        // Deduplicate: skip deals already in search_index results
+        // Deduplicate by product_name (keep first = cheapest or most relevant)
         const existingIds = new Set((data || []).filter((r) => r.source_type === "deal").map((r) => r.source_id));
+        const seenNames = new Set<string>();
         const dealRows: Row[] = deals
-          .filter((d) => !existingIds.has(d.id))
+          .filter((d) => {
+            if (existingIds.has(d.id)) return false;
+            const key = d.product_name.toLowerCase();
+            if (seenNames.has(key)) return false;
+            seenNames.add(key);
+            return true;
+          })
           .map((d) => ({
             source_type: "deal",
             source_id: d.id,
