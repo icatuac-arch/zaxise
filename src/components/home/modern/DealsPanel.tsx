@@ -290,7 +290,14 @@ export default function DealsPanel({ deals: propDeals }: { deals?: any[] }) {
           className="px-4 py-6 text-center text-[13px] font-[500]"
           style={{ color: "var(--muted)", borderTop: "1px solid var(--line)" }}
         >
-          No matching deals
+          Not in today&apos;s top deals.{" "}
+          <a
+            href={`/deals?q=${encodeURIComponent(searchName)}`}
+            className="underline font-[600]"
+            style={{ color: "var(--primary)" }}
+          >
+            Search all {deals.length}+ deals →
+          </a>
         </div>
       )}
       {filteredDeals.length > 0 && (

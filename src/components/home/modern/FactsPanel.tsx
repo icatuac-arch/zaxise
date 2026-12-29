@@ -16,6 +16,7 @@ interface Fact {
 export default function FactsPanel() {
   const [fact, setFact] = useState<Fact | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const [expanded, setExpanded] = useState(false);
 
   const fetchRandom = useCallback(async () => {
     try {
@@ -24,6 +25,7 @@ export default function FactsPanel() {
       const data = await res.json();
       if (data.fact?.text) {
         setFact(data.fact);
+        setExpanded(false);
         setLoaded(true);
         return;
       }
@@ -61,19 +63,28 @@ export default function FactsPanel() {
       </h2>
 
       {loaded && fact ? (
-        <>
+        <div className="relative" style={{ minHeight: 100, maxHeight: expanded ? "none" : 140, overflow: "hidden" }}>
           <h3
-            className="mb-3 font-[650] leading-[1.12]"
-            style={{ letterSpacing: "-1.7px", maxWidth: 470, fontSize: "clamp(28px,3.5vw,43px)" }}
+            className="mb-2 font-[650] leading-[1.15]"
+            style={{ letterSpacing: "-1.2px", maxWidth: 470, fontSize: "clamp(24px,3vw,36px)" }}
           >
             {fact.text}
           </h3>
-          {fact.explanation && fact.text.length < 100 && (
-            <p className="mb-3 max-w-[420px] text-[14px] line-clamp-2" style={{ color: "rgba(255,255,255,0.8)" }}>
+          {fact.explanation && (
+            <p className="max-w-[420px] text-[13px]" style={{ color: "rgba(255,255,255,0.75)" }}>
               {fact.explanation}
             </p>
           )}
-        </>
+          {!expanded && fact.text.length > 90 && (
+            <button
+              onClick={() => setExpanded(true)}
+              className="absolute bottom-0 right-0 text-[11px] font-[600] px-2 py-1 rounded"
+              style={{ background: "rgba(0,0,0,0.5)", color: "var(--accent)", backdropFilter: "blur(4px)" }}
+            >
+              Read more
+            </button>
+          )}
+        </div>
       ) : (
         <div className="mb-3 h-[80px] flex items-center">
           <div className="h-6 w-3/4 rounded bg-white/10 animate-pulse" />
