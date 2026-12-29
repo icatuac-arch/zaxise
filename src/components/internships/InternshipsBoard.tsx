@@ -708,6 +708,15 @@ export default function InternshipsBoard({ postings, feedDate, totalCount, initi
         )}
       </div>
 
+      {/* Skip to grid link */}
+      {!search.trim() && (stripPostings.length > 0 || closingSoon.length > 0 || newThisWeek.length > 0) && (
+        <div className="mb-2 text-right">
+          <a href="#internships-grid" className="text-xs font-medium underline" style={{ color: "var(--primary)" }}>
+            Skip to all internships ↓
+          </a>
+        </div>
+      )}
+
       {/* New Today strip — hidden when searching */}
       {!search.trim() && stripPostings.length > 0 && (
         <div className="mb-6 rounded-2xl border p-5" style={{ borderColor: "var(--line)", background: "linear-gradient(135deg, var(--tint), #fff, var(--tint))" }}>
@@ -1249,7 +1258,7 @@ export default function InternshipsBoard({ postings, feedDate, totalCount, initi
           )}
         </div>
       ) : (
-        <div className="space-y-3">
+        <div id="internships-grid" className="space-y-3" style={{ scrollMarginTop: "5rem" }}>
           <h2 className="sr-only">Internship Listings</h2>
           {filtered.slice(0, visibleCount).map((p) => {
             const isNew = isNewThisWeek(p.first_seen_at);
