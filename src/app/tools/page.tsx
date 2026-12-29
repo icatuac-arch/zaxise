@@ -253,9 +253,9 @@ export default function ToolsHomePage() {
         <div className="relative mx-auto max-w-5xl px-4 py-10 md:py-14 text-center">
           <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm px-4 py-1.5 mb-5">
             <Shield className="h-3.5 w-3.5 text-emerald-300" />
-            <span className="text-xs text-white/90 font-medium">100% Private — files never leave your browser</span>
+            <span style={{color:"rgba(255,255,255,0.9)"}} className="text-xs font-medium">100% Private — files never leave your browser</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-3 tracking-tight">
+          <h1 className="text-4xl md:text-5xl font-extrabold mb-3 tracking-tight" style={{ color: '#FFFFFF' }}>
             {ALL_TOOLS.length} Free Tools.{' '}
             <span className="bg-gradient-to-r from-amber-300 to-orange-300 bg-clip-text text-transparent">Zero Limits.</span>
           </h1>
