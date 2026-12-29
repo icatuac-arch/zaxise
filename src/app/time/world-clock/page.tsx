@@ -264,24 +264,38 @@ const CITIES: City[] = [
 // ─── Compute CURRENT UTC offset from IANA timezone (DST-aware) ─
 function getCurrentOffset(tz: string, date: Date): { offsetMinutes: number; utcOffset: string } {
   try {
+    // Method 1: Use longOffset format (modern browsers)
     const fmt = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'longOffset' })
     const parts = fmt.formatToParts(date)
-    const tzPart = parts.find(p => p.type === 'timeZoneName')?.value || 'GMT'
-    let offsetMinutes = 0
+    const tzPart = parts.find(p => p.type === 'timeZoneName')?.value || ''
     const match = tzPart.match(/GMT([+-])(\d{1,2}):(\d{2})/)
     if (match) {
       const sign = match[1] === '+' ? 1 : -1
-      offsetMinutes = sign * (parseInt(match[2]) * 60 + parseInt(match[3]))
+      const offsetMinutes = sign * (parseInt(match[2]) * 60 + parseInt(match[3]))
+      const s = offsetMinutes >= 0 ? '+' : '-'
+      const absMin = Math.abs(offsetMinutes)
+      const h = Math.floor(absMin / 60)
+      const m = absMin % 60
+      return { offsetMinutes, utcOffset: m ? `UTC${s}${h}:${m.toString().padStart(2, '0')}` : `UTC${s}${h}` }
     }
-    // Format display string
-    const sign = offsetMinutes >= 0 ? '+' : '-'
+  } catch {}
+  // Method 2: Fallback — compute offset by comparing UTC and tz-local formatted times
+  try {
+    const utcParts = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', hour: 'numeric', minute: 'numeric', hour12: false, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(date)
+    const tzParts = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: 'numeric', hour12: false, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(date)
+    const getVal = (p: Intl.DateTimeFormatPart[], t: string) => parseInt(p.find(x => x.type === t)?.value || '0')
+    const utcMs = Date.UTC(getVal(utcParts, 'year'), getVal(utcParts, 'month') - 1, getVal(utcParts, 'day'), getVal(utcParts, 'hour') === 24 ? 0 : getVal(utcParts, 'hour'), getVal(utcParts, 'minute'))
+    const tzMs = Date.UTC(getVal(tzParts, 'year'), getVal(tzParts, 'month') - 1, getVal(tzParts, 'day'), getVal(tzParts, 'hour') === 24 ? 0 : getVal(tzParts, 'hour'), getVal(tzParts, 'minute'))
+    const offsetMinutes = Math.round((tzMs - utcMs) / 60000)
+    const s = offsetMinutes >= 0 ? '+' : '-'
     const absMin = Math.abs(offsetMinutes)
     const h = Math.floor(absMin / 60)
     const m = absMin % 60
-    const utcOffset = m ? `UTC${sign}${h}:${m.toString().padStart(2, '0')}` : `UTC${sign}${h}`
-    return { offsetMinutes, utcOffset }
+    return { offsetMinutes, utcOffset: m ? `UTC${s}${h}:${m.toString().padStart(2, '0')}` : `UTC${s}${h}` }
   } catch {
-    return { offsetMinutes: 0, utcOffset: 'UTC+0' }
+    // Last resort: use static offset from CITIES array
+    const city = CITIES.find(c => c.timezone === tz)
+    return city ? { offsetMinutes: city.offsetMinutes, utcOffset: city.utcOffset } : { offsetMinutes: 0, utcOffset: 'UTC+0' }
   }
 }
 
