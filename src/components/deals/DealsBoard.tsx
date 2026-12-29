@@ -65,6 +65,7 @@ interface DealsBoardProps {
   previousDeals: TechDeal[];
   previousFeedDate: string | null;
   giftBundles?: GiftBundle[];
+  initialSearch?: string;
 }
 
 type FilterMode = "all" | "historical-low" | "biggest-savings" | "christmas-delivery";
@@ -193,8 +194,9 @@ export default function DealsBoard({
   previousDeals,
   previousFeedDate,
   giftBundles = [],
+  initialSearch = "",
 }: DealsBoardProps) {
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(initialSearch);
   const [fromPrice, setFromPrice] = useState("");
   const [toPrice, setToPrice] = useState("");
   const [sortMode, setSortMode] = useState<SortMode>("relevance");

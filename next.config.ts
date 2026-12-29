@@ -38,6 +38,7 @@ const nextConfig: NextConfig = {
       { source: '/travel/country/united-arab-emirates', destination: '/travel/country/uae', permanent: true },
       { source: '/housing-insights', destination: '/life/housing', permanent: false },
       { source: '/calc/rent-or-buy', destination: '/rent-or-buy', permanent: true },
+      { source: '/near-me/search', destination: '/near-me', permanent: false },
       { source: '/life/visa-immigration', destination: '/life/immigration', permanent: true },
       { source: '/life/tax-resources', destination: '/life/money', permanent: true },
       { source: '/calc/tax', destination: '/calc/salary', permanent: true },

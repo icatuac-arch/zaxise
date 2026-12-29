@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   description:
     "Discover Indian events across America, stay connected to home, find useful tools and make everyday life a little easier.",
-  metadataBase: new URL("https://jayoti.com"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://zaxise.vercel.app"),
   openGraph: {
     title: "Jayoti — Life. Simplified.",
     description:
@@ -79,11 +79,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               "@type": "WebSite",
               name: "Jayoti",
               alternateName: "Life. Simplified.",
-              url: "https://jayoti.com",
+              url: process.env.NEXT_PUBLIC_SITE_URL || "https://zaxise.vercel.app",
               description: "The everyday digital companion for Indian-Americans. Events, deals, tools, travel, immigration guides, and more.",
               potentialAction: {
                 "@type": "SearchAction",
-                target: "https://jayoti.com/search?q={search_term_string}",
+                target: (process.env.NEXT_PUBLIC_SITE_URL || "https://zaxise.vercel.app") + "/search?q={search_term_string}",
                 "query-input": "required name=search_term_string",
               },
             }),

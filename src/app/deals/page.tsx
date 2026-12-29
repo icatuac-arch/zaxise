@@ -116,7 +116,7 @@ async function getLatestDeals(): Promise<{
   };
 }
 
-async function DealsContent() {
+async function DealsContent({ initialSearch = "" }: { initialSearch?: string }) {
   const { deals, feedDate, lastVerified, previousDeals, previousFeedDate, giftBundles } = await getLatestDeals();
 
   if (deals.length === 0) {
@@ -151,6 +151,7 @@ async function DealsContent() {
         previousDeals={previousDeals}
         previousFeedDate={previousFeedDate}
         giftBundles={giftBundles}
+        initialSearch={initialSearch}
       />
     </div>
   );
@@ -169,11 +170,13 @@ function DealsLoading() {
   );
 }
 
-export default function DealsPage() {
+export default async function DealsPage({ searchParams }: { searchParams: Promise<{ q?: string; search?: string }> }) {
+  const params = await searchParams;
+  const initialSearch = params?.q || params?.search || "";
   return (
     <div className="deals-section min-h-screen" style={{ background: "var(--paper)" }}>
       <Suspense fallback={<DealsLoading />}>
-        <DealsContent />
+        <DealsContent initialSearch={initialSearch} />
       </Suspense>
     </div>
   );
