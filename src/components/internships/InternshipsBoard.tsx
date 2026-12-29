@@ -280,6 +280,12 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
     setMutedCompanies(prev => { const next = new Set(prev); next.has(company) ? next.delete(company) : next.add(company); saveSet(MUTED_KEY, next); return next; });
   }, []);
 
+  // Hide Top Companies (server-rendered above this component) when searching
+  useEffect(() => {
+    const el = document.getElementById('internships-top-companies');
+    if (el) el.style.display = search.trim() ? 'none' : '';
+  }, [search]);
+
   // ── Extraction caches (computed once per posting set) ──────────────
   const extractionCache = useMemo(() => {
     const cache = new Map<string, {
