@@ -23,7 +23,7 @@ interface HousingData {
 }
 
 export default function RentOrBuyMini() {
-  const { metro } = useMetro();
+  const { metro, metroLabel } = useMetro();
   const [rent, setRent] = useState(3000);
   const [price, setPrice] = useState(750000);
   const [down, setDown] = useState(20);
@@ -137,7 +137,7 @@ export default function RentOrBuyMini() {
       {housing && (
         <div className="mt-5 rounded-[14px] border p-4" style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
           <h3 className="text-[14px] font-[650] mb-3" style={{ color: "var(--ink)" }}>
-            📊 Housing market {metro ? "in your area" : "snapshot"}
+            📊 Housing market {metro && metroLabel !== 'All' ? `in ${metroLabel}` : "snapshot"}
           </h3>
 
           {/* Row 1: Price + Rate */}
