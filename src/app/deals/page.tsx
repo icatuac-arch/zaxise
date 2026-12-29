@@ -162,6 +162,7 @@ async function DealsContent({ initialSearch = "" }: { initialSearch?: string }) 
         previousFeedDate={previousFeedDate}
         giftBundles={giftBundles}
         initialSearch={initialSearch}
+        totalCount={allDeals.length}
       />
     </div>
   );

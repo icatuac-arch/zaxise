@@ -154,24 +154,69 @@ export async function GET(request: NextRequest) {
 
   // Search with optional category filter (bundled + Supabase)
   if (query) {
-    const result = searchFacts(query, category || undefined, page, limit);
-    // Also search Supabase
+    // Get ALL matching bundled facts (unpaginated) so we know the true total
+    const bundledAll = searchFacts(query, category || undefined, 1, 100000);
+    const bundledTotal = bundledAll.total;
+
+    // Get Supabase search count + results
+    let sbTotal = 0;
+    let sbResults: any[] = [];
     try {
       const sb = getSupabaseAdmin();
-      const { data } = await sb.from("facts").select("id, category, text, explanation, source_name, tags")
-        .or(`text.ilike.%${query}%,category.ilike.%${query}%,explanation.ilike.%${query}%`)
-        .limit(20);
-      if (data?.length) {
-        const sbResults = data.map((f: any) => ({
-          id: f.id, text: f.text, explanation: f.explanation,
-          category: f.category, source: { name: f.source_name }, tags: f.tags,
-        }));
-        result.facts = [...result.facts, ...sbResults] as any[];
-        result.total += sbResults.length;
-      }
+      const { count: c } = await sb.from("facts").select("id", { count: "exact", head: true })
+        .or(`text.ilike.%${query}%,category.ilike.%${query}%,explanation.ilike.%${query}%`);
+      sbTotal = c || 0;
     } catch {}
+
+    const combinedTotal = bundledTotal + sbTotal;
+    const start = (page - 1) * limit;
+
+    let pageFacts: any[];
+    if (start < bundledTotal) {
+      // Page falls within bundled results
+      const bundledSlice = bundledAll.facts.slice(start, start + limit);
+      if (bundledSlice.length < limit && sbTotal > 0) {
+        // Need some Supabase results to fill the page
+        const sbNeeded = limit - bundledSlice.length;
+        try {
+          const sb = getSupabaseAdmin();
+          const { data } = await sb.from("facts").select("id, category, text, explanation, source_name, tags")
+            .or(`text.ilike.%${query}%,category.ilike.%${query}%,explanation.ilike.%${query}%`)
+            .range(0, sbNeeded - 1);
+          if (data?.length) {
+            sbResults = data.map((f: any) => ({
+              id: f.id, text: f.text, explanation: f.explanation,
+              category: f.category, source: { name: f.source_name }, tags: f.tags,
+            }));
+          }
+        } catch {}
+        pageFacts = [...bundledSlice, ...sbResults] as any[];
+      } else {
+        pageFacts = bundledSlice as any[];
+      }
+    } else {
+      // Page falls entirely within Supabase results
+      const sbOffset = start - bundledTotal;
+      try {
+        const sb = getSupabaseAdmin();
+        const { data } = await sb.from("facts").select("id, category, text, explanation, source_name, tags")
+          .or(`text.ilike.%${query}%,category.ilike.%${query}%,explanation.ilike.%${query}%`)
+          .range(sbOffset, sbOffset + limit - 1);
+        if (data?.length) {
+          sbResults = data.map((f: any) => ({
+            id: f.id, text: f.text, explanation: f.explanation,
+            category: f.category, source: { name: f.source_name }, tags: f.tags,
+          }));
+        }
+      } catch {}
+      pageFacts = sbResults;
+    }
+
     return NextResponse.json({
-      ...result,
+      facts: pageFacts,
+      total: combinedTotal,
+      page,
+      limit,
       categories: [...CATEGORIES],
     });
   }

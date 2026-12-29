@@ -292,18 +292,23 @@ async function DetailContent({ metroSlug, id }: { metroSlug: string; id: string 
             )}
           </div>
 
-          {/* Tags */}
-          {listing.tags && listing.tags.length > 0 && (
-            <div className="mb-6">
-              <div className="flex flex-wrap gap-1.5">
-                {listing.tags.map((tag, i) => (
-                  <span key={i} className="inline-block px-2.5 py-1 text-xs rounded-full bg-[var(--accent)]/10 text-[var(--accent)] font-medium">
-                    {tag}
-                  </span>
-                ))}
+          {/* Tags (filter out internal batch/ingest tags) */}
+          {(() => {
+            const visibleTags = (listing.tags || []).filter(
+              (t) => !/^thin-|^batch-|^ingest-/.test(t)
+            );
+            return visibleTags.length > 0 ? (
+              <div className="mb-6">
+                <div className="flex flex-wrap gap-1.5">
+                  {visibleTags.map((tag, i) => (
+                    <span key={i} className="inline-block px-2.5 py-1 text-xs rounded-full bg-[var(--accent)]/10 text-[var(--accent)] font-medium">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
-          )}
+            ) : null;
+          })()}
 
           {/* Source / meta */}
           <div className="border-t border-line pt-4 flex items-center justify-between text-xs text-muted">

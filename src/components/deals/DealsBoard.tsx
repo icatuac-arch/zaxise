@@ -66,6 +66,7 @@ interface DealsBoardProps {
   previousFeedDate: string | null;
   giftBundles?: GiftBundle[];
   initialSearch?: string;
+  totalCount?: number;
 }
 
 type FilterMode = "all" | "historical-low" | "biggest-savings" | "christmas-delivery";
@@ -195,7 +196,9 @@ export default function DealsBoard({
   previousFeedDate,
   giftBundles = [],
   initialSearch = "",
+  totalCount,
 }: DealsBoardProps) {
+  const totalDeals = totalCount ?? deals.length;
   const [search, setSearch] = useState(initialSearch);
   const [fromPrice, setFromPrice] = useState("");
   const [toPrice, setToPrice] = useState("");
@@ -807,7 +810,7 @@ export default function DealsBoard({
               </p>
             </div>
             <p className="text-muted">
-              {deals.length} verified {deals.length === 1 ? "deal" : "deals"} for{" "}
+              {totalDeals} verified {totalDeals === 1 ? "deal" : "deals"} for{" "}
               {new Date(feedDate + "T12:00:00").toLocaleDateString("en-US", {
                 weekday: "long",
                 month: "long",

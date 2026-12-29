@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     title: 'World Clock & Time Zone Converter',
     description: 'Live world clocks, timezone converter, and meeting planner. Compare times across cities instantly in your browser.',
   },
+  alternates: { canonical: '/tools/world-clock' },
 }
 
 export default function WorldClockLayout({ children }: { children: React.ReactNode }) {
