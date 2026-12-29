@@ -469,10 +469,17 @@ export default function DealsBoard({
       return aCutoff.localeCompare(bCutoff);
     });
 
-  // "Hold List" — deals priced >5% above their 90-day low
-  const holdListDeals = deals
-    .filter((d) => isHoldDeal(d))
-    .sort((a, b) => getHoldOverpay(b) - getHoldOverpay(a));
+  // "Hold List" — deals priced >5% above their 90-day low (deduplicated by product name, keep cheapest)
+  const holdListDeals = (() => {
+    const raw = deals.filter((d) => isHoldDeal(d)).sort((a, b) => a.price_current - b.price_current);
+    const seen = new Set<string>();
+    const deduped: typeof raw = [];
+    for (const d of raw) {
+      const key = d.product_name.toLowerCase().replace(/\s+/g, " ").trim();
+      if (!seen.has(key)) { seen.add(key); deduped.push(d); }
+    }
+    return deduped.sort((a, b) => getHoldOverpay(b) - getHoldOverpay(a));
+  })();
   const holdDealIds = new Set(holdListDeals.map((d) => d.id));
 
   // ── Gift list handlers ─────────────────────────────────────────
@@ -697,14 +704,38 @@ export default function DealsBoard({
   const hasMore = visibleCount < totalFiltered;
 
   // When user is actively filtering, show flat list (no category grouping, no rails)
-  const isFiltering = !!(search.trim() || fromPrice || toPrice || activeCategory || activePriceBand);
+  const isFiltering = !!(search.trim() || fromPrice || toPrice || activeCategory || activePriceBand || sortMode !== "relevance");
 
   const grouped = groupByCategory(paginatedFiltered);
   const presentCategories = Array.from(grouped.keys());
 
   // All categories present in today's feed for the filter chips (uses normalized values)
+  // Use the filtered set (before category filter) so counts reflect active search/price filters
+  const filteredBeforeCategory = (() => {
+    let f = deals;
+    if (parsedQuery.trim()) {
+      const q = parsedQuery.trim().toLowerCase();
+      f = f.filter((d) => { const target = `${d.product_name} ${d.brand} ${d.category}`; return fuzzyMatch(q, target); });
+    }
+    if (searchMaxPrice !== null) f = f.filter((d) => d.price_current > 0 && d.price_current <= searchMaxPrice);
+    const fpn = fromPrice ? parseFloat(fromPrice) : null;
+    const tpn = toPrice ? parseFloat(toPrice) : null;
+    if (fpn !== null && !isNaN(fpn)) f = f.filter((d) => d.price_current >= fpn);
+    if (tpn !== null && !isNaN(tpn)) f = f.filter((d) => d.price_current > 0 && d.price_current <= tpn);
+    if (filterMode === "historical-low") f = f.filter((d) => d.is_historical_low);
+    if (filterMode === "christmas-delivery") f = f.filter((d) => canArriveByChristmas(d, today));
+    if (activePriceBand === "under50") f = f.filter((d) => d.price_current > 0 && d.price_current < 50);
+    else if (activePriceBand === "under100") f = f.filter((d) => d.price_current > 0 && d.price_current < 100);
+    else if (activePriceBand === "under300") f = f.filter((d) => d.price_current >= 100 && d.price_current < 300);
+    else if (activePriceBand === "under500") f = f.filter((d) => d.price_current >= 300 && d.price_current < 500);
+    else if (activePriceBand === "under1000") f = f.filter((d) => d.price_current >= 500 && d.price_current < 1000);
+    else if (activePriceBand === "1000plus") f = f.filter((d) => d.price_current >= 1000);
+    if (pickupFilter) f = f.filter((d) => d.pickup_state === 'pickup_verified');
+    if (priceAdjFilter) f = f.filter((d) => d.price_adjustment_offered === true);
+    return f;
+  })();
   const categoryCounts = new Map<string, number>();
-  for (const d of deals) {
+  for (const d of filteredBeforeCategory) {
     categoryCounts.set(d.category, (categoryCounts.get(d.category) || 0) + 1);
   }
   const allCategories = Array.from(categoryCounts.keys()).sort(
@@ -743,10 +774,10 @@ export default function DealsBoard({
   return (
     <div>
       {/* SR-only h1 for heading hierarchy — visible h1 appears in the main header below */}
-      <h1 className="sr-only">Tech Deals</h1>
+      <h1 className="sr-only" style={{ scrollMarginTop: "80px" }}>Tech Deals</h1>
 
       {/* Header */}
-      <div className="mb-8">
+      <div className="mb-8" style={{ scrollMarginTop: "80px" }}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -762,7 +793,7 @@ export default function DealsBoard({
               </p>
             </div>
             <p className="text-muted">
-              {totalFiltered} verified {totalFiltered === 1 ? "deal" : "deals"} for{" "}
+              {deals.length} verified {deals.length === 1 ? "deal" : "deals"} for{" "}
               {new Date(feedDate + "T12:00:00").toLocaleDateString("en-US", {
                 weekday: "long",
                 month: "long",

@@ -170,11 +170,18 @@ export async function GET(request: NextRequest) {
   // Filter by category (bundled + Supabase)
   if (category) {
     const result = getFactsByCategory(category, page, limit);
+    // Get actual Supabase count for this category (not page-limited)
+    let sbCatCount = 0;
+    try {
+      const sb = getSupabaseAdmin();
+      const { count: c } = await sb.from("facts").select("id", { count: "exact", head: true }).ilike("category", `%${category}%`);
+      sbCatCount = c || 0;
+    } catch {}
     const sbFacts = await getSupabaseFacts(category, limit);
     if (sbFacts.length > 0) {
       result.facts = [...result.facts, ...sbFacts] as any[];
-      result.total += sbFacts.length;
     }
+    result.total += sbCatCount;
     return NextResponse.json({
       ...result,
       categories: [...CATEGORIES],

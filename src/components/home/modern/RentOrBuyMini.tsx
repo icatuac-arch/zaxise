@@ -63,9 +63,10 @@ export default function RentOrBuyMini() {
       </p>
       <form onSubmit={calculate}>
         <div className="grid grid-cols-2 gap-3">
-          <label className="text-[13px]">
+          <label htmlFor="rob-rent" className="text-[13px]">
             Monthly rent ($)
             <input
+              id="rob-rent"
               type="number"
               min={0}
               value={rent}
@@ -74,9 +75,10 @@ export default function RentOrBuyMini() {
               style={{ borderColor: "var(--line)", background: "var(--surface)" }}
             />
           </label>
-          <label className="text-[13px]">
+          <label htmlFor="rob-price" className="text-[13px]">
             Home price ($)
             <input
+              id="rob-price"
               type="number"
               min={1}
               value={price}
@@ -85,9 +87,10 @@ export default function RentOrBuyMini() {
               style={{ borderColor: "var(--line)", background: "var(--surface)" }}
             />
           </label>
-          <label className="text-[13px]">
+          <label htmlFor="rob-down" className="text-[13px]">
             Down payment (%)
             <input
+              id="rob-down"
               type="number"
               min={0}
               max={100}
@@ -97,9 +100,10 @@ export default function RentOrBuyMini() {
               style={{ borderColor: "var(--line)", background: "var(--surface)" }}
             />
           </label>
-          <label className="text-[13px]">
+          <label htmlFor="rob-rate" className="text-[13px]">
             Interest rate (%)
             <input
+              id="rob-rate"
               type="number"
               min={0}
               max={30}

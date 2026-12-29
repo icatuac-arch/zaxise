@@ -53,6 +53,7 @@ const allCalculators = [
   { name: 'Age Calculator (exact age in years, months, days)', href: `${PREFIX}/age` },
   { name: 'Shoe Size Converter (US, UK, EU, CM)', href: `${PREFIX}/shoe-size` },
   { name: 'Paper Size Reference (A4, Letter, Legal)', href: `${PREFIX}/paper-size` },
+  { name: 'Rent or Buy Calculator', href: '/rent-or-buy' },
 ]
 
 const popularCards = [
@@ -324,7 +325,7 @@ export default function CalcIndexPage() {
               <h1 className="text-4xl md:text-5xl font-extrabold text-white leading-tight tracking-tight">
                 Calculate Anything.
                 <br />
-                <span className="text-[#A0006D]" style={{ WebkitTextStroke: '0.5px rgba(255,255,255,0.3)' }}>
+                <span className="text-yellow-300">
                   Convert Everything.
                 </span>
               </h1>

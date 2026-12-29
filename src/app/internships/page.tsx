@@ -101,7 +101,7 @@ async function InternshipsContent() {
         </div>
       )}
 
-      <InternshipsBoard postings={postings} feedDate={today} />
+      <InternshipsBoard postings={postings} feedDate={today} totalCount={totalCount ?? postings.length} />
     </div>
   );
 }

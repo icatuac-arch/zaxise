@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `Indian Businesses in ${metro.name}`,
     description: `Find Indian professionals, event planners, temples, tutors, salons, and more in ${metro.name}. Listings sourced from public directories and community submissions.`,
+    alternates: { canonical: `/classifieds/${metroSlug}` },
   }
 }
 

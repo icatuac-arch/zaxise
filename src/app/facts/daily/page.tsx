@@ -229,7 +229,7 @@ export default function DailyDigestPage() {
         <button
           onClick={shareDigest}
           disabled={loading || !facts.length}
-          className="btn btn-primary flex items-center gap-2 ml-auto"
+          className="flex items-center gap-2 ml-auto px-4 py-2 rounded-lg font-medium text-sm text-white bg-[var(--primary)] hover:opacity-90 transition-opacity"
           title="Copy digest to clipboard"
         >
           {copied ? (

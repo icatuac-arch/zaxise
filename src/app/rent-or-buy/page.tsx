@@ -591,8 +591,8 @@ export default function RentOrBuyPage() {
           </div>
           <div className="flex justify-center gap-6 sm:gap-10 mb-2">
             <span className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-green-300">✓ 100% Free</span>
-            <span className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-blue-200">✓ No Sign-up Required</span>
-            <span className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-purple-200">✓ Instant Results</span>
+            <span className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-white">✓ No Sign-up Required</span>
+            <span className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-white">✓ Instant Results</span>
           </div>
           <p className="text-xs text-white/60 text-center">
             For informational purposes only — <a href="/rent-or-buy/disclaimer" className="underline text-white/80">full disclaimer</a>.

@@ -17,9 +17,11 @@ export async function GET(request: NextRequest) {
     .single();
 
   let insights = data?.value?.insights || [];
+  let source: "metro" | "national" = "metro";
 
   // Fallback to national insights
-  if (insights.length === 0) {
+  if (insights.length === 0 && metro !== "national") {
+    source = "national";
     const { data: national } = await sb
       .from("site_settings")
       .select("value")
@@ -34,6 +36,7 @@ export async function GET(request: NextRequest) {
 
   return NextResponse.json({
     metro,
+    source,
     insights: picked,
     total: insights.length,
   }, {

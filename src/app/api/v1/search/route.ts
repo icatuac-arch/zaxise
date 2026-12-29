@@ -73,6 +73,39 @@ export async function GET(request: NextRequest) {
     }
   }
 
+  // Also search internships table (not in search_index)
+  if (!type || type === "internship") {
+    try {
+      const today = new Date().toISOString().split("T")[0];
+      const pattern = `%${q}%`;
+      const { data: internships } = await sb
+        .from("internships")
+        .select("id, title, company, location, vertical, pay, application_deadline, apply_url")
+        .is("retired_at", null)
+        .or(`application_deadline.is.null,application_deadline.gte.${today}`)
+        .or(`title.ilike.${pattern},company.ilike.${pattern},location.ilike.${pattern}`)
+        .limit(20);
+
+      if (internships && internships.length > 0) {
+        const internshipRows: Row[] = internships.map((i) => ({
+          source_type: "internship",
+          source_id: i.id,
+          title: `${i.title} — ${i.company}`,
+          description: `${i.location}${i.pay ? ` · ${i.pay}` : ""}${i.application_deadline ? ` · Apply by ${i.application_deadline}` : ""}`,
+          keywords: `${i.company} ${i.vertical} internship`,
+          url: `/internships?search=${encodeURIComponent(i.company)}`,
+          metro: null,
+          category: i.vertical,
+          image_url: null,
+          metadata: { company: i.company, pay: i.pay, apply_url: i.apply_url },
+        }));
+        data = [...(data || []), ...internshipRows];
+      }
+    } catch {
+      // internships table may not exist — continue
+    }
+  }
+
   // Score and format results
   const qLower = q.toLowerCase();
   const terms = qLower.split(/\s+/).filter(Boolean);

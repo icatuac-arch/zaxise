@@ -58,7 +58,32 @@ export async function GET(request: NextRequest) {
   const dateParam = searchParams.get("date");
 
   let dateStr: string;
-  if (dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam)) {
+  if (dateParam) {
+    // Validate format
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dateParam)) {
+      return NextResponse.json(
+        { error: { code: "INVALID_DATE", message: "date must be YYYY-MM-DD format" } },
+        { status: 400 }
+      );
+    }
+    // Validate it parses to a real date (rejects 2024-02-30, etc.)
+    const parsed = new Date(dateParam + "T00:00:00Z");
+    if (isNaN(parsed.getTime())) {
+      return NextResponse.json(
+        { error: { code: "INVALID_DATE", message: "date is not a valid calendar date" } },
+        { status: 400 }
+      );
+    }
+    // Reject future dates (more than 1 day ahead UTC to allow timezone slack)
+    const tomorrow = new Date();
+    tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+    tomorrow.setUTCHours(23, 59, 59, 999);
+    if (parsed > tomorrow) {
+      return NextResponse.json(
+        { error: { code: "FUTURE_DATE", message: "date cannot be in the future" } },
+        { status: 400 }
+      );
+    }
     dateStr = dateParam;
   } else {
     const now = new Date();

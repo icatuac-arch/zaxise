@@ -15,15 +15,19 @@ interface Listing {
 export default function ClassifiedsStrip() {
   const { metro } = useMetro();
   const [listings, setListings] = useState<Listing[]>([]);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     if (!metro) return;
+    setLoaded(false);
     fetch(`/api/v1/places?limit=8&metro=${metro}`)
       .then((r) => r.json())
       .then((d) => {
         if (d.data?.length) setListings(d.data.slice(0, 8));
+        else setListings([]);
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setLoaded(true));
   }, [metro]);
 
   if (!metro) {
@@ -35,6 +39,8 @@ export default function ClassifiedsStrip() {
       </div>
     );
   }
+
+  if (!loaded) return null;
 
   if (!listings.length) {
     return (

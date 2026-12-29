@@ -261,7 +261,31 @@ const CITIES: City[] = [
   { name: 'Kiritimati', country: 'Kiribati', timezone: 'Pacific/Kiritimati', utcOffset: 'UTC+14', offsetMinutes: 840, lat: 1.87, lng: -157.47, region: 'Oceania & Pacific', flag: '\u{1F1F0}\u{1F1EE}' },
 ]
 
-// ─── All unique offsets for the filter ───────────────────────
+// ─── Compute CURRENT UTC offset from IANA timezone (DST-aware) ─
+function getCurrentOffset(tz: string, date: Date): { offsetMinutes: number; utcOffset: string } {
+  try {
+    const fmt = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'longOffset' })
+    const parts = fmt.formatToParts(date)
+    const tzPart = parts.find(p => p.type === 'timeZoneName')?.value || 'GMT'
+    let offsetMinutes = 0
+    const match = tzPart.match(/GMT([+-])(\d{1,2}):(\d{2})/)
+    if (match) {
+      const sign = match[1] === '+' ? 1 : -1
+      offsetMinutes = sign * (parseInt(match[2]) * 60 + parseInt(match[3]))
+    }
+    // Format display string
+    const sign = offsetMinutes >= 0 ? '+' : '-'
+    const absMin = Math.abs(offsetMinutes)
+    const h = Math.floor(absMin / 60)
+    const m = absMin % 60
+    const utcOffset = m ? `UTC${sign}${h}:${m.toString().padStart(2, '0')}` : `UTC${sign}${h}`
+    return { offsetMinutes, utcOffset }
+  } catch {
+    return { offsetMinutes: 0, utcOffset: 'UTC+0' }
+  }
+}
+
+// ─── All unique offsets for the filter (static fallback, recalculated live in component) ─
 const ALL_OFFSETS = Array.from(new Set(CITIES.map(c => c.utcOffset))).sort((a, b) => {
   const getMin = (s: string) => {
     const city = CITIES.find(c => c.utcOffset === s)
@@ -345,9 +369,27 @@ export default function WorldClockPage() {
     return () => clearInterval(interval)
   }, [])
 
+  // ─── Compute live offsets for all cities (DST-aware) ────────
+  const citiesWithLiveOffset = useMemo(() => {
+    return CITIES.map(c => {
+      const live = getCurrentOffset(c.timezone, now)
+      return { ...c, utcOffset: live.utcOffset, offsetMinutes: live.offsetMinutes }
+    })
+    // Only recompute when minute changes (not every second) to avoid jitter
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [Math.floor(now.getTime() / 60000)])
+
+  // ─── Live ALL_OFFSETS for the filter ───────────────────────
+  const liveOffsets = useMemo(() => {
+    return Array.from(new Set(citiesWithLiveOffset.map(c => c.utcOffset))).sort((a, b) => {
+      const getMin = (s: string) => citiesWithLiveOffset.find(c => c.utcOffset === s)?.offsetMinutes ?? 0
+      return getMin(a) - getMin(b)
+    })
+  }, [citiesWithLiveOffset])
+
   // ─── Filtered + sorted cities ──────────────────────────────
   const filteredCities = useMemo(() => {
-    let result = [...CITIES]
+    let result = [...citiesWithLiveOffset]
 
     // Search filter
     if (searchQuery.trim()) {
@@ -383,7 +425,7 @@ export default function WorldClockPage() {
     }
 
     return result
-  }, [searchQuery, selectedOffset, viewMode])
+  }, [searchQuery, selectedOffset, viewMode, citiesWithLiveOffset])
 
   // ─── Group cities for rendering ────────────────────────────
   const groupedCities = useMemo(() => {
@@ -482,7 +524,7 @@ export default function WorldClockPage() {
             World Clock
           </h1>
           <p className="text-sm sm:text-base mt-3 max-w-2xl mx-auto" style={{ color: 'var(--muted)' }}>
-            Every timezone in the world covered. {CITIES.length} cities across {ALL_OFFSETS.length} UTC offsets, updating live.
+            Every timezone in the world covered. {CITIES.length} cities across {liveOffsets.length} UTC offsets, updating live.
           </p>
         </div>
 
@@ -616,7 +658,17 @@ export default function WorldClockPage() {
 
                   {/* City pins */}
                   {MAP_CITIES.map(city => {
-                    const { x, y } = latLngToSvg(city.lat, city.lng)
+                    const { x, y: rawY } = latLngToSvg(city.lat, city.lng)
+                    // Vertical offsets to prevent label collisions in dense regions
+                    const labelOffsets: Record<string, number> = {
+                      'Moscow': -18, 'London': 12, 'Cairo': 14,
+                      'Dubai': -16, 'Mumbai': 14, 'Lagos': -14,
+                      'Hong Kong': 16, 'Shanghai': -16, 'Singapore': -16,
+                      'Tokyo': 14, 'Auckland': 14, 'Sydney': -16,
+                      'Vancouver': -18, 'Anchorage': 14,
+                    }
+                    const yOff = labelOffsets[city.name] ?? 0
+                    const labelY = rawY + yOff
                     const isHovered = hoveredMapCity === city.name
                     const hourFmt = new Intl.DateTimeFormat('en-US', { timeZone: city.timezone, hour: 'numeric', hour12: false }).format(now)
                     const hour = parseInt(hourFmt)
@@ -633,17 +685,18 @@ export default function WorldClockPage() {
 
                     return (
                       <g key={city.name} onMouseEnter={() => setHoveredMapCity(city.name)} onMouseLeave={() => setHoveredMapCity(null)} style={{ cursor: 'pointer' }}>
-                        <circle cx={x} cy={y} r={isHovered ? 14 : 8} fill={dotColor} fillOpacity={isHovered ? 0.25 : 0.12} />
-                        <circle cx={x} cy={y} r={isHovered ? 5 : 3.5} fill={dotColor} stroke={th.bg} strokeWidth="1.5" />
-                        <rect x={bgX} y={y - 8} width={labelW} height={16} rx="3" fill={th.labelBg} stroke={isHovered ? 'rgba(129,140,248,0.5)' : th.labelStroke} strokeWidth="0.5" />
-                        <text x={labelX} y={y + 2} textAnchor={anchor} fill={isHovered ? '#A5B4FC' : 'var(--ink)'} fontSize="8.5" fontFamily="Inter, sans-serif" fontWeight="600">
+                        <circle cx={x} cy={rawY} r={isHovered ? 14 : 8} fill={dotColor} fillOpacity={isHovered ? 0.25 : 0.12} />
+                        <circle cx={x} cy={rawY} r={isHovered ? 5 : 3.5} fill={dotColor} stroke={th.bg} strokeWidth="1.5" />
+                        {yOff !== 0 && <line x1={x} y1={rawY} x2={x} y2={labelY} stroke={th.labelStroke} strokeWidth="0.5" />}
+                        <rect x={bgX} y={labelY - 8} width={labelW} height={16} rx="3" fill={th.labelBg} fillOpacity="0.92" stroke={isHovered ? 'rgba(129,140,248,0.5)' : th.labelStroke} strokeWidth="0.5" />
+                        <text x={labelX} y={labelY + 2} textAnchor={anchor} fill={isHovered ? '#A5B4FC' : 'var(--ink)'} fontSize="8.5" fontFamily="Inter, sans-serif" fontWeight="700" stroke={th.labelBg} strokeWidth="2.5" paintOrder="stroke">
                           {isDaytime ? '\u{2600} ' : '\u{1F319} '}{city.name}
                         </text>
-                        <text x={labelOnLeft ? bgX + 3 : bgX + labelW - 3} y={y + 2} textAnchor={labelOnLeft ? 'start' : 'end'} fill={timeColor} fontSize="8.5" fontFamily="Inter, sans-serif" fontWeight="700">
+                        <text x={labelOnLeft ? bgX + 3 : bgX + labelW - 3} y={labelY + 2} textAnchor={labelOnLeft ? 'start' : 'end'} fill={timeColor} fontSize="8.5" fontFamily="Inter, sans-serif" fontWeight="700" stroke={th.labelBg} strokeWidth="2.5" paintOrder="stroke">
                           {timeFmt}
                         </text>
                         {isHovered && (
-                          <foreignObject x={x - 90} y={y - 95} width="180" height="85">
+                          <foreignObject x={x - 90} y={rawY - 95} width="180" height="85">
                             <div style={{ background: 'rgba(11,22,36,0.97)', border: '1px solid rgba(79,70,229,0.4)', borderRadius: '10px', padding: '8px 12px', boxShadow: '0 8px 32px rgba(0,0,0,0.5)', textAlign: 'center' }}>
                               <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--primary)', fontFamily: 'Inter, sans-serif' }}>
                                 {city.flag} {city.name}, {city.country}
@@ -726,7 +779,7 @@ export default function WorldClockPage() {
             >
               All Offsets
             </button>
-            {ALL_OFFSETS.map(offset => (
+            {liveOffsets.map(offset => (
               <button
                 key={offset}
                 className="px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors"

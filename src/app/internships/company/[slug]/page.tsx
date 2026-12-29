@@ -15,8 +15,10 @@ function formatDate(d: string | null): string {
 
 function daysUntil(d: string | null): number | null {
   if (!d) return null;
-  const diff = (new Date(d + "T23:59:59").getTime() - Date.now()) / 86400000;
-  return Math.ceil(diff);
+  const today = new Date();
+  const todayMid = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+  const deadlineMid = new Date(d + "T00:00:00").getTime();
+  return Math.round((deadlineMid - todayMid) / 86400000);
 }
 
 function DeadlineBadge({ deadline }: { deadline: string | null }) {

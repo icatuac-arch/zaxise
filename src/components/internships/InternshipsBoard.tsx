@@ -119,8 +119,10 @@ function formatDate(d: string | null): string {
 
 function daysUntil(d: string | null): number | null {
   if (!d) return null;
-  const diff = (new Date(d + "T23:59:59").getTime() - Date.now()) / 86400000;
-  return Math.ceil(diff);
+  const today = new Date();
+  const todayMid = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+  const deadlineMid = new Date(d + "T00:00:00").getTime();
+  return Math.round((deadlineMid - todayMid) / 86400000);
 }
 
 function daysSince(d: string): number {
@@ -236,7 +238,7 @@ function normalizeTerm(raw: string): string {
 
 const PAGE_SIZE = 48;
 
-export default function InternshipsBoard({ postings, feedDate }: { postings: Posting[]; feedDate: string }) {
+export default function InternshipsBoard({ postings, feedDate, totalCount }: { postings: Posting[]; feedDate: string; totalCount?: number }) {
   const [search, setSearch] = useState("");
   const [vertical, setVertical] = useState("");
   const [workMode, setWorkMode] = useState("");
@@ -668,7 +670,7 @@ export default function InternshipsBoard({ postings, feedDate }: { postings: Pos
           <h1 className="text-3xl font-extrabold" style={{ color: "var(--ink)" }}>Internships</h1>
         </div>
         <p style={{ color: "var(--muted)" }}>
-          {postings.length} verified positions · Updated daily ·{" "}
+          {totalCount ?? postings.length} verified positions · Updated daily ·{" "}
           <Link href="/internships/locations" className="underline hover:no-underline" style={{ color: "var(--primary)" }}>
             Browse by city
           </Link>

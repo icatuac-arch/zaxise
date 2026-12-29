@@ -11,8 +11,14 @@ export async function GET(request: NextRequest) {
   const sp = request.nextUrl.searchParams;
   const sb = getSupabaseAdmin();
 
+  const VALID_STATUSES = ["pending", "completed"];
+  const status = sp.get("status");
+  if (status && !VALID_STATUSES.includes(status)) {
+    return NextResponse.json({ error: `Invalid status '${status}'. Must be one of: ${VALID_STATUSES.join(", ")}`, tasks: [], count: 0 }, { status: 400 });
+  }
+
   let q = sb.from("agent_tasks").select("*");
-  if (sp.get("status")) q = q.eq("status", sp.get("status")!);
+  if (status) q = q.eq("status", status);
   if (sp.get("assigned_to")) q = q.eq("assigned_to", sp.get("assigned_to")!);
   if (sp.get("site")) q = q.eq("site", sp.get("site")!);
   if (sp.get("priority")) q = q.eq("priority", sp.get("priority")!);
@@ -31,6 +37,19 @@ export async function POST(request: NextRequest) {
   const { reported_by, assigned_to, status, priority, site, bug_id, title, description } = body;
   if (!title || !site) {
     return NextResponse.json({ error: "title and site are required" }, { status: 400 });
+  }
+
+  // Dedupe guard: check if same bug_id already exists as pending
+  if (bug_id) {
+    const { data: existing } = await sb
+      .from("agent_tasks")
+      .select("id")
+      .eq("bug_id", bug_id)
+      .eq("status", "pending")
+      .limit(1);
+    if (existing && existing.length > 0) {
+      return NextResponse.json({ ok: true, id: existing[0].id, dedupe: true });
+    }
   }
 
   const { data, error } = await sb.from("agent_tasks").insert({
