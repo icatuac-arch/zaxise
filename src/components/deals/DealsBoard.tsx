@@ -1913,6 +1913,14 @@ export default function DealsBoard({
                   Any price
                 </button>
               )}
+              {(fromPrice || toPrice) && (
+                <button
+                  onClick={() => { setFromPrice(""); setToPrice(""); }}
+                  className="rounded-full bg-[var(--tint)] px-4 py-2 text-xs font-medium text-[var(--primary)] hover:bg-[var(--primary)] hover:text-white transition-colors"
+                >
+                  Clear price range{fromPrice && toPrice ? ` ($${fromPrice}–$${toPrice})` : ""}
+                </button>
+              )}
               {filterMode !== "all" && (
                 <button
                   onClick={() => setFilterMode("all")}
