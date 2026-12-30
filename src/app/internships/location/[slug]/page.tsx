@@ -89,7 +89,7 @@ async function LocationContent({ slug }: { slug: string }) {
     if (dA && dB) { const cmp = dA.localeCompare(dB); if (cmp !== 0) return cmp; }
     else if (dA && !dB) return -1;
     else if (!dA && dB) return 1;
-    return b.first_seen_at.localeCompare(a.first_seen_at);
+    return (b.first_seen_at || "").localeCompare(a.first_seen_at || "");
   });
 
   // Determine the display name
@@ -123,7 +123,7 @@ async function LocationContent({ slug }: { slug: string }) {
     companiesSet.add(p.company);
   }
   const verticals = Object.entries(verticalCounts).sort((a, b) => b[1] - a[1]);
-  const verticalLabel = (slug: string) => slug.split("-").map((w: string) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+  const verticalLabel = (v: string) => v.split("-").map((w: string) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 
   return (
     <div className="min-h-screen bg-paper">

@@ -119,7 +119,7 @@ async function CompanyContent({ slug }: { slug: string }) {
       if (cmp !== 0) return cmp;
     } else if (dA && !dB) return -1;
     else if (!dA && dB) return 1;
-    return b.first_seen_at.localeCompare(a.first_seen_at);
+    return (b.first_seen_at || "").localeCompare(a.first_seen_at || "");
   });
 
   const companyName = postings.length > 0 ? postings[0].company : slug.split("-").map((w: string) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");

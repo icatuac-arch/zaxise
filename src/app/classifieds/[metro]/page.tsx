@@ -33,6 +33,7 @@ export function generateStaticParams() {
   return METROS.map((m) => ({ metro: m.slug }))
 }
 
+
 interface Listing {
   id: string
   stable_key: string
