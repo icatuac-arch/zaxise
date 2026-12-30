@@ -61,7 +61,7 @@ export default function TextCounterPage() {
     const wordCount = text.trim() ? words.length : 0
     const sentences = text.split(/[.!?]+/).filter(s => s.trim()).length
     const paragraphs = text.split(/\n\s*\n/).filter(p => p.trim()).length
-    const lines = text.split('\n').length
+    const lines = text === '' ? 0 : text.split('\n').length
     const readingMinutes = wordCount === 0 ? 0 : Math.max(1, Math.ceil(wordCount / 200)) // 200 wpm
     const speakingMinutes = wordCount === 0 ? 0 : Math.max(1, Math.ceil(wordCount / 130)) // 130 wpm
 
@@ -183,16 +183,16 @@ export default function TextCounterPage() {
               <div>
                 <div className="flex items-center justify-between text-sm mb-1">
                   <span className="text-gray-300">Flesch Reading Ease</span>
-                  <span className="text-[var(--primary)] font-mono">{stats.readability.readingEase}</span>
+                  <span className="text-[var(--primary)] font-mono">{stats.wordCount === 0 ? '—' : stats.readability.readingEase}</span>
                 </div>
                 <div className="h-2 bg-[var(--line)] rounded-full overflow-hidden">
-                  <div className="h-full bg-[var(--primary)] transition-all" style={{ width: `${stats.readability.readingEase}%` }} />
+                  <div className="h-full bg-[var(--primary)] transition-all" style={{ width: `${stats.wordCount === 0 ? 0 : stats.readability.readingEase}%` }} />
                 </div>
-                <div className="text-xs text-gray-500 mt-1">{getReadingEaseLabel(stats.readability.readingEase)}</div>
+                {stats.wordCount > 0 && <div className="text-xs text-gray-500 mt-1">{getReadingEaseLabel(stats.readability.readingEase)}</div>}
               </div>
               <div className="flex items-center justify-between text-sm">
                 <span className="text-gray-300">Flesch-Kincaid Grade Level</span>
-                <span className="text-[var(--primary)] font-mono">{stats.readability.gradeLevel}</span>
+                <span className="text-[var(--primary)] font-mono">{stats.wordCount === 0 ? '—' : stats.readability.gradeLevel}</span>
               </div>
               <div className="flex items-center justify-between text-sm">
                 <span className="text-gray-300">Speaking time</span>

@@ -48,7 +48,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       type: 'article',
       title: `${country.name} Travel Guide — Top Attractions & Trip Planner`,
       description,
-      url: `https://jayoti.com/travel/country/${country.slug}`,
       siteName: 'Jayoti',
       images: [
         {

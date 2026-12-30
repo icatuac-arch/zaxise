@@ -22,8 +22,14 @@ export default function AgePage() {
 
     if (d < 0) {
       m--;
-      const prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
-      d += prevMonth.getDate();
+      // Days in the month before today (what we're borrowing from)
+      const daysInPrevMonth = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+      d += daysInPrevMonth;
+      // If still negative (e.g. born 31st, prev month has 28 days), clamp to 0
+      if (d < 0) {
+        m--;
+        d = 0;
+      }
     }
     if (m < 0) {
       y--;

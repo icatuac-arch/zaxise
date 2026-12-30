@@ -23,6 +23,7 @@ const sizeChart = [
   { cm: 30.0, usMen: 12, usWomen: 13.5, uk: 11.5, eu: 46 },
   { cm: 30.5, usMen: 12.5, usWomen: 14, uk: 12, eu: 47 },
   { cm: 31.0, usMen: 13, usWomen: 14.5, uk: 12.5, eu: 47.5 },
+  { cm: 31.3, usMen: 13.5, usWomen: 15, uk: 13, eu: 48 },
   { cm: 31.5, usMen: 14, usWomen: 15.5, uk: 13.5, eu: 48.5 },
 ];
 
