@@ -70,7 +70,9 @@ export default function HousingInsightsPage() {
         Housing insights
       </h1>
       <p className="mt-2 max-w-xl text-[16px]" style={{ color: "var(--muted)" }}>
-        {metro
+        {loading
+          ? "Loading housing insights..."
+          : metro
           ? `${total} data-driven housing insights for ${metroLabel}.`
           : `${total} national housing insights. Set your metro for local data.`}
         {source === "national" && metro && (
