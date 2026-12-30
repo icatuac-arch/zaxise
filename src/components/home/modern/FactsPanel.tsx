@@ -55,18 +55,21 @@ export default function FactsPanel() {
         }}
       />
 
-      <div className="text-[11px] font-[700] uppercase tracking-[1.4px]" style={{ color: "var(--accent)" }}>
-        The Jayoti Daily Discovery
+      {/* Title area — positioned at top, next to decorative orb */}
+      <div className="absolute top-[30px] left-[30px]">
+        <div className="text-[10px] font-[700] uppercase tracking-[1.4px]" style={{ color: "var(--accent)" }}>
+          The Jayoti Daily Discovery
+        </div>
+        <h2 className="mt-1 text-[14px] font-[650]" style={{ letterSpacing: ".1px" }}>
+          Did you know?
+        </h2>
       </div>
-      <h2 className="mt-1.5 mb-3 text-[15px] font-[650]" style={{ letterSpacing: ".1px" }}>
-        Did you know?
-      </h2>
 
       {loaded && fact ? (
-        <div className="relative" style={{ minHeight: 100, maxHeight: expanded ? "none" : 140, overflow: "hidden" }}>
+        <div className="relative" style={{ minHeight: 90, maxHeight: expanded ? "none" : 130, overflow: "hidden" }}>
           <h3
             className="mb-2 font-[650] leading-[1.15]"
-            style={{ letterSpacing: "-1.2px", maxWidth: 470, fontSize: "clamp(24px,3vw,36px)" }}
+            style={{ letterSpacing: "-1px", maxWidth: 470, fontSize: "clamp(21px,2.6vw,32px)" }}
           >
             {fact.text}
           </h3>

@@ -427,10 +427,10 @@ export default function DealsPanel({ deals: propDeals }: { deals?: any[] }) {
       <div className="px-4 py-3" style={{ borderTop: "1px solid var(--line)" }}>
         <Link
           href="/deals"
-          className="text-[13px] font-[600] transition-opacity hover:opacity-70"
-          style={{ color: "var(--primary)" }}
+          className="inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[13px] font-[700] transition-all hover:shadow-md"
+          style={{ background: "var(--primary)", color: "#fff" }}
         >
-          All deals →
+          Browse All Deals →
         </Link>
       </div>
     </section>
