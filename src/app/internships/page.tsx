@@ -114,13 +114,14 @@ async function InternshipsContent({ initialSearch }: { initialSearch: string }) 
   );
 }
 
-async function InternshipsPageInner({ searchParams }: { searchParams: Promise<{ search?: string }> }) {
+async function InternshipsPageInner({ searchParams }: { searchParams: Promise<{ search?: string; q?: string }> }) {
   await connection();
-  const { search: initialSearch } = await searchParams;
-  return <InternshipsContent initialSearch={initialSearch ?? ""} />;
+  const params = await searchParams;
+  const initialSearch = params.search || params.q || "";
+  return <InternshipsContent initialSearch={initialSearch} />;
 }
 
-export default function InternshipsPage({ searchParams }: { searchParams: Promise<{ search?: string }> }) {
+export default function InternshipsPage({ searchParams }: { searchParams: Promise<{ search?: string; q?: string }> }) {
   return (
     <div className="min-h-screen bg-paper">
       <Suspense fallback={<div className="py-24 text-center text-muted">Loading internships...</div>}>
