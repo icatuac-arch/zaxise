@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Online Alarm Clock — Set Free Web Alarms",
     description:
       "Set free online alarms with custom times, snooze, and pleasant audio tones. Multiple alarms, quick presets, no install needed.",
-    url: "https://jayoti.com/time/alarm",
+    url: "/time/alarm",
     images: [
       {
         url: "/og-image.png",

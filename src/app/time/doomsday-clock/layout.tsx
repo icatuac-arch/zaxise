@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Doomsday Clock — How Close Are We to Midnight?",
     description:
       "The Doomsday Clock stands at 89 seconds to midnight. Explore the full history and what it means on Jayoti.",
-    url: "https://jayoti.com/time/doomsday-clock",
+    url: "/time/doomsday-clock",
     images: [
       {
         url: "/og-image.png",

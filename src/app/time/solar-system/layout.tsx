@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     title: "Solar System & Planets — Explore Our Cosmic Neighborhood",
     description:
       "Key stats, fun facts, comparison tables, dwarf planets, and belt explainers for every planet in the Solar System. Free on Jayoti.",
-    url: "https://jayoti.com/time/solar-system",
+    url: "/time/solar-system",
     images: [
       {
         url: "/og-image.png",

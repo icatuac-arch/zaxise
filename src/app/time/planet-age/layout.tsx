@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Your Age on Other Planets — Planet Age Calculator",
     description:
       "Calculate your age, weight, and number of sunrises on every planet in the Solar System. Fun interactive space calculator on Jayoti.",
-    url: "https://jayoti.com/time/planet-age",
+    url: "/time/planet-age",
     images: [
       {
         url: "/og-image.png",

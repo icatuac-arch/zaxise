@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Age Calculator — How Old Am I Exactly?",
     description:
       "Find your exact age down to the second. Life stats, birthday countdown, and more on Jayoti.",
-    url: "https://jayoti.com/time/age-calculator",
+    url: "/time/age-calculator",
     images: [
       {
         url: "/og-image.png",

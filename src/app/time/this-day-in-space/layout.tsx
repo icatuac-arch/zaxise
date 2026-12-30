@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "This Day in Space History — On This Day in Space",
     description:
       "Discover what happened in space exploration on this day. Historic launches, Moon landings, and milestones for every day of the year.",
-    url: "https://jayoti.com/time/this-day-in-space",
+    url: "/time/this-day-in-space",
     images: [
       {
         url: "/og-image.png",

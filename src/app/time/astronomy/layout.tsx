@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Astronomy Dashboard — Moon Phases, Eclipses & Space News",
     description:
       "Track moon phases, upcoming eclipses, planet visibility, NASA APOD, and the latest space news. Free astronomy dashboard on Jayoti.",
-    url: "https://jayoti.com/time/astronomy",
+    url: "/time/astronomy",
     images: [
       {
         url: "/og-image.png",

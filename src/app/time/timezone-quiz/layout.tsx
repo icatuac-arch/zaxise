@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: "Timezone Challenge — Test Your World Time Knowledge",
     description:
       "Think you know world timezones? Guess the correct time for cities around the globe. Fun quiz with scoring and streak bonuses.",
-    url: "https://jayoti.com/time/timezone-quiz",
+    url: "/time/timezone-quiz",
     images: [
       {
         url: "/og-image.png",

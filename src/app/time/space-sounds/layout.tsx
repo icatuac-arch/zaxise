@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Sounds of Space — Hear the Universe",
     description:
       "Explore the sounds of space captured by NASA spacecraft. Discover what the universe sounds like.",
-    url: "https://jayoti.com/time/space-sounds",
+    url: "/time/space-sounds",
     images: [
       {
         url: "/og-image.png",

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: "Meeting Planner — Find the Best Time Across Time Zones",
     description:
       "Plan meetings across time zones with a visual grid. Find the best time for everyone.",
-    url: "https://jayoti.com/time/meeting-planner",
+    url: "/time/meeting-planner",
     images: [
       {
         url: "/og-image.png",

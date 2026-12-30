@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     title: "Dark Sky & Stargazing Guide — Bortle Scale, Dark Sky Parks & Tips",
     description:
       "Bortle Scale explained, certified dark sky parks worldwide, stargazing tips, equipment guide, and tonight's sky highlights. Free on Jayoti.",
-    url: "https://jayoti.com/time/dark-sky",
+    url: "/time/dark-sky",
     images: [
       {
         url: "/og-image.png",

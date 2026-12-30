@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     title: "Satellites & Space Orbits — Explore Earth's Orbital Neighborhood",
     description:
       "Learn about satellite orbits, famous satellites, space agencies, and the growing challenge of space debris. Free on Jayoti.",
-    url: "https://jayoti.com/time/satellites",
+    url: "/time/satellites",
     images: [
       {
         url: "/og-image.png",

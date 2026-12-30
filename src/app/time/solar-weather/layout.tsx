@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     title: "Solar Weather & Aurora Forecast — Live Kp Index & Viewing Guide",
     description:
       "Real-time solar weather data, aurora visibility forecast, and the best places to see the Northern Lights. Free on Jayoti.",
-    url: "https://jayoti.com/time/solar-weather",
+    url: "/time/solar-weather",
     images: [
       {
         url: "/og-image.png",

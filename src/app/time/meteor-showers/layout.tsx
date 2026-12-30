@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     title: "Meteor Shower Calendar 2026 — Peak Dates, Rates & Viewing Guide",
     description:
       "Track every major meteor shower in 2026. Countdowns, peak dates, hourly rates, radiant constellations, and expert viewing tips.",
-    url: "https://jayoti.com/time/meteor-showers",
+    url: "/time/meteor-showers",
     images: [
       {
         url: "/og-image.png",

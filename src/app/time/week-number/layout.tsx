@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: "What Week Is It? — Week Number Calculator",
     description:
       "Instantly see the current week number and look up week numbers for any date. ISO vs US week numbering explained.",
-    url: "https://jayoti.com/time/week-number",
+    url: "/time/week-number",
     images: [
       {
         url: "/og-image.png",

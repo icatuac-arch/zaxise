@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Space Unit Converter — Astronomical Units Made Easy",
     description:
       "Convert between light-years, parsecs, AU, solar masses, speed of light, and more. Interactive space unit converter with fun comparisons.",
-    url: "https://jayoti.com/time/space-units",
+    url: "/time/space-units",
     images: [
       {
         url: "/og-image.png",

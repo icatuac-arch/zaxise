@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "History of Space — From Big Bang to Today",
     description:
       "Explore 13.8 billion years of cosmic history on a zoomable visual timeline on Jayoti.",
-    url: "https://jayoti.com/time/space-timeline",
+    url: "/time/space-timeline",
     images: [
       {
         url: "/og-image.png",

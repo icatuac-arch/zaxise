@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     title: "Space Missions History — Timeline of Human Space Exploration",
     description:
       "Complete timeline of space missions, moon landings, Mars rovers, space stations, notable astronauts, and space debris. Free on Jayoti.",
-    url: "https://jayoti.com/time/space-missions",
+    url: "/time/space-missions",
     images: [
       {
         url: "/og-image.png",

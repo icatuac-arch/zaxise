@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Online Timer — Free Countdown Timer",
     description:
       "Free countdown timer with quick presets, multiple simultaneous timers, labels, progress bars, and audio alerts.",
-    url: "https://jayoti.com/time/timer",
+    url: "/time/timer",
     images: [
       {
         url: "/og-image.png",

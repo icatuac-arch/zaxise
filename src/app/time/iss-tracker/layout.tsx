@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     title: "ISS Live Tracker — Real-Time Space Station Position",
     description:
       "Track the International Space Station in real time. See its live position, speed, altitude, who is in space, and more.",
-    url: "https://jayoti.com/time/iss-tracker",
+    url: "/time/iss-tracker",
     images: [
       {
         url: "/og-image.png",

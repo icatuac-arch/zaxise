@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     title: "Constellation Guide — What's in the Sky Tonight",
     description:
       "Seasonal constellation guide with mythology, brightest stars, notable deep-sky objects, and stargazing tips. Free on Jayoti.",
-    url: "https://jayoti.com/time/constellations",
+    url: "/time/constellations",
     images: [
       {
         url: "/og-image.png",

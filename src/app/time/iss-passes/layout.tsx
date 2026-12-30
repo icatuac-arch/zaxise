@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "When Can I See the ISS? — ISS Pass Predictions",
     description:
       "Find out when the International Space Station will fly over your location. Viewing tips, live ISS position, and NASA alert sign-up.",
-    url: "https://jayoti.com/time/iss-passes",
+    url: "/time/iss-passes",
     images: [
       {
         url: "/og-image.png",

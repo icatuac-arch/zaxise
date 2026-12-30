@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title: "Julian Date Converter — JD & MJD Calculator",
     description:
       "Convert calendar dates to Julian Date Numbers and back. Live JD, MJD, formula explanations, and use cases on Jayoti.",
-    url: "https://jayoti.com/time/julian-date",
+    url: "/time/julian-date",
     images: [
       {
         url: "/og-image.png",

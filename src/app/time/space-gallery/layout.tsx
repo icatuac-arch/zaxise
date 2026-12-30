@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Space Photo Gallery — NASA Astronomy Pictures",
     description:
       "Browse stunning space photography from NASA. APOD, nebulae, galaxies, planets, and more.",
-    url: "https://jayoti.com/time/space-gallery",
+    url: "/time/space-gallery",
     images: [
       {
         url: "/og-image.png",

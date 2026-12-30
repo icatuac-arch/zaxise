@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Time Zone Comparison — Side-by-Side Hourly Planner",
     description:
       "Compare time zones, find overlapping working hours, and plan the best meeting times across multiple cities.",
-    url: "https://jayoti.com/time/timezone-compare",
+    url: "/time/timezone-compare",
     images: [
       {
         url: "/og-image.png",

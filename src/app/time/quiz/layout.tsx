@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: "Quiz Hub — Test Your Knowledge | Jayoti",
     description:
       "Challenge yourself with fun quizzes about timezones, space, flags, the moon, and astronomy.",
-    url: "https://jayoti.com/time/quiz",
+    url: "/time/quiz",
     images: [
       {
         url: "/og-image.png",

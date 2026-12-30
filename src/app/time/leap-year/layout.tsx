@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Leap Year Calculator — Check Any Year",
     description:
       "Check any year for leap year status. Rules explained, upcoming leap years, and fun facts on Jayoti.",
-    url: "https://jayoti.com/time/leap-year",
+    url: "/time/leap-year",
     images: [
       {
         url: "/og-image.png",

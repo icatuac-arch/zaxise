@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     title: "Where Is Voyager 1? — Live Distance Tracker",
     description:
       "Real-time Voyager 1 distance tracker with speed, milestones, Golden Record info, and Voyager 2 comparison. Free on Jayoti.",
-    url: "https://jayoti.com/time/voyager-tracker",
+    url: "/time/voyager-tracker",
     images: [
       {
         url: "/og-image.png",

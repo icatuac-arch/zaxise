@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: "Roman Numeral Converter — Numbers to Roman Numerals & Back",
     description:
       "Convert any number to Roman numerals and back. See dates, years, and custom numbers in Roman notation.",
-    url: "https://jayoti.com/time/roman-numerals",
+    url: "/time/roman-numerals",
     images: [
       {
         url: "/og-image.png",

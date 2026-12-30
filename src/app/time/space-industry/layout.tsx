@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: "Space Industry & Jobs — Companies, Careers & Resources",
     description:
       "Directory of space companies, agencies, career links, and industry resources. From launch providers to satellite operators. Free on Jayoti.",
-    url: "https://jayoti.com/time/space-industry",
+    url: "/time/space-industry",
     images: [
       {
         url: "/og-image.png",

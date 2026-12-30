@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Online Stopwatch — Precise Lap Timer & Split Times",
     description:
       "Free online stopwatch with millisecond precision, lap times, and keyboard shortcuts. No downloads required.",
-    url: "https://jayoti.com/time/stopwatch",
+    url: "/time/stopwatch",
     images: [
       {
         url: "/og-image.png",

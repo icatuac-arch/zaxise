@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     title: "Eclipse Calendar 2026-2030 — Solar & Lunar Eclipse Dates",
     description:
       "Track every solar and lunar eclipse from 2026 to 2030. Countdown timers, visibility regions, type explainers, and safety tips.",
-    url: "https://jayoti.com/time/eclipses",
+    url: "/time/eclipses",
     images: [
       {
         url: "/og-image.png",

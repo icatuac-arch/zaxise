@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title: "Unix Timestamp Converter — Epoch Time Tool",
     description:
       "Convert Unix timestamps to dates and dates to timestamps. Live ticking clock, timezone support, and more on Jayoti.",
-    url: "https://jayoti.com/time/unix-timestamp",
+    url: "/time/unix-timestamp",
     images: [
       {
         url: "/og-image.png",

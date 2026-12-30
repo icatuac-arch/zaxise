@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Pomodoro Timer — Focus & Productivity Tool",
     description:
       "Free online Pomodoro timer with configurable sessions, progress ring, and daily stats. Boost productivity with the Pomodoro Technique.",
-    url: "https://jayoti.com/time/pomodoro",
+    url: "/time/pomodoro",
     images: [
       {
         url: "/og-image.png",

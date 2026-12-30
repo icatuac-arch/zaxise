@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     title: "Space Launch Schedule — Upcoming Rocket Launches & Countdowns",
     description:
       "Track upcoming space launches worldwide with live countdowns. SpaceX, Rocket Lab, ULA, and more. Free on Jayoti.",
-    url: "https://jayoti.com/time/launches",
+    url: "/time/launches",
     images: [
       {
         url: "/og-image.png",

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     title: "Call Planner — Best Time to Call Across Time Zones",
     description:
       "Find the perfect time to call someone in another time zone. Visual awake/sleep comparison.",
-    url: "https://jayoti.com/time/call-planner",
+    url: "/time/call-planner",
     images: [
       {
         url: "/og-image.png",

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Zodiac & Cosmic Birthday Calculator — Western & Chinese Zodiac",
     description:
       "Discover your Western zodiac sign, Chinese zodiac animal, birth moon phase, and cosmic birthday facts.",
-    url: "https://jayoti.com/time/zodiac",
+    url: "/time/zodiac",
     images: [
       {
         url: "/og-image.png",

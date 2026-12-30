@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: "Date Difference Calculator — Days Between Two Dates",
     description:
       "Find the exact time between any two dates. Years, months, days, business days, and fun facts on Jayoti.",
-    url: "https://jayoti.com/time/date-difference",
+    url: "/time/date-difference",
     images: [
       {
         url: "/og-image.png",

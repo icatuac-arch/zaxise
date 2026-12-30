@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Countdown Creator — Custom Countdown Timers",
     description:
       "Create beautiful custom countdown timers for any event. Save, share, and celebrate with confetti when the countdown reaches zero.",
-    url: "https://jayoti.com/time/countdown",
+    url: "/time/countdown",
     images: [
       {
         url: "/og-image.png",

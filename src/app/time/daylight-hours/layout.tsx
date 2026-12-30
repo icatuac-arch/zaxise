@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Daylight Hours Around the World",
     description:
       "Visualize how daylight hours vary by latitude. Compare cities and explore solstice extremes on Jayoti.",
-    url: "https://jayoti.com/time/daylight-hours",
+    url: "/time/daylight-hours",
     images: [
       {
         url: "/og-image.png",

@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     title: "Continents, Countries & Time Zones of the World",
     description:
       "Explore all 7 continents with every country, capital, flag, and time zone. Search 196+ nations instantly. Free on Jayoti.",
-    url: "https://jayoti.com/time/continents",
+    url: "/time/continents",
     images: [
       {
         url: "/og-image.png",

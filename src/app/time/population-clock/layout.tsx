@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "World Population Clock — Live Real-Time Counter",
     description:
       "Watch the world population grow in real-time. Live births, deaths, growth stats, and milestones on Jayoti.",
-    url: "https://jayoti.com/time/population-clock",
+    url: "/time/population-clock",
     images: [
       {
         url: "/og-image.png",

@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     description:
       "Breaking space news from NASA, SpaceX, ESA, and beyond. Launches, missions, discoveries, and space industry analysis.",
     type: "website",
-    url: "https://jayoti.com/time/news",
+    url: "/time/news",
   },
   twitter: {
     card: "summary_large_image",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
       "Breaking space news from NASA, SpaceX, ESA, and beyond. Launches, missions, discoveries, and space industry analysis.",
   },
   alternates: {
-    canonical: "https://jayoti.com/time/news",
+    canonical: "/time/news",
   },
 };
 
