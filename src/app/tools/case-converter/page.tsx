@@ -148,7 +148,7 @@ export default function CaseConverterPage() {
             <span className="bg-[var(--primary)]/15 text-[var(--primary)] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
             <span>Copy result</span>
           </div>
-          <p className="text-center text-xs text-gray-500"><strong className="text-gray-400">Tip:</strong> Supports 10 case types including camelCase and snake_case.</p>
+          <p className="text-center text-xs text-gray-500"><strong className="text-gray-400">Tip:</strong> Supports 12 case types including camelCase and snake_case.</p>
         </div>
 
         {/* Input */}
