@@ -827,7 +827,7 @@ export default function DealsBoard({
               <input
                 ref={inputRef}
                 type="text"
-                placeholder={`Search ${deals.length} deals — try "laptop under $800"...`}
+                placeholder={`Search ${totalCount || deals.length} deals — try "laptop under $800"...`}
                 value={search}
                 onChange={(e) => {
                   setSearch(e.target.value);
