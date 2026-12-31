@@ -684,7 +684,7 @@ export default function InternshipsBoard({ postings, feedDate, totalCount, initi
           <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2" style={{ color: "var(--primary)" }} />
           <input
             type="text"
-            placeholder={`Search ${postings.length} internships...`}
+            placeholder={`Search ${totalCount ?? postings.length} internships...`}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="w-full rounded-2xl border-2 py-3.5 pl-12 pr-12 text-base outline-none bg-white shadow-sm transition-all focus:shadow-md"
