@@ -94,20 +94,29 @@ async function NearMeSearchSSR({ searchParams }: { searchParams: Promise<Record<
     const dbCats = SLUG_MAP[category];
     if (!dbCats) return null;
 
+    // Get total count
+    let countQ = sb.from("classifieds").select("id", { count: "exact", head: true }).in("category", dbCats);
+    if (metro) countQ = countQ.eq("metro", metro);
+    const { count: totalCount } = await countQ;
+
     let q = sb.from("classifieds").select("id, business_name, category, city, state, phone").in("category", dbCats).limit(12);
     if (metro) q = q.eq("metro", metro);
     const { data } = await q;
     if (!data?.length) return (
       <div className="mx-auto max-w-[1512px] px-5 py-10 text-center">
-        <h1 className="text-xl font-bold mb-2" style={{ color: "var(--ink)" }}>No listings in {category.replace(/-/g, " ")}</h1>
-        <p className="text-sm" style={{ color: "var(--muted)" }}>Try browsing all categories below.</p>
+        <h1 className="text-xl font-bold mb-2" style={{ color: "var(--ink)" }}>No listings in {category.replace(/-/g, " ")}{metro ? ` (${metro})` : ""}</h1>
+        <p className="text-sm" style={{ color: "var(--muted)" }}>Try browsing all categories or selecting a different metro.</p>
       </div>
     );
 
     const displayCat = dbCats[0];
     return (
       <div className="mx-auto max-w-[1512px] px-5 py-6">
-        <h1 className="text-2xl font-bold mb-4" style={{ color: "var(--ink)" }}>{displayCat}</h1>
+        <h1 className="text-2xl font-bold mb-2" style={{ color: "var(--ink)" }}>{displayCat}</h1>
+        <p className="text-sm mb-4" style={{ color: "var(--muted)" }}>
+          {totalCount ?? data.length} listing{(totalCount ?? data.length) !== 1 ? "s" : ""}{metro ? ` in ${metro}` : " across all metros"}
+          {(totalCount ?? 0) > 12 && ` · Showing first 12`}
+        </p>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {data.map((l) => (
             <div key={l.id} className="rounded-xl border p-4" style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
