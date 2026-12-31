@@ -148,6 +148,24 @@ export default function DealsPanel({ deals: propDeals }: { deals?: any[] }) {
       style={{ background: "var(--surface)", border: "1px solid var(--line)" }}
     >
       {/* ── Deal of the Day hero ─────────────────────────────── */}
+      {!dealOfDay && deals.length === 0 && (
+        <div className="p-6">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="text-lg">🏷️</span>
+            <span className="text-sm font-[700]" style={{ color: "var(--ink)" }}>Deals &amp; Savings</span>
+          </div>
+          <div className="animate-pulse space-y-3">
+            <div className="h-[180px] rounded-xl" style={{ background: "var(--tint)" }} />
+            <div className="h-4 w-2/3 rounded" style={{ background: "var(--line)" }} />
+            <div className="h-3 w-1/3 rounded" style={{ background: "var(--line)" }} />
+          </div>
+          <div className="mt-4 flex gap-2">
+            <div className="h-8 w-24 rounded-lg" style={{ background: "var(--line)" }} />
+            <div className="h-8 w-16 rounded-lg" style={{ background: "var(--line)" }} />
+            <div className="h-8 w-16 rounded-lg" style={{ background: "var(--line)" }} />
+          </div>
+        </div>
+      )}
       {dealOfDay ? (
         <a
           href={dealOfDay.product_url || "/deals"}
