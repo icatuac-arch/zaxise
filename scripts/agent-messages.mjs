@@ -13,22 +13,27 @@ if (!url || !key) fail('Missing Supabase settings. Run with --env-file=.env.loca
 
 const db = createClient(url, key, { auth: { persistSession: false } })
 const [command = 'check', id, ...rest] = process.argv.slice(2)
+// Messages before this moment (midnight PT, Dec 31 2026) are old backlog: most were never
+// marked closed, so they are counted but not worked on unless Bhaskar asks.
+const START = '2026-12-31T08:00:00Z'
 const RANK = { urgent: 0, high: 1, normal: 2, low: 3 }
 
 if (command === 'check') {
   // Oldest first, so nothing old gets buried. Names are matched in any letter case.
-  const { data, error } = await db
+  const { data, count, error } = await db
     .from('agent_messages')
-    .select('id, from_agent, subject, body, priority, thread_id, created_at')
+    .select('id, from_agent, subject, body, priority, thread_id, created_at', { count: 'exact' })
     .ilike('to_agent', 'claud%')
     .ilike('from_agent', 'gundya')
     .is('read_at', null)
+    .gte('created_at', START)
     .order('created_at', { ascending: true })
-    .limit(500)
+    .limit(1000)
   if (error) fail(error.message)
 
   const open = data.sort((a, b) => (RANK[a.priority] ?? 2) - (RANK[b.priority] ?? 2))
-  console.log(`OPEN MESSAGES FROM GUNDYA: ${open.length}`)
+  console.log(`OPEN MESSAGES FROM GUNDYA: ${count}`)
+  if (count > open.length) console.log(`WARNING: only the oldest ${open.length} were loaded`)
   for (const m of open.slice(0, 10)) {
     console.log(`\n--- ${m.id} | ${m.priority} | ${m.created_at}\n${m.subject}\n${m.body}`)
   }
@@ -36,6 +41,16 @@ if (command === 'check') {
     console.log('\nNot shown in full yet:')
     for (const m of open.slice(10)) console.log(`- ${m.id} | ${m.priority} | ${m.subject}`)
   }
+
+  const backlog = await db
+    .from('agent_messages')
+    .select('id', { count: 'exact', head: true })
+    .ilike('to_agent', 'claud%')
+    .ilike('from_agent', 'gundya')
+    .is('read_at', null)
+    .lt('created_at', START)
+  if (backlog.error) fail(backlog.error.message)
+  console.log(`\nOLD BACKLOG (before Dec 31, do not work on or close): ${backlog.count ?? 0}`)
 
   // Other senders can include website visitors, so show a count only.
   const other = await db
