@@ -28,11 +28,12 @@ export function middleware(request: NextRequest) {
     }
   }
 
-  // CSP with hash for known inline scripts (no unsafe-inline)
-  const themeScriptHash = "'sha256-3L51gm1B4Z++FnBF+eYmPn0IU77PqF/85251n17xRLM='";
+  // CSP — unsafe-inline required: Next.js generates dynamic inline scripts
+  // (Turbopack loader, React flight data, timing) that can't be hashed or nonced
+  // without async layout (breaks 1968 static pages with cacheComponents:true)
   const cspHeader = [
     "default-src 'self'",
-    `script-src 'self' ${themeScriptHash} 'strict-dynamic' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://vercel.live https://*.vercel-scripts.com`,
+    "script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://vercel.live https://*.vercel-scripts.com",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com",
     "font-src 'self' https://fonts.gstatic.com data:",
     "img-src 'self' data: blob: https: http:",
