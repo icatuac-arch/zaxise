@@ -433,9 +433,9 @@ async function ClassifiedsContent() {
   )
 }
 
-export default async function ClassifiedsPage({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
+async function ClassifiedsRedirector({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
+  await connection();
   const params = await searchParams;
-  // Redirect ?q= and ?category= to /near-me which handles them
   if (params?.q || params?.category) {
     const { redirect } = await import("next/navigation");
     const qs = new URLSearchParams();
@@ -444,9 +444,15 @@ export default async function ClassifiedsPage({ searchParams }: { searchParams: 
     if (params.metro) qs.set("metro", params.metro);
     redirect(`/near-me?${qs.toString()}`);
   }
+  return null;
+}
 
+export default function ClassifiedsPage({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
   return (
     <div className="min-h-screen bg-paper">
+      <Suspense fallback={null}>
+        <ClassifiedsRedirector searchParams={searchParams} />
+      </Suspense>
       <Suspense fallback={<div className="py-24 text-center text-muted">Loading classifieds...</div>}>
         <ClassifiedsContent />
       </Suspense>
