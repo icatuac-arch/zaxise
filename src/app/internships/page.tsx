@@ -40,24 +40,16 @@ async function InternshipsContent({ initialSearch }: { initialSearch: string }) 
     .is("retired_at", null)
     .or(`application_deadline.is.null,application_deadline.gte.${today}`);
 
-  // Fetch all rows — paginate past Supabase's 1000-row default limit
-  const allPostings: any[] = [];
-  const pageSize = 1000;
-  let from = 0;
-  while (true) {
-    const { data: page } = await supabase
-      .from("internships")
-      .select("*")
-      .is("retired_at", null)
-      .or(`application_deadline.is.null,application_deadline.gte.${today}`)
-      .order("application_deadline", { ascending: true, nullsFirst: false })
-      .order("first_seen_at", { ascending: false })
-      .range(from, from + pageSize - 1);
-    if (!page || page.length === 0) break;
-    allPostings.push(...page);
-    if (page.length < pageSize) break;
-    from += pageSize;
-  }
+  // Fetch postings — limit SSR to 200 for reasonable page size (~800KB instead of 3.4MB)
+  const { data: allPostingsRaw } = await supabase
+    .from("internships")
+    .select("*")
+    .is("retired_at", null)
+    .or(`application_deadline.is.null,application_deadline.gte.${today}`)
+    .order("application_deadline", { ascending: true, nullsFirst: false })
+    .order("first_seen_at", { ascending: false })
+    .limit(200);
+  const allPostings = allPostingsRaw || [];
 
   const postings = allPostings;
 

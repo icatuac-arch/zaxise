@@ -109,7 +109,13 @@ export default function DealsPanel({ deals: propDeals }: { deals?: any[] }) {
     }
   }, [searchName, clientFiltered.length]);
 
-  const filteredDeals = clientFiltered.length > 0 ? clientFiltered : apiSearchResults;
+  // Apply price filter to API results too
+  const pricedApiResults = apiSearchResults.filter((d) => {
+    if (priceFrom && d.price_current != null && d.price_current < Number(priceFrom)) return false;
+    if (priceTo && d.price_current != null && d.price_current > Number(priceTo)) return false;
+    return true;
+  });
+  const filteredDeals = clientFiltered.length > 0 ? clientFiltered : pricedApiResults;
 
   const PAGE_SIZE = 3;
   const totalPages = Math.max(1, Math.ceil(filteredDeals.length / PAGE_SIZE));
