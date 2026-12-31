@@ -86,15 +86,8 @@ async function SearchPageInner({ searchParams }: { searchParams: Promise<Record<
   const query = params?.q || "";
 
   if (query) {
-    // When query present: SSR results + SearchClient (client starts with loading=true, no duplicate)
-    return (
-      <>
-        <ServerSearchResults query={query} />
-        <Suspense fallback={null}>
-          <SearchClient />
-        </Suspense>
-      </>
-    );
+    // When query present: SSR results only (no SearchClient to avoid duplicate)
+    return <ServerSearchResults query={query} />;
   }
 
   // No query: just the interactive search client
