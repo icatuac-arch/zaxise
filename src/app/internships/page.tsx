@@ -48,7 +48,7 @@ async function InternshipsContent({ initialSearch }: { initialSearch: string }) 
     .or(`application_deadline.is.null,application_deadline.gte.${today}`)
     .order("application_deadline", { ascending: true, nullsFirst: false })
     .order("first_seen_at", { ascending: false })
-    .limit(200);
+    .limit(100);
   const allPostings = allPostingsRaw || [];
 
   const postings = allPostings;
