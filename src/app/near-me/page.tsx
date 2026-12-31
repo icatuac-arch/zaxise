@@ -21,7 +21,15 @@ async function ServerSearchResults({ query, metro }: { query: string; metro: str
   let q = sb.from("classifieds").select("id, business_name, category, city, state, phone").ilike("business_name", pattern).limit(12);
   if (metro) q = q.eq("metro", metro);
   const { data } = await q;
-  if (!data?.length) return null;
+  if (!data?.length) {
+    return (
+      <div className="mx-auto max-w-[1512px] px-5 py-10 text-center">
+        <p className="text-4xl mb-3">🔍</p>
+        <h1 className="text-xl font-bold mb-2" style={{ color: "var(--ink)" }}>No results for &ldquo;{query}&rdquo;</h1>
+        <p className="text-sm" style={{ color: "var(--muted)" }}>Try a different search term or browse categories below.</p>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-[1512px] px-5 py-6">
