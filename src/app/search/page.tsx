@@ -88,15 +88,23 @@ async function SearchWithSSR({ searchParams }: { searchParams: Promise<Record<st
   return <ServerSearchResults query={query} />;
 }
 
+async function SearchPageInner({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
+  await connection();
+  const params = await searchParams;
+  const query = params?.q || "";
+
+  if (query) {
+    // Query present: only server-rendered results (no client duplicate)
+    return <ServerSearchResults query={query} />;
+  }
+  // No query: interactive client search
+  return <SearchClient />;
+}
+
 export default function SearchPage({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
   return (
-    <>
-      <Suspense fallback={<div className="max-w-3xl mx-auto px-4 py-8"><p style={{ color: "var(--muted)" }}>Searching...</p></div>}>
-        <SearchWithSSR searchParams={searchParams} />
-      </Suspense>
-      <Suspense fallback={null}>
-        <SearchClient />
-      </Suspense>
-    </>
+    <Suspense fallback={<div className="max-w-3xl mx-auto px-4 py-8"><p style={{ color: "var(--muted)" }}>Searching...</p></div>}>
+      <SearchPageInner searchParams={searchParams} />
+    </Suspense>
   );
 }
