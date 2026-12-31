@@ -1039,7 +1039,7 @@ function getDayEntry(month: number, day: number): DayEntry | undefined {
 }
 
 function formatDate(month: number, day: number, year?: number): string {
-  const d = new Date(year || 2024, month - 1, day)
+  const d = new Date(year || new Date().getFullYear(), month - 1, day)
   return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })
 }
 
