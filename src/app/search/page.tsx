@@ -80,10 +80,35 @@ async function SearchSSR({ searchParams }: { searchParams: Promise<Record<string
   return <ServerSearchResults query={query} />;
 }
 
-export default function SearchPage() {
+async function SearchPageInner({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
+  await connection();
+  const params = await searchParams;
+  const query = params?.q || "";
+
+  if (query) {
+    // When query present: SSR results + SearchClient (client starts with loading=true, no duplicate)
+    return (
+      <>
+        <ServerSearchResults query={query} />
+        <Suspense fallback={null}>
+          <SearchClient />
+        </Suspense>
+      </>
+    );
+  }
+
+  // No query: just the interactive search client
   return (
     <Suspense fallback={<div className="max-w-3xl mx-auto px-4 py-8"><p style={{ color: "var(--muted)" }}>Loading search...</p></div>}>
       <SearchClient />
+    </Suspense>
+  );
+}
+
+export default function SearchPage({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
+  return (
+    <Suspense fallback={<div className="max-w-3xl mx-auto px-4 py-8"><p style={{ color: "var(--muted)" }}>Searching...</p></div>}>
+      <SearchPageInner searchParams={searchParams} />
     </Suspense>
   );
 }
