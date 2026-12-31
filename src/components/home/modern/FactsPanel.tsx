@@ -140,20 +140,38 @@ export default function FactsPanel() {
         </div>
       </section>
 
-      {/* Modal for full fact */}
+      {/* Modal for full fact — navy card, X icon, Escape closes */}
       {showModal && fact && (
-        <div className="fixed inset-0 z-[200] flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.6)" }} onClick={() => setShowModal(false)}>
-          <div className="max-w-lg w-full rounded-2xl p-6 max-h-[80vh] overflow-y-auto" style={{ background: "var(--surface)", color: "var(--ink)" }} onClick={(e) => e.stopPropagation()}>
+        <div
+          className="fixed inset-0 z-[200] flex items-center justify-center p-4"
+          style={{ background: "rgba(0,0,0,0.6)" }}
+          onClick={() => setShowModal(false)}
+          onKeyDown={(e) => { if (e.key === "Escape") setShowModal(false); }}
+          tabIndex={-1}
+          ref={(el) => el?.focus()}
+        >
+          <div
+            className="relative max-w-lg w-full rounded-2xl p-6 max-h-[80vh] overflow-y-auto"
+            style={{ background: "var(--dark)", color: "white" }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setShowModal(false)}
+              className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full text-lg"
+              style={{ background: "rgba(255,255,255,0.1)", color: "white" }}
+              aria-label="Close"
+            >
+              ×
+            </button>
             {fact.category && (
-              <span className="text-xs font-bold uppercase tracking-wide px-2 py-1 rounded-full mb-3 inline-block" style={{ background: "var(--tint)", color: "var(--primary)" }}>
+              <span className="text-xs font-bold uppercase tracking-wide px-2 py-1 rounded-full mb-3 inline-block" style={{ background: "rgba(255,255,255,0.1)", color: "var(--accent)" }}>
                 {fact.category}
               </span>
             )}
-            <p className="text-lg font-semibold leading-relaxed mb-4">{fact.text}</p>
+            <p className="text-lg font-semibold leading-relaxed mb-4 pr-8">{fact.text}</p>
             {fact.explanation && (
-              <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>{fact.explanation}</p>
+              <p className="text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.7)" }}>{fact.explanation}</p>
             )}
-            <button onClick={() => setShowModal(false)} className="mt-4 text-sm font-medium" style={{ color: "var(--primary)" }}>Close</button>
           </div>
         </div>
       )}
