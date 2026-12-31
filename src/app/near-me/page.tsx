@@ -62,9 +62,66 @@ async function NearMeSearchSSR({ searchParams }: { searchParams: Promise<Record<
   await connection();
   const params = await searchParams;
   const query = params?.q || "";
+  const category = params?.category || "";
   const metro = params?.metro || "";
-  if (!query) return null;
-  return <ServerSearchResults query={query} metro={metro} />;
+
+  if (query) return <ServerSearchResults query={query} metro={metro} />;
+
+  // Category filter SSR
+  if (category) {
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!url || !key) return null;
+
+    const sb = createClient(url, key);
+    // Map slug to DB category name
+    const SLUG_MAP: Record<string, string[]> = {
+      "electronics-repair": ["Electronics & Repair"],
+      "food-grocery": ["Food & Grocery"],
+      "kids-learning": ["Kids & Learning"],
+      "health-wellness": ["Health & Wellness"],
+      "health": ["Health & Wellness"],
+      "money-legal": ["Money, Legal & Documents"],
+      "travel-india": ["Travel & India Connect"],
+      "wedding-events": ["Wedding & Events"],
+      "home-daily": ["Home & Daily Life"],
+      "electronics": ["Electronics & Repair"],
+      "real-estate": ["Real Estate"],
+      "beauty": ["Beauty & Personal"],
+      "faith-community": ["Faith & Community"],
+      "education": ["Education Institutes"],
+    };
+    const dbCats = SLUG_MAP[category];
+    if (!dbCats) return null;
+
+    let q = sb.from("classifieds").select("id, business_name, category, city, state, phone").in("category", dbCats).limit(12);
+    if (metro) q = q.eq("metro", metro);
+    const { data } = await q;
+    if (!data?.length) return (
+      <div className="mx-auto max-w-[1512px] px-5 py-10 text-center">
+        <h1 className="text-xl font-bold mb-2" style={{ color: "var(--ink)" }}>No listings in {category.replace(/-/g, " ")}</h1>
+        <p className="text-sm" style={{ color: "var(--muted)" }}>Try browsing all categories below.</p>
+      </div>
+    );
+
+    const displayCat = dbCats[0];
+    return (
+      <div className="mx-auto max-w-[1512px] px-5 py-6">
+        <h1 className="text-2xl font-bold mb-4" style={{ color: "var(--ink)" }}>{displayCat}</h1>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {data.map((l) => (
+            <div key={l.id} className="rounded-xl border p-4" style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
+              <p className="font-semibold text-sm" style={{ color: "var(--ink)" }}>{l.business_name}</p>
+              <p className="text-xs mt-1" style={{ color: "var(--muted)" }}>{l.category} · {l.city}, {l.state}</p>
+              {l.phone && <p className="text-xs mt-1" style={{ color: "var(--muted)" }}>{l.phone}</p>}
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return null;
 }
 
 export default function NearMePage({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
