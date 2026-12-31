@@ -16,6 +16,18 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(url, 308);
   }
 
+  // Redirect /classifieds?q= and /classifieds?category= to /near-me
+  if (pathname === "/classifieds") {
+    const q = request.nextUrl.searchParams.get("q");
+    const category = request.nextUrl.searchParams.get("category");
+    if (q || category) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/near-me";
+      // Keep the same query params
+      return NextResponse.redirect(url, 307);
+    }
+  }
+
   // CSP with unsafe-inline (required until layout reads nonce header)
   const cspHeader = [
     "default-src 'self'",
