@@ -39,7 +39,7 @@ export default function FactsPanel() {
 
   return (
     <section
-      className="relative flex flex-col overflow-hidden rounded-[24px] p-[30px] pt-[70px]"
+      className="relative flex flex-col overflow-hidden rounded-[24px] p-[24px]"
       style={{
         background: "radial-gradient(ellipse at 85% 20%, var(--accent) 0%, color-mix(in srgb, var(--dark) 70%, black) 24%, var(--dark) 60%, color-mix(in srgb, var(--dark) 90%, black) 100%)",
         color: "white",
@@ -47,7 +47,7 @@ export default function FactsPanel() {
       }}
     >
       <div
-        className="absolute right-6 top-4 h-[135px] w-[135px] rounded-full"
+        className="absolute right-4 top-3 h-[100px] w-[100px] rounded-full"
         style={{
           background: "radial-gradient(circle at 34% 30%, var(--accent), color-mix(in srgb, var(--accent) 50%, var(--dark)) 55%, var(--dark) 85%)",
           boxShadow: "0 0 45px color-mix(in srgb, var(--accent) 25%, transparent)",
@@ -55,21 +55,21 @@ export default function FactsPanel() {
         }}
       />
 
-      {/* Title area — positioned at top, next to decorative orb */}
-      <div className="absolute top-[30px] left-[30px]">
+      {/* Title */}
+      <div className="mb-3">
         <div className="text-[10px] font-[700] uppercase tracking-[1.4px]" style={{ color: "var(--accent)" }}>
           The Jayoti Daily Discovery
         </div>
-        <h2 className="mt-1 text-[14px] font-[650]" style={{ letterSpacing: ".1px" }}>
+        <h2 className="mt-0.5 text-[13px] font-[650]" style={{ letterSpacing: ".1px" }}>
           Did you know?
         </h2>
       </div>
 
       {loaded && fact ? (
-        <div className="relative" style={{ minHeight: 90, maxHeight: expanded ? "none" : 130, overflow: "hidden" }}>
+        <div className="relative" style={{ maxHeight: expanded ? "none" : 110, overflow: "hidden" }}>
           <h3
-            className="mb-2 font-[650] leading-[1.15]"
-            style={{ letterSpacing: "-1px", maxWidth: 470, fontSize: "clamp(21px,2.6vw,32px)" }}
+            className="mb-2 font-[600] leading-[1.2]"
+            style={{ letterSpacing: "-0.5px", maxWidth: 440, fontSize: "clamp(18px,2.2vw,26px)" }}
           >
             {fact.text}
           </h3>
