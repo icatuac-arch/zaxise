@@ -670,7 +670,7 @@ export default function InternshipsBoard({ postings, feedDate, totalCount, initi
           <h1 className="text-3xl font-extrabold" style={{ color: "var(--ink)" }}>Internships</h1>
         </div>
         <p style={{ color: "var(--muted)" }}>
-          {totalCount ?? postings.length} verified positions · Updated daily ·{" "}
+          {totalCount ?? postings.length} verified positions · Showing {postings.length} · Updated daily ·{" "}
           <Link href="/internships/locations" className="underline hover:no-underline" style={{ color: "var(--primary)" }}>
             Browse by city
           </Link>
@@ -1534,6 +1534,15 @@ export default function InternshipsBoard({ postings, feedDate, totalCount, initi
               </button>
             </div>
           )}
+        </div>
+      )}
+
+      {/* Note about more postings */}
+      {!search.trim() && (totalCount ?? 0) > postings.length && (
+        <div className="mt-4 rounded-xl border p-4 text-center" style={{ borderColor: "var(--line)", background: "var(--tint)" }}>
+          <p className="text-sm" style={{ color: "var(--ink)" }}>
+            Showing {postings.length} of {totalCount} internships. Use search above to find specific roles, companies, or locations.
+          </p>
         </div>
       )}
 
