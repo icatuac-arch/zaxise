@@ -16,24 +16,20 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(url, 308);
   }
 
-  // Nonce-based CSP — no unsafe-inline, no unsafe-eval
-  const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
+  // CSP with unsafe-inline (required until layout reads nonce header)
   const cspHeader = [
     "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://vercel.live https://*.vercel-scripts.com`,
-    `style-src 'self' 'nonce-${nonce}' https://fonts.googleapis.com https://cdnjs.cloudflare.com`,
+    "script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://vercel.live https://*.vercel-scripts.com",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com",
     "font-src 'self' https://fonts.gstatic.com data:",
     "img-src 'self' data: blob: https: http:",
     "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://vercel.live https://*.vercel-scripts.com",
     "frame-src 'self' https://vercel.live",
     "media-src 'self' blob:",
-    `worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net`,
+    "worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net",
   ].join("; ");
 
-  const requestHeaders = new Headers(request.headers);
-  requestHeaders.set("x-nonce", nonce);
-
-  const response = NextResponse.next({ request: { headers: requestHeaders } });
+  const response = NextResponse.next();
   response.headers.set("Content-Security-Policy", cspHeader);
 
   return response;
