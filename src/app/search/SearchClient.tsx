@@ -78,7 +78,7 @@ function SearchPageInner() {
   const [inputValue, setInputValue] = useState(initialQuery);
   const [activeQuery, setActiveQuery] = useState(initialQuery);
   const [results, setResults] = useState<SearchResult[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(!!initialQuery);
 
   /* ── Fetch from API ── */
   const fetchResults = useCallback(async (q: string) => {
