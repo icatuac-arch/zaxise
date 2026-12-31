@@ -144,8 +144,8 @@ function NearMePageInner({ initialQuery = "", initialMetro = "", initialCategory
   const [facets, setFacets] = useState<FacetsData | null>(null);
   const [loading, setLoading] = useState(false);
   const searchParams = useSearchParams();
-  const selectedCategory = searchParams.get("category");
-  const urlMetro = searchParams.get("metro");
+  const selectedCategory = searchParams.get("category") || initialCategory || null;
+  const urlMetro = searchParams.get("metro") || initialMetro || null;
   const urlQuery = searchParams.get("q") || initialQuery || null;
 
   // Sync URL metro param to MetroContext if set and different
