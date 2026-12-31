@@ -28,10 +28,11 @@ export function middleware(request: NextRequest) {
     }
   }
 
-  // CSP with unsafe-inline (required until layout reads nonce header)
+  // CSP with hash for known inline scripts (no unsafe-inline)
+  const themeScriptHash = "'sha256-3L51gm1B4Z++FnBF+eYmPn0IU77PqF/85251n17xRLM='";
   const cspHeader = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://vercel.live https://*.vercel-scripts.com",
+    `script-src 'self' ${themeScriptHash} 'strict-dynamic' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://vercel.live https://*.vercel-scripts.com`,
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com",
     "font-src 'self' https://fonts.gstatic.com data:",
     "img-src 'self' data: blob: https: http:",
