@@ -83,27 +83,30 @@ export default function DealsPanel({ deals: propDeals }: { deals?: any[] }) {
       })
     : deals;
 
-  // If client filter returns 0 for a name search, try API
+  // If client filter returns 0 for a name search, try API (debounced 400ms)
   useEffect(() => {
-    if (searchName.length >= 3 && clientFiltered.length === 0 && !apiSearching) {
-      setApiSearching(true);
-      fetch(`/api/v1/search?q=${encodeURIComponent(searchName)}&type=deal&limit=6`)
-        .then(r => r.json())
-        .then(d => {
-          const results = (d.data || []).map((r: any) => ({
-            id: r.id,
-            product_name: r.title,
-            brand: r.metadata?.retailer || "",
-            price_current: r.metadata?.price || 0,
-            discount_pct: r.metadata?.discount || 0,
-            image_url: r.image_url || "",
-            product_url: r.url || "/deals",
-            category: r.category || "",
-          }));
-          setApiSearchResults(results);
-        })
-        .catch(() => {})
-        .finally(() => setApiSearching(false));
+    if (searchName.length >= 3 && clientFiltered.length === 0) {
+      const timer = setTimeout(() => {
+        setApiSearching(true);
+        fetch(`/api/v1/search?q=${encodeURIComponent(searchName)}&type=deal&limit=6`)
+          .then(r => r.json())
+          .then(d => {
+            const results = (d.data || []).map((r: any) => ({
+              id: r.id,
+              product_name: r.title,
+              brand: r.metadata?.retailer || "",
+              price_current: r.metadata?.price || 0,
+              discount_pct: r.metadata?.discount || 0,
+              image_url: r.image_url || "",
+              product_url: r.url || "/deals",
+              category: r.category || "",
+            }));
+            setApiSearchResults(results);
+          })
+          .catch(() => {})
+          .finally(() => setApiSearching(false));
+      }, 400);
+      return () => clearTimeout(timer);
     } else if (clientFiltered.length > 0 || searchName.length < 3) {
       setApiSearchResults([]);
     }
