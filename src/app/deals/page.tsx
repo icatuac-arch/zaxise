@@ -181,9 +181,9 @@ async function DealsContent({ initialSearch = "" }: { initialSearch?: string }) 
         deals={deals}
         feedDate={feedDate}
         lastVerified={lastVerified}
-        previousDeals={previousDeals}
-        previousFeedDate={previousFeedDate}
-        giftBundles={giftBundles}
+        previousDeals={initialSearch.trim() ? [] : previousDeals}
+        previousFeedDate={initialSearch.trim() ? null : previousFeedDate}
+        giftBundles={initialSearch.trim() ? [] : giftBundles}
         initialSearch={initialSearch}
         totalCount={allDeals.length}
       />
