@@ -34,7 +34,10 @@ async function ServerSearchResults({ query }: { query: string }) {
   for (const r of (indexRes.data || [])) {
     results.push({ title: r.title, description: r.description, url: r.url, source_type: r.source_type });
   }
+  // Deduplicate deals: skip if product name already in results from search_index
+  const existingTitles = new Set(results.map(r => r.title.toLowerCase()));
   for (const d of (dealsRes.data || [])) {
+    if (existingTitles.has(d.product_name.toLowerCase())) continue;
     results.push({ title: d.product_name, description: `${d.brand || ""} · $${d.price_current} · ${d.category || ""}`, url: `/deals?search=${encodeURIComponent(d.product_name)}`, source_type: "deal" });
   }
   for (const i of (internRes.data || [])) {
