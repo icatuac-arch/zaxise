@@ -102,10 +102,7 @@ export default function EventsGrid({ metro }: { metro?: string | null }) {
   }, [totalPages]);
 
   const visible = display.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
-  // Pad to 6 if last page is short (wrap around)
-  while (visible.length < PAGE_SIZE && display.length > PAGE_SIZE) {
-    visible.push(display[visible.length - PAGE_SIZE + display.length * 10 % display.length] || display[0]);
-  }
+  // No padding — last page shows fewer cards rather than duplicates
 
   // Category-based accent color for the section
   const CATEGORY_COLORS: Record<string, string> = {
