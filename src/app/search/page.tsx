@@ -34,12 +34,13 @@ async function ServerSearchResults({ query }: { query: string }) {
   for (const r of (indexRes.data || [])) {
     results.push({ title: r.title, description: r.description, url: r.url, source_type: r.source_type });
   }
-  // Deduplicate deals: skip if product name is a substring/superset of existing result
-  const existingTitles = results.map(r => r.title.toLowerCase());
+  // Deduplicate deals: skip if product name is a substring/superset of any existing result
+  const seenTitles: string[] = results.map(r => r.title.toLowerCase());
   for (const d of (dealsRes.data || [])) {
     const name = d.product_name.toLowerCase();
-    const isDup = existingTitles.some(t => t.includes(name) || name.includes(t));
+    const isDup = seenTitles.some(t => t.includes(name) || name.includes(t));
     if (isDup) continue;
+    seenTitles.push(name);
     results.push({ title: d.product_name, description: `${d.brand || ""} · $${d.price_current} · ${d.category || ""}`, url: `/deals?search=${encodeURIComponent(d.product_name)}`, source_type: "deal" });
   }
   for (const i of (internRes.data || [])) {
