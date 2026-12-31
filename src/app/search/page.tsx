@@ -23,9 +23,15 @@ async function ServerSearchResults({ query }: { query: string }) {
   const pattern = `%${query}%`;
 
   // Search multiple sources in parallel
+  // Get latest feed date for canonical prices
+  const { data: feedDates } = await sb.from("tech_deals_feeds").select("feed_date").order("feed_date", { ascending: false }).limit(1);
+  const latestFeed = feedDates?.[0]?.feed_date;
+
   const [indexRes, dealsRes, internRes] = await Promise.all([
     sb.from("search_index").select("title, description, url, source_type").or(`title.ilike.${pattern},description.ilike.${pattern}`).limit(5),
-    sb.from("tech_deals").select("id, product_name, brand, price_current, category").ilike("product_name", pattern).gt("price_current", 0).limit(3),
+    latestFeed
+      ? sb.from("tech_deals").select("id, product_name, brand, price_current, category").eq("feed_date", latestFeed).ilike("product_name", pattern).gt("price_current", 0).limit(3)
+      : sb.from("tech_deals").select("id, product_name, brand, price_current, category").ilike("product_name", pattern).gt("price_current", 0).order("feed_date", { ascending: false }).limit(3),
     sb.from("internships").select("id, title, company, location").is("retired_at", null).or(`title.ilike.${pattern},company.ilike.${pattern}`).limit(3),
   ]);
 
