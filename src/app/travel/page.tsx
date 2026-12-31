@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { ChevronRight, Globe, Star, Shield, Sparkles } from "lucide-react";
 import Link from "next/link";
 import NearYou from "@/components/travel/NearYou";
@@ -72,10 +73,14 @@ export default function Home() {
   return (
     <>
       {/* 1. Seasonal Hero */}
-      <SeasonalHero />
+      <Suspense fallback={null}>
+        <SeasonalHero />
+      </Suspense>
 
       {/* 2. Near You — personalized recommendations */}
-      <NearYou />
+      <Suspense fallback={null}>
+        <NearYou />
+      </Suspense>
 
       {/* 3. Featured Destinations */}
       <section className="bg-gradient-to-b from-slate-50 to-white py-12">
@@ -215,11 +220,13 @@ export default function Home() {
             </p>
 
             <div className="max-w-xl mx-auto mb-5">
+              <Suspense fallback={<div className="h-12 rounded-xl animate-pulse" style={{ background: "rgba(255,255,255,0.1)" }} />}>
               <SearchBox
                 placeholder="Where do you want to go?"
                 showButton={true}
                 inputClassName="py-3.5 pl-12 pr-28 shadow-lg focus:ring-amber-400/50"
               />
+              </Suspense>
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-2 text-sm">
