@@ -185,13 +185,20 @@ export default function NearMeListings({
     [metro, category, subcategoryHint]
   );
 
-  // Fetch on metro or category change
+  // Fetch on metro or category change (preserve initialSearch on first load)
+  const initialLoadRef = useRef(true);
   useEffect(() => {
     if (metro) {
       setPlaces([]);
       setCursor(null);
-      setSearch("");
-      fetchPlaces("");
+      if (initialLoadRef.current && initialSearch) {
+        // First load: keep the initialSearch, don't clear
+        initialLoadRef.current = false;
+        fetchPlaces(initialSearch);
+      } else {
+        setSearch("");
+        fetchPlaces("");
+      }
     }
   }, [metro, category]); // eslint-disable-line react-hooks/exhaustive-deps
 
