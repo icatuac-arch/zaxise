@@ -39,7 +39,7 @@ export default function FactsPanel() {
 
   return (
     <section
-      className="relative flex min-h-[320px] flex-col justify-end overflow-hidden rounded-[24px] p-[30px] pt-[70px]"
+      className="relative flex flex-col overflow-hidden rounded-[24px] p-[30px] pt-[70px]"
       style={{
         background: "radial-gradient(ellipse at 85% 20%, var(--accent) 0%, color-mix(in srgb, var(--dark) 70%, black) 24%, var(--dark) 60%, color-mix(in srgb, var(--dark) 90%, black) 100%)",
         color: "white",

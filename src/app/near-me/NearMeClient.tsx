@@ -252,6 +252,7 @@ function NearMePageInner({ initialQuery = "", initialMetro = "", initialCategory
           </svg>
           <input
             type="text"
+            defaultValue={initialQuery || ""}
             placeholder="Search pandit, tiffin, tabla, grocery near Fremont&#8230;"
             className="w-full bg-transparent text-[14px] outline-none placeholder:text-[var(--muted)]"
             style={{ color: "var(--ink)" }}
