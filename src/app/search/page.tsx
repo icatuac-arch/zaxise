@@ -80,15 +80,10 @@ async function SearchSSR({ searchParams }: { searchParams: Promise<Record<string
   return <ServerSearchResults query={query} />;
 }
 
-export default function SearchPage({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
+export default function SearchPage() {
   return (
-    <>
-      <Suspense fallback={<div className="max-w-3xl mx-auto px-4 py-8"><p style={{ color: "var(--muted)" }}>Searching...</p></div>}>
-        <SearchSSR searchParams={searchParams} />
-      </Suspense>
-      <Suspense fallback={null}>
-        <SearchClient />
-      </Suspense>
-    </>
+    <Suspense fallback={<div className="max-w-3xl mx-auto px-4 py-8"><p style={{ color: "var(--muted)" }}>Loading search...</p></div>}>
+      <SearchClient />
+    </Suspense>
   );
 }
