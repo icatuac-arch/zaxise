@@ -133,15 +133,24 @@ async function NearMeSearchSSR({ searchParams }: { searchParams: Promise<Record<
   return null;
 }
 
+async function NearMePageInner({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
+  await connection();
+  const params = await searchParams;
+  const hasQuery = !!params?.q;
+  const hasCategory = !!params?.category;
+
+  if (hasQuery || hasCategory) {
+    // SSR results only — no client duplicate
+    return <NearMeSearchSSR searchParams={searchParams} />;
+  }
+  // No query/category: interactive client
+  return <NearMeWithParams searchParams={searchParams} />;
+}
+
 export default function NearMePage({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
   return (
-    <>
-      <Suspense fallback={<div className="mx-auto max-w-[1512px] px-5 py-8"><p style={{ color: "var(--muted)" }}>Searching...</p></div>}>
-        <NearMeSearchSSR searchParams={searchParams} />
-      </Suspense>
-      <Suspense fallback={<div className="mx-auto max-w-[1512px] px-5 py-16 text-center" style={{ color: "var(--muted)" }}>Loading...</div>}>
-        <NearMeWithParams searchParams={searchParams} />
-      </Suspense>
-    </>
+    <Suspense fallback={<div className="mx-auto max-w-[1512px] px-5 py-8"><p style={{ color: "var(--muted)" }}>Loading...</p></div>}>
+      <NearMePageInner searchParams={searchParams} />
+    </Suspense>
   );
 }
