@@ -21,13 +21,25 @@ async function ServerSearchResults({ query }: { query: string }) {
   // Search search_index + internships + deals
   const sb = createClient(url, key);
   const pattern = `%${query}%`;
-  const { data } = await sb
-    .from("search_index")
-    .select("title, description, url, source_type")
-    .or(`title.ilike.${pattern},description.ilike.${pattern}`)
-    .limit(8);
 
-  const results = data || [];
+  // Search multiple sources in parallel
+  const [indexRes, dealsRes, internRes] = await Promise.all([
+    sb.from("search_index").select("title, description, url, source_type").or(`title.ilike.${pattern},description.ilike.${pattern}`).limit(5),
+    sb.from("tech_deals").select("id, product_name, brand, price_current, category").ilike("product_name", pattern).gt("price_current", 0).limit(3),
+    sb.from("internships").select("id, title, company, location").is("retired_at", null).or(`title.ilike.${pattern},company.ilike.${pattern}`).limit(3),
+  ]);
+
+  const results: Array<{title: string; description: string; url: string; source_type: string}> = [];
+
+  for (const r of (indexRes.data || [])) {
+    results.push({ title: r.title, description: r.description, url: r.url, source_type: r.source_type });
+  }
+  for (const d of (dealsRes.data || [])) {
+    results.push({ title: d.product_name, description: `${d.brand || ""} · $${d.price_current} · ${d.category || ""}`, url: `/deals?search=${encodeURIComponent(d.product_name)}`, source_type: "deal" });
+  }
+  for (const i of (internRes.data || [])) {
+    results.push({ title: `${i.title} — ${i.company}`, description: i.location, url: `/internships?q=${encodeURIComponent(i.company)}`, source_type: "internship" });
+  }
 
   if (results.length === 0) {
     return (
