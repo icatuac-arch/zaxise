@@ -380,11 +380,9 @@ function NearMePageInner({ initialQuery = "", initialMetro = "", initialCategory
               <h2 className="text-[28px] font-[700]" style={{ letterSpacing: "-1px", color: "var(--ink)" }}>
                 {selectedCatDef?.icon} {selectedCatDef?.display || selectedCategory}
               </h2>
-              {!metro && (
-                <p className="mt-1 text-[14px]" style={{ color: "var(--muted)" }}>
-                  Select a metro to see listings
-                </p>
-              )}
+              <p className="mt-1 text-[14px]" style={{ color: "var(--muted)" }}>
+                {metro ? `Listings in ${metroLabel}` : "Listings across all metros"}
+              </p>
             </div>
             <Link
               href={`/near-me${metro ? `?metro=${metro}` : ""}`}
