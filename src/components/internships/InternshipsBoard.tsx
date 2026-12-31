@@ -708,17 +708,9 @@ export default function InternshipsBoard({ postings, feedDate, totalCount, initi
         )}
       </div>
 
-      {/* Skip to grid link */}
-      {!search.trim() && (stripPostings.length > 0 || closingSoon.length > 0 || newThisWeek.length > 0) && (
-        <div className="mb-2 text-right">
-          <a href="#internships-grid" className="text-xs font-medium underline" style={{ color: "var(--primary)" }}>
-            Skip to all internships ↓
-          </a>
-        </div>
-      )}
-
-      {/* New Today strip — hidden when searching */}
-      {!search.trim() && stripPostings.length > 0 && (
+      {/* Discovery rails moved to AFTER the grid — see end of component */}
+      {/* New Today strip — hidden when searching, now renders after grid */}
+      {false && !search.trim() && stripPostings.length > 0 && (
         <div className="mb-6 rounded-2xl border p-5" style={{ borderColor: "var(--line)", background: "linear-gradient(135deg, var(--tint), #fff, var(--tint))" }}>
           <div className="flex items-center gap-2 mb-3">
             <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-white" style={{ background: "var(--primary)" }}>
@@ -764,8 +756,8 @@ export default function InternshipsBoard({ postings, feedDate, totalCount, initi
         </div>
       )}
 
-      {/* Closing Soon section — hidden when searching */}
-      {!search.trim() && closingSoon.length > 0 && (
+      {/* Closing Soon — moved after grid */}
+      {false && !search.trim() && closingSoon.length > 0 && (
         <div className="mb-6 rounded-2xl border-2 p-5" style={{ borderColor: "#d97706", background: "linear-gradient(135deg, #FFFBEB, #FFF, #FFFBEB)" }}>
           <div className="flex items-center gap-2 mb-3">
             <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-white" style={{ background: "#d97706" }}>
@@ -826,8 +818,8 @@ export default function InternshipsBoard({ postings, feedDate, totalCount, initi
         </div>
       )}
 
-      {/* New This Week section — hidden when searching */}
-      {!search.trim() && newThisWeek.length > 0 && (
+      {/* New This Week — moved after grid */}
+      {false && !search.trim() && newThisWeek.length > 0 && (
         <div className="mb-6 rounded-2xl border-2 p-5" style={{ borderColor: "#16a34a", background: "linear-gradient(135deg, #F0FDF4, #FFF, #F0FDF4)" }}>
           <div className="flex items-center gap-2 mb-3">
             <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-white" style={{ background: "#16a34a" }}>
@@ -1540,6 +1532,43 @@ export default function InternshipsBoard({ postings, feedDate, totalCount, initi
               >
                 Load more ({filtered.length - visibleCount} remaining)
               </button>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Discovery section — AFTER the main grid */}
+      {!search.trim() && (stripPostings.length > 0 || closingSoon.length > 0) && (
+        <div className="mt-8 rounded-2xl border p-5" style={{ borderColor: "var(--line)", background: "linear-gradient(135deg, var(--tint), #fff, var(--tint))" }}>
+          <h3 className="text-sm font-bold mb-3" style={{ color: "var(--ink)" }}>
+            Discover More
+          </h3>
+          {stripPostings.length > 0 && (
+            <div className="mb-4">
+              <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-white mb-2" style={{ background: "var(--primary)" }}>
+                ✦ {stripPostings.length === newToday.length ? "New Today" : "Latest"} ({stripPostings.length})
+              </span>
+              <div className="flex gap-2 overflow-x-auto pb-2">
+                {stripPostings.slice(0, 6).map((p) => (
+                  <Link key={p.id} href={`/internships/company/${companyToSlug(p.company)}`} className="flex-shrink-0 text-xs font-medium px-3 py-1.5 rounded-full border hover:shadow-sm" style={{ borderColor: "var(--line)", color: "var(--primary)" }}>
+                    {p.company}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+          {closingSoon.length > 0 && (
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-white mb-2" style={{ background: "#d97706" }}>
+                ⏰ Closing Soon ({closingSoon.length})
+              </span>
+              <div className="flex gap-2 overflow-x-auto pb-2">
+                {closingSoon.slice(0, 5).map((p) => (
+                  <Link key={`cs-${p.id}`} href={`/internships/company/${companyToSlug(p.company)}`} className="flex-shrink-0 text-xs font-medium px-3 py-1.5 rounded-full border hover:shadow-sm" style={{ borderColor: "#fca5a5", color: "#dc2626" }}>
+                    {p.company} — {p.application_deadline}
+                  </Link>
+                ))}
+              </div>
             </div>
           )}
         </div>
