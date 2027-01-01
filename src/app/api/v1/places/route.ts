@@ -124,18 +124,9 @@ export async function GET(request: NextRequest) {
     totalQuery = totalQuery.eq("category", category);
   }
   if (q) {
-    // Search across business_name, category, and description for multi-word queries
-    // Also split multi-word queries and match each word individually
-    const words = q.split(/\s+/).filter(w => w.length >= 2);
-    if (words.length > 1) {
-      // Multi-word: match category name OR match all words in business_name/description
-      const catPattern = `%${q}%`;
-      const wordFilters = words.map(w => `business_name.ilike.%${w}%`).join(",");
-      totalQuery = totalQuery.or(`category.ilike.${catPattern},${wordFilters},description.ilike.${catPattern}`);
-    } else {
-      const pattern = `%${q}%`;
-      totalQuery = totalQuery.or(`business_name.ilike.${pattern},category.ilike.${pattern},description.ilike.${pattern}`);
-    }
+    // Search: phrase match in name/category/description
+    const pattern = `%${q}%`;
+    totalQuery = totalQuery.or(`business_name.ilike.${pattern},category.ilike.${pattern},description.ilike.${pattern}`);
   }
   const { count: total } = await totalQuery;
 
@@ -153,15 +144,8 @@ export async function GET(request: NextRequest) {
     query = query.eq("category", category);
   }
   if (q) {
-    const words = q.split(/\s+/).filter(w => w.length >= 2);
-    if (words.length > 1) {
-      const catPattern = `%${q}%`;
-      const wordFilters = words.map(w => `business_name.ilike.%${w}%`).join(",");
-      query = query.or(`category.ilike.${catPattern},${wordFilters},description.ilike.${catPattern}`);
-    } else {
-      const pattern = `%${q}%`;
-      query = query.or(`business_name.ilike.${pattern},category.ilike.${pattern},description.ilike.${pattern}`);
-    }
+    const pattern = `%${q}%`;
+    query = query.or(`business_name.ilike.${pattern},category.ilike.${pattern},description.ilike.${pattern}`);
   }
   if (cursor) {
     query = query.gt("id", cursor);
