@@ -206,7 +206,7 @@ const SEASONAL_THEMES: Record<string, SeasonContext> = {
     gradient: 'from-blue-800 via-red-600 to-blue-800',
     emoji: '🇺🇸',
     tagline: 'Happy 4th of July! Fireworks, barbecues, and all-American adventures',
-    bgImage: 'https://images.unsplash.com/photo-1485738422979-f5c462d49f04?w=800&h=400&fit=crop',
+    bgImage: 'https://images.unsplash.com/photo-1534430480872-3498386e7856?w=800&h=400&fit=crop',
     overlayColor: 'rgba(20, 30, 80, 0.55)',
     textAccent: 'from-red-200 to-blue-200',
   },

@@ -3,7 +3,7 @@ export const COUNTRY_IMAGES: Record<string, string> = {
   italy: 'https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=400&h=300&fit=crop',
   france: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400&h=300&fit=crop',
   thailand: 'https://images.unsplash.com/photo-1528181304800-259b08848526?w=400&h=300&fit=crop',
-  'united-states': 'https://images.unsplash.com/photo-1485738422979-f5c462d49f04?w=400&h=300&fit=crop',
+  'united-states': 'https://images.unsplash.com/photo-1534430480872-3498386e7856?w=400&h=300&fit=crop',
   india: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=400&h=300&fit=crop',
   spain: 'https://images.unsplash.com/photo-1543783207-ec64e4d95325?w=400&h=300&fit=crop',
   'united-kingdom': 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=400&h=300&fit=crop',

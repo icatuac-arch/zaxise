@@ -26,7 +26,7 @@ const featuredCountries = [
   { name: "Italy", slug: "italy", flag: "🇮🇹", tagline: "Art, history & la dolce vita", cities: getCityCount("italy"), image: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=400&h=300&fit=crop" },
   { name: "France", slug: "france", flag: "🇫🇷", tagline: "Romance, culture & cuisine", cities: getCityCount("france"), image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400&h=300&fit=crop" },
   { name: "Thailand", slug: "thailand", flag: "🇹🇭", tagline: "The land of smiles", cities: getCityCount("thailand"), image: "https://images.unsplash.com/photo-1528181304800-259b08848526?w=400&h=300&fit=crop" },
-  { name: "USA", slug: "united-states", flag: "🇺🇸", tagline: "Coast to coast adventures", cities: getCityCount("united-states"), image: "https://images.unsplash.com/photo-1485738422979-f5c462d49f04?w=400&h=300&fit=crop" },
+  { name: "USA", slug: "united-states", flag: "🇺🇸", tagline: "Coast to coast adventures", cities: getCityCount("united-states"), image: "https://images.unsplash.com/photo-1534430480872-3498386e7856?w=400&h=300&fit=crop" },
   { name: "India", slug: "india", flag: "🇮🇳", tagline: "A kaleidoscope of experiences", cities: getCityCount("india"), image: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=400&h=300&fit=crop" },
 ];
 
