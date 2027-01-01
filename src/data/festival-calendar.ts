@@ -401,8 +401,8 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
   // ── Bhai Dooj (movable, 2 days after Diwali) ──
   { id: "bhai-dooj", name: "Happy Bhai Dooj!", greeting: "Celebrating the bond of brothers and sisters.", nativeGreeting: "भाई दूज की शुभकामनाएँ", dates: { movable: { 2026: { start: "10-15", end: "10-15" }, 2027: { start: "10-25", end: "10-25" }, 2028: { start: "11-12", end: "11-12" } } }, heroes: [
       "https://images.unsplash.com/photo-1659907521212-8bbdfa688aa6?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1605378229010-11aedbb01b24?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1605455021703-13b57dcb9efa?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1784286542139-b4904d8117b7?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1629649213060-4874f8f6bce3?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,105,180,0.85), rgba(255,215,0,0.7))", textColor: "#ffffff", tone: "festive", priority: 65 },
   // ── Guru Nanak Jayanti (movable) ──
   { id: "guru-nanak", name: "Guru Nanak Jayanti", greeting: "Celebrating the birth of Guru Nanak Dev Ji.", nativeGreeting: "ਗੁਰੂ ਨਾਨਕ ਜਯੰਤੀ", dates: { movable: { 2026: { start: "10-25", end: "10-25" }, 2027: { start: "11-05", end: "11-05" }, 2028: { start: "10-23", end: "10-23" } } }, heroes: [
