@@ -12,9 +12,7 @@ export const metadata: Metadata = {
 export default function CalcLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="calc-section" style={{ background: '#FFFFFF', color: '#374151', fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-      <Suspense fallback={<div className="min-h-screen p-8 text-center text-[#6B7280]">Loading calculator...</div>}>
-        {children}
-      </Suspense>
+      {children}
       <CalcFooter />
     </div>
   )
