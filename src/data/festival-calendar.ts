@@ -310,9 +310,9 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
     ], gradient: "linear-gradient(135deg, rgba(27,20,100,0.85), rgba(61,31,142,0.75))", textColor: "#ffffff", tone: "festive", priority: 70 },
   // ── Ugadi / Gudi Padwa (movable) ──
   { id: "ugadi", name: "Happy Ugadi!", greeting: "May the new year bring prosperity and happiness.", nativeGreeting: "ಯುಗಾದಿ ಹಬ್ಬದ ಶುಭಾಶಯಗಳು! ఉగాది శుభాకాంక్షలు!", dates: { movable: { 2026: { start: "03-19", end: "03-19" }, 2027: { start: "03-30", end: "03-30" }, 2028: { start: "03-18", end: "03-18" } } }, heroes: [
-      "https://images.unsplash.com/photo-1774437667953-c78d2fd12ee7?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1774438024558-9dec44f55382?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1774438027909-ebfc846dfd13?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1741462117003-f8105bee4524?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1783255166212-8332cdd15a43?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1584583737412-4b6d9cc38e6d?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,153,51,0.85), rgba(255,215,0,0.7))", textColor: "#1a1a1a", tone: "festive", priority: 70 },
   // ── Ram Navami (movable) ──
   { id: "ram-navami", name: "Happy Ram Navami!", greeting: "Jai Shri Ram! Celebrating the birth of Lord Rama.", nativeGreeting: "जय श्री राम!", dates: { movable: { 2026: { start: "03-27", end: "03-27" }, 2027: { start: "04-06", end: "04-06" }, 2028: { start: "03-25", end: "03-25" } } }, heroes: [
