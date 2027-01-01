@@ -17,8 +17,14 @@ async function ServerSearchResults({ query, metro }: { query: string; metro: str
   if (!url || !key || !query) return null;
 
   const sb = createClient(url, key);
-  const pattern = `%${query}%`;
-  let q = sb.from("classifieds").select("id, business_name, category, city, state, phone").or(`business_name.ilike.${pattern},category.ilike.${pattern},description.ilike.${pattern}`).is("retired_at", null).limit(12);
+  const words = query.split(/\s+/).filter(w => w.length >= 2);
+  // Build OR filter: match each word in business_name OR category OR description
+  const filters = words.flatMap(w => [
+    `business_name.ilike.%${w}%`,
+    `category.ilike.%${w}%`,
+    `description.ilike.%${w}%`,
+  ]);
+  let q = sb.from("classifieds").select("id, business_name, category, city, state, phone").or(filters.join(",")).is("retired_at", null).limit(12);
   if (metro) q = q.eq("metro", metro);
   const { data } = await q;
   if (!data?.length) {
