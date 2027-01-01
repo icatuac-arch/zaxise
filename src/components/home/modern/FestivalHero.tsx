@@ -123,7 +123,7 @@ export default function FestivalHero() {
         {festival.nativeGreeting && (
           <p
             className="mt-2 text-[clamp(14px,1.8vw,18px)] font-[500]"
-            style={{ color: festival.textColor, opacity: 0.75, fontFamily: "'Noto Sans Devanagari', 'Noto Sans Tamil', 'Noto Sans Bengali', 'Noto Sans Malayalam', 'Noto Sans Gurmukhi', 'Noto Sans Oriya', system-ui, sans-serif" }}
+            style={{ color: festival.textColor, opacity: 0.75, fontFamily: "'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Telugu', 'Noto Sans Tamil', 'Noto Sans Bengali', 'Noto Sans Malayalam', 'Noto Sans Gurmukhi', system-ui, sans-serif" }}
           >
             {festival.nativeGreeting}
           </p>
