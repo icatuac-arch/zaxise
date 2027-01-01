@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import Link from "next/link";
 import { useMetro } from "@/lib/MetroContext";
 import SiteHeader from "./SiteHeader";
@@ -18,7 +18,7 @@ import ToolsSplit from "./modern/ToolsSplit";
 import CommunityBand from "./modern/CommunityBand";
 import TravelInspiration from "./modern/TravelInspiration";
 import ToolDirectory from "./modern/ToolDirectory";
-import FestiveBanner from "./modern/FestiveBanner";
+import FestivalHero from "./modern/FestivalHero";
 import PopularServices from "./modern/PopularServices";
 import ClassifiedsStrip from "./modern/ClassifiedsStrip";
 
@@ -46,7 +46,9 @@ export default function JayotiHome() {
   return (
     <div className="min-h-screen" style={{ background: "var(--surface)", color: "var(--ink)" }}>
       <SiteHeader searchQuery={searchQuery} onSearch={setSearchQuery} />
-      <FestiveBanner />
+      <Suspense fallback={null}>
+        <FestivalHero />
+      </Suspense>
 
       <div className="mx-auto max-w-[1512px] px-5 pb-16 pt-6 sm:px-10">
         {/* Intro */}
