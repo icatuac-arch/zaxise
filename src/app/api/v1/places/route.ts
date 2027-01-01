@@ -123,7 +123,11 @@ export async function GET(request: NextRequest) {
   } else if (category) {
     totalQuery = totalQuery.eq("category", category);
   }
-  if (q) totalQuery = totalQuery.ilike("business_name", `%${q}%`);
+  if (q) {
+    // Search across business_name, category, and description for multi-word queries
+    const pattern = `%${q}%`;
+    totalQuery = totalQuery.or(`business_name.ilike.${pattern},category.ilike.${pattern},description.ilike.${pattern}`);
+  }
   const { count: total } = await totalQuery;
 
   // 2. Fetch page of data — order by id for stable keyset pagination
@@ -139,7 +143,10 @@ export async function GET(request: NextRequest) {
   } else if (category) {
     query = query.eq("category", category);
   }
-  if (q) query = query.ilike("business_name", `%${q}%`);
+  if (q) {
+    const pattern = `%${q}%`;
+    query = query.or(`business_name.ilike.${pattern},category.ilike.${pattern},description.ilike.${pattern}`);
+  }
   if (cursor) {
     query = query.gt("id", cursor);
   } else if (offset > 0) {
