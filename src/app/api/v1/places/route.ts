@@ -101,9 +101,9 @@ export async function GET(request: NextRequest) {
   }
   const limit = Math.min(rawLimit || 50, 200);
 
-  if (!rawMetro && !q) {
+  if (!rawMetro && !q && !category) {
     return NextResponse.json(
-      { data: null, error: { code: "MISSING_PARAM", message: "metro or q parameter is required" } },
+      { data: null, error: { code: "MISSING_PARAM", message: "metro, q, or category parameter is required" } },
       { status: 400 }
     );
   }

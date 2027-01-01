@@ -155,11 +155,12 @@ export default function NearMeListings({
 
   const fetchPlaces = useCallback(
     async (q: string, append = false, nextCursor?: string | null) => {
-      if (!metro) return;
+      if (!metro && !category) return;
       setLoading(true);
       setError(null);
       try {
-        const params = new URLSearchParams({ metro, limit: String(PAGE_SIZE) });
+        const params = new URLSearchParams({ limit: String(PAGE_SIZE) });
+        if (metro) params.set("metro", metro);
         if (category) params.set("category", category);
         if (q) params.set("q", q);
         if (append && nextCursor) params.set("cursor", nextCursor);
@@ -288,7 +289,7 @@ export default function NearMeListings({
       )}
 
       {/* Search + listings */}
-      {metro && (
+      {(metro || category) && (
         <>
           {/* Sticky search bar — always visible */}
           <div
