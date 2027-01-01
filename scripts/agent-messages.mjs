@@ -2,6 +2,7 @@
 //   node --env-file=.env.local scripts/agent-messages.mjs check
 //   node --env-file=.env.local scripts/agent-messages.mjs reply <message-id> "text"
 //   node --env-file=.env.local scripts/agent-messages.mjs done <message-id>
+//   node --env-file=.env.local scripts/agent-messages.mjs heartbeat [state] [task_bug_id] [deploy_id] [error]
 import { createClient } from '@supabase/supabase-js'
 
 const { NEXT_PUBLIC_SUPABASE_URL: url, SUPABASE_SERVICE_ROLE_KEY: key } = process.env
@@ -90,6 +91,61 @@ if (command === 'check') {
   if (error) fail(error.message)
   if (!data.length) fail(`No message with id ${id}`)
   console.log(`Closed ${id}`)
+} else if (command === 'heartbeat') {
+  // Update Claud's heartbeat in site_settings
+  const state = id || 'idle' // idle/working/blocked
+  const taskBugId = rest[0] || null
+  const deployId = rest[1] || null
+  const lastError = rest[2] || null
+
+  // Get pending message count and last seen message
+  const { count: pendingCount } = await db
+    .from('agent_messages')
+    .select('id', { count: 'exact', head: true })
+    .ilike('to_agent', 'claud%')
+    .ilike('from_agent', 'gundya')
+    .is('read_at', null)
+    .gte('created_at', START)
+
+  const { data: lastMsg } = await db
+    .from('agent_messages')
+    .select('id, created_at')
+    .ilike('to_agent', 'claud%')
+    .ilike('from_agent', 'gundya')
+    .gte('created_at', START)
+    .order('created_at', { ascending: false })
+    .limit(1)
+
+  // Get pending task count
+  const { count: pendingTasks } = await db
+    .from('agent_tasks')
+    .select('id', { count: 'exact', head: true })
+    .eq('assigned_to', 'claud')
+    .in('status', ['pending', 'in_progress'])
+
+  const now = new Date()
+  const ptTime = now.toLocaleString('en-US', { timeZone: 'America/Los_Angeles', dateStyle: 'short', timeStyle: 'medium' })
+
+  const heartbeat = {
+    last_poll_at: now.toISOString(),
+    last_poll_pt: ptTime,
+    current_state: state,
+    current_task_bug_id: taskBugId,
+    last_deploy_id: deployId,
+    last_seen_gundya_message_id: lastMsg?.[0]?.id || null,
+    pending_messages: pendingCount ?? 0,
+    pending_tasks: pendingTasks ?? 0,
+    last_error: lastError,
+  }
+
+  const { error } = await db
+    .from('site_settings')
+    .upsert(
+      { key: 'claud_status', value: heartbeat, updated_at: now.toISOString() },
+      { onConflict: 'key' }
+    )
+  if (error) fail(error.message)
+  console.log(`Heartbeat updated: ${state} at ${ptTime} | ${pendingCount} msgs, ${pendingTasks ?? 0} tasks`)
 } else {
   fail(`Unknown command: ${command}`)
 }
