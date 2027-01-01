@@ -377,9 +377,9 @@ function NearMePageInner({ initialQuery = "", initialMetro = "", initialCategory
         <div className="mt-6">
           <div className="mb-5 flex items-center justify-between">
             <div>
-              <h2 className="text-[28px] font-[700]" style={{ letterSpacing: "-1px", color: "var(--ink)" }}>
+              <h1 className="text-[28px] font-[700]" style={{ letterSpacing: "-1px", color: "var(--ink)" }}>
                 {selectedCatDef?.icon} {selectedCatDef?.display || selectedCategory}
-              </h2>
+              </h1>
               <p className="mt-1 text-[14px]" style={{ color: "var(--muted)" }}>
                 {metro ? `Listings in ${metroLabel}` : "Listings across all metros"}
               </p>

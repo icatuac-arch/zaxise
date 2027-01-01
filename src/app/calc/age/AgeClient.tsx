@@ -6,7 +6,7 @@ function getPTToday(): Date {
   // Build a Date from PT year/month/day to avoid UTC drift (server is UTC, PT is UTC-8)
   const ptStr = new Date().toLocaleDateString("en-US", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" });
   const [m, d, y] = ptStr.split("/").map(Number);
-  return new Date(y, m - 1, d, 12, 0, 0); // noon to avoid any edge
+  return new Date(y, m - 1, d, 0, 0, 0); // midnight PT date
 }
 
 export default function AgePage() {

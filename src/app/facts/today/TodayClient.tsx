@@ -1083,9 +1083,9 @@ export default function TodayPage() {
         <p className="font-mono text-xs uppercase tracking-[0.14em] mb-2" style={{ color: 'var(--ink-soft)' }}>
           {isToday ? 'Today in History' : 'On This Day'}
         </p>
-        <h1 className="font-display text-3xl md:text-4xl font-bold tracking-tight">
+        <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight">
           {formatDate(month, day)}
-        </h1>
+        </h2>
       </div>
 
       {entry ? (
