@@ -108,48 +108,72 @@ async function NearMeSearchSSR({ searchParams }: { searchParams: Promise<Record<
     if (!url || !key) return null;
 
     const sb = createClient(url, key);
-    // Map slug to DB category name
-    const SLUG_MAP: Record<string, string[]> = {
-      "electronics-repair": ["Electronics & Repair"],
-      "food-grocery": ["Food & Grocery"],
-      "kids-learning": ["Kids & Learning"],
-      "health-wellness": ["Health & Wellness"],
-      "health": ["Health & Wellness"],
-      "money-legal": ["Money, Legal & Documents"],
-      "travel-india": ["Travel & India Connect"],
-      "wedding-events": ["Wedding & Events"],
-      "home-daily": ["Home & Daily Life"],
-      "electronics": ["Electronics & Repair"],
-      "real-estate": ["Real Estate"],
-      "beauty": ["Beauty & Personal"],
-      "faith-community": ["Faith & Community"],
-      "education": ["Education Institutes"],
+    // Map slug AND display-name to DB category name + canonical slug
+    const SLUG_MAP: Record<string, { dbNames: string[]; slug: string }> = {
+      "electronics-repair": { dbNames: ["Electronics & Repair"], slug: "electronics-repair" },
+      "food-grocery": { dbNames: ["Food & Grocery"], slug: "food-grocery" },
+      "kids-learning": { dbNames: ["Kids & Learning"], slug: "kids-learning" },
+      "health-wellness": { dbNames: ["Health & Wellness"], slug: "health-wellness" },
+      "health": { dbNames: ["Health & Wellness"], slug: "health-wellness" },
+      "money-legal": { dbNames: ["Money, Legal & Documents"], slug: "money-legal" },
+      "travel-india": { dbNames: ["Travel & India Connect"], slug: "travel-india" },
+      "wedding-events": { dbNames: ["Wedding & Events"], slug: "wedding-events" },
+      "home-daily": { dbNames: ["Home & Daily Life"], slug: "home-daily" },
+      "electronics": { dbNames: ["Electronics & Repair"], slug: "electronics-repair" },
+      "real-estate": { dbNames: ["Real Estate"], slug: "real-estate" },
+      "beauty": { dbNames: ["Beauty & Personal"], slug: "beauty" },
+      "faith-community": { dbNames: ["Faith & Community"], slug: "faith-community" },
+      "education": { dbNames: ["Education Institutes"], slug: "education" },
+      // Display-name aliases (URL-encoded spaces/special chars)
+      "Electronics & Repair": { dbNames: ["Electronics & Repair"], slug: "electronics-repair" },
+      "Food & Grocery": { dbNames: ["Food & Grocery"], slug: "food-grocery" },
+      "Kids & Learning": { dbNames: ["Kids & Learning"], slug: "kids-learning" },
+      "Health & Wellness": { dbNames: ["Health & Wellness"], slug: "health-wellness" },
+      "Money, Legal & Documents": { dbNames: ["Money, Legal & Documents"], slug: "money-legal" },
+      "Travel & India Connect": { dbNames: ["Travel & India Connect"], slug: "travel-india" },
+      "Wedding & Events": { dbNames: ["Wedding & Events"], slug: "wedding-events" },
+      "Home & Daily Life": { dbNames: ["Home & Daily Life"], slug: "home-daily" },
+      "Real Estate": { dbNames: ["Real Estate"], slug: "real-estate" },
+      "Beauty & Personal": { dbNames: ["Beauty & Personal"], slug: "beauty" },
+      "Faith & Community": { dbNames: ["Faith & Community"], slug: "faith-community" },
+      "Education Institutes": { dbNames: ["Education Institutes"], slug: "education" },
     };
-    const dbCats = SLUG_MAP[category];
-    if (!dbCats) return null;
+    const mapping = SLUG_MAP[category];
+    if (!mapping) {
+      // Bogus category — show empty state
+      return (
+        <div className="mx-auto max-w-[1512px] px-5 py-10 text-center">
+          <p className="text-lg font-bold mb-2" style={{ color: "var(--ink)" }}>No category &ldquo;{category}&rdquo; found</p>
+          <p className="text-sm" style={{ color: "var(--muted)" }}>Try browsing all categories on the <Link href="/near-me">Near Me</Link> page.</p>
+        </div>
+      );
+    }
+    const { dbNames: dbCats, slug: canonicalSlug } = mapping;
 
     // Get total count
-    let countQ = sb.from("classifieds").select("id", { count: "exact", head: true }).in("category", dbCats);
+    let countQ = sb.from("classifieds").select("id", { count: "exact", head: true }).in("category", dbCats).is("retired_at", null);
     if (metro) countQ = countQ.eq("metro", metro);
     const { count: totalCount } = await countQ;
 
-    let q = sb.from("classifieds").select("id, business_name, category, city, state, phone").in("category", dbCats).limit(12);
+    let q = sb.from("classifieds").select("id, business_name, category, city, state, phone").in("category", dbCats).is("retired_at", null).limit(12);
     if (metro) q = q.eq("metro", metro);
     const { data } = await q;
     if (!data?.length) return (
       <div className="mx-auto max-w-[1512px] px-5 py-10 text-center">
-        <h1 className="text-xl font-bold mb-2" style={{ color: "var(--ink)" }}>No listings in {category.replace(/-/g, " ")}{metro ? ` (${metro})` : ""}</h1>
+        <p className="text-lg font-bold mb-2" style={{ color: "var(--ink)" }}>No listings in {dbCats[0]}{metro ? ` (${metro})` : ""}</p>
         <p className="text-sm" style={{ color: "var(--muted)" }}>Try browsing all categories or selecting a different metro.</p>
       </div>
     );
 
     const displayCat = dbCats[0];
+    const count = totalCount ?? data.length;
     return (
       <div className="mx-auto max-w-[1512px] px-5 py-6">
-        <h1 className="text-2xl font-bold mb-2" style={{ color: "var(--ink)" }}>{displayCat}</h1>
+        {/* SSR heading — use div not H1 since NearMeClient renders the H1 */}
+        <div className="text-2xl font-bold mb-2" style={{ color: "var(--ink)" }}>{displayCat}</div>
         <p className="text-sm mb-4" style={{ color: "var(--muted)" }}>
-          {totalCount ?? data.length} listing{(totalCount ?? data.length) !== 1 ? "s" : ""}{metro ? ` in ${metro}` : " across all metros"}
-          {(totalCount ?? 0) > 12 && ` · Showing first 12`}
+          {count} {count !== 1 ? "listings" : "listing"}{metro ? ` in ${metro}` : " across all metros"}
+          {count > 12 && " · Showing first 12"}
         </p>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {data.map((l) => (
