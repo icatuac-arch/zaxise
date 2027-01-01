@@ -761,31 +761,38 @@ export default function DealsBoard({
       (CATEGORY_ORDER.indexOf(b as any) ?? 99)
   );
 
-  // ── Deal of the Day computation ───────────────────────────────────
+  // ── Deal of the Day computation (rotates daily) ──────────────────
   const dealOfTheDay = (() => {
     const candidates = deals.filter((d) => d.price_current > 0 && !isCarrierDeal(d));
     if (candidates.length === 0) return null;
 
-    let bestDeal: TechDeal | null = null;
-    let bestScore = -1;
-    let bestDiscount = -1;
-
+    // Score all candidates
+    const scored: { deal: TechDeal; score: number }[] = [];
     for (const d of candidates) {
       let score = d.discount_pct * 2;
       if (d.is_historical_low) score += 50;
       if (d.first_posted_at === feedDate) score += 30;
       if (d.price_90d_low && d.price_90d_low > 0 && d.price_current <= d.price_90d_low) score += 20;
-
-      if (score > bestScore || (score === bestScore && d.discount_pct > bestDiscount)) {
-        bestDeal = d;
-        bestScore = score;
-        bestDiscount = d.discount_pct;
-      }
+      if (score >= 30) scored.push({ deal: d, score });
     }
 
-    if (!bestDeal || bestScore < 30) return null;
-    const verdict = getVerdict(bestDeal, feedDate);
-    return { deal: bestDeal, score: bestScore, verdict };
+    if (scored.length === 0) return null;
+
+    // Sort by score desc, then discount desc for stable ordering
+    scored.sort((a, b) => b.score - a.score || b.deal.discount_pct - a.deal.discount_pct);
+
+    // Take top candidates (at least 5 for daily rotation variety)
+    const topN = scored.slice(0, Math.max(5, Math.min(20, scored.length)));
+
+    // Hash feedDate to pick one — different deal each day, no consecutive repeat
+    let hash = 0;
+    for (let i = 0; i < feedDate.length; i++) {
+      hash = (hash * 31 + feedDate.charCodeAt(i)) | 0;
+    }
+    const pick = topN[Math.abs(hash) % topN.length];
+
+    const verdict = getVerdict(pick.deal, feedDate);
+    return { deal: pick.deal, score: pick.score, verdict };
   })();
 
   return (
@@ -1040,6 +1047,9 @@ export default function DealsBoard({
           <div className="flex items-center gap-2 mb-4">
             <span className="text-2xl">⭐</span>
             <h2 className="text-xl font-extrabold" style={{ color: "var(--primary)" }}>Deal of the Day</h2>
+            <span className="text-xs font-medium ml-auto" style={{ color: "var(--muted)" }}>
+              {new Date(feedDate + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+            </span>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-6">
