@@ -12,7 +12,9 @@ interface SendArgs {
 }
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
-const EMAIL_FROM = process.env.EMAIL_FROM || "Jayoti <noreply@jayoti.com>";
+// Use indianprograms.com domain until jayoti.com is verified in Resend
+// Switch to noreply@jayoti.com when domain is configured (config-only change)
+const EMAIL_FROM = process.env.EMAIL_FROM || "Jayoti <noreply@indianprograms.com>";
 
 export async function sendEmail(args: SendArgs): Promise<{ ok: boolean; error?: string }> {
   if (!RESEND_API_KEY) {

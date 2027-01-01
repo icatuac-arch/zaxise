@@ -105,14 +105,14 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
     dates: {
       movable: {
         2026: { start: "03-03", end: "03-04" },
-        2027: { start: "03-14", end: "03-15" },
-        2028: { start: "03-02", end: "03-03" },
+        2027: { start: "03-21", end: "03-22" },
+        2028: { start: "03-10", end: "03-11" },
       },
     },
     heroes: [
-      "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1603228254119-e6a4d095dc59?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1663154048558-2510385fee89?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1489993360877-883980cc7333?w=1600&h=900&fit=crop",
     ],
     gradient: "linear-gradient(135deg, rgba(255,23,68,0.7), rgba(0,230,118,0.6), rgba(41,121,255,0.7))",
     textColor: "#ffffff",
@@ -144,9 +144,9 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
     nativeGreeting: "गणपती बाप्पा मोरया!",
     dates: {
       movable: {
-        2026: { start: "08-17", end: "08-27" },
-        2027: { start: "08-27", end: "09-06" },
-        2028: { start: "08-16", end: "08-26" },
+        2026: { start: "09-14", end: "09-24" },
+        2027: { start: "09-04", end: "09-14" },
+        2028: { start: "08-23", end: "09-02" },
       },
     },
     heroes: [
@@ -167,9 +167,9 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
     nativeGreeting: "शुभ दीपावली 🪔✨",
     dates: {
       movable: {
-        2026: { start: "10-10", end: "10-14" },
-        2027: { start: "10-20", end: "10-24" },
-        2028: { start: "11-07", end: "11-11" },
+        2026: { start: "11-06", end: "11-10" },
+        2027: { start: "10-27", end: "10-31" },
+        2028: { start: "10-15", end: "10-19" },
       },
     },
     heroes: [
@@ -187,7 +187,7 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
     id: "mlk-day",
     name: "Martin Luther King Jr. Day",
     greeting: "Honoring the dream of equality and justice.",
-    dates: { fixed: { start: "01-20", end: "01-20" } }, // 2025: Jan 20
+    dates: { movable: { 2026: { start: "01-19", end: "01-19" }, 2027: { start: "01-18", end: "01-18" }, 2028: { start: "01-17", end: "01-17" } } }, // 2025: Jan 20
     heroes: [
       "https://images.unsplash.com/photo-1617292793731-a12d8b6ac145?w=1600&h=900&fit=crop",
       "https://images.unsplash.com/photo-1625065857066-2a56100c9f82?w=1600&h=900&fit=crop",
@@ -357,13 +357,13 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
       "https://images.unsplash.com/photo-1468581264429-2548ef9eb732?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,215,0,0.85), rgba(255,102,0,0.75))", textColor: "#ffffff", tone: "festive", priority: 65 },
   // ── Raksha Bandhan (movable) ──
-  { id: "raksha-bandhan", name: "Happy Raksha Bandhan!", greeting: "Celebrating the beautiful bond between siblings.", nativeGreeting: "रक्षाबंधनाच्या शुभेच्छा", dates: { movable: { 2026: { start: "07-30", end: "07-30" }, 2027: { start: "08-09", end: "08-09" }, 2028: { start: "07-28", end: "07-28" } } }, heroes: [
+  { id: "raksha-bandhan", name: "Happy Raksha Bandhan!", greeting: "Celebrating the beautiful bond between siblings.", nativeGreeting: "रक्षाबंधनाच्या शुभेच्छा", dates: { movable: { 2026: { start: "08-28", end: "08-28" }, 2027: { start: "08-17", end: "08-17" }, 2028: { start: "08-06", end: "08-06" } } }, heroes: [
       "https://images.unsplash.com/photo-1503614472-8c93d56e92ce?w=1600&h=900&fit=crop",
       "https://images.unsplash.com/photo-1507699622108-4be3abd695ad?w=1600&h=900&fit=crop",
       "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,105,180,0.85), rgba(255,215,0,0.7))", textColor: "#ffffff", tone: "festive", priority: 70 },
   // ── Janmashtami (movable) ──
-  { id: "janmashtami", name: "Happy Janmashtami!", greeting: "Celebrating the birth of Lord Krishna.", nativeGreeting: "जन्माष्टमी की शुभकामनाएँ", dates: { movable: { 2026: { start: "08-05", end: "08-05" }, 2027: { start: "08-16", end: "08-16" }, 2028: { start: "08-05", end: "08-05" } } }, heroes: [
+  { id: "janmashtami", name: "Happy Janmashtami!", greeting: "Celebrating the birth of Lord Krishna.", nativeGreeting: "जन्माष्टमी की शुभकामनाएँ", dates: { movable: { 2026: { start: "08-14", end: "08-14" }, 2027: { start: "09-02", end: "09-02" }, 2028: { start: "08-22", end: "08-22" } } }, heroes: [
       "https://images.unsplash.com/photo-1498931299472-f7a63a5a1cfa?w=1600&h=900&fit=crop",
       "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1600&h=900&fit=crop",
       "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&h=900&fit=crop",
@@ -381,25 +381,25 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
       "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(0,40,104,0.85), rgba(191,10,48,0.75))", textColor: "#ffffff", tone: "festive", priority: 55 },
   // ── Navratri (movable) ──
-  { id: "navratri", name: "Happy Navratri!", greeting: "Nine nights of devotion, dance, and celebration.", nativeGreeting: "नवरात्री की शुभकामनाएँ", dates: { movable: { 2026: { start: "10-02", end: "10-11" }, 2027: { start: "09-22", end: "10-01" }, 2028: { start: "10-10", end: "10-19" } } }, heroes: [
+  { id: "navratri", name: "Happy Navratri!", greeting: "Nine nights of devotion, dance, and celebration.", nativeGreeting: "नवरात्री की शुभकामनाएँ", dates: { movable: { 2026: { start: "10-11", end: "10-20" }, 2027: { start: "09-30", end: "10-09" }, 2028: { start: "09-20", end: "09-29" } } }, heroes: [
       "https://images.unsplash.com/photo-1645264090488-a019de493023?w=1600&h=900&fit=crop",
       "https://images.unsplash.com/photo-1650709244890-cc35b30d8036?w=1600&h=900&fit=crop",
       "https://images.unsplash.com/photo-1653794055695-4aad1194b889?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,23,68,0.8), rgba(213,0,249,0.7), rgba(0,230,118,0.6))", textColor: "#ffffff", tone: "festive", priority: 80 },
   // ── Durga Puja (movable) ──
-  { id: "durga-puja", name: "Happy Durga Puja!", greeting: "Celebrating the triumph of good over evil.", nativeGreeting: "শুভ দুর্গাপূজা!", dates: { movable: { 2026: { start: "10-08", end: "10-12" }, 2027: { start: "09-28", end: "10-02" }, 2028: { start: "10-16", end: "10-20" } } }, heroes: [
+  { id: "durga-puja", name: "Happy Durga Puja!", greeting: "Celebrating the triumph of good over evil.", nativeGreeting: "শুভ দুর্গাপূজা!", dates: { movable: { 2026: { start: "10-17", end: "10-21" }, 2027: { start: "10-06", end: "10-10" }, 2028: { start: "09-26", end: "09-30" } } }, heroes: [
       "https://images.unsplash.com/photo-1759463191632-90844233c9ea?w=1600&h=900&fit=crop",
       "https://images.unsplash.com/photo-1728750752779-84c51771d3bc?w=1600&h=900&fit=crop",
       "https://images.unsplash.com/photo-1725387307332-17e82fe39906?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(220,20,60,0.85), rgba(255,215,0,0.7))", textColor: "#ffffff", tone: "festive", priority: 80 },
   // ── Dussehra (movable) ──
-  { id: "dussehra", name: "Happy Dussehra!", greeting: "Victory of good over evil — Jai Shri Ram!", nativeGreeting: "विजयादशमी की शुभकामनाएँ", dates: { movable: { 2026: { start: "10-12", end: "10-12" }, 2027: { start: "10-02", end: "10-02" }, 2028: { start: "10-20", end: "10-20" } } }, heroes: [
+  { id: "dussehra", name: "Happy Dussehra!", greeting: "Victory of good over evil — Jai Shri Ram!", nativeGreeting: "विजयादशमी की शुभकामनाएँ", dates: { movable: { 2026: { start: "10-20", end: "10-20" }, 2027: { start: "10-09", end: "10-09" }, 2028: { start: "09-29", end: "09-29" } } }, heroes: [
       "https://images.unsplash.com/photo-1444080748397-f442aa95c3e5?w=1600&h=900&fit=crop",
       "https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?w=1600&h=900&fit=crop",
       "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,102,0,0.85), rgba(255,215,0,0.7))", textColor: "#ffffff", tone: "festive", priority: 80 },
   // ── Bhai Dooj (movable, 2 days after Diwali) ──
-  { id: "bhai-dooj", name: "Happy Bhai Dooj!", greeting: "Celebrating the bond of brothers and sisters.", nativeGreeting: "भाई दूज की शुभकामनाएँ", dates: { movable: { 2026: { start: "10-15", end: "10-15" }, 2027: { start: "10-25", end: "10-25" }, 2028: { start: "11-12", end: "11-12" } } }, heroes: [
+  { id: "bhai-dooj", name: "Happy Bhai Dooj!", greeting: "Celebrating the bond of brothers and sisters.", nativeGreeting: "भाई दूज की शुभकामनाएँ", dates: { movable: { 2026: { start: "11-11", end: "11-11" }, 2027: { start: "10-31", end: "10-31" }, 2028: { start: "10-20", end: "10-20" } } }, heroes: [
       "https://images.unsplash.com/photo-1659907521212-8bbdfa688aa6?w=1600&h=900&fit=crop",
       "https://images.unsplash.com/photo-1784286542139-b4904d8117b7?w=1600&h=900&fit=crop",
       "https://images.unsplash.com/photo-1629649213060-4874f8f6bce3?w=1600&h=900&fit=crop",
