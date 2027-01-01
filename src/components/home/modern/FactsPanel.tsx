@@ -122,7 +122,7 @@ export default function FactsPanel() {
                   {fact.category}
                 </span>
               )}
-              <span className="text-[11px]" style={{ color: "rgba(255,255,255,0.45)" }}>40,000+ facts</span>
+              <span className="text-[11px]" style={{ color: "rgba(255,255,255,0.45)" }}>42,000+ facts</span>
             </div>
             <div className="flex items-center gap-3">
               <button

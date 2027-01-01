@@ -187,7 +187,7 @@ export const products: Product[] = [
   {
     id: "didyouknow",
     name: "Did You Know",
-    tagline: "40,000+ Amazing Facts",
+    tagline: "42,000+ Amazing Facts",
     description:
       "Explore a universe of trivia across 40 categories with immersive themes, quizzes, difficulty levels, and streak tracking.",
     icon: Brain,

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 const SECTIONS = [
   {
     title: "Did You Know",
-    desc: "40,000+ facts across every topic imaginable. Quiz yourself, explore by category, or just be surprised.",
+    desc: "42,000+ facts across every topic imaginable. Quiz yourself, explore by category, or just be surprised.",
     href: "/facts",
     icon: "💡",
     links: [

@@ -270,7 +270,7 @@ function BrowseContent() {
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 opacity-50" style={{ color: "var(--muted, #aaa)" }} />
             <input
               type="text"
-              placeholder="&#128269; Search 40,000+ facts..."
+              placeholder="&#128269; Search 42,000+ facts..."
               value={searchInput}
               onChange={(e) => { setSearchInput(e.target.value); if (e.target.value) setCategory("All"); }}
               className="w-full pl-12 pr-4 py-4 rounded-2xl text-lg font-medium focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all placeholder:text-gray-400"
