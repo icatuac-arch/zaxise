@@ -1,18 +1,23 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
+import { validateApiKey } from "@/lib/auth";
 
 /**
  * GET /api/v1/claud-status
  * Read-only heartbeat/status for Claud (Claude Code agent).
- * Protected: requires ?key= matching SUPABASE_SERVICE_ROLE_KEY prefix (first 12 chars).
+ * Auth: X-API-Key header (same as /api/messages) OR ?key= with service key prefix.
  */
 export async function GET(req: NextRequest) {
-  const key = req.nextUrl.searchParams.get("key");
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
-  const authToken = serviceKey.slice(0, 12);
-
-  if (!key || key !== authToken) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  // Try X-API-Key header first (Gundya/Bhaskar's shared key)
+  const apiKeyAuth = await validateApiKey(req);
+  if (!apiKeyAuth.valid) {
+    // Fallback: ?key= with service key prefix (Claud's own auth)
+    const key = req.nextUrl.searchParams.get("key");
+    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+    const authToken = serviceKey.slice(0, 12);
+    if (!key || key !== authToken) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
   }
 
   const sb = getSupabaseAdmin();
