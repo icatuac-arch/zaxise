@@ -1039,10 +1039,11 @@ function getDayEntry(month: number, day: number): DayEntry | undefined {
 }
 
 function formatDate(month: number, day: number, year?: number): string {
-  // Use PT year if none provided, and format in PT timezone to avoid UTC weekday mismatch
+  // Use PT year if none provided
   const ptYear = year || Number(new Date().toLocaleDateString("en-US", { timeZone: "America/Los_Angeles", year: "numeric" }));
-  const d = new Date(ptYear, month - 1, day);
-  return d.toLocaleDateString('en-US', { timeZone: "America/Los_Angeles", weekday: 'long', month: 'long', day: 'numeric' })
+  // Use Date.UTC with noon to avoid timezone day-shift (server is UTC, PT is UTC-8)
+  const d = new Date(Date.UTC(ptYear, month - 1, day, 12, 0, 0));
+  return d.toLocaleDateString('en-US', { timeZone: "UTC", weekday: 'long', month: 'long', day: 'numeric' })
 }
 
 function adjacentDay(month: number, day: number, delta: number): { month: number; day: number } {
