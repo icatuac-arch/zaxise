@@ -64,7 +64,7 @@ export default function FestivalHero() {
   return (
     <section
       className="relative overflow-hidden"
-      style={{ minHeight: "clamp(280px, 40vw, 420px)" }}
+      style={{ minHeight: "clamp(280px, 40vw, 420px)", background: "var(--dark)", zIndex: 10, isolation: "isolate" }}
     >
       {/* Background image */}
       <div className="absolute inset-0">
