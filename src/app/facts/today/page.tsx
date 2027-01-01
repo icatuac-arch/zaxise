@@ -49,7 +49,7 @@ async function TodaySSR() {
 export default function TodayPage() {
   return (
     <>
-      <Suspense fallback={<div className="max-w-3xl mx-auto px-4 py-8"><h1 className="text-3xl font-bold mb-4" style={{ color: "var(--ink)" }}>Today&apos;s Facts</h1><div className="animate-pulse h-32 rounded-2xl" style={{ background: "var(--line)" }} /></div>}>
+      <Suspense fallback={<div className="max-w-3xl mx-auto px-4 py-8"><div className="animate-pulse h-32 rounded-2xl" style={{ background: "var(--line)" }} /></div>}>
         <TodaySSR />
       </Suspense>
       <Suspense fallback={null}>
