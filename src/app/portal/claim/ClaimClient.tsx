@@ -27,14 +27,21 @@ export default function ClaimClient() {
   const [verifying, setVerifying] = useState(false);
   const [verifyResult, setVerifyResult] = useState<{ ok: boolean; message: string } | null>(null);
 
+  const [searchError, setSearchError] = useState("");
+  const [searched, setSearched] = useState(false);
+
   const searchBusinesses = async () => {
     if (search.length < 2) return;
     setSearching(true);
+    setSearchError("");
+    setSearched(true);
     try {
-      const res = await fetch(`/api/v1/places?q=${encodeURIComponent(search)}&metro=all&limit=10`);
+      const res = await fetch(`/api/v1/places?q=${encodeURIComponent(search)}&limit=10`);
       const data = await res.json();
+      if (!res.ok) { setSearchError(data.error?.message || "Search failed"); setResults([]); return; }
       setResults(data.data || []);
     } catch {
+      setSearchError("Network error. Please try again.");
       setResults([]);
     } finally {
       setSearching(false);
@@ -120,6 +127,19 @@ export default function ClaimClient() {
               {searching ? "Searching..." : "Search"}
             </button>
           </div>
+
+          {searchError && (
+            <div className="rounded-xl border p-4 mt-2" style={{ borderColor: "#ef4444", background: "#fef2f2" }}>
+              <p className="text-sm" style={{ color: "#ef4444" }}>{searchError}</p>
+            </div>
+          )}
+
+          {searched && !searching && results.length === 0 && !searchError && (
+            <div className="rounded-xl border p-6 mt-2 text-center" style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
+              <p className="text-sm font-semibold mb-1" style={{ color: "var(--ink)" }}>No businesses found for &ldquo;{search}&rdquo;</p>
+              <p className="text-xs" style={{ color: "var(--muted)" }}>Try a different name or check the spelling.</p>
+            </div>
+          )}
 
           {results.length > 0 && (
             <div className="space-y-2">

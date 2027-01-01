@@ -101,14 +101,14 @@ export async function GET(request: NextRequest) {
   }
   const limit = Math.min(rawLimit || 50, 200);
 
-  if (!rawMetro) {
+  if (!rawMetro && !q) {
     return NextResponse.json(
-      { data: null, error: { code: "MISSING_METRO", message: "metro parameter is required" } },
+      { data: null, error: { code: "MISSING_PARAM", message: "metro or q parameter is required" } },
       { status: 400 }
     );
   }
 
-  const metro = normalizeMetro(rawMetro);
+  const metro = rawMetro ? normalizeMetro(rawMetro) : null;
   const dbCategories = category ? resolveCategory(category) : null;
 
   const sb = getSupabaseAdmin();
@@ -116,8 +116,8 @@ export async function GET(request: NextRequest) {
   // 1. Get stable total count (without cursor) so it doesn't change per page
   let totalQuery = sb
     .from("classifieds")
-    .select("id", { count: "exact", head: true })
-    .eq("metro", metro);
+    .select("id", { count: "exact", head: true });
+  if (metro) totalQuery = totalQuery.eq("metro", metro);
   if (dbCategories) {
     totalQuery = totalQuery.in("category", dbCategories);
   } else if (category) {
@@ -142,10 +142,10 @@ export async function GET(request: NextRequest) {
   // 2. Fetch page of data — order by id for stable keyset pagination
   let query = sb
     .from("classifieds")
-    .select("id, business_name, category, subcategory, metro, city, state, address, phone, email, website, description, services_offered, languages_spoken, hours, price_range, image_url, logo_url, verified, last_verified_at")
-    .eq("metro", metro)
+    .select("id, business_name, category, subcategory, metro, city, state, address, phone, email, website, description, services_offered, languages_spoken, hours, price_range, image_url, logo_url, verified, last_verified_at, claimed_by")
     .order("id")
     .limit(limit);
+  if (metro) query = query.eq("metro", metro);
 
   if (dbCategories) {
     query = query.in("category", dbCategories);
