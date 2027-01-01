@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next'
 import fs from 'fs'
 import path from 'path'
 import { COUNTRIES } from '@/data/travel/destinations'
+import { METROS } from '@/data/classifieds'
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://zaxise.vercel.app'
 
@@ -124,7 +125,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  // 4. Deduplicate by URL
+  // 4. Add category x metro near-me SEO pages
+  const NEAR_ME_CATEGORIES = [
+    "food-grocery", "kids-learning", "health-wellness", "money-legal",
+    "travel-india", "wedding-events", "home-daily", "electronics-repair",
+    "real-estate", "beauty", "faith-community", "education",
+  ];
+  for (const cat of NEAR_ME_CATEGORIES) {
+    for (const m of METROS) {
+      entries.push({
+        url: `${BASE_URL}/near-me/${cat}/${m.slug}`,
+        changeFrequency: 'weekly',
+        priority: 0.6,
+      });
+    }
+  }
+
+  // 5. Deduplicate by URL
   const seen = new Set<string>()
   const deduped: MetadataRoute.Sitemap = []
   for (const entry of entries) {
