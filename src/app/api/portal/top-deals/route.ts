@@ -79,8 +79,8 @@ export async function GET() {
     dealOfDay = topN[Math.abs(hash) % topN.length]
   }
 
-  // Top deals = ALL non-carrier deals except deal of the day (for carousel + quicksearch, up to 100)
-  const topDeals = scored.filter(d => d.id !== dealOfDay?.id).slice(0, 100)
+  // Top deals = ALL non-carrier deals except deal of the day (for quicksearch coverage)
+  const topDeals = scored.filter(d => d.id !== dealOfDay?.id)
 
   // Extract unique categories for filtering
   const categories = [...new Set(allDeals.map(d => d.category).filter(Boolean))].sort()
