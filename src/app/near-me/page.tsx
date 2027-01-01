@@ -18,30 +18,37 @@ async function ServerSearchResults({ query, metro }: { query: string; metro: str
 
   const sb = createClient(url, key);
   const words = query.split(/\s+/).filter(w => w.length >= 2);
-  // Build OR filter: match each word in business_name OR category OR description
-  const filters = words.flatMap(w => [
+  const queryLower = query.toLowerCase();
+  const cols = "id, business_name, category, city, state, phone";
+
+  // Two parallel queries: exact/phrase matches + word-level matches
+  const phrasePattern = `%${query}%`;
+  const wordFilters = words.flatMap(w => [
     `business_name.ilike.%${w}%`,
     `category.ilike.%${w}%`,
     `description.ilike.%${w}%`,
   ]);
-  let dbq = sb.from("classifieds").select("id, business_name, category, city, state, phone").or(filters.join(",")).is("retired_at", null).limit(50);
-  if (metro) dbq = dbq.eq("metro", metro);
-  const { data: rawData } = await dbq;
 
-  // Rank results: exact name match > phrase match > all-words match > single-word match
-  const queryLower = query.toLowerCase();
-  const data = (rawData || []).sort((a, b) => {
+  let exactQ = sb.from("classifieds").select(cols).ilike("business_name", phrasePattern).is("retired_at", null).limit(10);
+  let wordQ = sb.from("classifieds").select(cols).or(wordFilters.join(",")).is("retired_at", null).limit(50);
+  if (metro) { exactQ = exactQ.eq("metro", metro); wordQ = wordQ.eq("metro", metro); }
+
+  const [{ data: exactData }, { data: wordData }] = await Promise.all([exactQ, wordQ]);
+
+  // Merge and deduplicate (exact matches first)
+  const seen = new Set<string>();
+  const merged: typeof exactData = [];
+  for (const row of [...(exactData || []), ...(wordData || [])]) {
+    if (!seen.has(row.id)) { seen.add(row.id); merged.push(row); }
+  }
+
+  // Rank: exact name > phrase in name > all words in name > any word match
+  const data = merged.sort((a, b) => {
     const aName = a.business_name.toLowerCase();
     const bName = b.business_name.toLowerCase();
-    // Exact name match
-    const aExact = aName === queryLower ? 4 : aName.includes(queryLower) ? 3 : 0;
-    const bExact = bName === queryLower ? 4 : bName.includes(queryLower) ? 3 : 0;
-    if (aExact !== bExact) return bExact - aExact;
-    // All words present in name
-    const aAllWords = words.every(w => aName.includes(w.toLowerCase())) ? 2 : 0;
-    const bAllWords = words.every(w => bName.includes(w.toLowerCase())) ? 2 : 0;
-    if (aAllWords !== bAllWords) return bAllWords - aAllWords;
-    return 0;
+    const aScore = aName === queryLower ? 4 : aName.includes(queryLower) ? 3 : words.every(w => aName.includes(w.toLowerCase())) ? 2 : 0;
+    const bScore = bName === queryLower ? 4 : bName.includes(queryLower) ? 3 : words.every(w => bName.includes(w.toLowerCase())) ? 2 : 0;
+    return bScore - aScore;
   }).slice(0, 12);
   if (!data?.length) {
     return (
