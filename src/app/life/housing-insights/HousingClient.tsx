@@ -35,7 +35,8 @@ export default function HousingInsightsPage() {
   const [insights, setInsights] = useState<Insight[]>([]);
   const [total, setTotal] = useState(0);
   const [source, setSource] = useState<"metro" | "national">("metro");
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
+  const [hasFetched, setHasFetched] = useState(false);
 
   useEffect(() => {
     setLoading(true);
@@ -51,7 +52,7 @@ export default function HousingInsightsPage() {
         setSource(d.source || "metro");
       })
       .catch(() => {})
-      .finally(() => setLoading(false));
+      .finally(() => { setLoading(false); setHasFetched(true); });
   }, [metro]);
 
   return (
@@ -72,6 +73,8 @@ export default function HousingInsightsPage() {
       <p className="mt-2 max-w-xl text-[16px]" style={{ color: "var(--muted)" }}>
         {loading
           ? "Loading housing insights..."
+          : !hasFetched
+          ? "Data-driven housing insights. Set your metro for local data."
           : metro
           ? `${total} data-driven housing insights for ${metroLabel}.`
           : `${total} national housing insights. Set your metro for local data.`}
@@ -84,7 +87,7 @@ export default function HousingInsightsPage() {
         <div className="mt-10 flex items-center gap-2 text-[14px]" style={{ color: "var(--muted)" }}>
           Loading insights&hellip;
         </div>
-      ) : insights.length === 0 ? (
+      ) : !hasFetched ? null : insights.length === 0 ? (
         <div className="mt-10 text-[14px]" style={{ color: "var(--muted)" }}>
           No housing insights available yet. Check back soon.
         </div>

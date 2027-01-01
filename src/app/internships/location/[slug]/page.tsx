@@ -41,10 +41,29 @@ const WORK_MODE_COLORS: Record<string, string> = { onsite: "bg-blue-50 text-blue
 
 /* ---------- metadata ---------- */
 
-export const metadata: Metadata = {
-  title: "Internships by Location",
-  description: "Browse internship opportunities by city. Apply directly with verified links.",
-};
+function slugToLocationName(slug: string): string {
+  const parts = slug.split("-");
+  if (parts.length >= 2) {
+    const lastPart = parts[parts.length - 1].toUpperCase();
+    if (lastPart.length === 2) {
+      const cityParts = parts.slice(0, -1);
+      return cityParts.map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ") + ", " + lastPart;
+    }
+  }
+  if (slug === "multiple-locations") return "Multiple Locations";
+  if (slug === "remote") return "Remote";
+  return slug.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const name = slugToLocationName(slug);
+  return {
+    title: `Internships in ${name} — Jayoti`,
+    description: `Browse internship opportunities in ${name}. Apply directly with verified links, updated daily.`,
+    alternates: { canonical: `/internships/location/${slug}` },
+  };
+}
 
 /* ---------- page ---------- */
 
@@ -100,19 +119,8 @@ async function LocationContent({ slug }: { slug: string }) {
   } else if (isBucket) {
     locationName = slug === "multiple-locations" ? "Multiple Locations" : "Remote";
   } else {
-    // Try to derive a human-readable name from the slug (e.g. "los-gatos-ca" → "Los Gatos, CA")
-    const parts = slug.split("-");
-    if (parts.length >= 2) {
-      const lastPart = parts[parts.length - 1].toUpperCase();
-      if (lastPart.length === 2) {
-        const cityParts = parts.slice(0, -1);
-        locationName = cityParts.map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ") + ", " + lastPart;
-      }
-    }
-    // If we still couldn't derive a name, 404
-    if (!locationName) {
-      notFound();
-    }
+    // No postings found for this slug — 404
+    notFound();
   }
 
   // Compute vertical breakdown
@@ -243,7 +251,14 @@ async function LocationPageInner({ params }: { params: Promise<{ slug: string }>
 
 export default function LocationPage(props: { params: Promise<{ slug: string }> }) {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-paper"><div className="py-24 text-center text-muted">Loading location...</div></div>}>
+    <Suspense fallback={
+      <div className="min-h-screen bg-paper">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+          <h1 className="text-3xl font-extrabold" style={{ color: "var(--ink)" }}>Internships by Location</h1>
+          <div className="mt-4 animate-pulse h-24 rounded-xl" style={{ background: "var(--line)" }} />
+        </div>
+      </div>
+    }>
       <LocationPageInner {...props} />
     </Suspense>
   );
