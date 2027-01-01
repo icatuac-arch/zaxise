@@ -24,9 +24,25 @@ async function ServerSearchResults({ query, metro }: { query: string; metro: str
     `category.ilike.%${w}%`,
     `description.ilike.%${w}%`,
   ]);
-  let q = sb.from("classifieds").select("id, business_name, category, city, state, phone").or(filters.join(",")).is("retired_at", null).limit(12);
-  if (metro) q = q.eq("metro", metro);
-  const { data } = await q;
+  let dbq = sb.from("classifieds").select("id, business_name, category, city, state, phone").or(filters.join(",")).is("retired_at", null).limit(50);
+  if (metro) dbq = dbq.eq("metro", metro);
+  const { data: rawData } = await dbq;
+
+  // Rank results: exact name match > phrase match > all-words match > single-word match
+  const queryLower = query.toLowerCase();
+  const data = (rawData || []).sort((a, b) => {
+    const aName = a.business_name.toLowerCase();
+    const bName = b.business_name.toLowerCase();
+    // Exact name match
+    const aExact = aName === queryLower ? 4 : aName.includes(queryLower) ? 3 : 0;
+    const bExact = bName === queryLower ? 4 : bName.includes(queryLower) ? 3 : 0;
+    if (aExact !== bExact) return bExact - aExact;
+    // All words present in name
+    const aAllWords = words.every(w => aName.includes(w.toLowerCase())) ? 2 : 0;
+    const bAllWords = words.every(w => bName.includes(w.toLowerCase())) ? 2 : 0;
+    if (aAllWords !== bAllWords) return bAllWords - aAllWords;
+    return 0;
+  }).slice(0, 12);
   if (!data?.length) {
     return (
       <div className="mx-auto max-w-[1512px] px-5 py-10 text-center">
