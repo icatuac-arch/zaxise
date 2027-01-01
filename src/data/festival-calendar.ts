@@ -55,7 +55,7 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
     dates: { fixed: { start: "01-14", end: "01-15" } },
     heroes: [
       "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1548013146-72479768bada?w=1600&h=900&fit=crop",
       "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&h=900&fit=crop",
     ],
     gradient: "linear-gradient(135deg, rgba(255,153,0,0.8), rgba(255,215,0,0.7))",
@@ -88,8 +88,8 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
     dates: { fixed: { start: "02-14", end: "02-14" } },
     heroes: [
       "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1508361001413-7a9dca21d08a?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1474552226712-ac0f0961a954?w=1600&h=900&fit=crop",
     ],
     gradient: "linear-gradient(135deg, rgba(255,23,68,0.8), rgba(255,64,129,0.7))",
     textColor: "#ffffff",
@@ -112,7 +112,7 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
     heroes: [
       "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?w=1600&h=900&fit=crop",
       "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=1600&h=900&fit=crop",
     ],
     gradient: "linear-gradient(135deg, rgba(255,23,68,0.7), rgba(0,230,118,0.6), rgba(41,121,255,0.7))",
     textColor: "#ffffff",
@@ -127,9 +127,9 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
     nativeGreeting: "स्वातंत्र्य दिनाच्या शुभेच्छा",
     dates: { fixed: { start: "08-15", end: "08-15" } },
     heroes: [
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1587474260584-136574528ed5?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1486299267070-83823f5448dd?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?w=1600&h=900&fit=crop",
     ],
     gradient: "linear-gradient(135deg, rgba(255,153,51,0.85), rgba(19,136,8,0.75))",
     textColor: "#ffffff",
@@ -150,9 +150,9 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
       },
     },
     heroes: [
-      "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1604948501466-4e9c339b9c24?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1513151233558-d860c5398176?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?w=1600&h=900&fit=crop",
     ],
     gradient: "linear-gradient(135deg, rgba(255,69,0,0.85), rgba(255,215,0,0.7))",
     textColor: "#ffffff",
@@ -174,8 +174,8 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
     },
     heroes: [
       "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1604948501466-4e9c339b9c24?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1506485338023-6ce5f36692df?w=1600&h=900&fit=crop",
     ],
     gradient: "linear-gradient(135deg, rgba(255,153,51,0.85), rgba(255,215,0,0.7), rgba(255,102,0,0.8))",
     textColor: "#ffffff",
@@ -189,9 +189,9 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
     greeting: "Honoring the dream of equality and justice.",
     dates: { fixed: { start: "01-20", end: "01-20" } }, // 2025: Jan 20
     heroes: [
-      "https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1534430480872-3498386e7856?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1497032628192-86f99bcd76bc?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1517245386747-bb7dc4ed85d0?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1508672019048-805c876b67e2?w=1600&h=900&fit=crop",
     ],
     gradient: "linear-gradient(135deg, rgba(0,40,104,0.85), rgba(20,20,40,0.8))",
     textColor: "#ffffff",
@@ -205,9 +205,9 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
     greeting: "Celebrating freedom and independence.",
     dates: { fixed: { start: "07-04", end: "07-04" } },
     heroes: [
-      "https://images.unsplash.com/photo-1534430480872-3498386e7856?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1467810563316-b5476525c0f9?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1508433957232-3107f5fd5995?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1569163139599-0f4517e36f51?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1603827457577-609e6f42a45e?w=1600&h=900&fit=crop",
     ],
     gradient: "linear-gradient(135deg, rgba(0,40,104,0.85), rgba(191,10,48,0.75))",
     textColor: "#ffffff",
@@ -222,8 +222,8 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
     dates: { fixed: { start: "10-31", end: "10-31" } },
     heroes: [
       "https://images.unsplash.com/photo-1509557965875-b88c97052f0e?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1508361001413-7a9dca21d08a?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1477414348463-c0eb7f1359b6?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1517495306984-f84210f9daa8?w=1600&h=900&fit=crop",
     ],
     gradient: "linear-gradient(135deg, rgba(255,102,0,0.85), rgba(26,26,26,0.8))",
     textColor: "#FF6600",
@@ -244,8 +244,8 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
     },
     heroes: [
       "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1600&h=900&fit=crop",
     ],
     gradient: "linear-gradient(135deg, rgba(139,69,19,0.85), rgba(210,105,30,0.75))",
     textColor: "#FFD700",
@@ -261,7 +261,7 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
     heroes: [
       "https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=1600&h=900&fit=crop",
       "https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1508361001413-7a9dca21d08a?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=1600&h=900&fit=crop",
     ],
     gradient: "linear-gradient(135deg, rgba(196,30,58,0.85), rgba(45,90,39,0.75))",
     textColor: "#ffffff",
@@ -275,9 +275,9 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
     greeting: "Cheers to new beginnings!",
     dates: { fixed: { start: "12-31", end: "12-31" } },
     heroes: [
-      "https://images.unsplash.com/photo-1467810563316-b5476525c0f9?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1482517967863-00e15c9b44be?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1545622783-b3e021430fee?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1576919228236-a097c32a5cd4?w=1600&h=900&fit=crop",
     ],
     gradient: "linear-gradient(135deg, rgba(26,26,46,0.85), rgba(255,215,0,0.6))",
     textColor: "#FFD700",
@@ -286,135 +286,135 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
   },
   // ── Lohri ──
   { id: "lohri", name: "Happy Lohri!", greeting: "May the Lohri fire burn away all sadness.", nativeGreeting: "लोहड़ी दीयां लख लख वधाईयां", dates: { fixed: { start: "01-13", end: "01-13" } }, heroes: [
-      "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1587474260584-136574528ed5?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,102,0,0.85), rgba(255,165,0,0.75))", textColor: "#ffffff", tone: "festive", priority: 65 },
   // ── Pongal ──
   { id: "pongal", name: "Happy Pongal!", greeting: "May the harvest bring abundance and joy.", nativeGreeting: "பொங்கல் வாழ்த்துக்கள்", dates: { fixed: { start: "01-15", end: "01-16" } }, heroes: [
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1587474260584-136574528ed5?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,153,0,0.85), rgba(255,215,0,0.7))", textColor: "#1a1a1a", tone: "festive", priority: 70 },
   // ── Shivaji Jayanti ──
   { id: "shivaji-jayanti", name: "Shivaji Jayanti", greeting: "Honoring the great Maratha warrior king.", nativeGreeting: "छत्रपती शिवाजी महाराज की जय!", dates: { fixed: { start: "02-19", end: "02-19" } }, heroes: [
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1587474260584-136574528ed5?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1470104240373-bc1812eddc9f?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,102,0,0.85), rgba(255,153,51,0.7))", textColor: "#ffffff", tone: "festive", priority: 60 },
   // ── Maha Shivaratri (movable) ──
   { id: "maha-shivaratri", name: "Maha Shivaratri", greeting: "Om Namah Shivaya — May Lord Shiva bless you.", nativeGreeting: "महाशिवरात्रि की शुभकामनाएँ", dates: { movable: { 2026: { start: "02-15", end: "02-15" }, 2027: { start: "02-26", end: "02-26" }, 2028: { start: "02-14", end: "02-14" } } }, heroes: [
       "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=1600&h=900&fit=crop",
       "https://images.unsplash.com/photo-1604948501466-4e9c339b9c24?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(27,20,100,0.85), rgba(61,31,142,0.75))", textColor: "#ffffff", tone: "festive", priority: 70 },
   // ── Ugadi / Gudi Padwa (movable) ──
   { id: "ugadi", name: "Happy Ugadi!", greeting: "May the new year bring prosperity and happiness.", nativeGreeting: "गुढी पाडव्याच्या शुभेच्छा!", dates: { movable: { 2026: { start: "03-19", end: "03-19" }, 2027: { start: "03-30", end: "03-30" }, 2028: { start: "03-18", end: "03-18" } } }, heroes: [
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1587474260584-136574528ed5?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1476611338391-6f395a0ebc7b?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1444464666168-49d633b86797?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,153,51,0.85), rgba(255,215,0,0.7))", textColor: "#1a1a1a", tone: "festive", priority: 70 },
   // ── Ram Navami (movable) ──
   { id: "ram-navami", name: "Happy Ram Navami!", greeting: "Jai Shri Ram! Celebrating the birth of Lord Rama.", nativeGreeting: "जय श्री राम!", dates: { movable: { 2026: { start: "03-27", end: "03-27" }, 2027: { start: "04-06", end: "04-06" }, 2028: { start: "03-25", end: "03-25" } } }, heroes: [
-      "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1604948501466-4e9c339b9c24?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1491002052546-bf38f186af56?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1542332213-31f87348057f?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,153,51,0.85), rgba(255,215,0,0.7))", textColor: "#1a1a1a", tone: "festive", priority: 70 },
   // ── Baisakhi ──
   { id: "baisakhi", name: "Happy Baisakhi!", greeting: "Celebrating the harvest and Sikh New Year.", nativeGreeting: "ਬੈਸਾਖੀ ਦੀਆਂ ਮੁਬਾਰਕਾਂ", dates: { fixed: { start: "04-13", end: "04-13" } }, heroes: [
-      "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1484950763426-56b5bf172dbb?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1504567961542-e24d9439a724?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,215,0,0.85), rgba(255,165,0,0.75))", textColor: "#1a1a1a", tone: "festive", priority: 65 },
   // ── Mother's Day (2nd Sunday May — movable US) ──
   { id: "mothers-day", name: "Happy Mother's Day!", greeting: "Celebrating the love and strength of mothers everywhere.", dates: { movable: { 2026: { start: "05-10", end: "05-10" }, 2027: { start: "05-09", end: "05-09" }, 2028: { start: "05-14", end: "05-14" } } }, heroes: [
-      "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1508361001413-7a9dca21d08a?w=1600&h=900&fit=crop",
       "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1508361001413-7a9dca21d08a?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,105,180,0.8), rgba(255,20,147,0.7))", textColor: "#ffffff", tone: "festive", priority: 60 },
   // ── Buddha Purnima (movable) ──
   { id: "buddha-purnima", name: "Happy Buddha Purnima!", greeting: "May the teachings of Buddha guide your path.", nativeGreeting: "बुद्ध पूर्णिमा", dates: { movable: { 2026: { start: "05-01", end: "05-01" }, 2027: { start: "05-12", end: "05-12" }, 2028: { start: "05-01", end: "05-01" } } }, heroes: [
-      "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1604948501466-4e9c339b9c24?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1490682143684-14369e18dce8?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(232,213,183,0.85), rgba(93,78,55,0.7))", textColor: "#5D4E37", tone: "respectful", priority: 60 },
   // ── Memorial Day (last Monday May — respectful) ──
   { id: "memorial-day", name: "Memorial Day", greeting: "Honoring those who gave everything for our freedom.", dates: { movable: { 2026: { start: "05-25", end: "05-25" }, 2027: { start: "05-31", end: "05-31" }, 2028: { start: "05-29", end: "05-29" } } }, heroes: [
       "https://images.unsplash.com/photo-1534430480872-3498386e7856?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1550850839-8dc894ed385a?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(0,40,104,0.85), rgba(191,10,48,0.75))", textColor: "#ffffff", tone: "respectful", priority: 65 },
   // ── Father's Day (3rd Sunday June — movable US) ──
   { id: "fathers-day", name: "Happy Father's Day!", greeting: "Celebrating the dads who shape our world.", dates: { movable: { 2026: { start: "06-21", end: "06-21" }, 2027: { start: "06-20", end: "06-20" }, 2028: { start: "06-18", end: "06-18" } } }, heroes: [
-      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1508361001413-7a9dca21d08a?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1473163928189-364b2c4e1135?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1500622944204-b135684e99fd?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(0,40,104,0.8), rgba(20,60,120,0.7))", textColor: "#ffffff", tone: "festive", priority: 55 },
   // ── Rath Yatra (movable) ──
   { id: "rath-yatra", name: "Happy Rath Yatra!", greeting: "Celebrating the chariot festival of Lord Jagannath.", nativeGreeting: "ରଥଯାତ୍ରା", dates: { movable: { 2026: { start: "06-17", end: "06-17" }, 2027: { start: "06-27", end: "06-27" }, 2028: { start: "06-16", end: "06-16" } } }, heroes: [
-      "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1604948501466-4e9c339b9c24?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1503803548695-c2a7b4a5b875?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1468581264429-2548ef9eb732?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,215,0,0.85), rgba(255,102,0,0.75))", textColor: "#ffffff", tone: "festive", priority: 65 },
   // ── Raksha Bandhan (movable) ──
   { id: "raksha-bandhan", name: "Happy Raksha Bandhan!", greeting: "Celebrating the beautiful bond between siblings.", nativeGreeting: "रक्षाबंधनाच्या शुभेच्छा", dates: { movable: { 2026: { start: "07-30", end: "07-30" }, 2027: { start: "08-09", end: "08-09" }, 2028: { start: "07-28", end: "07-28" } } }, heroes: [
-      "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1508361001413-7a9dca21d08a?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1503614472-8c93d56e92ce?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1507699622108-4be3abd695ad?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,105,180,0.85), rgba(255,215,0,0.7))", textColor: "#ffffff", tone: "festive", priority: 70 },
   // ── Janmashtami (movable) ──
   { id: "janmashtami", name: "Happy Janmashtami!", greeting: "Celebrating the birth of Lord Krishna.", nativeGreeting: "जन्माष्टमी की शुभकामनाएँ", dates: { movable: { 2026: { start: "08-05", end: "08-05" }, 2027: { start: "08-16", end: "08-16" }, 2028: { start: "08-05", end: "08-05" } } }, heroes: [
-      "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1604948501466-4e9c339b9c24?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1498931299472-f7a63a5a1cfa?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(21,101,192,0.85), rgba(255,215,0,0.7))", textColor: "#ffffff", tone: "festive", priority: 75 },
   // ── Onam (movable) ──
   { id: "onam", name: "Happy Onam!", greeting: "May the spirit of Onam fill your heart with joy.", nativeGreeting: "ഓണാശംസകൾ", dates: { movable: { 2026: { start: "08-24", end: "08-24" }, 2027: { start: "09-05", end: "09-05" }, 2028: { start: "08-24", end: "08-24" } } }, heroes: [
-      "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1587474260584-136574528ed5?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,215,0,0.85), rgba(34,139,34,0.75))", textColor: "#1a1a1a", tone: "festive", priority: 70 },
   // ── Labor Day (1st Monday Sep — movable US) ──
   { id: "labor-day", name: "Happy Labor Day!", greeting: "Honoring American workers and the labor movement.", dates: { movable: { 2026: { start: "09-07", end: "09-07" }, 2027: { start: "09-06", end: "09-06" }, 2028: { start: "09-04", end: "09-04" } } }, heroes: [
-      "https://images.unsplash.com/photo-1534430480872-3498386e7856?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1470753937643-efeb931202a9?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(0,40,104,0.85), rgba(191,10,48,0.75))", textColor: "#ffffff", tone: "festive", priority: 55 },
   // ── Navratri (movable) ──
   { id: "navratri", name: "Happy Navratri!", greeting: "Nine nights of devotion, dance, and celebration.", nativeGreeting: "नवरात्री की शुभकामनाएँ", dates: { movable: { 2026: { start: "10-02", end: "10-11" }, 2027: { start: "09-22", end: "10-01" }, 2028: { start: "10-10", end: "10-19" } } }, heroes: [
-      "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1471107340929-a87cd0f5b5f3?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,23,68,0.8), rgba(213,0,249,0.7), rgba(0,230,118,0.6))", textColor: "#ffffff", tone: "festive", priority: 80 },
   // ── Durga Puja (movable) ──
   { id: "durga-puja", name: "Happy Durga Puja!", greeting: "Celebrating the triumph of good over evil.", nativeGreeting: "শুভ দুর্গাপূজা!", dates: { movable: { 2026: { start: "10-08", end: "10-12" }, 2027: { start: "09-28", end: "10-02" }, 2028: { start: "10-16", end: "10-20" } } }, heroes: [
-      "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1604948501466-4e9c339b9c24?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1468276311594-df7cb65d8df6?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1445905595283-21f8ae8a33d2?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1431440869543-efaf3388c585?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(220,20,60,0.85), rgba(255,215,0,0.7))", textColor: "#ffffff", tone: "festive", priority: 80 },
   // ── Dussehra (movable) ──
   { id: "dussehra", name: "Happy Dussehra!", greeting: "Victory of good over evil — Jai Shri Ram!", nativeGreeting: "विजयादशमी की शुभकामनाएँ", dates: { movable: { 2026: { start: "10-12", end: "10-12" }, 2027: { start: "10-02", end: "10-02" }, 2028: { start: "10-20", end: "10-20" } } }, heroes: [
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1587474260584-136574528ed5?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1444080748397-f442aa95c3e5?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,102,0,0.85), rgba(255,215,0,0.7))", textColor: "#ffffff", tone: "festive", priority: 80 },
   // ── Bhai Dooj (movable, 2 days after Diwali) ──
   { id: "bhai-dooj", name: "Happy Bhai Dooj!", greeting: "Celebrating the bond of brothers and sisters.", nativeGreeting: "भाई दूज की शुभकामनाएँ", dates: { movable: { 2026: { start: "10-15", end: "10-15" }, 2027: { start: "10-25", end: "10-25" }, 2028: { start: "11-12", end: "11-12" } } }, heroes: [
-      "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1508361001413-7a9dca21d08a?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1500099817043-86d46000d58f?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1505765050516-f72dcac9c60e?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1471897488648-5eae4ac6686b?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,105,180,0.85), rgba(255,215,0,0.7))", textColor: "#ffffff", tone: "festive", priority: 65 },
   // ── Guru Nanak Jayanti (movable) ──
   { id: "guru-nanak", name: "Guru Nanak Jayanti", greeting: "Celebrating the birth of Guru Nanak Dev Ji.", nativeGreeting: "ਗੁਰੂ ਨਾਨਕ ਜਯੰਤੀ", dates: { movable: { 2026: { start: "10-25", end: "10-25" }, 2027: { start: "11-05", end: "11-05" }, 2028: { start: "10-23", end: "10-23" } } }, heroes: [
-      "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1604948501466-4e9c339b9c24?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1500835556837-99ac94a94552?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1507608443039-bfde4fbcd142?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,215,0,0.85), rgba(255,165,0,0.75))", textColor: "#1a1a1a", tone: "festive", priority: 70 },
   // ── NYE Countdown (Dec 26-30) ──
   { id: "nye-countdown", name: "New Year is Almost Here!", greeting: "The countdown has begun — make it count!", dates: { fixed: { start: "12-26", end: "12-30" } }, heroes: [
-      "https://images.unsplash.com/photo-1467810563316-b5476525c0f9?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(26,26,46,0.85), rgba(233,69,96,0.6))", textColor: "#ffffff", tone: "festive", priority: 50 },
 ];
 
