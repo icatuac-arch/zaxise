@@ -3,57 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Bookmark, X, Phone, Globe, MapPin, ShieldCheck, ArrowLeft } from "lucide-react";
-
-interface PinnedBusiness {
-  id: string;
-  business_name: string;
-  category: string;
-  city: string;
-  state: string | null;
-  phone: string | null;
-  website: string | null;
-  description: string | null;
-  languages_spoken: string[] | null;
-  price_range: string | null;
-  verified: boolean;
-  image_url: string | null;
-  logo_url: string | null;
-  pinnedAt: string;
-}
-
-const STORAGE_KEY = "jayoti-pinboard";
-
-function getPinned(): PinnedBusiness[] {
-  if (typeof window === "undefined") return [];
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-  } catch {
-    return [];
-  }
-}
-
-function savePinned(items: PinnedBusiness[]) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-}
-
-export function togglePin(business: Omit<PinnedBusiness, "pinnedAt">) {
-  const current = getPinned();
-  const exists = current.find((b) => b.id === business.id);
-  if (exists) {
-    savePinned(current.filter((b) => b.id !== business.id));
-    return false;
-  }
-  savePinned([...current, { ...business, pinnedAt: new Date().toISOString() }]);
-  return true;
-}
-
-export function isPinned(id: string): boolean {
-  return getPinned().some((b) => b.id === id);
-}
-
-export function getPinnedCount(): number {
-  return getPinned().length;
-}
+import { type PinnedBusiness, getPinned, savePinned } from "@/lib/pinboard";
 
 export default function PinboardClient() {
   const [pinned, setPinned] = useState<PinnedBusiness[]>([]);

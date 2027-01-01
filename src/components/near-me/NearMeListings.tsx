@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback, useRef, useMemo } from "react";
 import { useMetro } from "@/lib/MetroContext";
 import { stripPipelineTags } from "@/data/classifieds";
+import { togglePin, isPinned as checkPinned } from "@/lib/pinboard";
 import Link from "next/link";
 
 /* ------------------------------------------------------------------ */
@@ -503,6 +504,28 @@ function StartHereCard({ place }: { place: Place }) {
 /* ------------------------------------------------------------------ */
 
 function PlaceCard({ place }: { place: Place }) {
+  const [pinned, setPinned] = useState(false);
+  useEffect(() => { setPinned(checkPinned(place.id)); }, [place.id]);
+
+  const handlePin = () => {
+    const result = togglePin({
+      id: place.id,
+      business_name: place.business_name,
+      category: place.category,
+      city: place.city,
+      state: place.state,
+      phone: place.phone,
+      website: place.website,
+      description: place.description,
+      languages_spoken: place.languages_spoken,
+      price_range: null,
+      verified: place.verified ?? false,
+      image_url: place.image_url,
+      logo_url: place.logo_url,
+    });
+    setPinned(result);
+  };
+
   const languages =
     place.languages_spoken && place.languages_spoken.length > 0
       ? place.languages_spoken
@@ -555,20 +578,33 @@ function PlaceCard({ place }: { place: Place }) {
               </div>
             </div>
 
-            {/* Call button */}
-            {place.phone && (
-              <a
-                href={`tel:${place.phone}`}
-                className="shrink-0 flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-[650] text-white transition-shadow hover:shadow-md"
-                style={{ background: "var(--primary)" }}
-                title={`Call ${place.phone}`}
+            {/* Pin + Call buttons */}
+            <div className="shrink-0 flex items-center gap-1.5">
+              <button
+                onClick={handlePin}
+                className="flex items-center justify-center h-8 w-8 rounded-full transition-colors"
+                style={{ background: pinned ? "var(--primary)" : "var(--tint)", color: pinned ? "white" : "var(--muted)" }}
+                title={pinned ? "Remove from Pinboard" : "Save to Pinboard"}
+                aria-label={pinned ? "Remove from Pinboard" : "Save to Pinboard"}
               >
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                <svg width="14" height="14" viewBox="0 0 24 24" fill={pinned ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
                 </svg>
-                Call
-              </a>
-            )}
+              </button>
+              {place.phone && (
+                <a
+                  href={`tel:${place.phone}`}
+                  className="flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-[650] text-white transition-shadow hover:shadow-md"
+                  style={{ background: "var(--primary)" }}
+                  title={`Call ${place.phone}`}
+                >
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  Call
+                </a>
+              )}
+            </div>
           </div>
 
           {/* Badges row */}
