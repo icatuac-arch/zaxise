@@ -81,8 +81,11 @@ export default function FactsHome() {
 
   if (!mounted) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--paper)' }}>
-        <div style={{ width: 32, height: 32, border: '3px solid var(--line)', borderTopColor: 'var(--primary)', borderRadius: '50%', animation: 'spin .7s linear infinite' }} />
+      <div style={{ minHeight: '100vh', background: 'var(--dark)', color: 'white', padding: '80px 16px', textAlign: 'center' }}>
+        <h1 style={{ fontSize: 'clamp(40px, 8vw, 80px)', fontWeight: 650, letterSpacing: '-1px', lineHeight: 1.05, margin: '0 0 16px' }}>
+          Explore the world, <span style={{ color: 'var(--accent)' }}>one fact at a time</span>
+        </h1>
+        <p style={{ fontSize: 16, color: 'rgba(255,255,255,.65)', maxWidth: 520, margin: '0 auto' }}>40,000+ verified facts across 40 categories.</p>
       </div>
     )
   }
