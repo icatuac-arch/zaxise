@@ -85,7 +85,7 @@ export default function FactsHome() {
         <h1 style={{ fontSize: 'clamp(40px, 8vw, 80px)', fontWeight: 650, letterSpacing: '-1px', lineHeight: 1.05, margin: '0 0 16px' }}>
           Explore the world, <span style={{ color: 'var(--accent)' }}>one fact at a time</span>
         </h1>
-        <p style={{ fontSize: 16, color: 'rgba(255,255,255,.65)', maxWidth: 520, margin: '0 auto' }}>40,000+ verified facts across 40 categories.</p>
+        <p style={{ fontSize: 16, color: 'rgba(255,255,255,.65)', maxWidth: 520, margin: '0 auto' }}>42,000+ verified facts across 60+ categories.</p>
       </div>
     )
   }
