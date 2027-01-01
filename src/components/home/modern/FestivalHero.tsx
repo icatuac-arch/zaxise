@@ -40,17 +40,9 @@ export default function FestivalHero() {
     }
   }, [searchParams]);
 
-  // Load Devanagari/Indic fonts for native greetings
-  useEffect(() => {
-    if (festival?.nativeGreeting) {
-      const link = document.createElement("link");
-      link.rel = "stylesheet";
-      link.href = "https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500&family=Noto+Sans+Tamil:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&family=Noto+Sans+Malayalam:wght@400;500&family=Noto+Sans+Gurmukhi:wght@400;500&display=swap";
-      document.head.appendChild(link);
-    }
-  }, [festival?.nativeGreeting]);
-
   if (!festival || dismissed) return null;
+
+  const fontUrl = "https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500&family=Noto+Sans+Tamil:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&family=Noto+Sans+Malayalam:wght@400;500&family=Noto+Sans+Gurmukhi:wght@400;500&family=Noto+Sans+Kannada:wght@400;500&family=Noto+Sans+Telugu:wght@400;500&display=swap";
 
   const heroUrl = festival.heroes[variant] || festival.heroes[0];
 
@@ -67,6 +59,14 @@ export default function FestivalHero() {
       style={{ minHeight: "clamp(280px, 40vw, 420px)", background: "var(--dark)", zIndex: 10, isolation: "isolate" }}
     >
       {/* Background image */}
+      {/* Preload Indic fonts before text renders to prevent tofu flash */}
+      {festival.nativeGreeting && (
+        <>
+          <link rel="preload" href={fontUrl} as="style" />
+          <link rel="stylesheet" href={fontUrl} />
+        </>
+      )}
+
       <div className="absolute inset-0">
         <img
           src={heroUrl}

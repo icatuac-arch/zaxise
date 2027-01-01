@@ -309,7 +309,7 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
       "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(27,20,100,0.85), rgba(61,31,142,0.75))", textColor: "#ffffff", tone: "festive", priority: 70 },
   // ── Ugadi / Gudi Padwa (movable) ──
-  { id: "ugadi", name: "Happy Ugadi!", greeting: "May the new year bring prosperity and happiness.", nativeGreeting: "गुढी पाडव्याच्या शुभेच्छा!", dates: { movable: { 2026: { start: "03-19", end: "03-19" }, 2027: { start: "03-30", end: "03-30" }, 2028: { start: "03-18", end: "03-18" } } }, heroes: [
+  { id: "ugadi", name: "Happy Ugadi!", greeting: "May the new year bring prosperity and happiness.", nativeGreeting: "ಯುಗಾದಿ ಹಬ್ಬದ ಶುಭಾಶಯಗಳು! ఉగాది శుభాకాంక్షలు!", dates: { movable: { 2026: { start: "03-19", end: "03-19" }, 2027: { start: "03-30", end: "03-30" }, 2028: { start: "03-18", end: "03-18" } } }, heroes: [
       "https://images.unsplash.com/photo-1476611338391-6f395a0ebc7b?w=1600&h=900&fit=crop",
       "https://images.unsplash.com/photo-1444464666168-49d633b86797?w=1600&h=900&fit=crop",
       "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=1600&h=900&fit=crop",
