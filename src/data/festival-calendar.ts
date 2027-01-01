@@ -150,9 +150,9 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
       },
     },
     heroes: [
-      "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1513151233558-d860c5398176?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1610085927744-7217728267a6?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1607604760190-ec9ccc12156e?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1567591414240-e9c1e59f3e06?w=1600&h=900&fit=crop",
     ],
     gradient: "linear-gradient(135deg, rgba(255,69,0,0.85), rgba(255,215,0,0.7))",
     textColor: "#ffffff",
@@ -173,9 +173,9 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
       },
     },
     heroes: [
-      "https://images.unsplash.com/photo-1573495804683-641191e042ea?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1577083753695-e010191bacb5?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1605292356183-a77d0a9c9d1d?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1606285461069-80ba562575dd?w=1600&h=900&fit=crop",
     ],
     gradient: "linear-gradient(135deg, rgba(255,153,51,0.85), rgba(255,215,0,0.7), rgba(255,102,0,0.8))",
     textColor: "#ffffff",
@@ -189,9 +189,9 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
     greeting: "Honoring the dream of equality and justice.",
     dates: { fixed: { start: "01-20", end: "01-20" } }, // 2025: Jan 20
     heroes: [
-      "https://images.unsplash.com/photo-1522158637959-30385a09e0da?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1444210971048-6130cf0c46cf?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1534430480872-3498386e7856?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1617292793731-a12d8b6ac145?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1625065857066-2a56100c9f82?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1595618621922-6fe6f2005f13?w=1600&h=900&fit=crop",
     ],
     gradient: "linear-gradient(135deg, rgba(0,40,104,0.85), rgba(20,20,40,0.8))",
     textColor: "#ffffff",
@@ -382,9 +382,9 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
     ], gradient: "linear-gradient(135deg, rgba(0,40,104,0.85), rgba(191,10,48,0.75))", textColor: "#ffffff", tone: "festive", priority: 55 },
   // ── Navratri (movable) ──
   { id: "navratri", name: "Happy Navratri!", greeting: "Nine nights of devotion, dance, and celebration.", nativeGreeting: "नवरात्री की शुभकामनाएँ", dates: { movable: { 2026: { start: "10-02", end: "10-11" }, 2027: { start: "09-22", end: "10-01" }, 2028: { start: "10-10", end: "10-19" } } }, heroes: [
-      "https://images.unsplash.com/photo-1517315003714-a071486bd9ea?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1501854140801-50d01698950b?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1485160497022-3e09382fb310?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1645264090488-a019de493023?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1650709244890-cc35b30d8036?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1653794055695-4aad1194b889?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,23,68,0.8), rgba(213,0,249,0.7), rgba(0,230,118,0.6))", textColor: "#ffffff", tone: "festive", priority: 80 },
   // ── Durga Puja (movable) ──
   { id: "durga-puja", name: "Happy Durga Puja!", greeting: "Celebrating the triumph of good over evil.", nativeGreeting: "শুভ দুর্গাপূজা!", dates: { movable: { 2026: { start: "10-08", end: "10-12" }, 2027: { start: "09-28", end: "10-02" }, 2028: { start: "10-16", end: "10-20" } } }, heroes: [
@@ -400,9 +400,9 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
     ], gradient: "linear-gradient(135deg, rgba(255,102,0,0.85), rgba(255,215,0,0.7))", textColor: "#ffffff", tone: "festive", priority: 80 },
   // ── Bhai Dooj (movable, 2 days after Diwali) ──
   { id: "bhai-dooj", name: "Happy Bhai Dooj!", greeting: "Celebrating the bond of brothers and sisters.", nativeGreeting: "भाई दूज की शुभकामनाएँ", dates: { movable: { 2026: { start: "10-15", end: "10-15" }, 2027: { start: "10-25", end: "10-25" }, 2028: { start: "11-12", end: "11-12" } } }, heroes: [
-      "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1504805572947-34fad45aed93?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1659907521212-8bbdfa688aa6?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1605378229010-11aedbb01b24?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1605455021703-13b57dcb9efa?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,105,180,0.85), rgba(255,215,0,0.7))", textColor: "#ffffff", tone: "festive", priority: 65 },
   // ── Guru Nanak Jayanti (movable) ──
   { id: "guru-nanak", name: "Guru Nanak Jayanti", greeting: "Celebrating the birth of Guru Nanak Dev Ji.", nativeGreeting: "ਗੁਰੂ ਨਾਨਕ ਜਯੰਤੀ", dates: { movable: { 2026: { start: "10-25", end: "10-25" }, 2027: { start: "11-05", end: "11-05" }, 2028: { start: "10-23", end: "10-23" } } }, heroes: [
