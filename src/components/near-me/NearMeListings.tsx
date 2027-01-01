@@ -145,7 +145,7 @@ export default function NearMeListings({
 }: NearMeListingsProps) {
   const { metro, metroLabel } = useMetro();
   const [places, setPlaces] = useState<Place[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(!!(metro || category));
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState(initialSearch);
   const [cursor, setCursor] = useState<string | null>(null);
@@ -410,7 +410,7 @@ export default function NearMeListings({
               <p className="mt-1 text-[14px]" style={{ color: "var(--muted)" }}>
                 {search
                   ? `No results for \u201c${search}\u201d in ${metroLabel}. Try a different search.`
-                  : `We don\u2019t have listings in this category for ${metroLabel} yet.`}
+                  : metro ? `We don\u2019t have listings in this category for ${metroLabel} yet.` : "No listings found in this category."}
               </p>
               <Link
                 href="/classifieds"
