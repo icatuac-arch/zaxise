@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
+import { sendEmail } from "@/lib/email";
 import crypto from "crypto";
 
 function generateCode(): string {
@@ -171,15 +172,42 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  // No automatic verification possible — pending manual/email verification
-  // Code is NOT returned to the caller (security: prevents self-verification)
+  // Send verification code via email (fully automated, no manual step)
+  const emailResult = await sendEmail({
+    to: claimant_email,
+    subject: `Your Jayoti business claim verification code: ${code}`,
+    html: `
+      <div style="font-family: system-ui, sans-serif; max-width: 480px; margin: 0 auto; padding: 32px;">
+        <h2 style="color: #1a1a1a; margin-bottom: 8px;">Verify your business claim</h2>
+        <p style="color: #666; font-size: 14px;">
+          Hi ${claimant_name}, you requested to claim <strong>${biz.business_name}</strong> on Jayoti.
+        </p>
+        <div style="background: #f5f5f5; border-radius: 12px; padding: 24px; text-align: center; margin: 24px 0;">
+          <p style="color: #666; font-size: 12px; margin: 0 0 8px;">Your verification code</p>
+          <p style="font-size: 32px; font-weight: 700; letter-spacing: 6px; color: #1a1a1a; margin: 0;">${code}</p>
+        </div>
+        <p style="color: #666; font-size: 13px;">
+          Enter this code on the <a href="https://jayoti.com/portal/claim" style="color: #2563eb;">Jayoti Portal</a> to complete your claim.
+          This code expires in 24 hours.
+        </p>
+        <p style="color: #999; font-size: 11px; margin-top: 32px;">
+          If you did not request this, please ignore this email.
+        </p>
+      </div>
+    `,
+    text: `Your Jayoti verification code: ${code}\n\nEnter it at jayoti.com/portal/claim to claim ${biz.business_name}.\nExpires in 24 hours.`,
+  });
+
   return NextResponse.json({
     ok: true,
     claim_id: claim.id,
     status: "pending",
     verification_method: verificationMethod,
     expires_at: claim.verification_expires_at,
-    message: `Claim submitted. Verification code will be sent to ${claimant_email}. Enter it on the portal to complete your claim.`,
+    email_sent: emailResult.ok,
+    message: emailResult.ok
+      ? `Verification code sent to ${claimant_email}. Check your email and enter it on the portal to complete your claim.`
+      : `Claim submitted but email could not be sent (${emailResult.error}). Please contact support.`,
   });
 }
 
