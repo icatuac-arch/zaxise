@@ -68,6 +68,23 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
+/** Sync check: slug must be a known bucket or end with a 2-letter state code */
+function isPlausibleLocationSlug(slug: string): boolean {
+  if (slug === "multiple-locations" || slug === "remote") return true;
+  const parts = slug.split("-");
+  if (parts.length < 2) return false;
+  const lastPart = parts[parts.length - 1];
+  return lastPart.length === 2 && /^[a-z]{2}$/.test(lastPart);
+}
+
+// At least one entry required by cacheComponents; others are dynamic at runtime
+export function generateStaticParams() {
+  return [
+    { slug: "multiple-locations" },
+    { slug: "remote" },
+  ];
+}
+
 /* ---------- page ---------- */
 
 async function LocationContent({ slug }: { slug: string }) {
@@ -252,52 +269,24 @@ async function LocationContent({ slug }: { slug: string }) {
   );
 }
 
-async function LocationPageInner({ params }: { params: Promise<{ slug: string }> }) {
+export default async function LocationPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  await connection();
 
-  // Format validation
-  if (!slug || !/^[a-z0-9-]+$/.test(slug)) {
+  // Sync validation BEFORE Suspense — ensures real 404 HTTP status
+  if (!slug || !/^[a-z0-9-]+$/.test(slug) || !isPlausibleLocationSlug(slug)) {
     notFound();
   }
 
-  // Quick DB check: does any posting match this slug?
-  const isBucket = slug === "multiple-locations" || slug === "remote";
-  if (!isBucket) {
-    const sbUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const sbKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-    if (sbUrl && sbKey) {
-      const sb = createClient(sbUrl, sbKey);
-      const { data } = await sb
-        .from("internships")
-        .select("location")
-        .is("retired_at", null)
-        .not("location", "is", null)
-        .limit(5000);
-      const hasMatch = (data || []).some((p) => {
-        try {
-          return canonicalizeLocation(p.location).slug === slug;
-        } catch {
-          return false;
-        }
-      });
-      if (!hasMatch) notFound();
-    }
-  }
-
-  return <LocationContent slug={slug} />;
-}
-
-export default function LocationPage(props: { params: Promise<{ slug: string }> }) {
   return (
     <Suspense fallback={
       <div className="min-h-screen bg-paper">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+          <h1 className="text-3xl font-extrabold" style={{ color: "var(--ink)" }}>Internships in {slugToLocationName(slug)}</h1>
           <div className="mt-4 animate-pulse h-24 rounded-xl" style={{ background: "var(--line)" }} />
         </div>
       </div>
     }>
-      <LocationPageInner {...props} />
+      <LocationContent slug={slug} />
     </Suspense>
   );
 }

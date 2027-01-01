@@ -1039,8 +1039,10 @@ function getDayEntry(month: number, day: number): DayEntry | undefined {
 }
 
 function formatDate(month: number, day: number, year?: number): string {
-  const d = new Date(year || new Date().getFullYear(), month - 1, day)
-  return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })
+  // Use PT year if none provided, and format in PT timezone to avoid UTC weekday mismatch
+  const ptYear = year || Number(new Date().toLocaleDateString("en-US", { timeZone: "America/Los_Angeles", year: "numeric" }));
+  const d = new Date(ptYear, month - 1, day);
+  return d.toLocaleDateString('en-US', { timeZone: "America/Los_Angeles", weekday: 'long', month: 'long', day: 'numeric' })
 }
 
 function adjacentDay(month: number, day: number, delta: number): { month: number; day: number } {
@@ -1048,10 +1050,10 @@ function adjacentDay(month: number, day: number, delta: number): { month: number
   return { month: d.getMonth() + 1, day: d.getDate() }
 }
 
-function getPTDate(): { month: number; day: number } {
-  const ptStr = new Date().toLocaleDateString("en-US", { timeZone: "America/Los_Angeles", month: "2-digit", day: "2-digit" });
-  const [m, d] = ptStr.split("/").map(Number);
-  return { month: m, day: d };
+function getPTDate(): { month: number; day: number; year: number } {
+  const ptStr = new Date().toLocaleDateString("en-US", { timeZone: "America/Los_Angeles", month: "2-digit", day: "2-digit", year: "numeric" });
+  const [m, d, y] = ptStr.split("/").map(Number);
+  return { month: m, day: d, year: y };
 }
 
 export default function TodayPage() {
