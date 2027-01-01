@@ -43,7 +43,7 @@ async function HousingSSR() {
 export default function HousingInsightsPage() {
   return (
     <>
-      <Suspense fallback={<div className="mx-auto max-w-3xl px-4 py-8"><h1 className="text-3xl font-bold mb-4" style={{ color: "var(--ink)" }}>Housing Insights</h1><div className="animate-pulse h-24 rounded-xl" style={{ background: "var(--line)" }} /></div>}>
+      <Suspense fallback={<div className="mx-auto max-w-3xl px-4 py-8"><div className="animate-pulse h-24 rounded-xl" style={{ background: "var(--line)" }} /></div>}>
         <HousingSSR />
       </Suspense>
       <Suspense fallback={null}>

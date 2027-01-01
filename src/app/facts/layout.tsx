@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function SectionLayout({ children }: { children: React.ReactNode }) {
   return (
     <SectionShell className="facts-section">
-      <Suspense fallback={<div className="min-h-screen p-8 text-center" style={{ color: 'var(--muted)' }}>Loading...</div>}>
+      <Suspense fallback={<div className="min-h-screen p-8"><h1 className="text-3xl font-bold mb-2" style={{ color: 'var(--ink)' }}>Did You Know — Facts &amp; Trivia</h1><p className="text-sm" style={{ color: 'var(--muted)' }}>40,000+ fascinating facts across 40 categories.</p></div>}>
         {children}
       </Suspense>
     </SectionShell>

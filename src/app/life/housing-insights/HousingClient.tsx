@@ -64,12 +64,12 @@ export default function HousingInsightsPage() {
       >
         &larr; Life in America
       </Link>
-      <h1
+      <h2
         className="text-[34px] font-[700]"
         style={{ letterSpacing: "-1.5px", color: "var(--ink)" }}
       >
         Housing insights
-      </h1>
+      </h2>
       <p className="mt-2 max-w-xl text-[16px]" style={{ color: "var(--muted)" }}>
         {loading
           ? "Loading housing insights..."
