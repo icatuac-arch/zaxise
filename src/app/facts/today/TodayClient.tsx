@@ -1048,15 +1048,21 @@ function adjacentDay(month: number, day: number, delta: number): { month: number
   return { month: d.getMonth() + 1, day: d.getDate() }
 }
 
+function getPTDate(): { month: number; day: number } {
+  const ptStr = new Date().toLocaleDateString("en-US", { timeZone: "America/Los_Angeles", month: "2-digit", day: "2-digit" });
+  const [m, d] = ptStr.split("/").map(Number);
+  return { month: m, day: d };
+}
+
 export default function TodayPage() {
-  const now = new Date()
-  const [month, setMonth] = useState(now.getMonth() + 1)
-  const [day, setDay] = useState(now.getDate())
+  const pt = getPTDate();
+  const [month, setMonth] = useState(pt.month)
+  const [day, setDay] = useState(pt.day)
 
   const entry = getDayEntry(month, day)
   const prev = adjacentDay(month, day, -1)
   const next = adjacentDay(month, day, 1)
-  const isToday = month === now.getMonth() + 1 && day === now.getDate()
+  const isToday = month === pt.month && day === pt.day
 
   const navigate = (m: number, d: number) => {
     setMonth(m)
@@ -1114,7 +1120,7 @@ export default function TodayPage() {
           <ChevronLeft size={14} /> Previous
         </button>
         {!isToday && (
-          <button className="btn" onClick={() => { setMonth(now.getMonth() + 1); setDay(now.getDate()) }}>
+          <button className="btn" onClick={() => { const t = getPTDate(); setMonth(t.month); setDay(t.day) }}>
             Today
           </button>
         )}

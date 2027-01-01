@@ -57,6 +57,9 @@ function slugToLocationName(slug: string): string {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+  if (!slug || !/^[a-z0-9-]+$/.test(slug)) {
+    return { title: "Not Found" };
+  }
   const name = slugToLocationName(slug);
   return {
     title: `Internships in ${name} — Jayoti`,
@@ -97,8 +100,13 @@ async function LocationContent({ slug }: { slug: string }) {
 
   // Find postings matching this slug via canonicalization
   const postings = allPostings.filter((p) => {
-    const cl = canonicalizeLocation(p.location);
-    return cl.slug === slug;
+    if (!p.location) return false;
+    try {
+      const cl = canonicalizeLocation(p.location);
+      return cl.slug === slug;
+    } catch {
+      return false;
+    }
   });
 
   // Sort: nearest deadline first, nulls last, then newest
@@ -246,6 +254,37 @@ async function LocationContent({ slug }: { slug: string }) {
 
 async function LocationPageInner({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  await connection();
+
+  // Format validation
+  if (!slug || !/^[a-z0-9-]+$/.test(slug)) {
+    notFound();
+  }
+
+  // Quick DB check: does any posting match this slug?
+  const isBucket = slug === "multiple-locations" || slug === "remote";
+  if (!isBucket) {
+    const sbUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const sbKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (sbUrl && sbKey) {
+      const sb = createClient(sbUrl, sbKey);
+      const { data } = await sb
+        .from("internships")
+        .select("location")
+        .is("retired_at", null)
+        .not("location", "is", null)
+        .limit(5000);
+      const hasMatch = (data || []).some((p) => {
+        try {
+          return canonicalizeLocation(p.location).slug === slug;
+        } catch {
+          return false;
+        }
+      });
+      if (!hasMatch) notFound();
+    }
+  }
+
   return <LocationContent slug={slug} />;
 }
 
@@ -254,7 +293,6 @@ export default function LocationPage(props: { params: Promise<{ slug: string }> 
     <Suspense fallback={
       <div className="min-h-screen bg-paper">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-          <h1 className="text-3xl font-extrabold" style={{ color: "var(--ink)" }}>Internships by Location</h1>
           <div className="mt-4 animate-pulse h-24 rounded-xl" style={{ background: "var(--line)" }} />
         </div>
       </div>
