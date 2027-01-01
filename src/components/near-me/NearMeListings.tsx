@@ -440,6 +440,19 @@ export default function NearMeListings({
 /* ------------------------------------------------------------------ */
 
 function StartHereCard({ place }: { place: Place }) {
+  const [pinned, setPinned] = useState(false);
+  useEffect(() => { setPinned(checkPinned(place.id)); }, [place.id]);
+
+  const handlePin = () => {
+    const result = togglePin({
+      id: place.id, business_name: place.business_name, category: place.category,
+      city: place.city, state: place.state, phone: place.phone, website: place.website,
+      description: place.description, languages_spoken: place.languages_spoken,
+      price_range: null, verified: place.verified ?? false, image_url: place.image_url, logo_url: place.logo_url,
+    });
+    setPinned(result);
+  };
+
   const imageUrl = place.image_url || place.logo_url;
   const catColor = getCategoryColor(place.category);
 
@@ -449,7 +462,7 @@ function StartHereCard({ place }: { place: Place }) {
       style={{ borderColor: "var(--line)", background: "var(--surface)" }}
     >
       {/* Photo or initial */}
-      <div className="mb-2">
+      <div className="relative mb-2">
         {imageUrl ? (
           <img
             src={imageUrl}
@@ -465,6 +478,17 @@ function StartHereCard({ place }: { place: Place }) {
             {place.business_name.charAt(0).toUpperCase()}
           </div>
         )}
+        {/* Bookmark overlay */}
+        <button
+          onClick={handlePin}
+          className="absolute top-1 right-1 flex items-center justify-center h-6 w-6 rounded-full"
+          style={{ background: pinned ? "var(--primary)" : "rgba(255,255,255,0.85)", color: pinned ? "white" : "var(--muted)" }}
+          aria-label={pinned ? "Remove from Pinboard" : "Save to Pinboard"}
+        >
+          <svg width="12" height="12" viewBox="0 0 24 24" fill={pinned ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+          </svg>
+        </button>
       </div>
       <p className="text-[13px] font-[650] leading-tight line-clamp-2" style={{ color: "var(--ink)" }}>
         {place.business_name}
