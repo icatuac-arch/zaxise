@@ -22,12 +22,12 @@ function getCityCount(slug: string): number {
 }
 
 const featuredCountries = [
-  { name: "Japan", slug: "japan", flag: "🇯🇵", tagline: "Where tradition meets tomorrow", cities: getCityCount("japan"), image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Fushimi_Inari-taisha_in_Kyoto-1.jpg/1280px-Fushimi_Inari-taisha_in_Kyoto-1.jpg" },
-  { name: "Italy", slug: "italy", flag: "🇮🇹", tagline: "Art, history & la dolce vita", cities: getCityCount("italy"), image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Colosseum_in_Rome-April_2007-1-_copie_2B.jpg/1280px-Colosseum_in_Rome-April_2007-1-_copie_2B.jpg" },
-  { name: "France", slug: "france", flag: "🇫🇷", tagline: "Romance, culture & cuisine", cities: getCityCount("france"), image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Tour_Eiffel_Wikimedia_Commons.jpg/800px-Tour_Eiffel_Wikimedia_Commons.jpg" },
-  { name: "Thailand", slug: "thailand", flag: "🇹🇭", tagline: "The land of smiles", cities: getCityCount("thailand"), image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Wat_Arun%2C_Bangkok%2C_view_from_Chao_Phraya_river.jpg/1280px-Wat_Arun%2C_Bangkok%2C_view_from_Chao_Phraya_river.jpg" },
-  { name: "USA", slug: "united-states", flag: "🇺🇸", tagline: "Coast to coast adventures", cities: getCityCount("united-states"), image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/New_york_times_square-terabass.jpg/1280px-New_york_times_square-terabass.jpg" },
-  { name: "India", slug: "india", flag: "🇮🇳", tagline: "A kaleidoscope of experiences", cities: getCityCount("india"), image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Taj_Mahal%2C_Agra%2C_India_edit3.jpg/1280px-Taj_Mahal%2C_Agra%2C_India_edit3.jpg" },
+  { name: "Japan", slug: "japan", flag: "🇯🇵", tagline: "Where tradition meets tomorrow", cities: getCityCount("japan"), image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=400&h=300&fit=crop" },
+  { name: "Italy", slug: "italy", flag: "🇮🇹", tagline: "Art, history & la dolce vita", cities: getCityCount("italy"), image: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=400&h=300&fit=crop" },
+  { name: "France", slug: "france", flag: "🇫🇷", tagline: "Romance, culture & cuisine", cities: getCityCount("france"), image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400&h=300&fit=crop" },
+  { name: "Thailand", slug: "thailand", flag: "🇹🇭", tagline: "The land of smiles", cities: getCityCount("thailand"), image: "https://images.unsplash.com/photo-1528181304800-259b08848526?w=400&h=300&fit=crop" },
+  { name: "USA", slug: "united-states", flag: "🇺🇸", tagline: "Coast to coast adventures", cities: getCityCount("united-states"), image: "https://images.unsplash.com/photo-1485738422979-f5c462d49f04?w=400&h=300&fit=crop" },
+  { name: "India", slug: "india", flag: "🇮🇳", tagline: "A kaleidoscope of experiences", cities: getCityCount("india"), image: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=400&h=300&fit=crop" },
 ];
 
 const toolsAndFeatures = [
