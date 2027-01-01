@@ -1,5 +1,7 @@
 import { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { COUNTRIES } from '@/data/travel/destinations';
+import { resolveCountrySlug } from '@/lib/travel-slugs';
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -67,6 +69,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default function CountryLayout({ children }: Props) {
+export default async function CountryLayout({ children, params }: Props) {
+  const { slug: rawSlug } = await params;
+  const slug = resolveCountrySlug(rawSlug);
+  const country = COUNTRIES.find((c) => c.slug === slug);
+  if (!country) notFound();
   return <>{children}</>;
 }

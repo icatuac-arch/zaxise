@@ -2,8 +2,15 @@
 
 import { useState } from 'react';
 
+function getPTToday(): Date {
+  // Build a Date from PT year/month/day to avoid UTC drift (server is UTC, PT is UTC-8)
+  const ptStr = new Date().toLocaleDateString("en-US", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" });
+  const [m, d, y] = ptStr.split("/").map(Number);
+  return new Date(y, m - 1, d, 12, 0, 0); // noon to avoid any edge
+}
+
 export default function AgePage() {
-  const today = new Date();
+  const today = getPTToday();
   const defaultDate = `${today.getFullYear() - 25}-01-15`;
   const [birthdate, setBirthdate] = useState(defaultDate);
 
