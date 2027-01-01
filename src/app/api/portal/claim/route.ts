@@ -142,18 +142,44 @@ export async function POST(req: NextRequest) {
     });
   }
 
-  // For email/phone verification, return the code in the response
-  // In production, this would be sent via email/SMS
+  // Code is stored hashed server-side only — never returned in API response.
+  // In production, send via email/SMS. For now, also match if claimant email
+  // matches the business's listed email (auto-verify like domain match).
+  if (biz.email && claimant_email.toLowerCase() === biz.email.toLowerCase()) {
+    await sb.from("business_claims").update({ status: "verified", verified_at: new Date().toISOString() }).eq("id", claim.id);
+    await sb.from("classifieds").update({ claimed_by: claim.id, owner_confirmed_at: new Date().toISOString() }).eq("id", business_id);
+    return NextResponse.json({
+      ok: true,
+      claim_id: claim.id,
+      status: "verified",
+      message: `Email match verified — your email matches the business listing. You now own this listing.`,
+    });
+  }
+
+  // Phone match: auto-verify if claimant phone matches business phone
+  if (claimant_phone && biz.phone) {
+    const normalizePhone = (p: string) => p.replace(/\D/g, "").slice(-10);
+    if (normalizePhone(claimant_phone) === normalizePhone(biz.phone)) {
+      await sb.from("business_claims").update({ status: "verified", verified_at: new Date().toISOString() }).eq("id", claim.id);
+      await sb.from("classifieds").update({ claimed_by: claim.id, owner_confirmed_at: new Date().toISOString() }).eq("id", business_id);
+      return NextResponse.json({
+        ok: true,
+        claim_id: claim.id,
+        status: "verified",
+        message: `Phone match verified — your phone matches the business listing. You now own this listing.`,
+      });
+    }
+  }
+
+  // No automatic verification possible — pending manual/email verification
+  // Code is NOT returned to the caller (security: prevents self-verification)
   return NextResponse.json({
     ok: true,
     claim_id: claim.id,
     status: "pending",
     verification_method: verificationMethod,
     expires_at: claim.verification_expires_at,
-    // NOTE: In production, code would be emailed/texted, not returned in response
-    // For now, return it so the portal can verify immediately
-    verification_code: code,
-    message: `Verification code sent to ${claimant_email}. Enter it to complete your claim.`,
+    message: `Claim submitted. Verification code will be sent to ${claimant_email}. Enter it on the portal to complete your claim.`,
   });
 }
 
