@@ -266,8 +266,8 @@ export default function NearMeListings({
         </>
       )}
 
-      {/* No metro selected */}
-      {!metro && (
+      {/* No metro selected — only show when no category either */}
+      {!metro && !category && (
         <div
           className="mt-8 rounded-[18px] border p-8 text-center"
           style={{ borderColor: "var(--line)", background: "var(--surface)" }}
