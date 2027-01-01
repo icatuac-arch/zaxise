@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { createClient } from "@supabase/supabase-js";
-import HousingClient from "./HousingClient";
 
 async function HousingSSR() {
   await connection();
@@ -43,7 +42,7 @@ async function HousingSSR() {
 export default function HousingInsightsPage() {
   return (
     <>
-      <Suspense fallback={<div className="mx-auto max-w-3xl px-4 py-8"><h1 className="text-3xl font-bold mb-2" style={{ color: "var(--ink)" }}>Housing Insights</h1><div className="animate-pulse h-24 rounded-xl" style={{ background: "var(--line)" }} /></div>}>
+      <Suspense fallback={<div className="mx-auto max-w-3xl px-4 py-8"><div className="animate-pulse h-10 w-48 rounded mb-4" style={{ background: "var(--line)" }} /><div className="animate-pulse h-24 rounded-xl" style={{ background: "var(--line)" }} /></div>}>
         <HousingSSR />
       </Suspense>
     </>

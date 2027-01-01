@@ -41,7 +41,7 @@ async function TodaySSR() {
           )}
         </div>
       )}
-      <p className="text-xs" style={{ color: "var(--muted)" }}>From the Jayoti fact library · 40,000+ verified facts</p>
+      <p className="text-xs" style={{ color: "var(--muted)" }}>From the Jayoti fact library · 42,000+ verified facts</p>
     </div>
   );
 }
