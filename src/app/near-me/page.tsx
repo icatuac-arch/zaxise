@@ -171,13 +171,12 @@ async function NearMePageInner({ searchParams }: { searchParams: Promise<Record<
   await connection();
   const params = await searchParams;
   const hasQuery = !!params?.q;
-  const hasCategory = !!params?.category;
 
-  if (hasQuery || hasCategory) {
-    // SSR results only — no client duplicate
+  if (hasQuery) {
+    // SSR search results only — no client duplicate
     return <NearMeSearchSSR searchParams={searchParams} />;
   }
-  // No query/category: interactive client
+  // Category or no query: interactive client with PlaceCard + bookmark buttons
   return <NearMeWithParams searchParams={searchParams} />;
 }
 
