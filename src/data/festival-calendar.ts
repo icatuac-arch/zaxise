@@ -358,15 +358,15 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
     ], gradient: "linear-gradient(135deg, rgba(255,215,0,0.85), rgba(255,102,0,0.75))", textColor: "#ffffff", tone: "festive", priority: 65 },
   // ── Raksha Bandhan (movable) ──
   { id: "raksha-bandhan", name: "Happy Raksha Bandhan!", greeting: "Celebrating the beautiful bond between siblings.", nativeGreeting: "रक्षाबंधनाच्या शुभेच्छा", dates: { movable: { 2026: { start: "08-28", end: "08-28" }, 2027: { start: "08-17", end: "08-17" }, 2028: { start: "08-06", end: "08-06" } } }, heroes: [
-      "https://images.unsplash.com/photo-1503614472-8c93d56e92ce?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1507699622108-4be3abd695ad?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1659907521212-8bbdfa688aa6?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1784286542139-b4904d8117b7?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1629649213060-4874f8f6bce3?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,105,180,0.85), rgba(255,215,0,0.7))", textColor: "#ffffff", tone: "festive", priority: 70 },
   // ── Janmashtami (movable) ──
   { id: "janmashtami", name: "Happy Janmashtami!", greeting: "Celebrating the birth of Lord Krishna.", nativeGreeting: "जन्माष्टमी की शुभकामनाएँ", dates: { movable: { 2026: { start: "08-14", end: "08-14" }, 2027: { start: "09-02", end: "09-02" }, 2028: { start: "08-22", end: "08-22" } } }, heroes: [
-      "https://images.unsplash.com/photo-1498931299472-f7a63a5a1cfa?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1641730259879-ad98e7db7bcb?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1631689644455-b570154363e2?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1655577480801-2781cb89d628?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(21,101,192,0.85), rgba(255,215,0,0.7))", textColor: "#ffffff", tone: "festive", priority: 75 },
   // ── Onam (movable) ──
   { id: "onam", name: "Happy Onam!", greeting: "May the spirit of Onam fill your heart with joy.", nativeGreeting: "ഓണാശംസകൾ", dates: { movable: { 2026: { start: "08-24", end: "08-24" }, 2027: { start: "09-05", end: "09-05" }, 2028: { start: "08-24", end: "08-24" } } }, heroes: [
@@ -391,7 +391,7 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
       "https://images.unsplash.com/photo-1759463191632-90844233c9ea?w=1600&h=900&fit=crop",
       "https://images.unsplash.com/photo-1728750752779-84c51771d3bc?w=1600&h=900&fit=crop",
       "https://images.unsplash.com/photo-1725387307332-17e82fe39906?w=1600&h=900&fit=crop",
-    ], gradient: "linear-gradient(135deg, rgba(220,20,60,0.85), rgba(255,215,0,0.7))", textColor: "#ffffff", tone: "festive", priority: 80 },
+    ], gradient: "linear-gradient(135deg, rgba(220,20,60,0.85), rgba(255,215,0,0.7))", textColor: "#ffffff", tone: "festive", priority: 85 },
   // ── Dussehra (movable) ──
   { id: "dussehra", name: "Happy Dussehra!", greeting: "Victory of good over evil — Jai Shri Ram!", nativeGreeting: "विजयादशमी की शुभकामनाएँ", dates: { movable: { 2026: { start: "10-20", end: "10-20" }, 2027: { start: "10-09", end: "10-09" }, 2028: { start: "09-29", end: "09-29" } } }, heroes: [
       "https://images.unsplash.com/photo-1444080748397-f442aa95c3e5?w=1600&h=900&fit=crop",
@@ -400,9 +400,9 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
     ], gradient: "linear-gradient(135deg, rgba(255,102,0,0.85), rgba(255,215,0,0.7))", textColor: "#ffffff", tone: "festive", priority: 80 },
   // ── Bhai Dooj (movable, 2 days after Diwali) ──
   { id: "bhai-dooj", name: "Happy Bhai Dooj!", greeting: "Celebrating the bond of brothers and sisters.", nativeGreeting: "भाई दूज की शुभकामनाएँ", dates: { movable: { 2026: { start: "11-11", end: "11-11" }, 2027: { start: "10-31", end: "10-31" }, 2028: { start: "10-20", end: "10-20" } } }, heroes: [
-      "https://images.unsplash.com/photo-1659907521212-8bbdfa688aa6?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1784286542139-b4904d8117b7?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1629649213060-4874f8f6bce3?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1546833998-f383db89237c?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1740841702009-1d78550fdc6b?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1605378229010-11aedbb01b24?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,105,180,0.85), rgba(255,215,0,0.7))", textColor: "#ffffff", tone: "festive", priority: 65 },
   // ── Guru Nanak Jayanti (movable) ──
   { id: "guru-nanak", name: "Guru Nanak Jayanti", greeting: "Celebrating the birth of Guru Nanak Dev Ji.", nativeGreeting: "ਗੁਰੂ ਨਾਨਕ ਜਯੰਤੀ", dates: { movable: { 2026: { start: "10-25", end: "10-25" }, 2027: { start: "11-05", end: "11-05" }, 2028: { start: "10-23", end: "10-23" } } }, heroes: [

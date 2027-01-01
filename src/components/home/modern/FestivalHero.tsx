@@ -41,13 +41,25 @@ export default function FestivalHero() {
     }
   }, [searchParams]);
 
-  // Wait for Indic fonts to load before showing native greeting
+  // Wait for Indic fonts to actually load before showing native greeting
   useEffect(() => {
-    if (typeof document !== "undefined" && document.fonts) {
-      document.fonts.ready.then(() => setFontsReady(true));
-    } else {
-      setFontsReady(true); // fallback for environments without FontFaceSet
+    if (typeof document === "undefined" || !document.fonts) {
+      setFontsReady(true);
+      return;
     }
+    // Check specific font families — document.fonts.ready can resolve before CSS loads
+    const checkFonts = async () => {
+      await document.fonts.ready;
+      // Double-check with a small delay to ensure CSS has been parsed
+      const families = ['Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Kannada', 'Noto Sans Telugu', 'Noto Sans Malayalam', 'Noto Sans Gurmukhi', 'Noto Sans Tamil'];
+      const loaded = families.some(f => document.fonts.check(`16px "${f}"`));
+      if (loaded) { setFontsReady(true); return; }
+      // If not loaded yet, wait a bit and retry
+      await new Promise(r => setTimeout(r, 500));
+      await document.fonts.ready;
+      setFontsReady(true);
+    };
+    checkFonts();
   }, []);
 
   if (!festival || dismissed) return null;
