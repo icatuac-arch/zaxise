@@ -3,7 +3,17 @@
 import { useEffect, useState, useCallback, useRef, useMemo } from "react";
 import { useMetro } from "@/lib/MetroContext";
 import { stripPipelineTags } from "@/data/classifieds";
-import { togglePin, isPinned as checkPinned } from "@/lib/pinboard";
+const PIN_KEY = "jayoti-pinboard";
+function checkPinned(id: string): boolean {
+  if (typeof window === "undefined") return false;
+  try { return JSON.parse(localStorage.getItem(PIN_KEY) || "[]").some((b: any) => b.id === id); } catch { return false; }
+}
+function togglePin(biz: any): boolean {
+  const items = typeof window !== "undefined" ? JSON.parse(localStorage.getItem(PIN_KEY) || "[]") : [];
+  const exists = items.find((b: any) => b.id === biz.id);
+  if (exists) { const updated = items.filter((b: any) => b.id !== biz.id); localStorage.setItem(PIN_KEY, JSON.stringify(updated)); return false; }
+  items.push({ ...biz, pinnedAt: new Date().toISOString() }); localStorage.setItem(PIN_KEY, JSON.stringify(items)); return true;
+}
 import Link from "next/link";
 
 /* ------------------------------------------------------------------ */
