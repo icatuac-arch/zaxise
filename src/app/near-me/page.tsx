@@ -18,7 +18,7 @@ async function ServerSearchResults({ query, metro }: { query: string; metro: str
 
   const sb = createClient(url, key);
   const pattern = `%${query}%`;
-  let q = sb.from("classifieds").select("id, business_name, category, city, state, phone").ilike("business_name", pattern).limit(12);
+  let q = sb.from("classifieds").select("id, business_name, category, city, state, phone").or(`business_name.ilike.${pattern},category.ilike.${pattern},description.ilike.${pattern}`).is("retired_at", null).limit(12);
   if (metro) q = q.eq("metro", metro);
   const { data } = await q;
   if (!data?.length) {
