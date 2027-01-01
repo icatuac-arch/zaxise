@@ -61,6 +61,7 @@ function SavingsBadge({ amount }: { amount: number }) {
 export default function DealsPanel({ deals: propDeals }: { deals?: any[] }) {
   const [dealOfDay, setDealOfDay] = useState<Deal | null>(null);
   const [deals, setDeals] = useState<Deal[]>([]);
+  const [feedDate, setFeedDate] = useState("");
   const [page, setPage] = useState(0);
   const [fading, setFading] = useState(false);
 
@@ -147,6 +148,7 @@ export default function DealsPanel({ deals: propDeals }: { deals?: any[] }) {
       .then((d) => {
         if (d.deal_of_day) setDealOfDay(d.deal_of_day);
         setDeals(d.deals ?? []);
+        if (d.feed_date) setFeedDate(d.feed_date);
       })
       .catch(() => {});
   }, []);
@@ -205,7 +207,7 @@ export default function DealsPanel({ deals: propDeals }: { deals?: any[] }) {
                   className="rounded-full px-2.5 py-1 text-[10px] font-[700] tracking-wide text-white shadow-sm"
                   style={{ background: "var(--primary)" }}
                 >
-                  DEAL OF THE DAY
+                  DEAL OF THE DAY{feedDate ? ` · ${new Date(feedDate + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })}` : ""}
                 </span>
                 {dealOfDay.is_historical_low && (
                   <span

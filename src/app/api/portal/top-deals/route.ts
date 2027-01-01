@@ -55,19 +55,32 @@ export async function GET() {
   }
 
   // Score deals — same logic as DealsBoard component
-  const scored = allDeals.map(d => {
-    let score = (d.discount_pct || 0) * 2
-    if (d.is_historical_low) score += 50
-    if (d.first_posted_at === feedDate) score += 30
-    if (d.price_90d_low && d.price_90d_low > 0 && d.price_current <= d.price_90d_low) score += 20
-    return { ...d, score }
-  }).sort((a, b) => b.score - a.score)
+  const isCarrier = (d: any) => /\b(at&t|verizon|t-mobile|sprint|carrier)\b/i.test(d.product_name || '')
+  const scored = allDeals
+    .filter(d => !isCarrier(d))
+    .map(d => {
+      let score = (d.discount_pct || 0) * 2
+      if (d.is_historical_low) score += 50
+      if (d.first_posted_at === feedDate) score += 30
+      if (d.price_90d_low && d.price_90d_low > 0 && d.price_current <= d.price_90d_low) score += 20
+      return { ...d, score }
+    })
+    .filter(d => d.score >= 30)
+    .sort((a, b) => b.score - a.score)
 
-  // Deal of the Day = highest score
-  const dealOfDay = scored[0] || null
+  // Deal of the Day — hash feedDate to rotate daily among top candidates
+  let dealOfDay = null
+  if (scored.length > 0) {
+    const topN = scored.slice(0, Math.max(5, Math.min(20, scored.length)))
+    let hash = 0
+    for (let i = 0; i < feedDate.length; i++) {
+      hash = (hash * 31 + feedDate.charCodeAt(i)) | 0
+    }
+    dealOfDay = topN[Math.abs(hash) % topN.length]
+  }
 
-  // Top deals = all after deal of the day (for carousel, up to 100)
-  const topDeals = scored.slice(1, 101)
+  // Top deals = all scored deals except the deal of the day (for carousel, up to 100)
+  const topDeals = scored.filter(d => d.id !== dealOfDay?.id).slice(0, 100)
 
   // Extract unique categories for filtering
   const categories = [...new Set(allDeals.map(d => d.category).filter(Boolean))].sort()
