@@ -40,6 +40,16 @@ export default function FestivalHero() {
     }
   }, [searchParams]);
 
+  // Load Devanagari/Indic fonts for native greetings
+  useEffect(() => {
+    if (festival?.nativeGreeting) {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = "https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500&family=Noto+Sans+Tamil:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&family=Noto+Sans+Malayalam:wght@400;500&family=Noto+Sans+Gurmukhi:wght@400;500&display=swap";
+      document.head.appendChild(link);
+    }
+  }, [festival?.nativeGreeting]);
+
   if (!festival || dismissed) return null;
 
   const heroUrl = festival.heroes[variant] || festival.heroes[0];
@@ -113,7 +123,7 @@ export default function FestivalHero() {
         {festival.nativeGreeting && (
           <p
             className="mt-2 text-[clamp(14px,1.8vw,18px)] font-[500]"
-            style={{ color: festival.textColor, opacity: 0.75 }}
+            style={{ color: festival.textColor, opacity: 0.75, fontFamily: "'Noto Sans Devanagari', 'Noto Sans Tamil', 'Noto Sans Bengali', 'Noto Sans Malayalam', 'Noto Sans Gurmukhi', 'Noto Sans Oriya', system-ui, sans-serif" }}
           >
             {festival.nativeGreeting}
           </p>
