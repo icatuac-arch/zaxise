@@ -19,7 +19,7 @@ async function ServerSearchResults({ query, metro }: { query: string; metro: str
   const sb = createClient(url, key);
   const words = query.split(/\s+/).filter(w => w.length >= 2);
   const queryLower = query.toLowerCase();
-  const cols = "id, business_name, category, city, state, phone";
+  const cols = "id, business_name, category, city, state, phone, description";
 
   // Two parallel queries: exact/phrase matches + word-level matches
   const phrasePattern = `%${query}%`;
@@ -42,13 +42,18 @@ async function ServerSearchResults({ query, metro }: { query: string; metro: str
     if (!seen.has(row.id)) { seen.add(row.id); merged.push(row); }
   }
 
-  // Rank: exact name > phrase in name > all words in name > any word match
+  // Rank: exact name (5) > phrase in name (4) > word in name (3) > word in description (2) > category-only (1)
   const data = merged.sort((a, b) => {
-    const aName = a.business_name.toLowerCase();
-    const bName = b.business_name.toLowerCase();
-    const aScore = aName === queryLower ? 4 : aName.includes(queryLower) ? 3 : words.every(w => aName.includes(w.toLowerCase())) ? 2 : 0;
-    const bScore = bName === queryLower ? 4 : bName.includes(queryLower) ? 3 : words.every(w => bName.includes(w.toLowerCase())) ? 2 : 0;
-    return bScore - aScore;
+    function relevance(r: { business_name: string; description?: string | null }) {
+      const name = r.business_name.toLowerCase();
+      const desc = (r.description || "").toLowerCase();
+      if (name === queryLower) return 5;
+      if (name.includes(queryLower)) return 4;
+      if (words.some(w => name.includes(w.toLowerCase()))) return 3;
+      if (words.some(w => desc.includes(w.toLowerCase()))) return 2;
+      return 1; // category-only match
+    }
+    return relevance(b) - relevance(a);
   }).slice(0, 12);
   if (!data?.length) {
     return (
