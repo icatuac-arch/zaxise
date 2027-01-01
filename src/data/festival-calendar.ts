@@ -310,9 +310,9 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
     ], gradient: "linear-gradient(135deg, rgba(27,20,100,0.85), rgba(61,31,142,0.75))", textColor: "#ffffff", tone: "festive", priority: 70 },
   // ── Ugadi / Gudi Padwa (movable) ──
   { id: "ugadi", name: "Happy Ugadi!", greeting: "May the new year bring prosperity and happiness.", nativeGreeting: "ಯುಗಾದಿ ಹಬ್ಬದ ಶುಭಾಶಯಗಳು! ఉగాది శుభాకాంక్షలు!", dates: { movable: { 2026: { start: "03-19", end: "03-19" }, 2027: { start: "03-30", end: "03-30" }, 2028: { start: "03-18", end: "03-18" } } }, heroes: [
-      "https://images.unsplash.com/photo-1476611338391-6f395a0ebc7b?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1444464666168-49d633b86797?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1774437667953-c78d2fd12ee7?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1774438024558-9dec44f55382?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1774438027909-ebfc846dfd13?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,153,51,0.85), rgba(255,215,0,0.7))", textColor: "#1a1a1a", tone: "festive", priority: 70 },
   // ── Ram Navami (movable) ──
   { id: "ram-navami", name: "Happy Ram Navami!", greeting: "Jai Shri Ram! Celebrating the birth of Lord Rama.", nativeGreeting: "जय श्री राम!", dates: { movable: { 2026: { start: "03-27", end: "03-27" }, 2027: { start: "04-06", end: "04-06" }, 2028: { start: "03-25", end: "03-25" } } }, heroes: [
@@ -370,9 +370,9 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
     ], gradient: "linear-gradient(135deg, rgba(21,101,192,0.85), rgba(255,215,0,0.7))", textColor: "#ffffff", tone: "festive", priority: 75 },
   // ── Onam (movable) ──
   { id: "onam", name: "Happy Onam!", greeting: "May the spirit of Onam fill your heart with joy.", nativeGreeting: "ഓണാശംസകൾ", dates: { movable: { 2026: { start: "08-24", end: "08-24" }, 2027: { start: "09-05", end: "09-05" }, 2028: { start: "08-24", end: "08-24" } } }, heroes: [
-      "https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1652961573558-fd8de8cf4e77?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1569502958480-f55a56559483?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1716714620140-9ed26b67e900?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,215,0,0.85), rgba(34,139,34,0.75))", textColor: "#1a1a1a", tone: "festive", priority: 70 },
   // ── Labor Day (1st Monday Sep — movable US) ──
   { id: "labor-day", name: "Happy Labor Day!", greeting: "Honoring American workers and the labor movement.", dates: { movable: { 2026: { start: "09-07", end: "09-07" }, 2027: { start: "09-06", end: "09-06" }, 2028: { start: "09-04", end: "09-04" } } }, heroes: [
@@ -388,9 +388,9 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
     ], gradient: "linear-gradient(135deg, rgba(255,23,68,0.8), rgba(213,0,249,0.7), rgba(0,230,118,0.6))", textColor: "#ffffff", tone: "festive", priority: 80 },
   // ── Durga Puja (movable) ──
   { id: "durga-puja", name: "Happy Durga Puja!", greeting: "Celebrating the triumph of good over evil.", nativeGreeting: "শুভ দুর্গাপূজা!", dates: { movable: { 2026: { start: "10-08", end: "10-12" }, 2027: { start: "09-28", end: "10-02" }, 2028: { start: "10-16", end: "10-20" } } }, heroes: [
-      "https://images.unsplash.com/photo-1468276311594-df7cb65d8df6?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1445905595283-21f8ae8a33d2?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1431440869543-efaf3388c585?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1759463191632-90844233c9ea?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1728750752779-84c51771d3bc?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1725387307332-17e82fe39906?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(220,20,60,0.85), rgba(255,215,0,0.7))", textColor: "#ffffff", tone: "festive", priority: 80 },
   // ── Dussehra (movable) ──
   { id: "dussehra", name: "Happy Dussehra!", greeting: "Victory of good over evil — Jai Shri Ram!", nativeGreeting: "विजयादशमी की शुभकामनाएँ", dates: { movable: { 2026: { start: "10-12", end: "10-12" }, 2027: { start: "10-02", end: "10-02" }, 2028: { start: "10-20", end: "10-20" } } }, heroes: [
@@ -406,9 +406,9 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
     ], gradient: "linear-gradient(135deg, rgba(255,105,180,0.85), rgba(255,215,0,0.7))", textColor: "#ffffff", tone: "festive", priority: 65 },
   // ── Guru Nanak Jayanti (movable) ──
   { id: "guru-nanak", name: "Guru Nanak Jayanti", greeting: "Celebrating the birth of Guru Nanak Dev Ji.", nativeGreeting: "ਗੁਰੂ ਨਾਨਕ ਜਯੰਤੀ", dates: { movable: { 2026: { start: "10-25", end: "10-25" }, 2027: { start: "11-05", end: "11-05" }, 2028: { start: "10-23", end: "10-23" } } }, heroes: [
-      "https://images.unsplash.com/photo-1500835556837-99ac94a94552?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1507608443039-bfde4fbcd142?w=1600&h=900&fit=crop",
-      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1623059508779-2542c6e83753?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1587899765642-3f8e3ea67852?w=1600&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1609947017136-9daf32a5eb16?w=1600&h=900&fit=crop",
     ], gradient: "linear-gradient(135deg, rgba(255,215,0,0.85), rgba(255,165,0,0.75))", textColor: "#1a1a1a", tone: "festive", priority: 70 },
   // ── NYE Countdown (Dec 26-30) ──
   { id: "nye-countdown", name: "New Year is Almost Here!", greeting: "The countdown has begun — make it count!", dates: { fixed: { start: "12-26", end: "12-30" } }, heroes: [
