@@ -11,6 +11,7 @@ export default function FestivalHero() {
   const [variant, setVariant] = useState(0);
   const [dismissed, setDismissed] = useState(false);
   const [imgLoaded, setImgLoaded] = useState(false);
+  const [fontsReady, setFontsReady] = useState(false);
 
   useEffect(() => {
     // ?festival= QA override
@@ -39,6 +40,15 @@ export default function FestivalHero() {
       if (sessionStorage.getItem(dismissKey)) setDismissed(true);
     }
   }, [searchParams]);
+
+  // Wait for Indic fonts to load before showing native greeting
+  useEffect(() => {
+    if (typeof document !== "undefined" && document.fonts) {
+      document.fonts.ready.then(() => setFontsReady(true));
+    } else {
+      setFontsReady(true); // fallback for environments without FontFaceSet
+    }
+  }, []);
 
   if (!festival || dismissed) return null;
 
@@ -120,7 +130,7 @@ export default function FestivalHero() {
         </p>
 
         {/* Native greeting */}
-        {festival.nativeGreeting && (
+        {festival.nativeGreeting && fontsReady && (
           <p
             className="mt-2 text-[clamp(14px,1.8vw,18px)] font-[500]"
             style={{ color: festival.textColor, opacity: 0.75, fontFamily: "'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Telugu', 'Noto Sans Tamil', 'Noto Sans Bengali', 'Noto Sans Malayalam', 'Noto Sans Gurmukhi', system-ui, sans-serif" }}
