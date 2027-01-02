@@ -135,8 +135,8 @@ async function LocationContent({ slug }: { slug: string }) {
     );
   }
 
-  // Filter by exact slug match via canonicalization
-  const postings = allPostings.filter((p) => {
+  // Filter by slug match — try canonicalization first, fall back to direct text match
+  let postings = allPostings.filter((p) => {
     if (!p.location) return false;
     try {
       const cl = canonicalizeLocation(p.location);
@@ -145,6 +145,19 @@ async function LocationContent({ slug }: { slug: string }) {
       return false;
     }
   });
+
+  // If canonicalization found nothing, try direct text matching
+  if (postings.length === 0 && cityName) {
+    const cityLower = cityName.toLowerCase();
+    const stateUpper = stateCode?.toUpperCase();
+    postings = allPostings.filter((p) => {
+      if (!p.location) return false;
+      const loc = p.location.toLowerCase();
+      const hasCity = loc.includes(cityLower);
+      const hasState = !stateUpper || loc.includes(stateUpper.toLowerCase()) || loc.includes(`, ${stateUpper}`);
+      return hasCity && hasState;
+    });
+  }
 
   // Sort: nearest deadline first, nulls last, then newest
   postings.sort((a, b) => {
