@@ -121,16 +121,18 @@ async function LocationContent({ slug }: { slug: string }) {
       .order("application_deadline", { ascending: true, nullsFirst: false })
       .limit(2000);
     allPostings = data || [];
-  } else if (cityName) {
-    // Targeted: search by city name in location field
+  } else {
+    // Fetch all active internships and filter in JS (reliable across environments)
     const { data } = await supabase
       .from("internships")
       .select(cols)
       .is("retired_at", null)
-      .ilike("location", `%${cityName}%`)
-      .order("application_deadline", { ascending: true, nullsFirst: false })
-      .limit(200);
-    allPostings = data || [];
+      .order("first_seen_at", { ascending: false })
+      .limit(3000);
+    // Filter active + matching in JS
+    allPostings = (data || []).filter(p =>
+      (!p.application_deadline || p.application_deadline >= today)
+    );
   }
 
   // Filter by exact slug match via canonicalization
