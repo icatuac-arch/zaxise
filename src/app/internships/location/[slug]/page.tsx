@@ -71,10 +71,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 /** Sync check: slug must be a known bucket or end with a 2-letter state code */
 function isPlausibleLocationSlug(slug: string): boolean {
   if (slug === "multiple-locations" || slug === "remote") return true;
-  const parts = slug.split("-");
-  if (parts.length < 2) return false;
-  const lastPart = parts[parts.length - 1];
-  return lastPart.length === 2 && /^[a-z]{2}$/.test(lastPart);
+  // Allow any slug with at least 2 chars (city names, city-state combos)
+  return slug.length >= 2;
 }
 
 // At least one entry required by cacheComponents; others are dynamic at runtime
