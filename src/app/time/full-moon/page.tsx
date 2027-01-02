@@ -404,7 +404,7 @@ export default function FullMoonPage() {
       <section className="px-4 max-w-4xl mx-auto mb-20">
         <div className="flex items-center gap-3 mb-8">
           <Sparkles className="w-6 h-6" style={{ color: 'var(--primary)' }} />
-          <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
+          <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
             Supermoon Calendar
           </h2>
         </div>
@@ -456,7 +456,7 @@ export default function FullMoonPage() {
       <section className="px-4 max-w-6xl mx-auto mb-20">
         <div className="flex items-center gap-3 mb-8">
           <Star className="w-6 h-6" style={{ color: 'var(--accent)' }} />
-          <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
+          <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
             Moon Facts
           </h2>
         </div>
@@ -484,7 +484,7 @@ export default function FullMoonPage() {
       <section className="px-4 max-w-4xl mx-auto mb-20">
         <div className="flex items-center gap-3 mb-8">
           <Globe className="w-6 h-6" style={{ color: 'var(--primary)' }} />
-          <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
+          <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
             Cultural Significance
           </h2>
         </div>

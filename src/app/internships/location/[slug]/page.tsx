@@ -100,18 +100,26 @@ async function LocationContent({ slug }: { slug: string }) {
   const supabase = createClient(url, key);
   const today = new Date().toISOString().split("T")[0];
 
-  const { data } = await supabase
+  // Pre-filter by location text to avoid fetching all 2000+ internships
+  const isBucket = slug === "multiple-locations" || slug === "remote";
+  const slugWords = slug.split("-").filter(w => w.length > 2);
+  let query = supabase
     .from("internships")
-    .select("*")
+    .select("id, title, company, location, vertical, work_mode, application_deadline, apply_url, description, first_seen_at, logo_url, pay, term")
     .is("retired_at", null)
     .or(`application_deadline.is.null,application_deadline.gte.${today}`)
     .order("application_deadline", { ascending: true, nullsFirst: false })
     .order("first_seen_at", { ascending: false });
 
-  const allPostings = data || [];
+  // Narrow by location text when possible
+  if (!isBucket && slugWords.length > 0) {
+    const locationFilter = slugWords.map(w => `location.ilike.%${w}%`).join(",");
+    query = query.or(locationFilter);
+  }
+  query = query.limit(500);
 
-  // Determine if this is a known bucket
-  const isBucket = slug === "multiple-locations" || slug === "remote";
+  const { data } = await query;
+  const allPostings = data || [];
 
   // Find postings matching this slug via canonicalization
   const postings = allPostings.filter((p) => {
