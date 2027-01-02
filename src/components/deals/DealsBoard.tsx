@@ -818,14 +818,13 @@ export default function DealsBoard({
               </p>
             </div>
             <p className="text-muted">
-              {totalDeals} verified {totalDeals === 1 ? "deal" : "deals"}
-              {(() => {
-                const todayPT = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles" })).toISOString().split("T")[0];
-                if (feedDate === todayPT) {
-                  return <> for {new Date(feedDate + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })}</>;
-                }
-                return null;
-              })()}
+              {totalDeals} verified {totalDeals === 1 ? "deal" : "deals"} for{" "}
+              {new Date(feedDate + "T12:00:00").toLocaleDateString("en-US", {
+                weekday: "long",
+                month: "long",
+                day: "numeric",
+                year: "numeric",
+              })}
             </p>
           </div>
 
@@ -1049,14 +1048,9 @@ export default function DealsBoard({
           <div className="flex items-center gap-2 mb-4">
             <span className="text-2xl">⭐</span>
             <h2 className="text-xl font-extrabold" style={{ color: "var(--primary)" }}>Deal of the Day</h2>
-            {(() => {
-              const todayPT = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles" })).toISOString().split("T")[0];
-              const isToday = feedDate === todayPT;
-              const feedLabel = new Date(feedDate + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
-              return isToday ? (
-                <span className="text-xs font-medium ml-auto" style={{ color: "var(--muted)" }}>{feedLabel}</span>
-              ) : null;
-            })()}
+            <span className="text-xs font-medium ml-auto" style={{ color: "var(--muted)" }}>
+              {new Date(feedDate + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+            </span>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-6">
