@@ -778,18 +778,19 @@ export default function DealsBoard({
 
     if (scored.length === 0) return null;
 
-    // Sort by score desc, then discount desc for stable ordering
-    scored.sort((a, b) => b.score - a.score || b.deal.discount_pct - a.deal.discount_pct);
-
-    // Take top candidates (at least 5 for daily rotation variety)
-    const topN = scored.slice(0, Math.max(5, Math.min(20, scored.length)));
-
-    // Hash feedDate to pick one — different deal each day, no consecutive repeat
-    let hash = 0;
-    for (let i = 0; i < feedDate.length; i++) {
-      hash = (hash * 31 + feedDate.charCodeAt(i)) | 0;
+    // Stable pick: hash(feedDate+dealId) per deal, pick highest
+    // Adding/removing other deals cannot change today's pick
+    function stableHash(s: string) {
+      let h = 0;
+      for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+      return Math.abs(h);
     }
-    const pick = topN[Math.abs(hash) % topN.length];
+    let pick = scored[0];
+    let bestHash = 0;
+    for (const entry of scored) {
+      const h = stableHash(feedDate + entry.deal.id);
+      if (h > bestHash) { bestHash = h; pick = entry; }
+    }
 
     const verdict = getVerdict(pick.deal, feedDate);
     return { deal: pick.deal, score: pick.score, verdict };
