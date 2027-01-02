@@ -30,8 +30,10 @@ const METRO_LABELS: Record<string, string> = {
   "seattle": "Seattle",
   "atlanta": "Atlanta",
   "boston": "Boston",
+  "dc": "Washington DC",
   "washington-dc": "Washington DC",
   "miami": "Miami",
+  "south-florida": "South Florida",
   "phoenix": "Phoenix",
   "denver": "Denver",
   "philadelphia": "Philadelphia",
@@ -44,6 +46,11 @@ const METRO_LABELS: Record<string, string> = {
   "raleigh": "Raleigh",
   "nashville": "Nashville",
   "columbus": "Columbus",
+  "orlando": "Orlando",
+  "tampa": "Tampa",
+  "new-jersey": "New Jersey",
+  "la": "Los Angeles",
+  "sacramento": "Sacramento",
   "pittsburgh": "Pittsburgh",
 };
 
@@ -52,7 +59,13 @@ export function MetroProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) setMetroState(saved);
+    // Validate stored metro against known metros
+    if (saved && METRO_LABELS[saved]) {
+      setMetroState(saved);
+    } else if (saved) {
+      // Invalid metro stored — remove it
+      localStorage.removeItem(STORAGE_KEY);
+    }
   }, []);
 
   const setMetro = useCallback((value: string | null) => {
