@@ -43,6 +43,19 @@ export function middleware(request: NextRequest) {
     }
   }
 
+  // Classifieds metro validation — 404 for bogus metro slugs
+  const VALID_METROS = new Set([
+    "bay-area","los-angeles","la","new-york","chicago","dallas","houston","austin",
+    "seattle","dc","atlanta","boston","denver","detroit","miami","orlando","tampa",
+    "philadelphia","phoenix","san-diego","minneapolis","raleigh","charlotte","columbus",
+    "nashville","new-jersey","south-florida","portland","sacramento",
+  ]);
+  const classifiedsMatch = pathname.match(/^\/classifieds\/([^/]+)$/);
+  if (classifiedsMatch && !VALID_METROS.has(classifiedsMatch[1])) {
+    const notFoundUrl = new URL("/not-found", request.url);
+    return NextResponse.rewrite(notFoundUrl, { status: 404 });
+  }
+
   // Travel country slug validation — 404 before PPR sends 200 shell for bogus slugs
   const countryMatch = pathname.match(/^\/travel\/country\/([^/]+)/);
   if (countryMatch && !VALID_COUNTRY_SLUGS.has(countryMatch[1])) {
