@@ -35,7 +35,7 @@ export const FESTIVAL_CALENDAR: FestivalConfig[] = [
     name: "Happy New Year!",
     greeting: "Wishing you a wonderful new year!",
     nativeGreeting: "नव वर्ष की शुभकामनाएँ",
-    dates: { fixed: { start: "01-01", end: "01-02" } },
+    dates: { fixed: { start: "01-01", end: "01-01" } },
     heroes: [
       "https://images.unsplash.com/photo-1467810563316-b5476525c0f9?w=1600&h=900&fit=crop",
       "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=1600&h=900&fit=crop",
