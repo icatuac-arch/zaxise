@@ -182,7 +182,7 @@ export default async function StatePage({ params }: { params: Promise<{ slug: st
                         </div>
                       </div>
                       {attraction.entryFee !== undefined && (
-                        <span className="text-sm font-medium bg-[var(--paper)] border border-[var(--ink)] rounded-lg px-3 py-1 max-w-[200px] truncate">
+                        <span className="text-sm font-medium bg-[var(--paper)] border border-[var(--ink)] rounded-lg px-3 py-1 break-words">
                           {attraction.entryFee === 0 || attraction.entryFee === 'Free'
                             ? '🆓 Free'
                             : `💰 ${attraction.entryFee}`}
