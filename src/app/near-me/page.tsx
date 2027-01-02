@@ -195,15 +195,26 @@ async function NearMeSearchSSR({ searchParams }: { searchParams: Promise<Record<
     const { count: totalCount } = await countQ;
 
     const isElectronics = dbCats.includes("Electronics & Repair");
-    let q = sb.from("classifieds").select("id, business_name, category, subcategory, city, state, phone").in("category", dbCats).is("retired_at", null).not("phone", "is", null).limit(isElectronics ? 200 : 12);
-    if (metro) q = q.eq("metro", metro);
-    let { data } = await q;
-    // Prioritize repair shops over IT services
-    if (data && isElectronics) {
-      const p: Record<string, number> = { "computer-repair": 0, "phone-repair": 1, "other-electronics": 2, "it-services": 3 };
-      data = [...data].sort((a, b) => (p[a.subcategory ?? ""] ?? 2) - (p[b.subcategory ?? ""] ?? 2)).slice(0, 12);
-    } else if (data) {
-      data = data.slice(0, 12);
+    const cols = "id, business_name, category, subcategory, city, state, phone";
+    type Row = { id: string; business_name: string; category: string; subcategory: string | null; city: string; state: string; phone: string | null };
+    let data: Row[] | null = null;
+    if (isElectronics) {
+      // Two queries: repair subcategories first, then fill with others
+      let repairQ = sb.from("classifieds").select(cols).in("category", dbCats).in("subcategory", ["computer-repair", "phone-repair"]).is("retired_at", null).not("phone", "is", null).limit(12);
+      let otherQ = sb.from("classifieds").select(cols).in("category", dbCats).not("subcategory", "in", '("computer-repair","phone-repair")').is("retired_at", null).not("phone", "is", null).limit(12);
+      if (metro) { repairQ = repairQ.eq("metro", metro); otherQ = otherQ.eq("metro", metro); }
+      const [{ data: repairData }, { data: otherData }] = await Promise.all([repairQ, otherQ]);
+      const seen = new Set<string>();
+      const merged: Row[] = [];
+      for (const row of [...(repairData || []), ...(otherData || [])]) {
+        if (!seen.has(row.id)) { seen.add(row.id); merged.push(row as Row); }
+      }
+      data = merged.slice(0, 12);
+    } else {
+      let q = sb.from("classifieds").select(cols).in("category", dbCats).is("retired_at", null).not("phone", "is", null).limit(12);
+      if (metro) q = q.eq("metro", metro);
+      const result = await q;
+      data = (result.data as Row[] | null);
     }
     if (!data?.length) return (
       <div className="mx-auto max-w-[1512px] px-5 py-10 text-center">

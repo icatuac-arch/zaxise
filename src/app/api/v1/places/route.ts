@@ -130,39 +130,43 @@ export async function GET(request: NextRequest) {
   }
   const { count: total } = await totalQuery;
 
-  // For Electronics & Repair, over-fetch to sort repair shops before IT services
   const isElectronics = (dbCategories?.includes("Electronics & Repair") || category === "Electronics & Repair") && !q && !cursor && offset === 0;
-  const fetchLimit = isElectronics ? Math.max(limit * 5, 100) : limit;
+  const selectCols = "id, business_name, category, subcategory, metro, city, state, address, phone, email, website, description, services_offered, languages_spoken, hours, price_range, image_url, logo_url, verified, last_verified_at, claimed_by";
 
-  // 2. Fetch page of data — order by id for stable keyset pagination
-  let query = sb
-    .from("classifieds")
-    .select("id, business_name, category, subcategory, metro, city, state, address, phone, email, website, description, services_offered, languages_spoken, hours, price_range, image_url, logo_url, verified, last_verified_at, claimed_by")
-    .order("id")
-    .limit(fetchLimit);
-  if (metro) query = query.eq("metro", metro);
+  let data: any[] | null = null;
+  let error: any = null;
 
-  if (dbCategories) {
-    query = query.in("category", dbCategories);
-  } else if (category) {
-    query = query.eq("category", category);
-  }
-  if (q) {
-    const pattern = `%${q}%`;
-    query = query.or(`business_name.ilike.${pattern},category.ilike.${pattern},description.ilike.${pattern}`);
-  }
-  if (cursor) {
-    query = query.gt("id", cursor);
-  } else if (offset > 0) {
-    query = query.range(offset, offset + limit - 1);
-  }
-
-  let { data, error } = await query;
-
-  // Sort repair subcategories first, then slice to requested limit
-  if (!error && data && isElectronics) {
-    const priority: Record<string, number> = { "computer-repair": 0, "phone-repair": 1, "other-electronics": 2, "it-services": 3 };
-    data = [...data].sort((a, b) => (priority[a.subcategory ?? ""] ?? 2) - (priority[b.subcategory ?? ""] ?? 2)).slice(0, limit);
+  if (isElectronics) {
+    // Two queries: repair subcategories first, then fill with others
+    const catFilter = dbCategories || [category!];
+    let repairQ = sb.from("classifieds").select(selectCols).in("category", catFilter).in("subcategory", ["computer-repair", "phone-repair"]).is("retired_at", null).order("id").limit(limit);
+    let otherQ = sb.from("classifieds").select(selectCols).in("category", catFilter).not("subcategory", "in", '("computer-repair","phone-repair")').is("retired_at", null).order("id").limit(limit);
+    if (metro) { repairQ = repairQ.eq("metro", metro); otherQ = otherQ.eq("metro", metro); }
+    const [r1, r2] = await Promise.all([repairQ, otherQ]);
+    error = r1.error || r2.error;
+    if (!error) {
+      const seen = new Set<string>();
+      const merged: any[] = [];
+      for (const row of [...(r1.data || []), ...(r2.data || [])]) {
+        if (!seen.has(row.id)) { seen.add(row.id); merged.push(row); }
+      }
+      data = merged.slice(0, limit);
+    }
+  } else {
+    // 2. Fetch page of data — order by id for stable keyset pagination
+    let query = sb.from("classifieds").select(selectCols).order("id").limit(limit);
+    if (metro) query = query.eq("metro", metro);
+    if (dbCategories) { query = query.in("category", dbCategories); }
+    else if (category) { query = query.eq("category", category); }
+    if (q) {
+      const pattern = `%${q}%`;
+      query = query.or(`business_name.ilike.${pattern},category.ilike.${pattern},description.ilike.${pattern}`);
+    }
+    if (cursor) { query = query.gt("id", cursor); }
+    else if (offset > 0) { query = query.range(offset, offset + limit - 1); }
+    const result = await query;
+    data = result.data;
+    error = result.error;
   }
 
   if (error) {
