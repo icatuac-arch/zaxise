@@ -564,8 +564,15 @@ select:focus-visible {
   background: var(--social-dark) !important;
   color: #E2E8F0 !important;
 }
+/* Override SectionShell inline color for social dark theme */
+.social-section.section-shell {
+  color: #E2E8F0 !important;
+}
 /* Exempt social section from light-bg text overrides */
-.social-section .text-white {
+.social-section .text-white,
+.social-section h1,
+.social-section h2,
+.social-section h3 {
   color: #ffffff !important;
 }
 .social-section [class*="text-slate-1"],

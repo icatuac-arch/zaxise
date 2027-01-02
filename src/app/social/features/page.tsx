@@ -43,7 +43,7 @@ const allFeatures = [
     highlights: ['Revenue attribution', 'UTM builder', 'Conversion tracking', 'Monthly reports'],
   },
   {
-    icon: Smartphone, title: 'Multi-Platform Support', href: '/social/features#scheduler',
+    icon: Smartphone, title: 'Multi-Platform Support', href: '/social/features#multi-platform',
     desc: 'One dashboard for Instagram, Facebook, X, LinkedIn, TikTok, YouTube, Pinterest, and Threads. Manage everything from a single, unified interface.',
     gradient: 'from-amber-500 to-orange-600',
     highlights: ['8+ platforms', 'Unified inbox', 'Cross-posting', 'Platform-specific formatting'],
