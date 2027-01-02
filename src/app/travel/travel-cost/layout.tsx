@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     description:
       'Plan your trip budget down to the dollar. Select a city, pick your travel style, enter your days, and get a full cost breakdown.',
   },
+  alternates: { canonical: '/travel/travel-cost' },
 };
 
 export default function TravelCostLayout({

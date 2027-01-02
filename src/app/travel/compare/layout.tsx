@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     description:
       'Can\'t decide between Tokyo and Seoul? Paris and Rome? Compare destinations across 10+ categories and get a personalized verdict.',
   },
+  alternates: { canonical: '/travel/compare' },
 };
 
 export default function CompareLayout({

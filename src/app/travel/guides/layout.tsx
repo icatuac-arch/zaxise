@@ -8,6 +8,7 @@ export const metadata: Metadata = {
     title: 'Travel Guides',
     description: 'Curated travel guides for every kind of traveler.',
   },
+  alternates: { canonical: '/travel/guides' },
 };
 
 export default function GuidesLayout({

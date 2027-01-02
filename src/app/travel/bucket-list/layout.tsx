@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     description:
       'Track your travel dreams and achievements. How much of the world have you seen?',
   },
+  alternates: { canonical: '/travel/bucket-list' },
 };
 
 export default function BucketListLayout({

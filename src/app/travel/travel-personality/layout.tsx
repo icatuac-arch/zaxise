@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     description:
       'Take our 8-question personality quiz and discover your ideal travel style, perfect destinations, and must-try experiences.',
   },
+  alternates: { canonical: '/travel/travel-personality' },
 };
 
 export default function TravelPersonalityLayout({

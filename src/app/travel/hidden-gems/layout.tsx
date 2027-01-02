@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     description:
       'Skip the crowds. Discover secret islands, cave cities, mountain monasteries, and fairy-tale villages the guidebooks barely mention.',
   },
+  alternates: { canonical: '/travel/hidden-gems' },
 };
 
 export default function HiddenGemsLayout({

@@ -8,6 +8,7 @@ export const metadata: Metadata = {
     title: 'Plan a Trip',
     description: 'Build your travel itinerary with Jayoti.',
   },
+  alternates: { canonical: '/travel/plan' },
 };
 
 export default function PlanLayout({
