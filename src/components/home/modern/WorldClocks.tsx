@@ -96,7 +96,7 @@ export default function WorldClocks() {
         {displayZones.map((z, i) => (
           <div key={z.zone} className="px-3 py-3 text-center"
             style={{ borderRight: i < displayZones.length - 1 ? "1px solid var(--line)" : undefined }}>
-            <small className="block text-[11px] truncate" style={{ color: "var(--muted)" }}>
+            <small className="block text-[10px] sm:text-[11px] leading-tight" style={{ color: "var(--muted)" }}>
               {z.label}
               <span className="ml-1 text-[9px] font-[600]" style={{ color: "var(--primary)" }}>
                 {new Intl.DateTimeFormat("en-US", { timeZone: z.zone, timeZoneName: "short" }).format(now).split(", ").pop()?.split(" ").pop() || ""}

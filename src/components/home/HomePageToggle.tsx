@@ -25,15 +25,18 @@ export default function HomePageToggle() {
       {/* Toggle button */}
       <button
         onClick={toggle}
-        className="fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-full px-4 py-2.5 text-[12px] font-[700] shadow-lg transition-all hover:scale-105"
+        className="fixed bottom-4 right-4 z-50 flex items-center gap-1.5 rounded-full px-3 py-2 text-[11px] font-[700] shadow-lg transition-all hover:scale-105 sm:px-4 sm:py-2.5 sm:text-[12px] sm:gap-2"
         style={{
           background: "var(--dark)",
           color: "white",
           border: "2px solid rgba(255,255,255,0.15)",
+          opacity: 0.85,
+          maxWidth: "calc(100vw - 32px)",
         }}
         aria-label={`Switch to ${mode === "modern" ? "classic" : "modern"} homepage`}
       >
-        {mode === "modern" ? "⚡ Switch to Classic" : "✨ Switch to Modern"}
+        <span className="hidden sm:inline">{mode === "modern" ? "⚡ Switch to Classic" : "✨ Switch to Modern"}</span>
+        <span className="sm:hidden">{mode === "modern" ? "⚡ Classic" : "✨ Modern"}</span>
       </button>
 
       {mode === "modern" ? <JayotiHome /> : <JayotiHomeClassic />}
