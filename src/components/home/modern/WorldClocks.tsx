@@ -86,7 +86,7 @@ export default function WorldClocks() {
   return (
     <div className="mb-6">
       <div
-        className="grid"
+        className="flex overflow-x-auto scrollbar-hide sm:grid"
         style={{
           gridTemplateColumns: `repeat(${Math.min(displayZones.length, 9)}, minmax(0, 1fr))`,
           borderTop: "1px solid var(--line)",
@@ -94,8 +94,8 @@ export default function WorldClocks() {
         }}
       >
         {displayZones.map((z, i) => (
-          <div key={z.zone} className="px-3 py-3 text-center"
-            style={{ borderRight: i < displayZones.length - 1 ? "1px solid var(--line)" : undefined }}>
+          <div key={z.zone} className="flex-shrink-0 px-3 py-3 text-center"
+            style={{ borderRight: i < displayZones.length - 1 ? "1px solid var(--line)" : undefined, minWidth: "80px" }}>
             <small className="block text-[10px] sm:text-[11px] leading-tight" style={{ color: "var(--muted)" }}>
               {z.label}
               <span className="ml-1 text-[9px] font-[600]" style={{ color: "var(--primary)" }}>
