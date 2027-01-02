@@ -130,12 +130,16 @@ export async function GET(request: NextRequest) {
   }
   const { count: total } = await totalQuery;
 
+  // For Electronics & Repair, over-fetch to sort repair shops before IT services
+  const isElectronics = dbCategories?.includes("Electronics & Repair") && !q && !cursor && offset === 0;
+  const fetchLimit = isElectronics ? Math.max(limit * 5, 100) : limit;
+
   // 2. Fetch page of data — order by id for stable keyset pagination
   let query = sb
     .from("classifieds")
     .select("id, business_name, category, subcategory, metro, city, state, address, phone, email, website, description, services_offered, languages_spoken, hours, price_range, image_url, logo_url, verified, last_verified_at, claimed_by")
     .order("id")
-    .limit(limit);
+    .limit(fetchLimit);
   if (metro) query = query.eq("metro", metro);
 
   if (dbCategories) {
@@ -155,10 +159,10 @@ export async function GET(request: NextRequest) {
 
   let { data, error } = await query;
 
-  // For Electronics & Repair, sort repair shops before IT services
-  if (!error && data && dbCategories?.includes("Electronics & Repair")) {
+  // Sort repair subcategories first, then slice to requested limit
+  if (!error && data && isElectronics) {
     const priority: Record<string, number> = { "computer-repair": 0, "phone-repair": 1, "other-electronics": 2, "it-services": 3 };
-    data = [...data].sort((a, b) => (priority[a.subcategory ?? ""] ?? 2) - (priority[b.subcategory ?? ""] ?? 2));
+    data = [...data].sort((a, b) => (priority[a.subcategory ?? ""] ?? 2) - (priority[b.subcategory ?? ""] ?? 2)).slice(0, limit);
   }
 
   if (error) {
