@@ -122,7 +122,10 @@ async function CategoryMetroContent({ category, metroSlug }: { category: string;
         </div>
 
         {/* Interactive listing cards with bookmark + Call buttons */}
-        <SEOListingCards listings={listings || []} />
+        <SEOListingCards listings={(listings || []).map(l => ({
+          ...l,
+          description: l.description?.replace(/, DC\./g, ".").replace(/, DC$/g, "") ?? null,
+        }))} />
 
         {count > 10 && (
           <div className="text-center mb-8">
