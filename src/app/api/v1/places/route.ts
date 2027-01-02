@@ -131,7 +131,7 @@ export async function GET(request: NextRequest) {
   const { count: total } = await totalQuery;
 
   // For Electronics & Repair, over-fetch to sort repair shops before IT services
-  const isElectronics = dbCategories?.includes("Electronics & Repair") && !q && !cursor && offset === 0;
+  const isElectronics = (dbCategories?.includes("Electronics & Repair") || category === "Electronics & Repair") && !q && !cursor && offset === 0;
   const fetchLimit = isElectronics ? Math.max(limit * 5, 100) : limit;
 
   // 2. Fetch page of data — order by id for stable keyset pagination
