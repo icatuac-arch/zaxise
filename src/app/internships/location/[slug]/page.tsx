@@ -15,25 +15,15 @@ function formatDate(d: string | null): string {
   return new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 
-function daysUntil(d: string | null): number | null {
-  if (!d) return null;
-  const diff = (new Date(d + "T23:59:59").getTime() - Date.now()) / 86400000;
-  return Math.ceil(diff);
-}
-
-function DeadlineBadge({ deadline }: { deadline: string | null }) {
-  const days = daysUntil(deadline);
-  if (days === null || days < 0) return null;
-  if (days === 0) {
-    return <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold text-white bg-red-600">Closes today</span>;
-  }
-  if (days <= 7) {
-    return <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold text-white" style={{ background: days <= 3 ? "#dc2626" : "#d97706" }}>Closes in {days} day{days !== 1 ? "s" : ""}</span>;
-  }
-  if (days <= 30) {
-    return <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold bg-gray-100 text-gray-600">Closes {formatDate(deadline)}</span>;
-  }
-  return null;
+/** Static deadline badge — uses the server's `today` string to avoid hydration mismatch */
+function DeadlineBadge({ deadline, today }: { deadline: string | null; today: string }) {
+  if (!deadline) return null;
+  if (deadline < today) return null;
+  return (
+    <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold bg-gray-100 text-gray-600">
+      Apply by {formatDate(deadline)}
+    </span>
+  );
 }
 
 const WORK_MODES: Record<string, string> = { onsite: "On-site", hybrid: "Hybrid", remote: "Remote" };
@@ -274,7 +264,7 @@ async function LocationContent({ slug }: { slug: string }) {
                       <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${WORK_MODE_COLORS[p.work_mode] || "bg-gray-50 text-gray-600"}`}>
                         {WORK_MODES[p.work_mode] || p.work_mode}
                       </span>
-                      <DeadlineBadge deadline={p.application_deadline} />
+                      <DeadlineBadge deadline={p.application_deadline} today={today} />
                       {p.pay && p.pay.trim() && (
                         <span className="inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: "#F0FDF4", color: "#16a34a", border: "1px solid #bbf7d0" }}>
                           <DollarSign className="h-2.5 w-2.5" />{p.pay}
