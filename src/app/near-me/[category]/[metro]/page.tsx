@@ -180,9 +180,9 @@ export default async function CategoryMetroPage({ params }: { params: Promise<{ 
     <Suspense fallback={
       <div className="min-h-screen" style={{ background: "var(--paper)" }}>
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-extrabold" style={{ color: "var(--ink)" }}>
+          <div className="text-3xl font-extrabold" style={{ color: "var(--ink)" }}>
             {CATEGORY_MAP[category]?.name} in {getMetroBySlug(metro)?.name}
-          </h1>
+          </div>
           <div className="mt-4 animate-pulse h-24 rounded-xl" style={{ background: "var(--line)" }} />
         </div>
       </div>
