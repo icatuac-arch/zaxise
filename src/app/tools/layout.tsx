@@ -8,6 +8,7 @@ export const metadata: Metadata = {
     template: '%s | Jayoti Tools',
   },
   description: 'Free browser-based tools for images, PDFs, text, and developers. No uploads, no signups, 100% private.',
+  alternates: { canonical: '/tools' },
 }
 
 export default function ToolsLayout({ children }: { children: React.ReactNode }) {
