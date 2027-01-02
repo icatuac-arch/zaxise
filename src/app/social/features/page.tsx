@@ -103,8 +103,8 @@ export default function FeaturesPage() {
     <div className="relative">
       {/* Hero */}
       <section className="relative py-24 overflow-hidden">
-        <div className="bg-orb w-[500px] h-[500px] bg-violet-600 -top-32 -right-32" />
-        <div className="bg-orb w-[400px] h-[400px] bg-pink-600 -bottom-24 -left-24" />
+        <div className="absolute w-[500px] h-[500px] bg-violet-600 -top-32 -right-32 rounded-full opacity-20 blur-3xl pointer-events-none" />
+        <div className="absolute w-[400px] h-[400px] bg-pink-600 -bottom-24 -left-24 rounded-full opacity-20 blur-3xl pointer-events-none" />
         <div className="relative max-w-4xl mx-auto px-4 text-center">
           <span className="inline-block text-sm font-semibold text-violet-400 mb-3 tracking-wider uppercase">Features</span>
           <h1 className="text-5xl sm:text-6xl font-extrabold text-white mb-6">
@@ -121,7 +121,7 @@ export default function FeaturesPage() {
       <section className="py-12 pb-24">
         <div className="max-w-7xl mx-auto px-4 space-y-8">
           {allFeatures.map((f, i) => (
-            <div key={f.title} className="feature-card p-8 grid md:grid-cols-2 gap-8 items-center">
+            <div key={f.title} id={f.href.split('#')[1] || undefined} className="feature-card p-8 grid md:grid-cols-2 gap-8 items-center scroll-mt-24">
               <div className={i % 2 === 1 ? 'md:order-2' : ''}>
                 <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${f.gradient} flex items-center justify-center mb-5`}>
                   <f.icon className="w-7 h-7 text-white" />
