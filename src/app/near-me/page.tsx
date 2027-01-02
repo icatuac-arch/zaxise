@@ -19,7 +19,7 @@ async function ServerSearchResults({ query, metro }: { query: string; metro: str
   const sb = createClient(url, key);
   const words = query.split(/\s+/).filter(w => w.length >= 2);
   const queryLower = query.toLowerCase();
-  const cols = "id, business_name, category, city, state, phone, description";
+  const cols = "id, business_name, category, subcategory, city, state, phone, description";
 
   // Two parallel queries: exact/phrase matches + word-level matches
   const phrasePattern = `%${query}%`;
@@ -30,7 +30,7 @@ async function ServerSearchResults({ query, metro }: { query: string; metro: str
   ]);
 
   let exactQ = sb.from("classifieds").select(cols).ilike("business_name", phrasePattern).is("retired_at", null).limit(10);
-  let wordQ = sb.from("classifieds").select(cols).or(wordFilters.join(",")).is("retired_at", null).limit(50);
+  let wordQ = sb.from("classifieds").select(cols).or(wordFilters.join(",")).is("retired_at", null).limit(100);
   // Third query: businesses with ALL query words in description (high relevance)
   let descQ = sb.from("classifieds").select(cols).ilike("description", phrasePattern).is("retired_at", null).limit(20);
   if (metro) { exactQ = exactQ.eq("metro", metro); wordQ = wordQ.eq("metro", metro); descQ = descQ.eq("metro", metro); }
@@ -44,21 +44,30 @@ async function ServerSearchResults({ query, metro }: { query: string; metro: str
     if (!seen.has(row.id)) { seen.add(row.id); merged.push(row); }
   }
 
-  // Rank: exact name (6) > phrase in name (5) > all words in name+desc (4) > word in name (3) > word in desc (2) > category-only (1)
+  // Rank: exact name (7) > phrase in name (6) > subcategory match (5) > all words in name+desc (4) > word in name (3) > word in desc (2) > category-only (1)
+  const repairSubs = new Set(["computer-repair", "phone-repair"]);
   const data = merged.sort((a, b) => {
-    function relevance(r: { business_name: string; description?: string | null }) {
+    function relevance(r: { business_name: string; description?: string | null; subcategory?: string | null }) {
       const name = r.business_name.toLowerCase();
       const desc = (r.description || "").toLowerCase();
       const combined = name + " " + desc;
-      if (name === queryLower) return 6;
-      if (name.includes(queryLower)) return 5;
+      if (name === queryLower) return 7;
+      if (name.includes(queryLower)) return 6;
+      // Subcategory matches query words (e.g. "repair" in subcategory "computer-repair")
+      const sub = (r.subcategory || "").toLowerCase();
+      if (words.some(w => sub.includes(w.toLowerCase()))) return 5;
       // All query words found in name+description = strong relevance
       if (words.length > 1 && words.every(w => combined.includes(w.toLowerCase()))) return 4;
       if (words.some(w => name.includes(w.toLowerCase()))) return 3;
       if (words.some(w => desc.includes(w.toLowerCase()))) return 2;
       return 1; // category-only match (IT firms without repair in name/desc)
     }
-    return relevance(b) - relevance(a);
+    const ra = relevance(a), rb = relevance(b);
+    if (ra !== rb) return rb - ra;
+    // Tiebreaker: repair subcategories first
+    const sa = repairSubs.has(a.subcategory ?? "") ? 0 : 1;
+    const sb2 = repairSubs.has(b.subcategory ?? "") ? 0 : 1;
+    return sa - sb2;
   }).slice(0, 12);
   if (!data?.length) {
     return (
