@@ -122,17 +122,15 @@ async function LocationContent({ slug }: { slug: string }) {
       .limit(2000);
     allPostings = data || [];
   } else {
-    // Fetch all active internships and filter in JS (reliable across environments)
+    // Match the working /internships page query pattern exactly
     const { data } = await supabase
       .from("internships")
-      .select(cols)
+      .select("*")
       .is("retired_at", null)
-      .order("first_seen_at", { ascending: false })
-      .limit(3000);
-    // Filter active + matching in JS
-    allPostings = (data || []).filter(p =>
-      (!p.application_deadline || p.application_deadline >= today)
-    );
+      .or(`application_deadline.is.null,application_deadline.gte.${today}`)
+      .order("application_deadline", { ascending: true, nullsFirst: false })
+      .order("first_seen_at", { ascending: false });
+    allPostings = data || [];
   }
 
   // Filter by slug match — try canonicalization first, fall back to direct text match
