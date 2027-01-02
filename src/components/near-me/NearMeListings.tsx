@@ -567,7 +567,13 @@ function PlaceCard({ place }: { place: Place }) {
       : null;
   const catColor = getCategoryColor(place.category);
   const imageUrl = place.image_url || place.logo_url;
-  const locationParts = place.city?.includes(",") ? place.city : [place.city, place.state].filter(Boolean).join(", ");
+  const locationParts = (() => {
+    const city = place.city || "";
+    const state = place.state || "";
+    if (city.includes(",")) return city;
+    if (state === "DC" && !city.toLowerCase().includes("washington") && !city.toLowerCase().includes("dc")) return city;
+    return [city, state].filter(Boolean).join(", ");
+  })();
 
   return (
     <div

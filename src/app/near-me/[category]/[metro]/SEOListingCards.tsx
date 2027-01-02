@@ -14,6 +14,16 @@ function togglePin(biz: any): boolean {
   items.push({ ...biz, pinnedAt: new Date().toISOString() }); localStorage.setItem(PIN_KEY, JSON.stringify(items)); return true;
 }
 
+/** Format city+state, avoiding duplicates like "Chantilly, VA, DC" */
+function formatLocation(city: string, state: string | null): string {
+  if (!city) return state || "";
+  // City already includes state abbreviation (e.g., "Chantilly, VA")
+  if (city.includes(",")) return city;
+  // State is a metro code, not a real state — skip it unless city IS that place
+  if (state === "DC" && !city.toLowerCase().includes("washington") && !city.toLowerCase().includes("dc")) return city;
+  return state ? `${city}, ${state}` : city;
+}
+
 interface Listing {
   id: string;
   business_name: string;
@@ -78,7 +88,7 @@ function ListingCard({ listing: p }: { listing: Listing }) {
                 )}
               </div>
               <p className="text-xs mt-0.5" style={{ color: "var(--muted)" }}>
-                {[p.subcategory, p.city.includes(",") ? p.city : `${p.city}, ${p.state}`].filter(Boolean).join(" · ")}
+                {[p.subcategory, formatLocation(p.city, p.state)].filter(Boolean).join(" · ")}
               </p>
             </div>
             {/* Bookmark + Call */}

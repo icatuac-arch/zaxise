@@ -94,7 +94,7 @@ async function ServerSearchResults({ query, metro }: { query: string; metro: str
         {data.map((l) => (
           <div key={l.id} className="rounded-xl border p-4" style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
             <p className="font-semibold text-sm" style={{ color: "var(--ink)" }}>{l.business_name}</p>
-            <p className="text-xs mt-1" style={{ color: "var(--muted)" }}>{l.category} · {l.city.includes(",") ? l.city : `${l.city}, ${l.state}`}</p>
+            <p className="text-xs mt-1" style={{ color: "var(--muted)" }}>{l.category} · {l.city.includes(",") ? l.city : (l.state === "DC" && !l.city.toLowerCase().includes("washington") && !l.city.toLowerCase().includes("dc")) ? l.city : `${l.city}, ${l.state}`}</p>
             {l.phone && <a href={`tel:${l.phone}`} className="text-xs mt-1 block" style={{ color: "var(--primary)" }}>{l.phone}</a>}
           </div>
         ))}
@@ -252,7 +252,7 @@ async function NearMeSearchSSR({ searchParams }: { searchParams: Promise<Record<
           {data.map((l) => (
             <div key={l.id} className="rounded-xl border p-4" style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
               <p className="font-semibold text-sm" style={{ color: "var(--ink)" }}>{l.business_name}</p>
-              <p className="text-xs mt-1" style={{ color: "var(--muted)" }}>{l.category} · {l.city.includes(",") ? l.city : `${l.city}, ${l.state}`}</p>
+              <p className="text-xs mt-1" style={{ color: "var(--muted)" }}>{l.category} · {l.city.includes(",") ? l.city : (l.state === "DC" && !l.city.toLowerCase().includes("washington") && !l.city.toLowerCase().includes("dc")) ? l.city : `${l.city}, ${l.state}`}</p>
               {l.phone && <a href={`tel:${l.phone}`} className="text-xs mt-1 block" style={{ color: "var(--primary)" }}>{l.phone}</a>}
             </div>
           ))}
