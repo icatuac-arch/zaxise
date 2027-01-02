@@ -231,13 +231,13 @@ function NearMePageInner({ initialQuery = "", initialMetro = "", initialCategory
       )}
 
       {/* Weekend link */}
-      {metro && !selectedCategory && (
+      {(metro || urlMetro) && !selectedCategory && (
         <Link
-          href={`/weekend/${metro}`}
+          href={`/weekend/${metro || urlMetro}`}
           className="mt-3 inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-[600] transition-shadow hover:shadow-sm"
           style={{ background: "var(--tint)", color: "var(--primary)", border: "1px solid var(--line)" }}
         >
-          This weekend in {metroLabel} &rarr;
+          This weekend in {metroLabel || urlMetro} &rarr;
         </Link>
       )}
 

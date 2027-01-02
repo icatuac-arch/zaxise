@@ -160,10 +160,17 @@ async function CategoryMetroContent({ category, metroSlug }: { category: string;
           </div>
         )}
 
-        {/* Back link */}
-        <div className="mt-8">
+        {/* Weekend + Back links */}
+        <div className="mt-8 flex items-center gap-4">
           <Link href="/near-me" className="inline-flex items-center gap-1 text-sm font-medium" style={{ color: "var(--primary)" }}>
             <ArrowLeft className="h-4 w-4" /> All categories
+          </Link>
+          <Link
+            href={`/weekend/${metroSlug}`}
+            className="inline-flex items-center gap-1 text-sm font-medium rounded-full px-3 py-1.5"
+            style={{ background: "var(--tint)", color: "var(--primary)", border: "1px solid var(--line)" }}
+          >
+            This weekend &rarr;
           </Link>
         </div>
       </div>
