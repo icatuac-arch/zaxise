@@ -1,6 +1,21 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
+/* Valid /travel/country/ slugs — full slugs + ISO short codes */
+const VALID_COUNTRY_SLUGS = new Set([
+  "argentina","australia","austria","brazil","cambodia","canada","china","colombia",
+  "costa-rica","croatia","cuba","czech-republic","denmark","ecuador","egypt","finland",
+  "france","germany","greece","hungary","iceland","india","indonesia","ireland","israel",
+  "italy","jamaica","japan","jordan","kenya","laos","malaysia","maldives","mexico",
+  "morocco","myanmar","nepal","netherlands","new-zealand","norway","oman","panama","peru",
+  "philippines","poland","portugal","romania","russia","singapore","south-africa",
+  "south-korea","spain","sri-lanka","sweden","switzerland","tanzania","thailand","tunisia",
+  "turkey","uae","united-kingdom","united-states","vietnam",
+  /* ISO short codes */
+  "jp","it","fr","th","us","in","sg","ae","au","uk","gb","de","es","kr","my","id","vn",
+  "ch","nz","ca","mx","br","za","eg","tr","gr","pt","nl","at",
+]);
+
 /**
  * Middleware to handle case-insensitive URL redirects.
  * Next.js config redirects are case-insensitive which can cause loops,
@@ -26,6 +41,13 @@ export function middleware(request: NextRequest) {
       // Keep the same query params
       return NextResponse.redirect(url, 307);
     }
+  }
+
+  // Travel country slug validation — 404 before PPR sends 200 shell for bogus slugs
+  const countryMatch = pathname.match(/^\/travel\/country\/([^/]+)/);
+  if (countryMatch && !VALID_COUNTRY_SLUGS.has(countryMatch[1])) {
+    const notFoundUrl = new URL("/not-found", request.url);
+    return NextResponse.rewrite(notFoundUrl, { status: 404 });
   }
 
   // CSP — unsafe-inline required: Next.js generates dynamic inline scripts
