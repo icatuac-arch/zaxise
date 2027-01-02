@@ -67,16 +67,21 @@ export async function GET() {
     })
     .sort((a, b) => b.score - a.score)
 
-  // Deal of the Day — hash feedDate to rotate daily among top candidates (score >= 30 only)
+  // Deal of the Day — stable pick: hash(feedDate+dealId) per deal, pick highest
+  // Adding/removing other deals cannot change today's pick (only removing the winner can)
   let dealOfDay = null
   const heroPool = scored.filter(d => d.score >= 30)
   if (heroPool.length > 0) {
-    const topN = heroPool.slice(0, Math.max(5, Math.min(20, heroPool.length)))
-    let hash = 0
-    for (let i = 0; i < feedDate.length; i++) {
-      hash = (hash * 31 + feedDate.charCodeAt(i)) | 0
+    function stableHash(s: string) {
+      let h = 0
+      for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0
+      return Math.abs(h)
     }
-    dealOfDay = topN[Math.abs(hash) % topN.length]
+    dealOfDay = heroPool.reduce((best, d) => {
+      const h = stableHash(feedDate + d.id)
+      return h > (best._h || 0) ? { ...d, _h: h } : best
+    }, { _h: 0 } as any)
+    if (dealOfDay._h) { delete dealOfDay._h } else { dealOfDay = heroPool[0] }
   }
 
   // Top deals = ALL non-carrier deals except deal of the day (for quicksearch coverage)
