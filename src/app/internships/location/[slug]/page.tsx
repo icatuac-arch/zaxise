@@ -255,7 +255,6 @@ async function LocationContent({ slug }: { slug: string }) {
                     <div className="flex items-center gap-2 flex-wrap">
                       <Link
                         href={`/internships/company/${companyToSlug(p.company)}`}
-                        onClick={(e) => e.stopPropagation()}
                         className="text-sm font-bold hover:underline"
                         style={{ color: "var(--primary)" }}
                       >
