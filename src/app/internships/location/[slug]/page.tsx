@@ -144,8 +144,19 @@ async function LocationContent({ slug }: { slug: string }) {
   } else if (isBucket) {
     locationName = slug === "multiple-locations" ? "Multiple Locations" : "Remote";
   } else {
-    // No postings found for this slug — 404
-    notFound();
+    // No postings for this slug — show empty state instead of 404 (PPR shell issue)
+    const humanSlug = slug.split("-").map((w: string) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+    return (
+      <div className="min-h-screen" style={{ background: "var(--paper)" }}>
+        <div className="mx-auto max-w-7xl px-4 py-16 text-center">
+          <h1 className="text-2xl font-bold mb-2" style={{ color: "var(--ink)" }}>No internships in {humanSlug}</h1>
+          <p className="text-sm mb-6" style={{ color: "var(--muted)" }}>We don&apos;t have internship listings for this location right now.</p>
+          <Link href="/internships" className="inline-block rounded-full px-6 py-2.5 text-sm font-semibold text-white" style={{ background: "var(--primary)" }}>
+            Browse all internships
+          </Link>
+        </div>
+      </div>
+    );
   }
 
   // Compute vertical breakdown
