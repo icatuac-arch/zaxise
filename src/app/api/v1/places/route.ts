@@ -153,7 +153,13 @@ export async function GET(request: NextRequest) {
     query = query.range(offset, offset + limit - 1);
   }
 
-  const { data, error } = await query;
+  let { data, error } = await query;
+
+  // For Electronics & Repair, sort repair shops before IT services
+  if (!error && data && dbCategories?.includes("Electronics & Repair")) {
+    const priority: Record<string, number> = { "computer-repair": 0, "phone-repair": 1, "other-electronics": 2, "it-services": 3 };
+    data = [...data].sort((a, b) => (priority[a.subcategory ?? ""] ?? 2) - (priority[b.subcategory ?? ""] ?? 2));
+  }
 
   if (error) {
     console.error("[api/v1/places] DB error:", error.message);

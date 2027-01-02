@@ -194,9 +194,16 @@ async function NearMeSearchSSR({ searchParams }: { searchParams: Promise<Record<
     if (metro) countQ = countQ.eq("metro", metro);
     const { count: totalCount } = await countQ;
 
-    let q = sb.from("classifieds").select("id, business_name, category, city, state, phone").in("category", dbCats).is("retired_at", null).not("phone", "is", null).limit(12);
+    let q = sb.from("classifieds").select("id, business_name, category, subcategory, city, state, phone").in("category", dbCats).is("retired_at", null).not("phone", "is", null).limit(50);
     if (metro) q = q.eq("metro", metro);
-    const { data } = await q;
+    let { data } = await q;
+    // Prioritize repair shops over IT services
+    if (data && dbCats.includes("Electronics & Repair")) {
+      const p: Record<string, number> = { "computer-repair": 0, "phone-repair": 1, "other-electronics": 2, "it-services": 3 };
+      data = [...data].sort((a, b) => (p[a.subcategory ?? ""] ?? 2) - (p[b.subcategory ?? ""] ?? 2)).slice(0, 12);
+    } else if (data) {
+      data = data.slice(0, 12);
+    }
     if (!data?.length) return (
       <div className="mx-auto max-w-[1512px] px-5 py-10 text-center">
         <p className="text-lg font-bold mb-2" style={{ color: "var(--ink)" }}>No listings in {dbCats[0]}{metro ? ` (${metro})` : ""}</p>
