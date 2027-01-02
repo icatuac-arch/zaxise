@@ -13,12 +13,13 @@ interface Props {
 }
 
 export default function SectionShell({ children, className = "" }: Props) {
+  const isSocial = className.includes("social-section");
   return (
     <div
       className={`section-shell ${className}`}
       style={{
-        background: "var(--paper)",
-        color: "var(--ink)",
+        background: isSocial ? "var(--social-dark)" : "var(--paper)",
+        color: isSocial ? "#E2E8F0" : "var(--ink)",
         fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
         minHeight: "100vh",
       }}
