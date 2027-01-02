@@ -79,7 +79,7 @@ export default function CalcFooter() {
 
         <div className="border-t border-gray-700 mt-8 pt-8 text-center space-y-2">
           <p className="text-sm text-gray-400">
-            &copy; 2026 Jayoti.com. All rights reserved.
+            &copy; 2027 Jayoti.com. All rights reserved.
           </p>
           <p className="text-xs text-gray-500">
             For informational purposes only. All calculations are estimates and not professional advice.

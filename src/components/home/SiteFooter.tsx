@@ -38,7 +38,7 @@ export default function SiteFooter() {
 
         <div className="mt-6 border-t pt-4" style={{ borderColor: "rgba(255,255,255,0.1)" }}>
           <small className="text-[11px]" style={{ color: "rgba(255,255,255,0.4)" }}>
-            &copy; 2026 Jayoti. All rights reserved. Made for the Indian-American community.
+            &copy; 2027 Jayoti. All rights reserved. Made for the Indian-American community.
           </small>
         </div>
       </div>

@@ -41,7 +41,7 @@ export default function TimeFooter() {
 
         <div className="mt-8 border-t border-card-border/40 pt-6 text-center space-y-2">
           <p className="text-xs text-muted-dark">
-            &copy; 2026 Jayoti.com &middot; Part of{" "}
+            &copy; 2027 Jayoti.com &middot; Part of{" "}
             <Link href="/" className="text-primary hover:text-primary/80 transition-colors">
               Jayoti
             </Link>

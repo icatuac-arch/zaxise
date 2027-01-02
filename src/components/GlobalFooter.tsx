@@ -32,7 +32,7 @@ export default function GlobalFooter() {
 
         <div className="mt-5 border-t pt-3" style={{ borderColor: "rgba(255,255,255,0.1)" }}>
           <small className="text-[11px]" style={{ color: "rgba(255,255,255,0.35)" }}>
-            &copy; 2026 Jayoti. All rights reserved.
+            &copy; 2027 Jayoti. All rights reserved.
           </small>
         </div>
       </div>

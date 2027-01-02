@@ -29,7 +29,7 @@ export default function ToolsFooter() {
         </div>
 
         <div className="mt-8 text-center text-xs text-slate-500">
-          &copy; 2026 Jayoti.com. All rights reserved.
+          &copy; 2027 Jayoti.com. All rights reserved.
         </div>
       </div>
     </footer>
