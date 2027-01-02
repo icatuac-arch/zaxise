@@ -194,7 +194,7 @@ async function NearMeSearchSSR({ searchParams }: { searchParams: Promise<Record<
     if (metro) countQ = countQ.eq("metro", metro);
     const { count: totalCount } = await countQ;
 
-    let q = sb.from("classifieds").select("id, business_name, category, city, state, phone").in("category", dbCats).is("retired_at", null).limit(12);
+    let q = sb.from("classifieds").select("id, business_name, category, city, state, phone").in("category", dbCats).is("retired_at", null).not("phone", "is", null).limit(12);
     if (metro) q = q.eq("metro", metro);
     const { data } = await q;
     if (!data?.length) return (
