@@ -521,8 +521,8 @@ function StartHereCard({ place }: { place: Place }) {
       {place.phone && (
         <a
           href={`tel:${place.phone}`}
-          className="mt-2 flex items-center justify-center gap-1.5 rounded-[8px] py-1.5 text-[11px] font-[650] text-white"
-          style={{ background: "var(--primary)" }}
+          className="mt-2 flex items-center justify-center gap-1.5 rounded-[8px] text-[12px] font-[650] text-white"
+          style={{ background: "var(--primary)", minHeight: "40px" }}
         >
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -629,8 +629,8 @@ function PlaceCard({ place }: { place: Place }) {
               {place.phone && (
                 <a
                   href={`tel:${place.phone}`}
-                  className="flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-[650] text-white transition-shadow hover:shadow-md"
-                  style={{ background: "var(--primary)" }}
+                  className="flex items-center gap-1.5 rounded-full px-3.5 text-[13px] font-[650] text-white transition-shadow hover:shadow-md"
+                  style={{ background: "var(--primary)", minHeight: "40px" }}
                   title={`Call ${place.phone}`}
                 >
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
