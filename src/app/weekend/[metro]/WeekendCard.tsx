@@ -17,6 +17,9 @@ interface Event {
   state: string;
   venue_name: string | null;
   category: string | null;
+  image_url: string | null;
+  ticket_url: string | null;
+  price: string | null;
 }
 
 interface Deal {
@@ -74,15 +77,28 @@ export default function WeekendCard({ metro, events, deals, fact, weekendDate }:
                 Happening This Weekend
               </h2>
               <div className="space-y-2">
-                {events.map((e) => (
-                  <div key={e.id} className="rounded-xl border p-3" style={{ borderColor: "var(--line)" }}>
-                    <p className="text-[14px] font-[600]" style={{ color: "var(--ink)" }}>{e.title}</p>
-                    <p className="text-[12px] mt-0.5" style={{ color: "var(--muted)" }}>
-                      {e.venue_name ? `${e.venue_name} · ` : ""}{e.city}, {e.state}
-                      {e.start_date && ` · ${new Date(e.start_date).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}`}
-                    </p>
-                  </div>
-                ))}
+                {events.map((e) => {
+                  const card = (
+                    <div key={e.id} className="rounded-xl border overflow-hidden transition-shadow hover:shadow-sm" style={{ borderColor: "var(--line)" }}>
+                      {e.image_url && (
+                        <img src={e.image_url} alt={e.title} className="w-full h-32 object-cover" loading="lazy" />
+                      )}
+                      <div className="p-3">
+                        <p className="text-[14px] font-[600]" style={{ color: "var(--ink)" }}>{e.title}</p>
+                        <p className="text-[12px] mt-0.5" style={{ color: "var(--muted)" }}>
+                          {e.venue_name ? `${e.venue_name} · ` : ""}{e.city}, {e.state}
+                          {e.start_date && ` · ${new Date(e.start_date + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}`}
+                        </p>
+                        {e.price && <p className="text-[11px] mt-0.5 font-[600]" style={{ color: "var(--primary)" }}>{e.price}</p>}
+                      </div>
+                    </div>
+                  );
+                  return e.ticket_url ? (
+                    <a key={e.id} href={e.ticket_url} target="_blank" rel="noopener noreferrer" className="block">
+                      {card}
+                    </a>
+                  ) : card;
+                })}
               </div>
             </section>
           )}

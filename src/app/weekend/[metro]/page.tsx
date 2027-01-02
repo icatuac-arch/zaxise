@@ -80,7 +80,7 @@ async function WeekendData({ metroSlug }: { metroSlug: string }) {
   // Fetch events this weekend in this metro
   const { data: events } = await sb
     .from("events")
-    .select("id, title, date, city, state, venue, category")
+    .select("id, title, date, city, state, venue, category, image_url, ticket_url, price")
     .in("metro_region", regionValues)
     .eq("status", "published")
     .lte("date", sunStr)
@@ -120,7 +120,7 @@ async function WeekendData({ metroSlug }: { metroSlug: string }) {
   return (
     <WeekendCard
       metro={metro}
-      events={(events || []).map(e => ({ ...e, start_date: e.date, end_date: e.date, venue_name: e.venue }))}
+      events={(events || []).map(e => ({ ...e, start_date: e.date, end_date: e.date, venue_name: e.venue, image_url: e.image_url || null, ticket_url: e.ticket_url || null, price: e.price || null }))}
       deals={deals}
       fact={factData?.[0]?.text || null}
       weekendDate={`${sat.toLocaleDateString("en-US", { month: "short", day: "numeric" })}–${sun.toLocaleDateString("en-US", { month: "short", day: "numeric" })}`}
