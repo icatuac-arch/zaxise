@@ -492,7 +492,7 @@ function StartHereCard({ place }: { place: Place }) {
         {/* Bookmark overlay */}
         <button
           onClick={handlePin}
-          className="absolute top-1 right-1 flex items-center justify-center h-6 w-6 rounded-full"
+          className="absolute top-0 right-0 flex items-center justify-center w-10 h-10 rounded-full"
           style={{ background: pinned ? "var(--primary)" : "rgba(255,255,255,0.85)", color: pinned ? "white" : "var(--muted)" }}
           aria-label={pinned ? "Remove from Pinboard" : "Save to Pinboard"}
         >
@@ -623,8 +623,8 @@ function PlaceCard({ place }: { place: Place }) {
             <div className="shrink-0 flex items-center gap-1.5">
               <button
                 onClick={handlePin}
-                className="flex items-center justify-center rounded-full transition-colors"
-                style={{ background: pinned ? "var(--primary)" : "var(--tint)", color: pinned ? "white" : "var(--muted)", minWidth: "40px", minHeight: "40px" }}
+                className="flex items-center justify-center w-10 h-10 rounded-full transition-colors"
+                style={{ background: pinned ? "var(--primary)" : "var(--tint)", color: pinned ? "white" : "var(--muted)" }}
                 title={pinned ? "Remove from Pinboard" : "Save to Pinboard"}
                 aria-label={pinned ? "Remove from Pinboard" : "Save to Pinboard"}
               >
