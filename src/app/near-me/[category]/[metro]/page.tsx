@@ -4,9 +4,9 @@ import { connection } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { MapPin, Phone, Globe, ChevronRight, ArrowLeft, ShieldCheck } from "lucide-react";
+import { ChevronRight, ArrowLeft, ShieldCheck } from "lucide-react";
 import { METROS, getMetroBySlug } from "@/data/classifieds";
-import NearMeListings from "@/components/near-me/NearMeListings";
+import SEOListingCards from "./SEOListingCards";
 
 /** Category slug → DB category name mapping */
 const CATEGORY_MAP: Record<string, { name: string; dbNames: string[] }> = {
@@ -121,52 +121,8 @@ async function CategoryMetroContent({ category, metroSlug }: { category: string;
           </p>
         </div>
 
-        {/* SSR listing cards */}
-        <div className="space-y-3 mb-8">
-          {(listings || []).map((p) => (
-            <div
-              key={p.id}
-              className="rounded-xl border p-5 transition-shadow hover:shadow-md"
-              style={{ borderColor: "var(--line)", background: "var(--surface)" }}
-            >
-              <div className="flex items-start gap-4">
-                {(p.logo_url || p.image_url) && (
-                  <div className="flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden bg-gray-50 flex items-center justify-center">
-                    <img src={p.logo_url || p.image_url} alt="" className="max-h-full max-w-full object-contain" loading="lazy" />
-                  </div>
-                )}
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <h2 className="text-base font-bold" style={{ color: "var(--ink)" }}>{p.business_name}</h2>
-                    {p.verified && (
-                      <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold px-2 py-0.5 rounded-full" style={{ background: "#dcfce7", color: "#15803d" }}>
-                        <ShieldCheck className="h-3 w-3" /> Verified
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-xs mt-0.5" style={{ color: "var(--muted)" }}>
-                    {[p.subcategory, p.city, p.state].filter(Boolean).join(" · ")}
-                  </p>
-                  {p.description && (
-                    <p className="text-sm mt-2 line-clamp-2" style={{ color: "var(--ink)" }}>{p.description}</p>
-                  )}
-                  <div className="flex items-center gap-4 mt-2">
-                    {p.phone && (
-                      <a href={`tel:${p.phone}`} className="inline-flex items-center gap-1 text-xs font-medium" style={{ color: "var(--primary)" }}>
-                        <Phone className="h-3 w-3" /> {p.phone}
-                      </a>
-                    )}
-                    {p.website && (
-                      <a href={p.website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-medium" style={{ color: "var(--primary)" }}>
-                        <Globe className="h-3 w-3" /> Website
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        {/* Interactive listing cards with bookmark + Call buttons */}
+        <SEOListingCards listings={listings || []} />
 
         {count > 10 && (
           <div className="text-center mb-8">
