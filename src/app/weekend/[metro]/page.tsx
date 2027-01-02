@@ -14,10 +14,26 @@ export async function generateMetadata({ params }: { params: Promise<{ metro: st
   const { metro: slug } = await params;
   const metro = getMetroBySlug(slug);
   if (!metro) return { title: "Not Found" };
+  const title = `This Weekend in ${metro.name} — Jayoti`;
+  const description = `Events, deals, and highlights happening this weekend in ${metro.name}. Share with friends on WhatsApp.`;
   return {
-    title: `This Weekend in ${metro.name} — Jayoti`,
-    description: `Events, deals, and highlights happening this weekend in ${metro.name}. Share with friends on WhatsApp.`,
+    title,
+    description,
     alternates: { canonical: `/weekend/${slug}` },
+    openGraph: {
+      type: "article",
+      title,
+      description,
+      siteName: "Jayoti",
+      url: `/weekend/${slug}`,
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["/og-image.png"],
+    },
   };
 }
 
@@ -104,7 +120,8 @@ async function WeekendData({ metroSlug }: { metroSlug: string }) {
       .eq("feed_date", feedData.feed_date)
       .order("discount_pct", { ascending: false })
       .limit(5);
-    deals = dealData || [];
+    // Filter out $0 and -100% carrier deals
+    deals = (dealData || []).filter((d: any) => d.price_current > 0 && d.discount_pct < 100);
   }
 
   // Fetch a random fact — use date-based offset for variety

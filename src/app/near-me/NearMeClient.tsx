@@ -230,6 +230,17 @@ function NearMePageInner({ initialQuery = "", initialMetro = "", initialCategory
         </p>
       )}
 
+      {/* Weekend link */}
+      {metro && !selectedCategory && (
+        <Link
+          href={`/weekend/${metro}`}
+          className="mt-3 inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-[600] transition-shadow hover:shadow-sm"
+          style={{ background: "var(--tint)", color: "var(--primary)", border: "1px solid var(--line)" }}
+        >
+          This weekend in {metroLabel} &rarr;
+        </Link>
+      )}
+
       {/* Search bar — always visible, sticky */}
       <div className="mt-6">
         <div
