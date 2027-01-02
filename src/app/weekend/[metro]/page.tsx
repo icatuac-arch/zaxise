@@ -47,15 +47,45 @@ async function WeekendData({ metroSlug }: { metroSlug: string }) {
   const satStr = sat.toISOString().split("T")[0];
   const sunStr = sun.toISOString().split("T")[0];
 
+  // Map metro slug to metro_region values used in events table
+  const METRO_REGION_MAP: Record<string, string[]> = {
+    "bay-area": ["Bay Area"],
+    "los-angeles": ["LA", "la"],
+    "new-york": ["New York"],
+    "chicago": ["Chicago"],
+    "dallas": ["Dallas"],
+    "houston": ["Houston"],
+    "austin": ["Austin"],
+    "seattle": ["Seattle"],
+    "dc": ["DC"],
+    "atlanta": ["Atlanta"],
+    "boston": ["Boston"],
+    "denver": ["Denver"],
+    "detroit": ["Detroit"],
+    "miami": ["Miami", "South Florida"],
+    "orlando": ["Orlando"],
+    "tampa": ["Tampa"],
+    "philadelphia": ["Philadelphia"],
+    "phoenix": ["Phoenix"],
+    "san-diego": ["San Diego"],
+    "minneapolis": ["Minneapolis"],
+    "raleigh": ["Research Triangle"],
+    "charlotte": ["Charlotte"],
+    "columbus": ["Columbus"],
+    "nashville": ["Nashville"],
+    "new-jersey": ["NJ"],
+  };
+  const regionValues = METRO_REGION_MAP[metroSlug] || [metro.name];
+
   // Fetch events this weekend in this metro
   const { data: events } = await sb
     .from("events")
-    .select("id, title, start_date, end_date, city, state, venue_name, category")
-    .eq("metro", metroSlug)
+    .select("id, title, date, city, state, venue, category")
+    .in("metro_region", regionValues)
     .eq("status", "published")
-    .lte("start_date", sunStr + "T23:59:59")
-    .gte("end_date", satStr + "T00:00:00")
-    .order("start_date")
+    .lte("date", sunStr)
+    .gte("date", satStr)
+    .order("date")
     .limit(8);
 
   // Fetch top deals
@@ -77,19 +107,22 @@ async function WeekendData({ metroSlug }: { metroSlug: string }) {
     deals = dealData || [];
   }
 
-  // Fetch a random fact
+  // Fetch a random fact — use date-based offset for variety
+  const dayOfYear = Math.floor((pt.getTime() - new Date(pt.getFullYear(), 0, 0).getTime()) / 86400000);
+  const { count: factCount } = await sb.from("facts").select("id", { count: "exact", head: true });
+  const factOffset = (factCount && factCount > 0) ? dayOfYear % factCount : 0;
   const { data: factData } = await sb
-    .from("daily_facts")
-    .select("fact, category")
-    .limit(1)
-    .order("id", { ascending: false });
+    .from("facts")
+    .select("text, category")
+    .range(factOffset, factOffset)
+    .limit(1);
 
   return (
     <WeekendCard
       metro={metro}
-      events={events || []}
+      events={(events || []).map(e => ({ ...e, start_date: e.date, end_date: e.date, venue_name: e.venue }))}
       deals={deals}
-      fact={factData?.[0]?.fact || null}
+      fact={factData?.[0]?.text || null}
       weekendDate={`${sat.toLocaleDateString("en-US", { month: "short", day: "numeric" })}–${sun.toLocaleDateString("en-US", { month: "short", day: "numeric" })}`}
     />
   );
