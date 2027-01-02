@@ -44,7 +44,7 @@ export default function JayotiHome() {
   }, [metro]);
 
   return (
-    <div className="min-h-screen" style={{ background: "var(--surface)", color: "var(--ink)" }}>
+    <div className="min-h-screen overflow-x-hidden" style={{ background: "var(--surface)", color: "var(--ink)" }}>
       <SiteHeader searchQuery={searchQuery} onSearch={setSearchQuery} />
       <Suspense fallback={null}>
         <FestivalHero />
