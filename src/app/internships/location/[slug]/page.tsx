@@ -182,10 +182,6 @@ async function LocationContent({ slug }: { slug: string }) {
         <div className="mx-auto max-w-7xl px-4 py-16 text-center">
           <h1 className="text-2xl font-bold mb-2" style={{ color: "var(--ink)" }}>No internships in {humanSlug}</h1>
           <p className="text-sm mb-6" style={{ color: "var(--muted)" }}>We don&apos;t have internship listings for this location right now.</p>
-          {/* Debug info — remove after fixing */}
-          <p className="text-xs mt-4" style={{ color: "var(--muted)", opacity: 0.5 }}>
-            debug: slug={slug} city={cityName} state={stateCode} allPostings={allPostings.length} isBucket={String(isBucket)}
-          </p>
           <Link href="/internships" className="inline-block rounded-full px-6 py-2.5 text-sm font-semibold text-white" style={{ background: "var(--primary)" }}>
             Browse all internships
           </Link>
