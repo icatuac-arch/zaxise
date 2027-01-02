@@ -46,6 +46,18 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   };
 }
 
+/** Map URL metro slugs to DB metro values where they differ */
+const METRO_DB_ALIASES: Record<string, string> = {
+  "los-angeles": "la",
+  "new-jersey": "new-jersey",
+  "south-florida": "south-florida",
+  "washington-dc": "dc",
+};
+
+function getDbMetro(urlSlug: string): string {
+  return METRO_DB_ALIASES[urlSlug] || urlSlug;
+}
+
 async function CategoryMetroContent({ category, metroSlug }: { category: string; metroSlug: string }) {
   await connection();
 
@@ -58,12 +70,13 @@ async function CategoryMetroContent({ category, metroSlug }: { category: string;
   if (!url || !key) return null;
 
   const sb = createClient(url, key);
+  const dbMetro = getDbMetro(metroSlug);
 
   // Get count for this category x metro
   const { count, error } = await sb
     .from("classifieds")
     .select("id", { count: "exact", head: true })
-    .eq("metro", metroSlug)
+    .eq("metro", dbMetro)
     .in("category", cat.dbNames)
     .is("retired_at", null);
 
@@ -76,7 +89,7 @@ async function CategoryMetroContent({ category, metroSlug }: { category: string;
   const { data: listings } = await sb
     .from("classifieds")
     .select("id, business_name, category, subcategory, city, state, phone, website, description, verified, last_verified_at, image_url, logo_url")
-    .eq("metro", metroSlug)
+    .eq("metro", dbMetro)
     .in("category", cat.dbNames)
     .is("retired_at", null)
     .order("verified", { ascending: false })
@@ -89,7 +102,7 @@ async function CategoryMetroContent({ category, metroSlug }: { category: string;
     .select("metro")
     .in("category", cat.dbNames)
     .is("retired_at", null)
-    .neq("metro", metroSlug);
+    .neq("metro", dbMetro);
 
   const linkedMetros = [...new Set((otherMetros || []).map(r => r.metro))]
     .map(slug => {

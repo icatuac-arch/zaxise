@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
+import { useMetro } from "@/lib/MetroContext";
 
 interface Metro {
   slug: string;
@@ -42,6 +44,10 @@ interface WeekendCardProps {
 }
 
 export default function WeekendCard({ metro, events, deals, fact, weekendDate }: WeekendCardProps) {
+  // Persist metro selection so home pill and near-me links work
+  const { setMetro } = useMetro();
+  useEffect(() => { setMetro(metro.slug); }, [metro.slug, setMetro]);
+
   const shareText = buildShareText(metro, events, deals, fact, weekendDate);
 
   const handleWhatsAppShare = () => {
