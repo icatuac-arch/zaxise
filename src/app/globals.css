@@ -731,7 +731,7 @@ select:focus-visible {
    On light backgrounds (var(--paper)), it becomes invisible.
    We override it on direct children of light containers but NOT on
    buttons/badges that have their own dark background. */
-.section-shell .text-white {
+.section-shell:not(.social-section) .text-white {
   color: var(--ink) !important;
 }
 /* Keep white text on elements that have dark/primary backgrounds */
@@ -769,7 +769,7 @@ select:focus-visible {
 }
 
 /* ── Fix opacity-white text variants ── */
-.section-shell [class*="text-white\\/"] {
+.section-shell:not(.social-section) [class*="text-white\\/"] {
   color: var(--ink) !important;
 }
 /* Keep on dark-bg elements */
