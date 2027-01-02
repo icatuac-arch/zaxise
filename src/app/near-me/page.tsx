@@ -33,14 +33,20 @@ async function ServerSearchResults({ query, metro }: { query: string; metro: str
   let wordQ = sb.from("classifieds").select(cols).or(wordFilters.join(",")).is("retired_at", null).limit(100);
   // Third query: businesses with ALL query words in description (high relevance)
   let descQ = sb.from("classifieds").select(cols).ilike("description", phrasePattern).is("retired_at", null).limit(20);
-  if (metro) { exactQ = exactQ.eq("metro", metro); wordQ = wordQ.eq("metro", metro); descQ = descQ.eq("metro", metro); }
+  // Fourth query: if search mentions repair/electronics/phone/computer, fetch from repair subcategories directly
+  const repairWords = ["repair", "electronics", "computer", "phone", "fix", "broken", "screen"];
+  const hasRepairIntent = words.some(w => repairWords.includes(w.toLowerCase()));
+  let repairQ = hasRepairIntent
+    ? sb.from("classifieds").select(cols).in("subcategory", ["computer-repair", "phone-repair"]).is("retired_at", null).limit(20)
+    : sb.from("classifieds").select(cols).is("id", null).limit(0); // no-op query
+  if (metro) { exactQ = exactQ.eq("metro", metro); wordQ = wordQ.eq("metro", metro); descQ = descQ.eq("metro", metro); repairQ = repairQ.eq("metro", metro); }
 
-  const [{ data: exactData }, { data: wordData }, { data: descData }] = await Promise.all([exactQ, wordQ, descQ]);
+  const [{ data: exactData }, { data: wordData }, { data: descData }, { data: repairData }] = await Promise.all([exactQ, wordQ, descQ, repairQ]);
 
-  // Merge and deduplicate (exact matches first)
+  // Merge and deduplicate (exact matches first, then repair, then description, then word)
   const seen = new Set<string>();
   const merged: typeof exactData = [];
-  for (const row of [...(exactData || []), ...(descData || []), ...(wordData || [])]) {
+  for (const row of [...(exactData || []), ...(repairData || []), ...(descData || []), ...(wordData || [])]) {
     if (!seen.has(row.id)) { seen.add(row.id); merged.push(row); }
   }
 
@@ -53,9 +59,9 @@ async function ServerSearchResults({ query, metro }: { query: string; metro: str
       const combined = name + " " + desc;
       if (name === queryLower) return 7;
       if (name.includes(queryLower)) return 6;
-      // Subcategory matches query words (e.g. "repair" in subcategory "computer-repair")
-      const sub = (r.subcategory || "").toLowerCase();
-      if (words.some(w => sub.includes(w.toLowerCase()))) return 5;
+      // Repair subcategory boost for repair-intent queries
+      const sub = r.subcategory ?? "";
+      if (repairSubs.has(sub)) return 5;
       // All query words found in name+description = strong relevance
       if (words.length > 1 && words.every(w => combined.includes(w.toLowerCase()))) return 4;
       if (words.some(w => name.includes(w.toLowerCase()))) return 3;
