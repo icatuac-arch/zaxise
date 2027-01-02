@@ -683,7 +683,7 @@ function PlaceCard({ place }: { place: Place }) {
           {/* Description — compact, 1 line */}
           {place.description && (
             <p className="mt-1.5 text-[13px] line-clamp-1" style={{ color: "var(--ink)", opacity: 0.8 }}>
-              {stripPipelineTags(place.description)}
+              {stripPipelineTags(place.description).replace(/, DC\./g, ".").replace(/, DC$/g, "")}
             </p>
           )}
 

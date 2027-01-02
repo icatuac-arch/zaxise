@@ -14,6 +14,11 @@ function togglePin(biz: any): boolean {
   items.push({ ...biz, pinnedAt: new Date().toISOString() }); localStorage.setItem(PIN_KEY, JSON.stringify(items)); return true;
 }
 
+/** Clean description: remove trailing ", DC." metro label artifacts */
+function cleanDescription(desc: string): string {
+  return desc.replace(/, DC\./g, ".").replace(/, DC$/g, "");
+}
+
 /** Format city+state, avoiding duplicates like "Chantilly, VA, DC" */
 function formatLocation(city: string, state: string | null): string {
   if (!city) return state || "";
@@ -120,7 +125,7 @@ function ListingCard({ listing: p }: { listing: Listing }) {
             </div>
           </div>
           {p.description && (
-            <p className="text-sm mt-2 line-clamp-2" style={{ color: "var(--ink)" }}>{p.description}</p>
+            <p className="text-sm mt-2 line-clamp-2" style={{ color: "var(--ink)" }}>{cleanDescription(p.description)}</p>
           )}
           <div className="flex items-center gap-4 mt-2">
             {p.website && (
