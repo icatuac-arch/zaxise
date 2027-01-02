@@ -78,7 +78,7 @@ function ListingCard({ listing: p }: { listing: Listing }) {
                 )}
               </div>
               <p className="text-xs mt-0.5" style={{ color: "var(--muted)" }}>
-                {[p.subcategory, p.city, p.state].filter(Boolean).join(" · ")}
+                {[p.subcategory, p.city.includes(",") ? p.city : `${p.city}, ${p.state}`].filter(Boolean).join(" · ")}
               </p>
             </div>
             {/* Bookmark + Call */}
