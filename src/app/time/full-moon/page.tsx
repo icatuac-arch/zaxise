@@ -143,7 +143,7 @@ function CardMoonSVG({ season }: { season: string }) {
 function PhaseSVG({ index }: { index: number }) {
   // 0=New, 1=WaxCres, 2=FirstQ, 3=WaxGib, 4=Full, 5=WanGib, 6=LastQ, 7=WanCres
   const bg = 'var(--dark)';
-  const lit = 'var(--ink)';
+  const lit = '#E2E8F0';
   return (
     <svg viewBox="0 0 60 60" className="w-12 h-12">
       <defs>
@@ -254,7 +254,7 @@ export default function FullMoonPage() {
 
         <div className="relative z-10 flex flex-col items-center gap-6 px-4 max-w-3xl mx-auto">
           <HeroMoonSVG />
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tight" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
             Full Moon Calendar <span style={{ color: 'var(--primary)' }}>2027</span>
           </h1>
           <p className="text-lg md:text-xl max-w-2xl" style={{ color: 'var(--muted)' }}>
@@ -270,7 +270,7 @@ export default function FullMoonPage() {
             <CardMoonSVG season={nextMoon.season} />
             <div className="flex-1 text-center md:text-left">
               <p className="text-sm font-medium uppercase tracking-widest mb-1" style={{ color: 'var(--accent)' }}>Next Full Moon</p>
-              <h2 className="text-2xl md:text-3xl font-bold mb-1" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
+              <h2 className="text-2xl md:text-3xl font-bold mb-1" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
                 {nextMoon.name}
               </h2>
               <p style={{ color: 'var(--muted)' }}>{formatDate(nextMoon.date)}</p>
@@ -296,7 +296,7 @@ export default function FullMoonPage() {
       <section className="px-4 max-w-6xl mx-auto mb-20">
         <div className="flex items-center gap-3 mb-8">
           <Calendar className="w-6 h-6" style={{ color: 'var(--primary)' }} />
-          <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
+          <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
             2027 Full Moon Calendar
           </h2>
         </div>
@@ -315,7 +315,7 @@ export default function FullMoonPage() {
                 <div className="flex items-start gap-4">
                   <CardMoonSVG season={moon.season} />
                   <div className="flex-1 min-w-0">
-                    <h3 className="text-xl font-bold truncate" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
+                    <h3 className="text-xl font-bold truncate" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
                       {moon.name}
                     </h3>
                     <p className="text-sm" style={{ color: 'var(--muted)' }}>{formatDate(moon.date)}</p>
@@ -365,7 +365,7 @@ export default function FullMoonPage() {
       <section className="px-4 max-w-6xl mx-auto mb-20">
         <div className="flex items-center gap-3 mb-8">
           <Moon className="w-6 h-6" style={{ color: 'var(--accent)' }} />
-          <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
+          <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
             Moon Phase Guide
           </h2>
         </div>
@@ -384,7 +384,7 @@ export default function FullMoonPage() {
                 }}
               >
                 <PhaseSVG index={idx} />
-                <h3 className="text-sm font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: isActive ? '#A5B4FC' : 'var(--ink)' }}>
+                <h3 className="text-sm font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: isActive ? '#A5B4FC' : '#E2E8F0' }}>
                   {phase.name}
                 </h3>
                 <p className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>{phase.illuminated}</p>
@@ -404,7 +404,7 @@ export default function FullMoonPage() {
       <section className="px-4 max-w-4xl mx-auto mb-20">
         <div className="flex items-center gap-3 mb-8">
           <Sparkles className="w-6 h-6" style={{ color: 'var(--primary)' }} />
-          <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
+          <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
             Supermoon Calendar
           </h2>
         </div>
@@ -413,17 +413,17 @@ export default function FullMoonPage() {
           <div className="flex items-start gap-4 mb-6">
             <Info className="w-5 h-5 mt-0.5 shrink-0" style={{ color: 'var(--accent)' }} />
             <div>
-              <h3 className="font-bold mb-1" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
+              <h3 className="font-bold mb-1" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
                 What Is a Supermoon?
               </h3>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
-                A supermoon occurs when the full moon coincides with lunar perigee — the point in its orbit closest to Earth. A supermoon appears <span style={{ color: 'var(--ink)' }}>about 14% larger</span> and <span style={{ color: 'var(--ink)' }}>up to 30% brighter</span> than an average full moon.
+                A supermoon occurs when the full moon coincides with lunar perigee — the point in its orbit closest to Earth. A supermoon appears <span style={{ color: '#E2E8F0' }}>about 14% larger</span> and <span style={{ color: '#E2E8F0' }}>up to 30% brighter</span> than an average full moon.
               </p>
             </div>
           </div>
 
           <div className="rounded-xl p-5 border mb-6" style={{ background: 'var(--paper)', borderColor: 'var(--dark)' }}>
-            <h4 className="font-bold text-sm mb-3" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>2027 Perigee Proximity</h4>
+            <h4 className="font-bold text-sm mb-3" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>2027 Perigee Proximity</h4>
             <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--muted)' }}>
               2027 does not feature any exceptionally close perigee-syzygy events that meet the strictest supermoon definitions. However, the full moons closest to perigee in 2027 are:
             </p>
@@ -436,7 +436,7 @@ export default function FullMoonPage() {
                 <div key={s.name} className="flex items-start gap-3">
                   <ChevronRight className="w-4 h-4 mt-0.5 shrink-0" style={{ color: 'var(--primary)' }} />
                   <div>
-                    <p className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
+                    <p className="text-sm font-semibold" style={{ color: '#E2E8F0' }}>
                       {s.name} <span className="font-normal" style={{ color: 'var(--muted)' }}>— {s.date}</span>
                     </p>
                     <p className="text-xs" style={{ color: 'var(--muted)' }}>{s.note}</p>
@@ -456,7 +456,7 @@ export default function FullMoonPage() {
       <section className="px-4 max-w-6xl mx-auto mb-20">
         <div className="flex items-center gap-3 mb-8">
           <Star className="w-6 h-6" style={{ color: 'var(--accent)' }} />
-          <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
+          <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
             Moon Facts
           </h2>
         </div>
@@ -472,7 +472,7 @@ export default function FullMoonPage() {
               >
                 <Icon className="w-5 h-5" style={{ color: 'var(--primary)' }} />
                 <p className="text-xs font-medium uppercase tracking-wider" style={{ color: 'var(--muted)' }}>{fact.label}</p>
-                <p className="text-lg font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>{fact.value}</p>
+                <p className="text-lg font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>{fact.value}</p>
                 <p className="text-xs" style={{ color: 'var(--muted)' }}>{fact.detail}</p>
               </div>
             );
@@ -484,7 +484,7 @@ export default function FullMoonPage() {
       <section className="px-4 max-w-4xl mx-auto mb-20">
         <div className="flex items-center gap-3 mb-8">
           <Globe className="w-6 h-6" style={{ color: 'var(--primary)' }} />
-          <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
+          <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
             Cultural Significance
           </h2>
         </div>
@@ -502,7 +502,7 @@ export default function FullMoonPage() {
             >
               <Eye className="w-5 h-5 mt-0.5 shrink-0" style={{ color: 'var(--accent)' }} />
               <div>
-                <h3 className="font-bold text-sm mb-1" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>{c.tradition}</h3>
+                <h3 className="font-bold text-sm mb-1" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>{c.tradition}</h3>
                 <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>{c.detail}</p>
               </div>
             </div>
