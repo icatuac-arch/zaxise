@@ -118,10 +118,11 @@ async function WeekendData({ metroSlug }: { metroSlug: string }) {
       .from("tech_deals")
       .select("id, product_name, price_current, price_list, discount_pct, retailer, product_url, is_historical_low")
       .eq("feed_date", feedData.feed_date)
+      .gt("price_current", 0)
+      .lt("discount_pct", 100)
       .order("discount_pct", { ascending: false })
       .limit(5);
-    // Filter out $0 and -100% carrier deals
-    deals = (dealData || []).filter((d: any) => d.price_current > 0 && d.discount_pct < 100);
+    deals = dealData || [];
   }
 
   // Fetch a random fact — use date-based offset for variety
