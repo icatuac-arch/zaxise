@@ -100,25 +100,37 @@ async function LocationContent({ slug }: { slug: string }) {
   const supabase = createClient(url, key);
   const today = new Date().toISOString().split("T")[0];
 
-  // Pre-filter by location text to avoid fetching all 2000+ internships
   const isBucket = slug === "multiple-locations" || slug === "remote";
-  const slugWords = slug.split("-").filter(w => w.length > 2);
-  let query = supabase
-    .from("internships")
-    .select("id, title, company, location, vertical, work_mode, application_deadline, apply_url, description, first_seen_at, logo_url, pay, term")
-    .is("retired_at", null)
-    .or(`application_deadline.is.null,application_deadline.gte.${today}`)
-    .order("application_deadline", { ascending: true, nullsFirst: false })
-    .order("first_seen_at", { ascending: false });
+  const cols = "id, title, company, location, vertical, work_mode, application_deadline, apply_url, description, first_seen_at, logo_url, pay, term";
 
-  // Narrow by location text when possible
-  if (!isBucket && slugWords.length > 0) {
-    const locationFilter = slugWords.map(w => `location.ilike.%${w}%`).join(",");
-    query = query.or(locationFilter);
+  let data: any[] | null = null;
+  if (!isBucket) {
+    // Pre-filter by slug words for non-bucket locations
+    const slugWords = slug.split("-").filter(w => w.length > 2);
+    if (slugWords.length > 0) {
+      const locationFilter = slugWords.map(w => `location.ilike.%${w}%`).join(",");
+      const { data: filtered } = await supabase
+        .from("internships")
+        .select(cols)
+        .is("retired_at", null)
+        .or(`application_deadline.is.null,application_deadline.gte.${today}`)
+        .or(locationFilter)
+        .order("application_deadline", { ascending: true, nullsFirst: false })
+        .limit(500);
+      data = filtered;
+    }
   }
-  query = query.limit(500);
-
-  const { data } = await query;
+  // Fallback: fetch without location filter for buckets or if pre-filter returned nothing
+  if (!data || data.length === 0) {
+    const { data: allData } = await supabase
+      .from("internships")
+      .select(cols)
+      .is("retired_at", null)
+      .or(`application_deadline.is.null,application_deadline.gte.${today}`)
+      .order("application_deadline", { ascending: true, nullsFirst: false })
+      .limit(2000);
+    data = allData;
+  }
   const allPostings = data || [];
 
   // Find postings matching this slug via canonicalization

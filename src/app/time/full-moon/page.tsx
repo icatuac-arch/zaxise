@@ -436,7 +436,7 @@ export default function FullMoonPage() {
                 <div key={s.name} className="flex items-start gap-3">
                   <ChevronRight className="w-4 h-4 mt-0.5 shrink-0" style={{ color: 'var(--primary)' }} />
                   <div>
-                    <p className="text-sm font-semibold" style={{ color: '#E2E8F0' }}>
+                    <p className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
                       {s.name} <span className="font-normal" style={{ color: 'var(--muted)' }}>— {s.date}</span>
                     </p>
                     <p className="text-xs" style={{ color: 'var(--muted)' }}>{s.note}</p>
