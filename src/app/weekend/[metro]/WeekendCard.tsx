@@ -128,7 +128,7 @@ export default function WeekendCard({ metro, events, deals, fact, weekendDate }:
                     style={{ borderColor: "var(--line)" }}
                   >
                     <div className="min-w-0 flex-1">
-                      <p className="text-[13px] font-[600] truncate" style={{ color: "var(--ink)" }}>{d.product_name}</p>
+                      <p className="text-[13px] font-[600] line-clamp-2" style={{ color: "var(--ink)" }}>{d.product_name}</p>
                       <p className="text-[11px] mt-0.5" style={{ color: "var(--muted)" }}>{d.retailer}</p>
                     </div>
                     <div className="shrink-0 text-right ml-3">
