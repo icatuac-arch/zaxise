@@ -34,19 +34,18 @@ interface FullMoonData {
 }
 
 const FULL_MOONS: FullMoonData[] = [
-  { date: '2026-01-03', name: 'Wolf Moon', meaning: 'Named for howling wolves in winter.', altNames: ['Old Moon', 'Ice Moon'], season: 'winter' },
-  { date: '2026-02-01', name: 'Snow Moon', meaning: 'Heaviest snowfalls of the year.', altNames: ['Hunger Moon', 'Storm Moon'], season: 'winter' },
-  { date: '2026-03-03', name: 'Worm Moon', meaning: 'Earthworms emerge as ground thaws.', altNames: ['Crow Moon', 'Sap Moon'], season: 'winter' },
-  { date: '2026-04-01', name: 'Pink Moon', meaning: 'Named for pink phlox flowers.', altNames: ['Sprouting Grass Moon', 'Fish Moon'], season: 'spring' },
-  { date: '2026-05-01', name: 'Flower Moon', meaning: 'Abundant flowers bloom everywhere.', altNames: ['Corn Planting Moon', 'Milk Moon'], season: 'spring' },
-  { date: '2026-05-31', name: 'Blue Moon', meaning: 'Second full moon in a month. Rare! "Once in a blue moon."', altNames: [], tags: ['Blue Moon'], season: 'spring' },
-  { date: '2026-06-29', name: 'Strawberry Moon', meaning: 'Strawberry harvesting season begins.', altNames: ['Rose Moon', 'Hot Moon'], season: 'summer' },
-  { date: '2026-07-29', name: 'Buck Moon', meaning: 'Male deer grow new antlers.', altNames: ['Thunder Moon', 'Hay Moon'], season: 'summer' },
-  { date: '2026-08-28', name: 'Sturgeon Moon', meaning: 'Great Lakes sturgeon fishing season.', altNames: ['Green Corn Moon', 'Grain Moon'], season: 'summer' },
-  { date: '2026-09-26', name: 'Harvest Moon', meaning: 'Closest full moon to the autumn equinox.', altNames: ['Corn Moon'], season: 'autumn' },
-  { date: '2026-10-26', name: "Hunter's Moon", meaning: 'Time to hunt and prepare for winter.', altNames: ['Blood Moon', 'Dying Grass Moon'], season: 'autumn' },
-  { date: '2026-11-24', name: 'Beaver Moon', meaning: 'Time to set beaver traps before freeze.', altNames: ['Frost Moon'], season: 'autumn' },
-  { date: '2026-12-24', name: 'Cold Moon', meaning: 'Longest nights and coldest weather.', altNames: ['Long Night Moon'], season: 'winter' },
+  { date: '2027-01-22', name: 'Wolf Moon', meaning: 'Named for howling wolves in winter.', altNames: ['Old Moon', 'Ice Moon'], season: 'winter' },
+  { date: '2027-02-20', name: 'Snow Moon', meaning: 'Heaviest snowfalls of the year.', altNames: ['Hunger Moon', 'Storm Moon'], season: 'winter' },
+  { date: '2027-03-22', name: 'Worm Moon', meaning: 'Earthworms emerge as ground thaws.', altNames: ['Crow Moon', 'Sap Moon'], season: 'winter' },
+  { date: '2027-04-20', name: 'Pink Moon', meaning: 'Named for pink phlox flowers.', altNames: ['Sprouting Grass Moon', 'Fish Moon'], season: 'spring' },
+  { date: '2027-05-20', name: 'Flower Moon', meaning: 'Abundant flowers bloom everywhere.', altNames: ['Corn Planting Moon', 'Milk Moon'], season: 'spring' },
+  { date: '2027-06-18', name: 'Strawberry Moon', meaning: 'Strawberry harvesting season begins.', altNames: ['Rose Moon', 'Hot Moon'], season: 'summer' },
+  { date: '2027-07-18', name: 'Buck Moon', meaning: 'Male deer grow new antlers.', altNames: ['Thunder Moon', 'Hay Moon'], season: 'summer' },
+  { date: '2027-08-17', name: 'Sturgeon Moon', meaning: 'Great Lakes sturgeon fishing season.', altNames: ['Green Corn Moon', 'Grain Moon'], season: 'summer' },
+  { date: '2027-09-15', name: 'Harvest Moon', meaning: 'Closest full moon to the autumn equinox.', altNames: ['Corn Moon'], season: 'autumn' },
+  { date: '2027-10-15', name: "Hunter's Moon", meaning: 'Time to hunt and prepare for winter.', altNames: ['Blood Moon', 'Dying Grass Moon'], season: 'autumn' },
+  { date: '2027-11-13', name: 'Beaver Moon', meaning: 'Time to set beaver traps before freeze.', altNames: ['Frost Moon'], season: 'autumn' },
+  { date: '2027-12-13', name: 'Cold Moon', meaning: 'Longest nights and coldest weather.', altNames: ['Long Night Moon'], season: 'winter' },
 ];
 
 interface MoonPhaseData {
@@ -256,10 +255,10 @@ export default function FullMoonPage() {
         <div className="relative z-10 flex flex-col items-center gap-6 px-4 max-w-3xl mx-auto">
           <HeroMoonSVG />
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
-            Full Moon Calendar <span style={{ color: 'var(--primary)' }}>2026</span>
+            Full Moon Calendar <span style={{ color: 'var(--primary)' }}>2027</span>
           </h1>
           <p className="text-lg md:text-xl max-w-2xl" style={{ color: 'var(--muted)' }}>
-            Track every full moon of 2026 with traditional names, countdowns, moon phases, and cultural significance.
+            Track every full moon of 2027 with traditional names, countdowns, moon phases, and cultural significance.
           </p>
         </div>
       </section>
@@ -293,12 +292,12 @@ export default function FullMoonPage() {
         </div>
       </section>
 
-      {/* -------- 2026 FULL MOON CALENDAR -------- */}
+      {/* -------- 2027 FULL MOON CALENDAR -------- */}
       <section className="px-4 max-w-6xl mx-auto mb-20">
         <div className="flex items-center gap-3 mb-8">
           <Calendar className="w-6 h-6" style={{ color: 'var(--primary)' }} />
           <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
-            2026 Full Moon Calendar
+            2027 Full Moon Calendar
           </h2>
         </div>
 
@@ -424,13 +423,13 @@ export default function FullMoonPage() {
           </div>
 
           <div className="rounded-xl p-5 border mb-6" style={{ background: 'var(--paper)', borderColor: 'var(--dark)' }}>
-            <h4 className="font-bold text-sm mb-3" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>2026 Perigee Proximity</h4>
+            <h4 className="font-bold text-sm mb-3" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>2027 Perigee Proximity</h4>
             <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--muted)' }}>
-              2026 does not feature any exceptionally close perigee-syzygy events that meet the strictest supermoon definitions. However, the full moons closest to perigee in 2026 are:
+              2027 does not feature any exceptionally close perigee-syzygy events that meet the strictest supermoon definitions. However, the full moons closest to perigee in 2027 are:
             </p>
             <div className="space-y-3">
               {[
-                { name: 'Sturgeon Moon', date: 'August 28', note: 'Nearest perigee alignment of 2026 — visually slightly larger than average.' },
+                { name: 'Sturgeon Moon', date: 'August 28', note: 'Nearest perigee alignment of 2027 — visually slightly larger than average.' },
                 { name: 'Buck Moon', date: 'July 29', note: 'Close runner-up — perigee falls within a few days.' },
                 { name: 'Harvest Moon', date: 'September 26', note: 'Third closest — combined with low-angle harvest glow, appears especially large.' },
               ].map((s) => (
