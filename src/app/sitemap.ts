@@ -141,7 +141,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  // 5. Deduplicate by URL
+  // 5. Add weekend metro pages
+  for (const m of METROS) {
+    entries.push({
+      url: `${BASE_URL}/weekend/${m.slug}`,
+      changeFrequency: 'weekly',
+      priority: 0.6,
+    });
+  }
+
+  // 6. Deduplicate by URL
   const seen = new Set<string>()
   const deduped: MetadataRoute.Sitemap = []
   for (const entry of entries) {
