@@ -23,7 +23,7 @@ interface Deal {
   id: string;
   product_name: string;
   price_current: number;
-  price_original: number;
+  price_list: number;
   discount_pct: number;
   retailer: string;
   product_url: string;

@@ -100,7 +100,7 @@ async function WeekendData({ metroSlug }: { metroSlug: string }) {
   if (feedData?.feed_date) {
     const { data: dealData } = await sb
       .from("tech_deals")
-      .select("id, product_name, price_current, price_original, discount_pct, retailer, product_url, is_historical_low")
+      .select("id, product_name, price_current, price_list, discount_pct, retailer, product_url, is_historical_low")
       .eq("feed_date", feedData.feed_date)
       .order("discount_pct", { ascending: false })
       .limit(5);
