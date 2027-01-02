@@ -15,8 +15,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!state) return { title: 'State Not Found' };
 
   const canonicalPath = `/travel/country/${slug}/${stateId}`;
-  const title = `${state.name} — ${country.name} Travel Guide`;
-  const description = `Explore ${state.name}, ${country.name}: top cities, attractions, and travel tips for your trip.`;
+  // If a city shares the state's name, differentiate the state title
+  const hasSameNameCity = state.cities.some((c) => c.name === state.name);
+  const regionLabel = hasSameNameCity ? `${state.name} Region` : state.name;
+  const title = `${regionLabel} — ${country.name} Travel Guide`;
+  const description = `Explore ${regionLabel}, ${country.name}: top cities, attractions, and travel tips for your trip.`;
 
   return {
     title,
