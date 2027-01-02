@@ -37,20 +37,20 @@ const FESTIVALS = [
     inAmerica: "Telugu and Marathi community gatherings, temple poojas, traditional New Year meals.",
   },
   {
-    name: "Ram Navami",
-    date: "Apr 15",
-    month: 4,
-    description: "Celebrates the birth of Lord Rama. Observed with fasting, temple visits, and readings of the Ramayana.",
-    regional: "Pan-India — especially prominent in Ayodhya, Bihar, and South India",
-    inAmerica: "Hindu temple celebrations, bhajan sessions, community feasts.",
-  },
-  {
     name: "Baisakhi",
     date: "Apr 14",
     month: 4,
     description: "Punjabi harvest festival and Sikh New Year. Marks the founding of the Khalsa by Guru Gobind Singh in 1699.",
     regional: "Punjab, Haryana — Sikh and Punjabi communities",
     inAmerica: "Gurdwara celebrations, Nagar Kirtan processions, bhangra events, langar (community meal).",
+  },
+  {
+    name: "Ram Navami",
+    date: "Apr 15",
+    month: 4,
+    description: "Celebrates the birth of Lord Rama. Observed with fasting, temple visits, and readings of the Ramayana.",
+    regional: "Pan-India — especially prominent in Ayodhya, Bihar, and South India",
+    inAmerica: "Hindu temple celebrations, bhajan sessions, community feasts.",
   },
   {
     name: "Buddha Purnima",
