@@ -241,12 +241,15 @@ async function NearMePageInner({ searchParams }: { searchParams: Promise<Record<
     return <NearMeSearchSSR searchParams={searchParams} />;
   }
   if (hasCategory) {
-    // Category: SSR heading+count for crawlers, NearMeClient for search+listings
-    // SSR cards removed so search/filter is above listings on mobile
+    // Category: SSR heading for crawlers, NearMeClient for interactive search+listings
+    // SSR listing cards in <noscript> for crawlers (hidden when JS runs, search stays above fold on phone)
     return (
       <>
         <CategorySSRHeading category={params.category} metro={params.metro || ""} />
         <NearMeWithParams searchParams={searchParams} />
+        <noscript>
+          <NearMeSearchSSR searchParams={searchParams} />
+        </noscript>
       </>
     );
   }
