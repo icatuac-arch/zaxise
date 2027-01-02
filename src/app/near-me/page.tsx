@@ -31,27 +31,32 @@ async function ServerSearchResults({ query, metro }: { query: string; metro: str
 
   let exactQ = sb.from("classifieds").select(cols).ilike("business_name", phrasePattern).is("retired_at", null).limit(10);
   let wordQ = sb.from("classifieds").select(cols).or(wordFilters.join(",")).is("retired_at", null).limit(50);
-  if (metro) { exactQ = exactQ.eq("metro", metro); wordQ = wordQ.eq("metro", metro); }
+  // Third query: businesses with ALL query words in description (high relevance)
+  let descQ = sb.from("classifieds").select(cols).ilike("description", phrasePattern).is("retired_at", null).limit(20);
+  if (metro) { exactQ = exactQ.eq("metro", metro); wordQ = wordQ.eq("metro", metro); descQ = descQ.eq("metro", metro); }
 
-  const [{ data: exactData }, { data: wordData }] = await Promise.all([exactQ, wordQ]);
+  const [{ data: exactData }, { data: wordData }, { data: descData }] = await Promise.all([exactQ, wordQ, descQ]);
 
   // Merge and deduplicate (exact matches first)
   const seen = new Set<string>();
   const merged: typeof exactData = [];
-  for (const row of [...(exactData || []), ...(wordData || [])]) {
+  for (const row of [...(exactData || []), ...(descData || []), ...(wordData || [])]) {
     if (!seen.has(row.id)) { seen.add(row.id); merged.push(row); }
   }
 
-  // Rank: exact name (5) > phrase in name (4) > word in name (3) > word in description (2) > category-only (1)
+  // Rank: exact name (6) > phrase in name (5) > all words in name+desc (4) > word in name (3) > word in desc (2) > category-only (1)
   const data = merged.sort((a, b) => {
     function relevance(r: { business_name: string; description?: string | null }) {
       const name = r.business_name.toLowerCase();
       const desc = (r.description || "").toLowerCase();
-      if (name === queryLower) return 5;
-      if (name.includes(queryLower)) return 4;
+      const combined = name + " " + desc;
+      if (name === queryLower) return 6;
+      if (name.includes(queryLower)) return 5;
+      // All query words found in name+description = strong relevance
+      if (words.length > 1 && words.every(w => combined.includes(w.toLowerCase()))) return 4;
       if (words.some(w => name.includes(w.toLowerCase()))) return 3;
       if (words.some(w => desc.includes(w.toLowerCase()))) return 2;
-      return 1; // category-only match
+      return 1; // category-only match (IT firms without repair in name/desc)
     }
     return relevance(b) - relevance(a);
   }).slice(0, 12);
