@@ -85,8 +85,8 @@ function ListingCard({ listing: p }: { listing: Listing }) {
             <div className="shrink-0 flex items-center gap-1.5">
               <button
                 onClick={handlePin}
-                className="flex items-center justify-center h-8 w-8 rounded-full transition-colors"
-                style={{ background: pinned ? "var(--primary)" : "var(--tint)", color: pinned ? "white" : "var(--muted)" }}
+                className="flex items-center justify-center rounded-full transition-colors"
+                style={{ background: pinned ? "var(--primary)" : "var(--tint)", color: pinned ? "white" : "var(--muted)", minWidth: "40px", minHeight: "40px" }}
                 title={pinned ? "Remove from Pinboard" : "Save to Pinboard"}
                 aria-label={pinned ? "Remove from Pinboard" : "Save to Pinboard"}
               >
