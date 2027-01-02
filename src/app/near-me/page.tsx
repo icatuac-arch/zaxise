@@ -92,6 +92,40 @@ async function NearMeWithParams({ searchParams }: { searchParams: Promise<Record
   return <NearMeClient initialQuery={params.q || ""} initialMetro={params.metro || ""} initialCategory={params.category || ""} />;
 }
 
+/** Lightweight SSR heading for category pages — count only, no cards (search+cards in client) */
+async function CategorySSRHeading({ category, metro }: { category: string; metro: string }) {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) return null;
+
+  const sb = createClient(url, key);
+  const SLUG_MAP: Record<string, string> = {
+    "electronics-repair": "Electronics & Repair", "food-grocery": "Food & Grocery",
+    "kids-learning": "Kids & Learning", "health-wellness": "Health & Wellness",
+    "money-legal": "Money, Legal & Documents", "travel-india": "Travel & India Connect",
+    "wedding-events": "Wedding & Events", "home-daily": "Home & Daily Life",
+    "electronics": "Electronics & Repair", "real-estate": "Real Estate",
+    "beauty": "Beauty & Personal", "faith-community": "Faith & Community",
+    "education": "Education Institutes",
+    "Electronics & Repair": "Electronics & Repair", "Food & Grocery": "Food & Grocery",
+    "Kids & Learning": "Kids & Learning", "Health & Wellness": "Health & Wellness",
+  };
+  const dbCat = SLUG_MAP[category];
+  if (!dbCat) return null;
+
+  let countQ = sb.from("classifieds").select("id", { count: "exact", head: true }).eq("category", dbCat).is("retired_at", null);
+  if (metro) countQ = countQ.eq("metro", metro);
+  const { count } = await countQ;
+
+  return (
+    <div className="mx-auto max-w-[1512px] px-5 pt-6">
+      <div className="text-sm" style={{ color: "var(--muted)" }}>
+        {(count ?? 0)} {(count ?? 0) !== 1 ? "listings" : "listing"} in {dbCat}{metro ? ` · ${metro}` : " across all metros"}
+      </div>
+    </div>
+  );
+}
+
 async function NearMeSearchSSR({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
   await connection();
   const params = await searchParams;
@@ -202,10 +236,11 @@ async function NearMePageInner({ searchParams }: { searchParams: Promise<Record<
     return <NearMeSearchSSR searchParams={searchParams} />;
   }
   if (hasCategory) {
-    // Category: SSR content for crawlers + client component for interactivity
+    // Category: SSR heading+count for crawlers, NearMeClient for search+listings
+    // SSR cards removed so search/filter is above listings on mobile
     return (
       <>
-        <NearMeSearchSSR searchParams={searchParams} />
+        <CategorySSRHeading category={params.category} metro={params.metro || ""} />
         <NearMeWithParams searchParams={searchParams} />
       </>
     );
