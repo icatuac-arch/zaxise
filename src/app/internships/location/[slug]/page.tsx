@@ -103,17 +103,37 @@ async function LocationContent({ slug }: { slug: string }) {
   const isBucket = slug === "multiple-locations" || slug === "remote";
   const cols = "id, title, company, location, vertical, work_mode, application_deadline, apply_url, description, first_seen_at, logo_url, pay, term";
 
-  // Single query — fetch all active internships, filter by location in JS
-  const { data } = await supabase
-    .from("internships")
-    .select(cols)
-    .is("retired_at", null)
-    .or(`application_deadline.is.null,application_deadline.gte.${today}`)
-    .order("application_deadline", { ascending: true, nullsFirst: false })
-    .limit(3000);
-  const allPostings = data || [];
+  // Two-step fetch: first try targeted ilike for the city name, then canonicalize
+  const slugParts = slug.split("-");
+  // Remove 2-letter state code from end if present
+  const stateCode = slugParts.length > 1 && /^[a-z]{2}$/.test(slugParts[slugParts.length - 1]) ? slugParts.pop() : null;
+  const cityWords = slugParts.filter(w => w.length > 1);
+  const cityName = cityWords.join(" ");
 
-  // Find postings matching this slug via canonicalization
+  let allPostings: any[] = [];
+  if (isBucket) {
+    // Bucket: need all postings
+    const { data } = await supabase
+      .from("internships")
+      .select(cols)
+      .is("retired_at", null)
+      .or(`application_deadline.is.null,application_deadline.gte.${today}`)
+      .order("application_deadline", { ascending: true, nullsFirst: false })
+      .limit(2000);
+    allPostings = data || [];
+  } else if (cityName) {
+    // Targeted: search by city name in location field
+    const { data } = await supabase
+      .from("internships")
+      .select(cols)
+      .is("retired_at", null)
+      .ilike("location", `%${cityName}%`)
+      .order("application_deadline", { ascending: true, nullsFirst: false })
+      .limit(200);
+    allPostings = data || [];
+  }
+
+  // Filter by exact slug match via canonicalization
   const postings = allPostings.filter((p) => {
     if (!p.location) return false;
     try {
