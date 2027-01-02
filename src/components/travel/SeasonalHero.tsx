@@ -474,7 +474,11 @@ function saveDebugOverride(override: DebugOverride | null) {
 }
 
 export default function SeasonalHero() {
-  const [context, setContext] = useState<SeasonContext>(SEASONAL_THEMES.spring)
+  // Default to current northern-hemisphere season (most users are in US)
+  const now = typeof window !== "undefined" ? new Date() : new Date();
+  const m = now.getMonth();
+  const defaultSeason = m >= 2 && m <= 4 ? 'spring' : m >= 5 && m <= 7 ? 'summer' : m >= 8 && m <= 10 ? 'autumn' : 'winter';
+  const [context, setContext] = useState<SeasonContext>(SEASONAL_THEMES[defaultSeason] || SEASONAL_THEMES.winter)
   const [localTagline, setLocalTagline] = useState<string | null>(null)
   const [loaded, setLoaded] = useState(false)
   const [debugOverride, setDebugOverride] = useState<DebugOverride | null>(null)
