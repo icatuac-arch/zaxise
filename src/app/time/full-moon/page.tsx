@@ -254,7 +254,7 @@ export default function FullMoonPage() {
 
         <div className="relative z-10 flex flex-col items-center gap-6 px-4 max-w-3xl mx-auto">
           <HeroMoonSVG />
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tight" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
             Full Moon Calendar <span style={{ color: 'var(--primary)' }}>2027</span>
           </h1>
           <p className="text-lg md:text-xl max-w-2xl" style={{ color: 'var(--muted)' }}>
@@ -296,7 +296,7 @@ export default function FullMoonPage() {
       <section className="px-4 max-w-6xl mx-auto mb-20">
         <div className="flex items-center gap-3 mb-8">
           <Calendar className="w-6 h-6" style={{ color: 'var(--primary)' }} />
-          <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
+          <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
             2027 Full Moon Calendar
           </h2>
         </div>
@@ -365,7 +365,7 @@ export default function FullMoonPage() {
       <section className="px-4 max-w-6xl mx-auto mb-20">
         <div className="flex items-center gap-3 mb-8">
           <Moon className="w-6 h-6" style={{ color: 'var(--accent)' }} />
-          <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>
+          <h2 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>
             Moon Phase Guide
           </h2>
         </div>
@@ -423,7 +423,7 @@ export default function FullMoonPage() {
           </div>
 
           <div className="rounded-xl p-5 border mb-6" style={{ background: 'var(--paper)', borderColor: 'var(--dark)' }}>
-            <h4 className="font-bold text-sm mb-3" style={{ fontFamily: 'Outfit, sans-serif', color: '#E2E8F0' }}>2027 Perigee Proximity</h4>
+            <h4 className="font-bold text-sm mb-3" style={{ fontFamily: 'Outfit, sans-serif', color: 'var(--ink)' }}>2027 Perigee Proximity</h4>
             <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--muted)' }}>
               2027 does not feature any exceptionally close perigee-syzygy events that meet the strictest supermoon definitions. However, the full moons closest to perigee in 2027 are:
             </p>
