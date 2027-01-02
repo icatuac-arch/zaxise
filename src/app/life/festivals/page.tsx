@@ -22,7 +22,7 @@ const FESTIVALS = [
   },
   {
     name: "Holi",
-    date: "Mar 28",
+    date: "Mar 22",
     month: 3,
     description: "Festival of colors celebrating spring, the victory of good over evil, and the legend of Prahlad and Holika.",
     regional: "Pan-India — Lathmar Holi (Barsana), Dol Jatra (Bengal), Rang Panchami (Maharashtra)",
@@ -30,7 +30,7 @@ const FESTIVALS = [
   },
   {
     name: "Ugadi / Gudi Padwa",
-    date: "Mar 28",
+    date: "Mar 30",
     month: 3,
     description: "New Year for Deccan and Maharashtrian communities. Celebrated with neem-jaggery eating and rangoli.",
     regional: "Ugadi (Andhra, Telangana, Karnataka), Gudi Padwa (Maharashtra)",
@@ -38,7 +38,7 @@ const FESTIVALS = [
   },
   {
     name: "Ram Navami",
-    date: "Apr 7",
+    date: "Apr 6",
     month: 4,
     description: "Celebrates the birth of Lord Rama. Observed with fasting, temple visits, and readings of the Ramayana.",
     regional: "Pan-India — especially prominent in Ayodhya, Bihar, and South India",
@@ -70,7 +70,7 @@ const FESTIVALS = [
   },
   {
     name: "Raksha Bandhan",
-    date: "Aug 29",
+    date: "Aug 17",
     month: 8,
     description: "Celebrates the bond between siblings. Sisters tie a rakhi on brothers' wrists as a symbol of protection.",
     regional: "Pan-India — especially North India, Gujarat, Rajasthan",
@@ -86,7 +86,7 @@ const FESTIVALS = [
   },
   {
     name: "Janmashtami",
-    date: "Sep 6",
+    date: "Sep 2",
     month: 9,
     description: "Celebrates the birth of Lord Krishna. Marked by midnight celebrations, fasting, and dahi handi.",
     regional: "Pan-India — Mathura, Vrindavan, Mumbai (dahi handi), South India (Gokulashtami)",
@@ -94,7 +94,7 @@ const FESTIVALS = [
   },
   {
     name: "Ganesh Chaturthi",
-    date: "Sep 17",
+    date: "Sep 4",
     month: 9,
     description: "Ten-day festival honoring Lord Ganesha, beginning with installing clay idols and ending with immersion.",
     regional: "Maharashtra, Goa, Karnataka, Andhra Pradesh, Telangana",
@@ -110,7 +110,7 @@ const FESTIVALS = [
   },
   {
     name: "Navratri",
-    date: "Oct 10",
+    date: "Sep 30",
     month: 10,
     description: "Nine nights celebrating Goddess Durga. Fasting, garba and dandiya raas dancing, and daily poojas.",
     regional: "Pan-India — Garba (Gujarat), Durga Puja (Bengal), Golu (South India)",
@@ -118,7 +118,7 @@ const FESTIVALS = [
   },
   {
     name: "Dussehra",
-    date: "Oct 19",
+    date: "Oct 9",
     month: 10,
     description: "Victory of Rama over Ravana and Durga over Mahishasura. Marks the end of Navratri with Ravan effigy burning.",
     regional: "Pan-India — Mysuru Dasara, Kullu Dussehra, Ramlila (North India)",
