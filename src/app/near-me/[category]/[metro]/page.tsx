@@ -80,9 +80,33 @@ async function CategoryMetroContent({ category, metroSlug }: { category: string;
     .in("category", cat.dbNames)
     .is("retired_at", null);
 
-  // If no listings, return 404 (auto-suppress empty pages)
+  // If no listings, show empty state with weekend link (not 404)
   if (!count || count === 0) {
-    notFound();
+    return (
+      <div className="min-h-screen" style={{ background: "var(--paper)" }}>
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+          <nav className="flex items-center gap-2 text-xs mb-6" style={{ color: "var(--muted)" }}>
+            <Link href="/near-me" className="hover:underline">Near Me</Link>
+            <ChevronRight className="h-3 w-3" />
+            <span style={{ color: "var(--ink)" }}>{cat.name}</span>
+          </nav>
+          <h1 className="text-3xl font-extrabold" style={{ color: "var(--ink)" }}>
+            {cat.name} in {metro.name}
+          </h1>
+          <p className="mt-4 text-sm" style={{ color: "var(--muted)" }}>
+            No listings in this category for {metro.name} yet. Check back soon!
+          </p>
+          <div className="mt-6 flex gap-3">
+            <Link href={`/weekend/${metroSlug}`} className="rounded-full px-5 py-2.5 text-sm font-semibold text-white" style={{ background: "var(--primary)" }}>
+              This weekend in {metro.name}
+            </Link>
+            <Link href="/near-me" className="rounded-full border px-5 py-2.5 text-sm font-semibold" style={{ borderColor: "var(--line)", color: "var(--ink)" }}>
+              Browse all categories
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
   }
 
   // Get sample listings for SSR (first 10)
